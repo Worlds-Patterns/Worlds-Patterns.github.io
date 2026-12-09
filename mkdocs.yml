@@ -5,7 +5,7 @@ site_url: https://sundekun.com/
 repo_url: https://github.com/Worlds-Patterns/Worlds-Patterns.github.io
 repo_name: Worlds-Patterns
 edit_uri: edit/main/docs/
-copyright: Copyright &copy; Worlds Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0
+copyright: Worlds Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0 · 姊妹站 / Sister site <a href="https://ai4s.fyi">AI4S ↗</a>
 
 theme:
   name: material
@@ -39,6 +39,13 @@ theme:
 
 extra:
   annotator: dekunsun
+  generator: false
+  social:
+    - icon: material/flask-outline
+      link: https://ai4s.fyi
+      name: AI4S · AI for Science
+    - icon: fontawesome/brands/github
+      link: https://github.com/Worlds-Patterns
   repo_branch: main
   concept_pages:
     阴阳: concepts/yinyang.md
@@ -58,6 +65,7 @@ extra_javascript:
   - assets/katex/katex.min.js
   - assets/katex/contrib/auto-render.min.js
   - assets/js/figures.js
+  - assets/js/play.js
 
 hooks:
   - hooks/annotations.py
@@ -88,6 +96,7 @@ plugins:
             八卦: Trigrams
             五行: Five Phases
             干支: Stems & Branches
+            互动: Play
             书架: Library
             滴天髓: Di Tian Sui
             导读: Introduction
@@ -124,6 +133,7 @@ nav:
       - 八卦: concepts/bagua.md
       - 五行: concepts/wuxing.md
       - 干支: concepts/ganzhi.md
+  - 互动: play.md
   - 书架:
       - library.md
       - 滴天髓:
@@ -137,5 +147,6 @@ nav:
   - 方法与边界: method.md
   - 关于:
       - about.md
+      - "AI4S ↗": https://ai4s.fyi
       - 写作指南: guide/index.md
       - 篇目模板: guide/template.md

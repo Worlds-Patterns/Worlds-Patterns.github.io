@@ -4,12 +4,14 @@ hide:
   - toc
 ---
 
+<div class="wp-hero-wrap" markdown>
+<div class="wp-hero-grid" markdown>
 <div class="wp-hero" markdown>
 
 # Formal structure in classical Chinese texts
 
 <p class="wp-lead">Yin–yang is a bit. The eight trigrams are the Boolean cube. The five phases are a cyclic group of order 5. We use these structures as a way into classical Chinese knowledge systems: establish the texts, write annotations, and state the limits.</p>
-<p class="wp-sub">古籍里的形式结构 · <a href="../">中文 →</a></p>
+<p class="wp-sub">古籍里的形式结构 · <a href="../">中文 →</a> · Sister site <a href="https://ai4s.fyi">AI4S ↗</a></p>
 
 <div class="wp-path">
 <a href="concepts/yinyang/"><b>Yin–yang</b><code>Z₂</code></a><span class="arr">→</span>
@@ -19,13 +21,20 @@ hide:
 <a href="library/"><b>Library</b><code>Di Tian Sui …</code></a>
 </div>
 
+<a class="wp-cta" href="play/">🎮 Play the levels</a><a class="wp-cta ghost" href="library/">📚 Library</a>
+
+</div>
+<div class="wp-fig" data-fig="hero-play"></div>
+</div>
+
+
 </div>
 
 <div class="wp-section" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">01 · YIN–YANG · Z₂</div>
+<div class="wp-kicker">🔢 01 · YIN–YANG · Z₂</div>
 
 ## Yin–yang: one bit
 
@@ -49,7 +58,7 @@ two modes {0,1}¹ = 2 · four images {0,1}² = 4 · trigrams {0,1}³ = 8 · hexa
 <div class="wp-grid" data-fig-group markdown>
 <div markdown>
 
-<div class="wp-kicker">02 · TRIGRAMS · {0,1}³</div>
+<div class="wp-kicker">🧊 02 · TRIGRAMS · {0,1}³</div>
 
 ## The trigrams: the Boolean cube
 
@@ -75,7 +84,7 @@ the four opposite pairs of the Fu Xi arrangement are all complements</div>
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">03 · FIVE PHASES · Z₅</div>
+<div class="wp-kicker">🔄 03 · FIVE PHASES · Z₅</div>
 
 ## The five phases: two translations on a cyclic group
 
@@ -92,13 +101,13 @@ any two phases stand in exactly one of: same / generates / overcomes / overcome 
 [Five phases →](concepts/wuxing.md) · Multiply by yin–yang to get the ten stems: [Stems & branches →](concepts/ganzhi.md)
 
 </div>
-<figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>Click a phase to label its four relations. Solid arrows: generating (+1). Dashed arrows: overcoming (+2).</figcaption></figure>
+<figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>Flowing green ring: generating (+1). Red inner star: overcoming (+2). Click a phase to make it the day stem and see which Ten-God group each other phase belongs to.</figcaption></figure>
 </div>
 </div>
 
 <div class="wp-section" markdown>
 
-<div class="wp-kicker">LIBRARY</div>
+<div class="wp-kicker">📚 LIBRARY</div>
 
 ## One text at a time
 

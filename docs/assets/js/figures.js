@@ -17,6 +17,7 @@
     accent: css("--md-accent-fg-color") || "#4f46e5",
     warm: css("--wp-warm") || "#b45309",
     bg: css("--md-default-bg-color") || "#fff",
+    muted: css("--md-default-fg-color--light") || "#64748b",
   });
 
   function yao(bit, onclick, cls = "") {
@@ -58,6 +59,7 @@
     "011": ["巽", "☴", "风", "Xun", "wind"], "010": ["坎", "☵", "水", "Kan", "water"],
     "001": ["艮", "☶", "山", "Gen", "mountain"], "000": ["坤", "☷", "地", "Kun", "earth"],
   };
+  const IMG_EMOJI = { 天: "🌤️", 泽: "💦", 火: "🔥", 雷: "⚡", 风: "🌬️", 水: "💧", 山: "⛰️", 地: "🌍" };
   const key = (b) => b.join("");
   const proj = ([x, y, z]) => [80 + x * 170 + y * 80, 320 - y * 80 - z * 200];
 
@@ -103,11 +105,11 @@
       const val = tri[0] * 4 + tri[1] * 2 + tri[2];
       const bin = val.toString(2).padStart(3, "0");
       info.innerHTML = isEn()
-        ? `<div class="wp-big">${t[1]} ${t[3]} ${t[0]} · ${t[4]}</div>
+        ? `<div class="wp-big">${t[1]} ${t[3]} ${t[0]} · ${IMG_EMOJI[t[2]]} ${t[4]}</div>
            <div>lines <code>${k}</code> · Fu Xi order no. ${8 - val} (binary <code>${bin}</code> = ${val})</div>
            <div>complement 错: ${cuo[1]} ${cuo[3]} · reversal 综: ${zong[1]} ${zong[3]}</div>
            <div class="wp-hint">Click a line to toggle it (bottom to top), or click a vertex.</div>`
-        : `<div class="wp-big">${t[1]} ${t[0]} · ${t[2]}</div>
+        : `<div class="wp-big">${t[1]} ${t[0]} · ${IMG_EMOJI[t[2]]} ${t[2]}</div>
            <div>爻位 <code>${k}</code> · 先天序第 ${8 - val}（二进制 <code>${bin}</code> = ${val}）</div>
            <div>错卦 ${cuo[1]} ${cuo[0]} · 综卦 ${zong[1]} ${zong[0]}</div>
            <div class="wp-hint">点爻线切换阴阳（自下而上：初、二、三爻），也可以直接点立方体的顶点。</div>`;
@@ -117,56 +119,85 @@
   }
 
   /* ---------- 五行 ---------- */
+  const WX_EMOJI = ["🌿", "🔥", "⛰️", "⚙️", "💧"];
+  const WX_COL = ["#22a06b", "#e5484d", "#d97706", "#a1a1aa", "#3b82f6"];
+  const SHENG = "#22a06b", KE = "#e5484d";
   function wuxing(svg) {
     const P = isEn() ? ["Wood", "Fire", "Earth", "Metal", "Water"] : ["木", "火", "土", "金", "水"];
-    const COL = ["#15803d", "#dc2626", "#a16207", "#71717a", "#2563eb"];
     const REL = isEn()
-      ? { 1: "I generate", 2: "I overcome", 3: "overcomes me", 4: "generates me" }
-      : { 1: "我生", 2: "我克", 3: "克我", 4: "生我" };
+      ? ["Self · Companions", "I generate · Output", "I overcome · Wealth", "Overcomes me · Officers", "Generates me · Resources"]
+      : ["日主 · 比劫", "我生 · 食伤", "我克 · 财星", "克我 · 官杀", "生我 · 印枭"];
     let sel = 0;
-    const R = 140, cx = 200, cy = 195;
+    const R = 150, cx = 220, cy = 205, r = 44;
+    svg.setAttribute("viewBox", "0 0 440 420");
     const pos = (i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
-    if (isEn()) svg.setAttribute("viewBox", "-80 0 560 380");
     function draw() {
       const c = C();
       svg.innerHTML = "";
       const defs = el("defs", {}, svg);
-      [c.line, c.accent, c.warm].forEach((col, i) => {
-        const m = el("marker", { id: "wxm" + i, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+      [["g", SHENG], ["r", KE], ["f", c.line]].forEach(([id, col]) => {
+        const m = el("marker", { id: "wx" + id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
         el("path", { d: "M0,0L10,5L0,10z", fill: col }, m);
       });
-      for (let i = 0; i < 5; i++) for (const k of [1, 2]) {
-        const j = (i + k) % 5;
+      const seg = (i, j, gap) => {
         const [x1, y1] = pos(i), [x2, y2] = pos(j);
-        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), u = [dx / L, dy / L], r = 30;
-        const hot = i === sel || j === sel;
-        const m = hot ? (k === 1 ? 1 : 2) : 0;
-        el("line", {
-          x1: x1 + u[0] * r, y1: y1 + u[1] * r, x2: x2 - u[0] * r, y2: y2 - u[1] * r,
-          stroke: [c.line, c.accent, c.warm][m], "stroke-width": hot ? 2 : 1.2,
-          "stroke-dasharray": k === 2 ? "5 4" : "", "marker-end": `url(#wxm${m})`,
-        }, svg);
+        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), u = [dx / L, dy / L];
+        return { x1: x1 + u[0] * gap, y1: y1 + u[1] * gap, x2: x2 - u[0] * gap, y2: y2 - u[1] * gap };
+      };
+      // 克：内接五角星 overcoming: inner star (+2)
+      for (let i = 0; i < 5; i++) {
+        const j = (i + 2) % 5, hot = i === sel || j === sel;
+        el("line", { ...seg(i, j, r + 6), stroke: hot ? KE : c.line, "stroke-width": hot ? 3 : 1.4,
+          "marker-end": `url(#wx${hot ? "r" : "f"})`, opacity: hot ? 1 : 0.9 }, svg);
+      }
+      // 生：外圈流动虚线 generating: flowing outer ring (+1)
+      for (let i = 0; i < 5; i++) {
+        const j = (i + 1) % 5, hot = i === sel || j === sel;
+        el("line", { ...seg(i, j, r + 6), stroke: SHENG, "stroke-width": hot ? 3.2 : 1.8, "stroke-dasharray": "7 6",
+          class: "wp-flow", opacity: hot ? 1 : 0.45, "marker-end": "url(#wxg)" }, svg);
       }
       for (let i = 0; i < 5; i++) {
-        const [x, y] = pos(i), on = i === sel;
-        const g = el("g", { style: "cursor:pointer" }, svg);
+        const [x, y] = pos(i), on = i === sel, d = (i - sel + 5) % 5;
+        const g = el("g", { class: "wp-node" + (on ? " on" : ""), style: "cursor:pointer" }, svg);
         g.onclick = () => { sel = i; draw(); };
-        el("circle", { cx: x, cy: y, r: 26, fill: on ? COL[i] : c.bg, stroke: COL[i], "stroke-width": 2 }, g);
-        const t = el("text", { x, y: y + (isEn() ? 4 : 7), "text-anchor": "middle", "font-size": isEn() ? 12 : 20, "font-weight": 700, fill: on ? "#fff" : COL[i] }, g);
-        t.textContent = P[i];
-        const n = el("text", { x, y: y + 44, "text-anchor": "middle", "font-size": 11, fill: c.faint, "font-family": "ui-monospace,Menlo,monospace" }, g);
-        n.textContent = i;
-        if (!on) {
-          const d = (i - sel + 5) % 5;
-          const lab = el("text", { x: x + (x < cx ? -34 : 34), y: y - 22, "text-anchor": x < cx ? "end" : "start", "font-size": 12.5, fill: c.fg }, svg);
-          lab.textContent = REL[d];
-        }
+        el("circle", { cx: x, cy: y, r, fill: on ? "#eff6ff" : c.bg, stroke: WX_COL[i], "stroke-width": on ? 4 : 2.5 }, g);
+        const t1 = el("text", { x, y: y - 4, "text-anchor": "middle", "font-size": isEn() ? 14 : 19, "font-weight": 700, fill: c.fg }, g);
+        t1.textContent = WX_EMOJI[i] + " " + P[i];
+        const t2 = el("text", { x, y: y + 18, "text-anchor": "middle", "font-size": isEn() ? 9.5 : 12, "font-weight": on ? 700 : 500,
+          fill: on ? c.accent : c.muted }, g);
+        t2.textContent = REL[d];
       }
     }
     draw();
   }
 
+  function tabs(box) {
+    const btns = box.querySelectorAll("[data-tab]"), panes = box.querySelectorAll("[data-pane]");
+    const show = (k) => {
+      btns.forEach((b) => b.classList.toggle("on", b.dataset.tab === k));
+      panes.forEach((p) => (p.hidden = p.dataset.pane !== k));
+    };
+    btns.forEach((b) => (b.onclick = () => show(b.dataset.tab)));
+    show(btns[0].dataset.tab);
+  }
+
+  function heroPlay(box) {
+    const en = isEn();
+    box.setAttribute("data-fig-group", "");
+    box.innerHTML = `<div class="wp-tabbar"><span>${en ? "⚡ Click a node or vertex to play" : "⚡ 点击节点或顶点，直接互动"}</span>
+      <span class="seg"><button data-tab="wx">🔄 ${en ? "Phases" : "五行"} Z₅</button><button data-tab="cube">🧊 ${en ? "Trigrams" : "八卦"} {0,1}³</button></span></div>
+      <div data-pane="wx"><svg data-fig="wuxing"></svg><div class="wp-legend">${en
+        ? "Flowing green ring = generating, +1 ｜ red inner star = overcoming, +2 · click a node to change the day stem"
+        : "绿色流动虚线 = 顺位 +1 相生 ｜ 红色内接五角星 = 隔位 +2 相克 · 点击节点切换日主"}</div></div>
+      <div data-pane="cube" hidden><svg data-fig="cube" viewBox="0 0 440 380"></svg><div class="wp-legend">${en
+        ? "Blue: current trigram · orange: its complement (antipode) · click any vertex"
+        : "蓝色为当前卦，橙色为它的错卦（对径点）· 点任意顶点切换"}</div></div>`;
+    tabs(box);
+  }
+
   function init(root) {
+    root.querySelectorAll("[data-fig=hero-play]").forEach(heroPlay);
+    root.querySelectorAll("[data-fig=tabs]").forEach(tabs);
     root.querySelectorAll("[data-fig=bits]").forEach(bits);
     root.querySelectorAll("[data-fig=cube]").forEach((svg) => {
       const box = svg.closest("[data-fig-group]") || root;

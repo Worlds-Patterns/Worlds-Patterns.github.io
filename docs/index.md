@@ -4,12 +4,14 @@ hide:
   - toc
 ---
 
+<div class="wp-hero-wrap" markdown>
+<div class="wp-hero-grid" markdown>
 <div class="wp-hero" markdown>
 
 # 古籍里的形式结构
 
 <p class="wp-lead">阴阳是一个比特，八卦是三维布尔立方体，五行是五阶循环群。我们从这些结构读进中国古代的知识体系：整理原文，写下注释，标清边界。</p>
-<p class="wp-sub">Formal structure in classical Chinese texts. <a href="en/">English →</a></p>
+<p class="wp-sub">Formal structure in classical Chinese texts. <a href="en/">English →</a> · 姊妹站 <a href="https://ai4s.fyi">AI4S ↗</a></p>
 
 <div class="wp-path">
 <a href="concepts/yinyang/"><b>阴阳</b><code>Z₂</code></a><span class="arr">→</span>
@@ -19,13 +21,20 @@ hide:
 <a href="library/"><b>书架</b><code>滴天髓 …</code></a>
 </div>
 
+<a class="wp-cta" href="play/">🎮 开始互动闯关</a><a class="wp-cta ghost" href="library/">📚 书架</a>
+
+</div>
+<div class="wp-fig" data-fig="hero-play"></div>
+</div>
+
+
 </div>
 
 <div class="wp-section" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">01 · 阴阳 · Z₂</div>
+<div class="wp-kicker">🔢 01 · 阴阳 · Z₂</div>
 
 ## 阴阳：一个比特
 
@@ -49,7 +58,7 @@ hide:
 <div class="wp-grid" data-fig-group markdown>
 <div markdown>
 
-<div class="wp-kicker">02 · 八卦 · {0,1}³</div>
+<div class="wp-kicker">🧊 02 · 八卦 · {0,1}³</div>
 
 ## 八卦：三维布尔立方体
 
@@ -75,7 +84,7 @@ hide:
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">03 · 五行 · Z₅</div>
+<div class="wp-kicker">🔄 03 · 五行 · Z₅</div>
 
 ## 五行：五阶循环群上的两种平移
 
@@ -92,13 +101,13 @@ hide:
 [五行 →](concepts/wuxing.md) · 再乘上阴阳就是十天干：[干支 →](concepts/ganzhi.md)
 
 </div>
-<figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>点任意一行，标出它的四种关系。实线箭头为相生（+1），虚线箭头为相克（+2）。</figcaption></figure>
+<figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>绿色流动虚线为相生（+1），红色内接五角星为相克（+2）。点任意一行，以它为日主，看其余四行分别是哪一类十神。</figcaption></figure>
 </div>
 </div>
 
 <div class="wp-section" markdown>
 
-<div class="wp-kicker">书架 · LIBRARY</div>
+<div class="wp-kicker">📚 书架 · LIBRARY</div>
 
 ## 一本一本地读
 
