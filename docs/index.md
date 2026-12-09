@@ -11,17 +11,17 @@ hide:
 # 古籍里的形式结构
 
 <p class="wp-lead">阴阳是一个比特，八卦是三维布尔立方体，五行是五阶循环群。我们从这些结构读进中国古代的知识体系：整理原文，写下注释，标清边界。</p>
-<p class="wp-sub">Formal structure in classical Chinese texts. <a href="en/">English →</a> · 姊妹站 <a href="https://ai4s.fyi">AI4S ↗</a></p>
+<p class="wp-sub">Formal structure in classical Chinese texts. <a href="en/">English →</a></p>
 
 <div class="wp-path">
-<a href="concepts/yinyang/"><b>阴阳</b><code>Z₂</code></a><span class="arr">→</span>
-<a href="concepts/bagua/"><b>八卦</b><code>{0,1}³</code></a><span class="arr">→</span>
-<a href="concepts/wuxing/"><b>五行</b><code>Z₅</code></a><span class="arr">→</span>
-<a href="concepts/ganzhi/"><b>干支</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
-<a href="library/"><b>书架</b><code>滴天髓 …</code></a>
+<a href="#yinyang"><b>阴阳</b><code>Z₂</code></a><span class="arr">→</span>
+<a href="#bagua"><b>八卦</b><code>{0,1}³</code></a><span class="arr">→</span>
+<a href="#wuxing"><b>五行</b><code>Z₅</code></a><span class="arr">→</span>
+<a href="#ganzhi"><b>干支</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
+<a href="#library"><b>书架</b><code>滴天髓 …</code></a>
 </div>
 
-<a class="wp-cta" href="play/">🎮 开始互动闯关</a><a class="wp-cta ghost" href="library/">📚 书架</a>
+<a class="wp-cta" href="play/">🎮 开始互动闯关</a><a class="wp-cta ghost" href="#library">📚 书架</a>
 
 </div>
 <div class="wp-fig" data-fig="hero-play"></div>
@@ -30,7 +30,7 @@ hide:
 
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="yinyang" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
@@ -54,7 +54,7 @@ hide:
 </div>
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="bagua" markdown>
 <div class="wp-grid" data-fig-group markdown>
 <div markdown>
 
@@ -80,7 +80,7 @@ hide:
 </div>
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="wuxing" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
@@ -98,16 +98,39 @@ hide:
 
 <p class="wp-limit"><b>边界</b>　「木生火」是古人的分类约定。我们分析这套约定的结构，不主张它描述了物质或能量的转化。</p>
 
-[五行 →](concepts/wuxing.md) · 再乘上阴阳就是十天干：[干支 →](concepts/ganzhi.md)
+[五行 →](concepts/wuxing.md) · 再乘上阴阳就是十天干：[干支 ↓](#ganzhi)
 
 </div>
 <figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>绿色流动虚线为相生（+1），红色内接五角星为相克（+2）。点任意一行，以它为日主，看其余四行分别是哪一类十神。</figcaption></figure>
 </div>
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="ganzhi" markdown>
+<div class="wp-grid" markdown>
+<div markdown>
 
-<div class="wp-kicker">📚 书架 · LIBRARY</div>
+<div class="wp-kicker">🧮 04 · 干支 · Z₂ × Z₅</div>
+
+## 干支：阴阳 × 五行
+
+十天干就是阴阳和五行的组合：五行各分一阳一阴。把它看成 $\mathbb{Z}_2 \times \mathbb{Z}_5$，命理里的「十神」就只是两干之差。
+
+<div class="wp-formal">天干 = 阴阳 × 五行 = Z₂ × Z₅
+十神 = 五行差几步（5 种）× 阴阳同不同（2 种）= 10 种
+六十甲子：阳干只配阳支，10 × 12 种组合中只出现 60 种</div>
+
+<p class="wp-limit"><b>边界</b>　天干的阴阳五行归属是约定；十神名称附带的吉凶含义不在结构之内。</p>
+
+[🎮 第 3 关：一张表](play.md#lv-gods) · [🎮 第 4 关：六十配对](play.md#lv-jiazi) · [干支详解 →](concepts/ganzhi.md)
+
+</div>
+<div class="wp-fig" data-fig="stems"></div>
+</div>
+</div>
+
+<div class="wp-section" id="library" markdown>
+
+<div class="wp-kicker">📚 05 · 书架 · LIBRARY</div>
 
 ## 一本一本地读
 

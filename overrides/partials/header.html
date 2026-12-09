@@ -1,0 +1,26 @@
+{#- 单行页头：网站名 · 导航 · 语言 / 深浅色 / 搜索。基于 Material 的 partials/header.html 精简而来。 -#}
+{%- macro first_url(item) -%}
+  {%- if item.children -%}{{ first_url(item.children | first) }}{%- else -%}{{ item.url | url }}{%- endif -%}
+{%- endmacro -%}
+<header class="md-header wp-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon wp-menu" for="__drawer">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a class="wp-wordmark" href="{{ nav.homepage.url | url }}" aria-label="{{ config.site_name }}">Worlds <span>Patterns</span></a>
+    <div class="wp-topnav">
+      {% for item in nav %}
+        <a href="{{ first_url(item) }}"{% if item.active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </div>
+    <div class="wp-header-tools">
+      {% if config.extra.alternate %}{% include "partials/alternate.html" %}{% endif %}
+      {% if config.theme.palette and not config.theme.palette is mapping %}{% include "partials/palette.html" %}{% endif %}
+      {% if "material/search" in config.plugins %}
+        <label class="md-header__button md-icon" for="__search">{% include ".icons/material/magnify.svg" %}</label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    </div>
+  </nav>
+</header>
+{% if not config.theme.palette is mapping %}{% include "partials/javascripts/palette.html" %}{% endif %}

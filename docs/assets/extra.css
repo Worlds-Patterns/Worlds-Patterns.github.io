@@ -1,4 +1,4 @@
-/* Inter，与 ai4s.fyi 相同，自托管（SIL OFL 1.1，见 fonts/LICENSE）。中文回落到系统字体。 */
+/* Inter，自托管（SIL OFL 1.1，见 fonts/LICENSE）。中文回落到系统字体。 */
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-latin-ext-400-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -277,7 +277,7 @@ a.wp-book:hover { border-color: var(--md-accent-fg-color); text-decoration: none
 [data-md-color-scheme="slate"] .wp-jz-grid .cell.yes { background: #1e3a8a; color: #bfdbfe; }
 [data-md-color-scheme="slate"] .wp-jz-grid .cell.no { background: #4c1d1d; color: #fecaca; }
 
-/* ================= 与 ai4s.fyi 对齐：页头、导航、小标签、分段控件 ================= */
+/* ================= 页头、导航、小标签、分段控件 ================= */
 .md-header__title { font-weight: 800; letter-spacing: -.03em; }
 .md-header__topic:first-child { font-weight: 800; }
 .md-header, .md-tabs { border-bottom: 1px solid #e4e4e7; }
@@ -290,3 +290,49 @@ a.wp-book:hover { border-color: var(--md-accent-fg-color); text-decoration: none
 .wp-tabbar button { border-radius: 8px; color: #52525b; font-weight: 700; }
 [data-md-color-scheme="slate"] .wp-tabbar .seg { background: #1b2840; }
 .wp-sister { display: inline-flex; align-items: center; gap: .3rem; }
+
+/* 首页页内跳转 */
+html { scroll-behavior: smooth; }
+.wp-section[id] { scroll-margin-top: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 天干 × 十神 小网格 */
+.wp-stems { display: grid; grid-template-columns: 2.2rem repeat(5, 1fr); gap: .4rem; align-items: stretch; }
+.wp-stems .hd { font-size: .64rem; font-weight: 700; color: var(--md-default-fg-color--light); text-align: center; align-self: center; }
+.md-typeset .wp-stems button.st { font: inherit; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .45rem .2rem; border: 2px solid var(--c); border-radius: 14px; background: var(--md-default-bg-color); cursor: pointer; color: var(--md-default-fg-color); transition: transform .12s, box-shadow .12s; }
+.md-typeset .wp-stems button.st:hover { transform: translateY(-2px); box-shadow: var(--wp-shadow); }
+.wp-stems button.st b { font-size: 1.35rem; line-height: 1.2; }
+.wp-stems button.st small { font-size: .55rem; color: var(--wp-faint); }
+.wp-stems button.st span { font-size: .62rem; color: var(--md-accent-fg-color); font-weight: 600; }
+.md-typeset .wp-stems button.st.on { background: var(--c); color: #fff; }
+.wp-stems button.st.on span, .wp-stems button.st.on small { color: #fff; }
+
+/* ================= 单行页头 ================= */
+.wp-header { box-shadow: none; border-bottom: 1px solid #e4e4e7; }
+[data-md-color-scheme="slate"] .wp-header { border-bottom-color: #22365a; }
+.wp-header .md-header__inner { display: flex; align-items: center; gap: 1.4rem; padding: 0 .8rem; height: 3.2rem; }
+.wp-wordmark { font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; color: #111 !important; white-space: nowrap; }
+.wp-wordmark span { color: var(--md-accent-fg-color); }
+[data-md-color-scheme="slate"] .wp-wordmark { color: #fff !important; }
+.wp-topnav { display: flex; gap: 1.1rem; margin-left: auto; }
+.wp-topnav a { color: #6b6b75; font-size: .68rem; font-weight: 650; white-space: nowrap; }
+.wp-topnav a:hover, .wp-topnav a.active { color: #111; }
+[data-md-color-scheme="slate"] .wp-topnav a { color: #9a9aa6; }
+[data-md-color-scheme="slate"] .wp-topnav a:hover, [data-md-color-scheme="slate"] .wp-topnav a.active { color: #fff; }
+.wp-header-tools { display: flex; align-items: center; color: #71717a; }
+.wp-header-tools .md-header__button { margin: 0; padding: .3rem; }
+.wp-header-tools .md-header__option { margin: 0; }
+.md-tabs { display: none; }
+@media screen and (min-width: 60em) {
+  .wp-menu { display: none; }
+  /* 搜索：收起时是一个小框，点开后展开 */
+  .wp-header-tools .md-search__inner { width: 7.5rem; }
+  [data-md-toggle="search"]:checked ~ .md-header .wp-header-tools .md-search__inner { width: 18rem; }
+  .wp-header-tools .md-search__form { height: 1.6rem; }
+}
+@media screen and (max-width: 59.984em) {
+  .wp-topnav { display: none; }
+  .wp-header-tools { margin-left: auto; }
+  .wp-header .md-header__inner { gap: .4rem; padding: 0 .3rem; }
+  .wp-wordmark { font-size: .95rem; }
+}

@@ -181,6 +181,35 @@
     show(btns[0].dataset.tab);
   }
 
+  /* ---------- 天干 × 十神：点一干为日主 ---------- */
+  function stems(box) {
+    const en = isEn();
+    const S = "甲乙丙丁戊己庚辛壬癸".split("");
+    const PY = ["jia", "yi", "bing", "ding", "wu", "ji", "geng", "xin", "ren", "gui"];
+    const PN = en ? ["Wood", "Fire", "Earth", "Metal", "Water"] : ["木", "火", "土", "金", "水"];
+    const G = en
+      ? [["Companion", "Rob Wealth"], ["Eating God", "Hurting Officer"], ["Indirect Wealth", "Direct Wealth"], ["Seven Killings", "Direct Officer"], ["Indirect Resource", "Direct Resource"]]
+      : [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]];
+    const REL = en ? ["same", "I gen.", "I overc.", "overc. me", "gen. me"] : ["同我", "我生", "我克", "克我", "生我"];
+    let d = 0;
+    function draw() {
+      let html = `<div class="wp-tabbar"><span>${en ? "⚡ Click a stem to make it the day stem" : "⚡ 点任意一干，设为日主"}</span></div><div class="wp-stems">`;
+      html += `<div></div>` + PN.map((n, f) => `<div class="hd">${WX_EMOJI[f]} ${n}</div>`).join("");
+      for (const p of [0, 1]) {
+        html += `<div class="hd">${p ? (en ? "yin" : "阴") : (en ? "yang" : "阳")}</div>`;
+        for (let f = 0; f < 5; f++) {
+          const i = 2 * f + p, on = i === d;
+          const df = (f - Math.floor(d / 2) + 5) % 5, dp = (p - (d % 2) + 2) % 2;
+          html += `<button class="st${on ? " on" : ""}" data-i="${i}" style="--c:${WX_COL[f]}"><b>${S[i]}</b>${en ? `<small>${PY[i]}</small>` : ""}<span>${on ? (en ? "Day stem" : "日主") : G[df][dp]}</span></button>`;
+        }
+      }
+      html += `</div><div class="wp-legend">${en ? "Ten God = phase difference × polarity match: " : "十神 = 五行差 × 阴阳同异："}<b>${REL[0]}…${REL[4]}</b> × <b>${en ? "same / diff." : "同 / 异"}</b></div>`;
+      box.innerHTML = html;
+      box.querySelectorAll("button.st").forEach((b) => (b.onclick = () => { d = +b.dataset.i; draw(); }));
+    }
+    draw();
+  }
+
   function heroPlay(box) {
     const en = isEn();
     box.setAttribute("data-fig-group", "");
@@ -197,6 +226,7 @@
 
   function init(root) {
     root.querySelectorAll("[data-fig=hero-play]").forEach(heroPlay);
+    root.querySelectorAll("[data-fig=stems]").forEach(stems);
     root.querySelectorAll("[data-fig=tabs]").forEach(tabs);
     root.querySelectorAll("[data-fig=bits]").forEach(bits);
     root.querySelectorAll("[data-fig=cube]").forEach((svg) => {

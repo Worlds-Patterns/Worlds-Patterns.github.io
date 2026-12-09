@@ -5,10 +5,11 @@ site_url: https://sundekun.com/
 repo_url: https://github.com/Worlds-Patterns/Worlds-Patterns.github.io
 repo_name: Worlds-Patterns
 edit_uri: edit/main/docs/
-copyright: Worlds Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0 · 姊妹站 / Sister site <a href="https://ai4s.fyi">AI4S ↗</a>
+copyright: Worlds Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0
 
 theme:
   name: material
+  custom_dir: overrides
   language: zh
   features:
     - navigation.tabs
@@ -18,7 +19,6 @@ theme:
     - navigation.footer
     - search.suggest
     - search.highlight
-    - content.action.edit
     - content.footnote.tooltips
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -41,9 +41,6 @@ extra:
   annotator: dekunsun
   generator: false
   social:
-    - icon: material/flask-outline
-      link: https://ai4s.fyi
-      name: AI4S · AI for Science
     - icon: fontawesome/brands/github
       link: https://github.com/Worlds-Patterns
   repo_branch: main
@@ -147,6 +144,5 @@ nav:
   - 方法与边界: method.md
   - 关于:
       - about.md
-      - "AI4S ↗": https://ai4s.fyi
       - 写作指南: guide/index.md
       - 篇目模板: guide/template.md

@@ -11,17 +11,17 @@ hide:
 # Formal structure in classical Chinese texts
 
 <p class="wp-lead">Yin–yang is a bit. The eight trigrams are the Boolean cube. The five phases are a cyclic group of order 5. We use these structures as a way into classical Chinese knowledge systems: establish the texts, write annotations, and state the limits.</p>
-<p class="wp-sub">古籍里的形式结构 · <a href="../">中文 →</a> · Sister site <a href="https://ai4s.fyi">AI4S ↗</a></p>
+<p class="wp-sub">古籍里的形式结构 · <a href="../">中文 →</a></p>
 
 <div class="wp-path">
-<a href="concepts/yinyang/"><b>Yin–yang</b><code>Z₂</code></a><span class="arr">→</span>
-<a href="concepts/bagua/"><b>Trigrams</b><code>{0,1}³</code></a><span class="arr">→</span>
-<a href="concepts/wuxing/"><b>Five phases</b><code>Z₅</code></a><span class="arr">→</span>
-<a href="concepts/ganzhi/"><b>Stems & branches</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
-<a href="library/"><b>Library</b><code>Di Tian Sui …</code></a>
+<a href="#yinyang"><b>Yin–yang</b><code>Z₂</code></a><span class="arr">→</span>
+<a href="#bagua"><b>Trigrams</b><code>{0,1}³</code></a><span class="arr">→</span>
+<a href="#wuxing"><b>Five phases</b><code>Z₅</code></a><span class="arr">→</span>
+<a href="#ganzhi"><b>Stems & branches</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
+<a href="#library"><b>Library</b><code>Di Tian Sui …</code></a>
 </div>
 
-<a class="wp-cta" href="play/">🎮 Play the levels</a><a class="wp-cta ghost" href="library/">📚 Library</a>
+<a class="wp-cta" href="play/">🎮 Play the levels</a><a class="wp-cta ghost" href="#library">📚 Library</a>
 
 </div>
 <div class="wp-fig" data-fig="hero-play"></div>
@@ -30,7 +30,7 @@ hide:
 
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="yinyang" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
@@ -54,7 +54,7 @@ two modes {0,1}¹ = 2 · four images {0,1}² = 4 · trigrams {0,1}³ = 8 · hexa
 </div>
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="bagua" markdown>
 <div class="wp-grid" data-fig-group markdown>
 <div markdown>
 
@@ -80,7 +80,7 @@ the four opposite pairs of the Fu Xi arrangement are all complements</div>
 </div>
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="wuxing" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
@@ -98,16 +98,39 @@ any two phases stand in exactly one of: same / generates / overcomes / overcome 
 
 <p class="wp-limit"><b>Limit</b>  "Wood generates fire" is a classificatory convention. We analyze the convention's structure; we do not claim it describes transformations of matter or energy.</p>
 
-[Five phases →](concepts/wuxing.md) · Multiply by yin–yang to get the ten stems: [Stems & branches →](concepts/ganzhi.md)
+[Five phases →](concepts/wuxing.md) · Multiply by yin–yang to get the ten stems: [Stems & branches ↓](#ganzhi)
 
 </div>
 <figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>Flowing green ring: generating (+1). Red inner star: overcoming (+2). Click a phase to make it the day stem and see which Ten-God group each other phase belongs to.</figcaption></figure>
 </div>
 </div>
 
-<div class="wp-section" markdown>
+<div class="wp-section" id="ganzhi" markdown>
+<div class="wp-grid" markdown>
+<div markdown>
 
-<div class="wp-kicker">📚 LIBRARY</div>
+<div class="wp-kicker">🧮 04 · STEMS & BRANCHES · Z₂ × Z₅</div>
+
+## Stems: yin–yang × five phases
+
+The ten stems are just the combinations of polarity and phase: each phase comes in a yang and a yin form. Treat them as $\mathbb{Z}_2 \times \mathbb{Z}_5$ and the "Ten Gods" of chart reading are simply the difference of two stems.
+
+<div class="wp-formal">stems = polarity × phase = Z₂ × Z₅
+Ten Gods = phase difference (5) × same/different polarity (2) = 10
+60-cycle: yang stems pair only with yang branches, so 60 of the 10 × 12 pairs occur</div>
+
+<p class="wp-limit"><b>Limit</b>  Each stem's polarity and phase is a convention; the good or bad meanings attached to the Ten Gods are not part of the structure.</p>
+
+[🎮 Level 3: One table](play.md#lv-gods) · [🎮 Level 4: Sixty pairs](play.md#lv-jiazi) · [Stems & branches →](concepts/ganzhi.md)
+
+</div>
+<div class="wp-fig" data-fig="stems"></div>
+</div>
+</div>
+
+<div class="wp-section" id="library" markdown>
+
+<div class="wp-kicker">📚 05 · LIBRARY</div>
 
 ## One text at a time
 
