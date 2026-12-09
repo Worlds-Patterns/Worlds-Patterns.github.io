@@ -183,9 +183,6 @@ a.wp-book:hover { border-color: var(--md-accent-fg-color); text-decoration: none
 
 /* 互动预览的切换标签 */
 .wp-tabbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; font-size: .7rem; font-weight: 600; }
-.wp-tabbar .seg { display: inline-flex; background: var(--wp-panel); border: 1px solid var(--wp-line); border-radius: 999px; padding: 3px; }
-.wp-tabbar button { border: 0; background: transparent; padding: .2rem .8rem; border-radius: 999px; cursor: pointer; color: var(--md-default-fg-color--light); font: inherit; }
-.wp-tabbar button.on { background: var(--md-default-bg-color); color: var(--md-accent-fg-color); box-shadow: 0 1px 4px rgba(15,42,74,.12); }
 .wp-legend { font-size: .62rem; color: var(--md-default-fg-color--light); background: var(--wp-panel); border: 1px solid var(--wp-line); border-radius: 12px; padding: .35rem .7rem; margin-top: .4rem; text-align: center; }
 
 /* 五行图动画 */
@@ -286,9 +283,6 @@ a.wp-book:hover { border-color: var(--md-accent-fg-color); text-decoration: none
 [data-md-color-scheme="slate"] .md-tabs__link { color: #9a9aa6; }
 [data-md-color-scheme="slate"] .md-tabs__link--active, [data-md-color-scheme="slate"] .md-tabs__link:hover { color: #fff; }
 .wp-kicker, .wp-level-head .tag { font: 700 .56rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
-.wp-tabbar .seg { background: #f4f4f5; border: 0; border-radius: 11px; }
-.wp-tabbar button { border-radius: 8px; color: #52525b; font-weight: 700; }
-[data-md-color-scheme="slate"] .wp-tabbar .seg { background: #1b2840; }
 .wp-sister { display: inline-flex; align-items: center; gap: .3rem; }
 
 /* 首页页内跳转 */

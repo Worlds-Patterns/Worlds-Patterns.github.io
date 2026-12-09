@@ -171,16 +171,6 @@
     draw();
   }
 
-  function tabs(box) {
-    const btns = box.querySelectorAll("[data-tab]"), panes = box.querySelectorAll("[data-pane]");
-    const show = (k) => {
-      btns.forEach((b) => b.classList.toggle("on", b.dataset.tab === k));
-      panes.forEach((p) => (p.hidden = p.dataset.pane !== k));
-    };
-    btns.forEach((b) => (b.onclick = () => show(b.dataset.tab)));
-    show(btns[0].dataset.tab);
-  }
-
   /* ---------- 天干 × 十神：点一干为日主 ---------- */
   function stems(box) {
     const en = isEn();
@@ -212,22 +202,15 @@
 
   function heroPlay(box) {
     const en = isEn();
-    box.setAttribute("data-fig-group", "");
-    box.innerHTML = `<div class="wp-tabbar"><span>${en ? "⚡ Click a node or vertex to play" : "⚡ 点击节点或顶点，直接互动"}</span>
-      <span class="seg"><button data-tab="wx">🔄 ${en ? "Phases" : "五行"} Z₅</button><button data-tab="cube">🧊 ${en ? "Trigrams" : "八卦"} {0,1}³</button></span></div>
-      <div data-pane="wx"><svg data-fig="wuxing"></svg><div class="wp-legend">${en
-        ? "Flowing green ring = generating, +1 ｜ red inner star = overcoming, +2 · click a node to change the day stem"
-        : "绿色流动虚线 = 顺位 +1 相生 ｜ 红色内接五角星 = 隔位 +2 相克 · 点击节点切换日主"}</div></div>
-      <div data-pane="cube" hidden><svg data-fig="cube" viewBox="0 0 440 380"></svg><div class="wp-legend">${en
-        ? "Blue: current trigram · orange: its complement (antipode) · click any vertex"
-        : "蓝色为当前卦，橙色为它的错卦（对径点）· 点任意顶点切换"}</div></div>`;
-    tabs(box);
+    box.innerHTML = `<div class="wp-tabbar"><span>${en ? "⚡ Click any phase to make it the day stem" : "⚡ 点任意一行，设为日主"}</span></div>
+      <svg data-fig="wuxing"></svg><div class="wp-legend">${en
+        ? "Flowing green ring = generating, +1 ｜ red inner star = overcoming, +2"
+        : "绿色流动虚线 = 顺位 +1 相生 ｜ 红色内接五角星 = 隔位 +2 相克"}</div>`;
   }
 
   function init(root) {
     root.querySelectorAll("[data-fig=hero-play]").forEach(heroPlay);
     root.querySelectorAll("[data-fig=stems]").forEach(stems);
-    root.querySelectorAll("[data-fig=tabs]").forEach(tabs);
     root.querySelectorAll("[data-fig=bits]").forEach(bits);
     root.querySelectorAll("[data-fig=cube]").forEach((svg) => {
       const box = svg.closest("[data-fig-group]") || root;
