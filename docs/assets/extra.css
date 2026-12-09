@@ -1,0 +1,138 @@
+/* 现代、简洁：无衬线正文，白色顶栏，靛蓝强调色 */
+:root {
+  --md-text-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --md-code-font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --yuanwen-font: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #f4f4f5;
+  --md-primary-bg-color: #18181b;
+  --md-primary-bg-color--light: #52525b;
+  --md-accent-fg-color: #4f46e5;
+  --md-accent-fg-color--transparent: rgba(79, 70, 229, 0.08);
+  --md-typeset-a-color: #4f46e5;
+  --md-default-fg-color: #18181b;
+  --md-default-fg-color--light: #52525b;
+  --yuanwen-bg: #f5f5ff;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 240;
+  --md-default-bg-color: #0b0b0f;
+  --md-primary-fg-color: #0b0b0f;
+  --md-primary-fg-color--light: #18181b;
+  --md-primary-fg-color--dark: #000000;
+  --md-primary-bg-color: #f4f4f5;
+  --md-primary-bg-color--light: #a1a1aa;
+  --md-accent-fg-color: #818cf8;
+  --md-accent-fg-color--transparent: rgba(129, 140, 248, 0.12);
+  --md-typeset-a-color: #a5b4fc;
+  --md-default-fg-color: #e4e4e7;
+  --md-default-fg-color--light: #a1a1aa;
+  --yuanwen-bg: #16162a;
+}
+
+/* 顶栏与标签栏：白底细边框，不加阴影 */
+.md-header, .md-tabs {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+.md-header { box-shadow: none; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-header--shadow { box-shadow: none; }
+.md-tabs { border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-tabs__link { opacity: .7; font-weight: 500; }
+.md-tabs__link--active, .md-tabs__link:hover { opacity: 1; color: var(--md-accent-fg-color); }
+.md-search__form { background-color: var(--md-default-fg-color--lightest); border-radius: 8px; }
+.md-search__input::placeholder, .md-search__icon { color: var(--md-default-fg-color--light); }
+
+/* 正文 */
+.md-typeset { font-size: .82rem; line-height: 1.85; }
+.md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); letter-spacing: -.01em; }
+.md-typeset h2 { font-weight: 650; }
+.md-typeset table:not([class]) { border-radius: 8px; font-size: .78rem; }
+.md-typeset .admonition, .md-typeset details { border-radius: 8px; }
+
+/* 原文：保留宋体以区分引文，配色现代 */
+.md-typeset .yuanwen {
+  font-family: var(--yuanwen-font);
+  font-size: 1.2em;
+  font-weight: 600;
+  line-height: 2;
+  letter-spacing: .06em;
+  border-left: 3px solid var(--md-accent-fg-color);
+  border-radius: 0 8px 8px 0;
+  padding: .8em 1.2em;
+  margin: 1.4em 0;
+  background: var(--yuanwen-bg);
+}
+
+/* ================= Worlds Patterns：首页、概念页图解、注释卡片 ================= */
+:root { --wp-line: #e4e4e7; --wp-faint: #a1a1aa; --wp-warm: #b45309; --wp-panel: #fafafa; }
+[data-md-color-scheme="slate"] { --wp-line: #3f3f46; --wp-faint: #71717a; --wp-warm: #f59e0b; --wp-panel: #16161c; }
+
+/* 首页 */
+.wp-hero { padding: 1.6rem 0 .6rem; }
+.md-typeset .wp-hero h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 .8rem; letter-spacing: -.02em; font-weight: 750; }
+.wp-hero .wp-lead { font-size: 1.02rem; color: var(--md-default-fg-color--light); max-width: 40rem; margin: 0; }
+.wp-hero .wp-sub { font-size: .8rem; color: var(--wp-faint); margin-top: .4rem; }
+.wp-path { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 1.6rem 0 .4rem; font-size: .75rem; }
+.wp-path a, .wp-path span.step { border: 1px solid var(--wp-line); border-radius: 8px; padding: .3rem .7rem; background: var(--wp-panel); color: var(--md-default-fg-color); }
+.wp-path a:hover { border-color: var(--md-accent-fg-color); text-decoration: none; }
+.wp-path b { font-weight: 650; } .wp-path code { background: none; color: var(--md-accent-fg-color); padding: 0 0 0 .3rem; font-size: .7rem; }
+.wp-path .arr { color: var(--wp-faint); }
+
+.wp-section { border-top: 1px solid var(--wp-line); padding: 2.2rem 0; }
+.wp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: start; }
+@media (max-width: 860px) { .wp-grid { grid-template-columns: 1fr; } .md-typeset .wp-hero h1 { font-size: 1.8rem; } }
+.wp-kicker { font-family: var(--md-code-font-family); font-size: .65rem; color: var(--md-accent-fg-color); letter-spacing: .02em; }
+.md-typeset .wp-section h2 { margin: .3rem 0 .6rem; font-size: 1.5rem; }
+.md-typeset .wp-quote { font-family: var(--yuanwen-font); font-size: .9rem; border-left: 2px solid var(--wp-line); padding: .1rem 0 .1rem .8rem; margin: .8rem 0; }
+.wp-quote small { display: block; font-family: var(--md-text-font-family); font-size: .62rem; color: var(--wp-faint); }
+.md-typeset .wp-formal { font-family: var(--md-code-font-family); font-size: .7rem; background: var(--wp-panel); border: 1px solid var(--wp-line); border-radius: 8px; padding: .6rem .8rem; margin: .8rem 0; white-space: pre-line; line-height: 1.8; }
+.md-typeset .wp-limit { font-size: .72rem; color: var(--md-default-fg-color--light); }
+.wp-limit b { color: var(--wp-warm); }
+
+.wp-fig { border: 1px solid var(--wp-line); border-radius: 12px; padding: .8rem; background: var(--md-default-bg-color); margin: 0; }
+.wp-fig figcaption { font-size: .62rem; color: var(--md-default-fg-color--light); margin-top: .4rem; text-align: left; max-width: none; }
+.wp-fig svg { width: 100%; height: auto; display: block; }
+.wp-fig svg text { font-family: var(--md-text-font-family); }
+
+.wp-bits { display: flex; gap: 1.4rem; align-items: flex-end; justify-content: center; padding: .6rem 0; }
+.wp-lvl { text-align: center; font-size: .62rem; color: var(--md-default-fg-color--light); }
+.wp-stack { display: flex; flex-direction: column-reverse; }
+.wp-n { font-family: var(--md-code-font-family); font-size: 1.05rem; color: var(--md-default-fg-color); display: block; }
+.wp-yao { display: block; width: 2.2rem; height: 7px; margin: 5px auto; cursor: pointer; }
+.wp-yao.y { background: var(--md-default-fg-color); }
+.wp-yao.n { background: linear-gradient(90deg, var(--md-default-fg-color) 0 42%, transparent 42% 58%, var(--md-default-fg-color) 58%); }
+.wp-tri { display: flex; gap: 1rem; align-items: center; margin-top: .6rem; }
+.wp-tri-lines { display: flex; flex-direction: column-reverse; gap: 7px; }
+.wp-tri-lines .wp-yao { width: 3.2rem; height: 9px; margin: 0; }
+.wp-tri-info { font-size: .72rem; line-height: 1.7; }
+.wp-tri-info .wp-big { font-size: 1.1rem; font-weight: 700; }
+.wp-hint { font-size: .62rem; color: var(--wp-faint); }
+
+.wp-books { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
+@media (max-width: 860px) { .wp-books { grid-template-columns: 1fr; } }
+.wp-book { border: 1px solid var(--wp-line); border-radius: 12px; padding: .9rem; display: block; color: var(--md-default-fg-color) !important; }
+a.wp-book:hover { border-color: var(--md-accent-fg-color); text-decoration: none; }
+.wp-book.todo { background: var(--wp-panel); color: var(--wp-faint) !important; border-style: dashed; }
+.wp-book h3 { margin: 0 0 .2rem !important; font-size: .95rem; }
+.wp-book .meta { font-size: .65rem; color: var(--md-default-fg-color--light); }
+.wp-book.todo .meta { color: var(--wp-faint); }
+.wp-book .bar { height: 4px; background: var(--wp-line); border-radius: 2px; margin: .7rem 0 .3rem; overflow: hidden; }
+.wp-book .bar i { display: block; height: 100%; background: var(--md-accent-fg-color); }
+.wp-book .stat { font-size: .62rem; color: var(--md-default-fg-color--light); }
+
+/* 注释卡片 */
+.md-typeset .anno { border: 1px solid var(--wp-line); border-left: 3px solid var(--md-accent-fg-color); border-radius: 0 10px 10px 0; padding: .2rem 1rem 0; margin: 1.2rem 0; scroll-margin-top: 5rem; }
+.md-typeset .anno:target { box-shadow: 0 0 0 3px var(--md-accent-fg-color--transparent); }
+.anno-head { display: flex; align-items: center; gap: .5rem; font-size: .65rem; margin-top: .5rem; }
+.md-typeset .anno-id { font-family: var(--md-code-font-family); font-weight: 600; }
+.anno-kind { margin-left: auto; border: 1px solid var(--wp-line); border-radius: 999px; padding: 0 .5rem; color: var(--md-default-fg-color--light); }
+.anno-status { color: var(--wp-warm); border: 1px dashed var(--wp-warm); border-radius: 999px; padding: 0 .5rem; }
+.md-typeset .anno-foot { font-size: .62rem; color: var(--md-default-fg-color--light); border-top: 1px solid var(--wp-line); margin: .6rem -1rem 0; padding: .35rem 1rem; background: var(--wp-panel); border-radius: 0 0 10px 0; }
+.md-typeset .anno-foot p { margin: 0; }

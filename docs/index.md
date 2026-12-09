@@ -1,0 +1,115 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="wp-hero" markdown>
+
+# 古籍里的形式结构
+
+<p class="wp-lead">阴阳是一个比特，八卦是三维布尔立方体，五行是五阶循环群。我们从这些结构读进中国古代的知识体系：整理原文，写下注释，标清边界。</p>
+<p class="wp-sub">Formal structure in classical Chinese texts. <a href="en/">English →</a></p>
+
+<div class="wp-path">
+<a href="concepts/yinyang/"><b>阴阳</b><code>Z₂</code></a><span class="arr">→</span>
+<a href="concepts/bagua/"><b>八卦</b><code>{0,1}³</code></a><span class="arr">→</span>
+<a href="concepts/wuxing/"><b>五行</b><code>Z₅</code></a><span class="arr">→</span>
+<a href="concepts/ganzhi/"><b>干支</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
+<a href="library/"><b>书架</b><code>滴天髓 …</code></a>
+</div>
+
+</div>
+
+<div class="wp-section" markdown>
+<div class="wp-grid" markdown>
+<div markdown>
+
+<div class="wp-kicker">01 · 阴阳 · Z₂</div>
+
+## 阴阳：一个比特
+
+<div class="wp-quote">易有太极，是生两仪，两仪生四象，四象生八卦。<small>《周易·系辞上》</small></div>
+
+撇开宇宙论的包装，这句话描述的是逐位展开的过程：每「生」一次就多一位，1 位得 2 种状态，2 位得 4 种，3 位得 8 种，6 位得 64 种。
+
+<div class="wp-formal">阳 = 1，阴 = 0
+两仪 {0,1}¹ = 2 · 四象 {0,1}² = 4 · 八卦 {0,1}³ = 8 · 六十四卦 {0,1}⁶ = 64</div>
+
+<p class="wp-limit"><b>边界</b>　同构说明的是符号的组织方式，不说明阴阳是物理实体。</p>
+
+[阴阳 →](concepts/yinyang.md)
+
+</div>
+<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>点任意一爻切换阴阳。卦由下往上读，阳爻（实线）记 1，阴爻（断线）记 0。</figcaption></figure>
+</div>
+</div>
+
+<div class="wp-section" markdown>
+<div class="wp-grid" data-fig-group markdown>
+<div markdown>
+
+<div class="wp-kicker">02 · 八卦 · {0,1}³</div>
+
+## 八卦：三维布尔立方体
+
+三爻各取阴阳，八卦恰好是立方体 Q₃ 的 8 个顶点。只改一爻，就是沿立方体走一条棱。
+
+<div class="wp-formal">变一爻 = 汉明距离 1 = 立方体的一条棱
+错卦 = 按位取反 x ↦ x ⊕ 111（对径点）
+综卦 = 上下颠倒（位序反转）
+先天八卦的四组对位，都是互为错卦</div>
+
+<div class="wp-tri"><div class="wp-tri-lines" data-fig="tri-lines"></div><div class="wp-tri-info" data-fig="tri-info"></div></div>
+
+<p class="wp-limit"><b>边界</b>　八卦与方位、五行、人事的对应是约定，不是由布尔结构推出来的。</p>
+
+[八卦 →](concepts/bagua.md)
+
+</div>
+<figure class="wp-fig"><svg data-fig="cube" viewBox="0 0 440 380"></svg><figcaption>当前卦为蓝色，它的错卦为橙色，虚线连接二者。顶点坐标为（初爻，二爻，三爻）。</figcaption></figure>
+</div>
+</div>
+
+<div class="wp-section" markdown>
+<div class="wp-grid" markdown>
+<div markdown>
+
+<div class="wp-kicker">03 · 五行 · Z₅</div>
+
+## 五行：五阶循环群上的两种平移
+
+<div class="wp-quote">五行：一曰水，二曰火，三曰木，四曰金，五曰土。<small>《尚书·洪范》</small></div>
+
+《洪范》只列出五行。相生、相克成体系的表述，要到战国至汉代的文献才出现。按相生次序编号（木火土金水 = 0…4），两种关系都是平移：
+
+<div class="wp-formal">生：x ↦ x + 1 (mod 5)　外圈五边形
+克：x ↦ x + 2 (mod 5)　内部五角星
+任意两行之间，恰好是 同 / 生 / 克 / 被克 / 被生 之一</div>
+
+<p class="wp-limit"><b>边界</b>　「木生火」是古人的分类约定。我们分析这套约定的结构，不主张它描述了物质或能量的转化。</p>
+
+[五行 →](concepts/wuxing.md) · 再乘上阴阳就是十天干：[干支 →](concepts/ganzhi.md)
+
+</div>
+<figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>点任意一行，标出它的四种关系。实线箭头为相生（+1），虚线箭头为相克（+2）。</figcaption></figure>
+</div>
+</div>
+
+<div class="wp-section" markdown>
+
+<div class="wp-kicker">书架 · LIBRARY</div>
+
+## 一本一本地读
+
+每部书包括原文、校勘和逐句注释。注释是这个网站的核心：每条都有固定编号，可以引用、检索，并保留修订历史。
+
+<div class="wp-books">
+<div class="wp-book"><h3><a href="ditiansui/">滴天髓</a></h3><div class="meta">子平命理 · 通神论 / 六亲论 · 作者与年代存疑</div><div class="bar"><i style="width:2%"></i></div><div class="stat">64 篇中 1 篇草稿</div></div>
+<div class="wp-book todo"><h3>下一部</h3><div class="meta">待定</div></div>
+<div class="wp-book todo"><h3>……</h3><div class="meta">每部书共用概念页与注释体例</div></div>
+</div>
+
+[注释索引 →](notes.md) · [方法与边界 →](method.md)
+
+</div>

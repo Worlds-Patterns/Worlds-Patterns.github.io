@@ -1,0 +1,141 @@
+site_name: Worlds Patterns
+site_description: 古籍里的形式结构：阴阳、八卦、五行，以及一部部古籍的原文与注释
+site_author: dekunsun
+site_url: https://sundekun.com/
+repo_url: https://github.com/Worlds-Patterns/Worlds-Patterns.github.io
+repo_name: Worlds-Patterns
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; Worlds Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.action.edit
+    - content.footnote.tooltips
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: 切换到夜间模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: 切换到日间模式
+  font: false
+
+extra:
+  annotator: dekunsun
+  repo_branch: main
+  concept_pages:
+    阴阳: concepts/yinyang.md
+    八卦: concepts/bagua.md
+    五行: concepts/wuxing.md
+    干支: concepts/ganzhi.md
+    天干: concepts/ganzhi.md
+    地支: concepts/ganzhi.md
+    十神: concepts/ganzhi.md
+
+extra_css:
+  - assets/extra.css
+  - assets/katex/katex.min.css
+
+extra_javascript:
+  - assets/katex.js
+  - assets/katex/katex.min.js
+  - assets/katex/contrib/auto-render.min.js
+  - assets/js/figures.js
+
+hooks:
+  - hooks/annotations.py
+
+plugins:
+  - search:
+      lang: [zh, en]
+      separator: '[\s​\-]'
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: zh
+          default: true
+          name: 中文
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_description: "Formal structure in classical Chinese texts: yin–yang, the trigrams, the five phases, and annotated readings of the texts themselves"
+          nav_translations:
+            首页: Home
+            概念: Concepts
+            概览: Overview
+            阴阳: Yin–Yang
+            八卦: Trigrams
+            五行: Five Phases
+            干支: Stems & Branches
+            书架: Library
+            滴天髓: Di Tian Sui
+            导读: Introduction
+            通神论: Tongshen Lun (Principles)
+            天道: The Way of Heaven
+            六亲论: Liuqin Lun (Applications)
+            注释索引: Notes Index
+            方法与边界: Scope & Method
+            关于: About
+            写作指南: Contributor Guide
+            篇目模板: Chapter Template
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "¶"
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - 首页: index.md
+  - 概念:
+      - 概览: concepts/index.md
+      - 阴阳: concepts/yinyang.md
+      - 八卦: concepts/bagua.md
+      - 五行: concepts/wuxing.md
+      - 干支: concepts/ganzhi.md
+  - 书架:
+      - library.md
+      - 滴天髓:
+          - 导读: ditiansui/index.md
+          - 通神论:
+              - ditiansui/tongshen/index.md
+              - 天道: ditiansui/tongshen/01-tiandao.md
+          - 六亲论:
+              - ditiansui/liuqin/index.md
+  - 注释索引: notes.md
+  - 方法与边界: method.md
+  - 关于:
+      - about.md
+      - 写作指南: guide/index.md
+      - 篇目模板: guide/template.md
