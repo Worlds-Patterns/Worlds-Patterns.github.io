@@ -330,3 +330,44 @@ html { scroll-behavior: smooth; }
   .wp-header .md-header__inner { gap: .4rem; padding: 0 .3rem; }
   .wp-wordmark { font-size: .95rem; }
 }
+
+/* ---------- 命例 charts ---------- */
+.wx0 { --c: #22a06b; } .wx1 { --c: #e5484d; } .wx2 { --c: #d97706; } .wx3 { --c: #71717a; } .wx4 { --c: #3b82f6; }
+.md-typeset .mingli { border: 1px solid var(--wp-line); border-left: 3px solid #d97706; border-radius: 0 10px 10px 0; padding: .2rem 1rem 0; margin: 1.4rem 0; scroll-margin-top: 5rem; box-shadow: var(--wp-shadow); }
+.md-typeset .mingli:target { box-shadow: 0 0 0 3px var(--md-accent-fg-color--transparent); }
+.md-typeset .mingli .anno-head { flex-wrap: wrap; }
+.ml-who { font-weight: 700; font-size: .75rem; }
+.ml-tag { border: 1px solid var(--wp-line); border-radius: 999px; padding: 0 .5rem; color: var(--md-default-fg-color--light); }
+.ml-cell { background: var(--wp-panel); color: var(--md-default-fg-color); font-weight: 600; }
+.ml-page { margin-left: auto; color: var(--md-default-fg-color--light); }
+.ml-grid { display: grid; grid-template-columns: repeat(4, minmax(3.6rem, 4.6rem)); gap: .4rem; margin: .7rem 0 .4rem; }
+.ml-col { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--wp-line); border-radius: 10px; padding: .25rem 0 .3rem; background: var(--md-default-bg-color); }
+.ml-col.ml-day { border-color: var(--md-accent-fg-color); background: var(--wp-panel); }
+.ml-col small { font-size: .55rem; color: var(--md-default-fg-color--light); }
+.ml-col b { font-size: 1.15rem; line-height: 1.35; color: var(--c); }
+.ml-col em { font-style: normal; font-size: .58rem; color: var(--md-default-fg-color--light); }
+.ml-col.ml-day em { color: var(--md-accent-fg-color); font-weight: 700; }
+.ml-luck { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: baseline; font-size: .7rem; margin-bottom: .3rem; }
+.ml-luck b { font-size: .6rem; color: var(--md-default-fg-color--light); font-weight: 600; margin-right: .2rem; }
+.ml-luck small { font-size: .55rem; color: var(--md-default-fg-color--light); margin-right: .15rem; }
+.ml-warn { font-size: .62rem; color: var(--wp-warm); }
+.md-typeset .mingli .yuanwen { margin: .5rem 0; }
+.md-typeset .mingli .anno-foot { border-radius: 0 0 10px 0; }
+.ml-index { border: 1px solid var(--wp-line); border-radius: 14px; padding: .6rem .7rem; box-shadow: var(--wp-shadow); }
+.ml-count { display: inline-block; font-family: var(--md-code-font-family); font-size: .65rem; color: #15803d; background: #ecfdf3; border: 1px solid #b7ebc9; border-radius: 8px; padding: .1rem .55rem; margin-bottom: .5rem; }
+.ml-scroll { overflow-x: auto; }
+.md-typeset .ml-index table { display: table; width: 100%; table-layout: fixed; min-width: 34rem; border-collapse: collapse; font-size: .72rem; margin: 0; border: 0; box-shadow: none; }
+.md-typeset .ml-index th, .md-typeset .ml-index td { text-align: center; padding: .35rem .1rem; border: 1px solid var(--wp-line); }
+.md-typeset .ml-index thead th:first-child { width: 4.2rem; }
+.md-typeset .ml-index thead th { background: var(--wp-panel); font-weight: 700; }
+.md-typeset .ml-index thead th small { display: block; font-weight: 400; color: var(--md-default-fg-color--light); font-size: .55rem; }
+.md-typeset .ml-index tbody th { color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); font-weight: 700; }
+.md-typeset .ml-index td { color: var(--md-default-fg-color--lightest); }
+.md-typeset .ml-index td.on { background: color-mix(in srgb, var(--c) 14%, transparent); }
+.md-typeset .ml-index td.on a { color: var(--c); font-weight: 700; display: block; }
+.md-typeset .ml-group { margin: .8rem 0; scroll-margin-top: 5rem; }
+.md-typeset .ml-group:target { background: var(--wp-panel); border-radius: 8px; }
+.md-typeset .ml-group ul { margin: .2rem 0 0; }
+.ml-src { display: inline-block; font-size: .55rem; border-radius: 4px; padding: 0 .25rem; border: 1px solid var(--wp-line); color: var(--md-default-fg-color--light); }
+.ml-src-mine { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+.ml-diff { display: inline-block; font-size: .55rem; border-radius: 4px; padding: 0 .25rem; color: #fff; background: var(--wp-warm); }

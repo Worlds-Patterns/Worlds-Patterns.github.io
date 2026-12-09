@@ -13,7 +13,11 @@
 - 注释语法与编号规则见 `docs/guide/index.md`；注释系统在 `hooks/annotations.py`。
 - 注释（`::: 注 …`）是作者的原创内容，是本站的核心资产：不要替作者撰写或改写注释正文，除非作者明确要求；示例注释须标 `状态: 示例`。
 - 已发布的注释编号不可更改。
+- 书的原文照底本逐字录入，不改字、不改意；书与书之间的冲突照样保留。不写不署名的「字词」「释义」。
+- 命例（`::: 命例 …`）照录原书盘面；`格局`、`用神` 只填书中明说的，用书的原话，不替书归类。
+- 跨书归类（`docs/charts.md`）以作者批注里的 `格局 / 用神 / 与书` 为准，书中说法只作后备。
+- 仍受版权保护的书（如韦千里著作，2038 年前）只录盘面数据和简短摘录，标 `原文: 摘录`。
 - 结构性断言必须在 `formal/` 中有对应检查，提交前运行：
-  `python formal/ganzhi.py && python formal/bagua.py && mkdocs build --strict`
+  `python formal/ganzhi.py && python formal/bagua.py && python formal/charts.py && mkdocs build --strict`
 - 视觉：清新白蓝色调（强调色 #315efb、Inter 字体、灰色导航、等宽大写小标签、浅灰分段控件）；可以用 emoji；不用祥云、星空、太极图、金色或神秘主义插画。暂不链接 ai4s.fyi。
 - 内容立场：转述古籍的宇宙论主张而不认可；不主张任何预测效力（见 `docs/method.md`）。

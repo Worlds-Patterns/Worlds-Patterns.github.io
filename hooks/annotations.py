@@ -17,6 +17,27 @@
 - `<!-- 注释:五行 -->` 替换为关联该概念的注释列表。
 
 英文页（*.en.md）中可用同一编号写英文版注释；英文站优先显示英文版，没有则回退到中文版。
+
+命例（书中的命盘，照录原书）：
+
+    ::: 命例 QLMG·1·01
+    书: 千里命稿
+    页: 第一集 1
+    人物: 蒋委员长
+    造: 乾
+    四柱: 丁亥 庚戌 己巳 庚午
+    大运: 己酉 戊申 丁未 丙午 乙巳 甲辰 癸卯
+    起运: 9
+    格局: 伤官佩印        (可选，仅当书中明说)
+    用神: 印              (可选，仅当书中明说)
+    原文: 摘录            (可选；受版权保护的书只录摘录)
+    ---
+    原文，逐字照录。
+    :::
+
+作者对命例的判断写在普通注释里，加上 `命例 / 格局 / 用神 / 与书（同|异）` 字段。
+跨书索引（`<!-- 命例:日干月令 -->`、`<!-- 命例:格局 -->`、`<!-- 命例:分歧 -->`、
+`<!-- 命例:全部 -->`）优先采用作者的判断，没有时才用书中的说法并标明来源。
 """
 
 from __future__ import annotations
@@ -43,7 +64,9 @@ def _outside_code(text: str, fn):
     return "".join(out)
 
 KEYS = {"类型": "kind", "kind": "kind", "日期": "date", "date": "date",
-        "概念": "concepts", "concepts": "concepts", "状态": "status", "status": "status"}
+        "概念": "concepts", "concepts": "concepts", "状态": "status", "status": "status",
+        "命例": "chart", "chart": "chart", "格局": "geju", "pattern": "geju",
+        "用神": "yong", "useful": "yong", "与书": "agree", "vs_book": "agree"}
 
 LABELS = {
     "zh": {"concepts": "概念", "cite": "引用本条", "copied": "已复制引用", "history": "修订历史",
@@ -93,7 +116,7 @@ def _parse(text: str, src: str, title: str) -> list[Note]:
 
 
 def on_pre_build(config, **kw):
-    for d in NOTES.values():
+    for d in (*NOTES.values(), *CHARTS.values()):
         d.clear()
     docs = config["docs_dir"]
     for root, _, names in os.walk(docs):
@@ -107,6 +130,9 @@ def on_pre_build(config, **kw):
             t = H1.search(text)
             for note in _parse(text, src, t.group(1).strip() if t else src):
                 NOTES[lang][note.id] = note
+            for k, ch in enumerate(_parse_charts(text, src, t.group(1).strip() if t else src)):
+                ch.order = k
+                CHARTS[lang][ch.id] = ch
 
 
 def _lang(config) -> str:
@@ -158,6 +184,13 @@ def _render(note: Note, page, config, lang: str) -> str:
     concepts = _concept_links(note, page_src, config, lang)
     history = f"{repo}/commits/{branch}/docs/{note.src}"
     foot = [date]
+    if note.meta.get("chart"):
+        target = CHARTS["zh"].get(note.meta["chart"])
+        bits = [f"[{note.meta['chart']}]({_rel(page_src, target.src)}#{target.anchor})" if target else note.meta["chart"]]
+        for k in ("geju", "yong", "agree"):
+            if note.meta.get(k):
+                bits.append(f"{CL[lang][k]}：{note.meta[k]}" if lang == "zh" else f"{CL[lang][k]}: {note.meta[k]}")
+        foot.append(" ".join(bits))
     if concepts:
         foot.append(f"{L['concepts']}：{concepts}" if lang == "zh" else f"{L['concepts']}: {concepts}")
     foot.append(f'<a href="#" class="anno-cite" data-cite="{html.escape(cite)}" data-done="{L["copied"]}">{L["cite"]}</a>')
@@ -201,9 +234,303 @@ def on_page_markdown(markdown, page, config, files, **kw):
         return _render(note, page, config, lang)
 
     markdown = _outside_code(markdown, lambda s: BLOCK.sub(repl, s))
+    charts = {c.id: c for c in _charts(lang)}
+
+    def crepl(m):
+        ch = charts.get(m.group(1)) or _parse_charts(m.group(0), _src_of(page), page.title or "")[0]
+        return _render_chart(ch, page, lang)
+
+    markdown = _outside_code(markdown, lambda s: CHART.sub(crepl, s))
+    for kind in set(re.findall(r"<!-- 命例:(\S+?) -->", markdown)):
+        markdown = markdown.replace(f"<!-- 命例:{kind} -->", _chart_index(kind, page, lang))
     if "<!-- 注释索引 -->" in markdown:
         markdown = markdown.replace("<!-- 注释索引 -->", _table(_all(lang), page, lang))
     for m in set(re.findall(r"<!-- 注释:(\S+?) -->", markdown)):
         sel = [n for n in _all(lang) if m in n.concepts]
         markdown = markdown.replace(f"<!-- 注释:{m} -->", _table(sel, page, lang))
     return markdown
+
+
+
+# ---------------------------------------------------------------------------
+# 命例 Charts
+# ---------------------------------------------------------------------------
+
+CHART = re.compile(r"^::: *命例 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
+CKEYS = {"书": "book", "页": "page", "人物": "who", "造": "sex", "四柱": "pillars", "大运": "luck",
+         "起运": "start", "格局": "geju", "用神": "yong", "原文": "textkind"}
+GAN, ZHI = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
+WX = "木火土金水"
+TEN = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]]
+MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]          # 月令 order: 寅 … 丑
+
+CL = {
+    "zh": {"geju": "格局", "yong": "用神", "agree": "与书", "pos": ["年", "月", "日", "时"], "luck": "大运",
+           "day": "日主", "book": "书中", "mine": "批注", "none": "未标注", "male": "乾造", "female": "坤造",
+           "excerpt": "摘录 · 原书仍受版权保护，只录片段", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
+           "who": "人物", "id": "编号", "where": "出处", "pillars": "四柱", "cell": "日干 · 月令",
+           "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录"},
+    "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
+           "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "unlabelled",
+           "male": "male", "female": "female", "excerpt": "Excerpt only: the book is still in copyright",
+           "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
+           "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
+           "nodiff": "No disagreements with the books yet.", "warn": "as printed"},
+}
+
+
+def _anchor(cid: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "-", cid.lower().replace("·", "-")).strip("-")
+
+
+def idx60(s: int, b: int) -> int:
+    """Position in the sexagenary cycle of stem s, branch b (same parity): n ≡ s (10), n ≡ b (12)."""
+    return (6 * s - 5 * b) % 60
+
+
+def month_stem(year_stem: int, month_branch: int) -> int:
+    """五虎遁: 甲己之年丙作首 …"""
+    return (2 * (year_stem % 5) + 2 + (month_branch - 2) % 12) % 10
+
+
+def hour_stem(day_stem: int, hour_branch: int) -> int:
+    """五鼠遁: 甲己还加甲 …"""
+    return (2 * (day_stem % 5) + hour_branch) % 10
+
+
+def luck_forward(year_stem: int, sex: str) -> bool:
+    """阳男阴女顺行，阴男阳女逆行。"""
+    return (year_stem % 2 == 0) == (sex == "乾")
+
+
+def pillar_checks(p: list, sex: str, luck: list) -> list[str]:
+    """Consistency checks on a chart as printed. Returns human-readable problems (empty = consistent)."""
+    out = []
+    for i, (s, b) in enumerate(p):
+        if s % 2 != b % 2:
+            out.append(f"{'年月日时'[i]}柱 {GAN[s]}{ZHI[b]} 不在六十甲子中")
+    if len(p) == 4:
+        ms = month_stem(p[0][0], p[1][1])
+        if p[1][0] != ms:
+            out.append(f"按五虎遁，月干应为{GAN[ms]}，书作{GAN[p[1][0]]}")
+        hs = hour_stem(p[2][0], p[3][1])
+        if p[3][0] != hs:
+            out.append(f"按五鼠遁，时干应为{GAN[hs]}，书作{GAN[p[3][0]]}")
+        if luck and sex in ("乾", "坤"):
+            step = 1 if luck_forward(p[0][0], sex) else -1
+            m = idx60(*p[1])
+            for k, (s, b) in enumerate(luck):
+                e = (m + step * (k + 1)) % 60
+                if idx60(s, b) != e or s % 2 != b % 2:
+                    out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（{'顺' if step > 0 else '逆'}行），书作{GAN[s]}{ZHI[b]}")
+                    break
+    return out
+
+
+def _pillars(text: str) -> list:
+    out = []
+    for tok in re.findall(r"[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]", text or ""):
+        out.append((GAN.index(tok[0]), ZHI.index(tok[1])))
+    return out
+
+
+@dataclass
+class Chart:
+    id: str
+    meta: dict
+    body: str
+    src: str
+    title: str
+    pillars: list
+    luck: list
+    order: int = 0
+    warnings: list = field(default_factory=list)
+
+    @property
+    def anchor(self) -> str:
+        return _anchor(self.id)
+
+    @property
+    def day(self):
+        return self.pillars[2][0] if len(self.pillars) == 4 else None
+
+    @property
+    def month(self):
+        return self.pillars[1][1] if len(self.pillars) == 4 else None
+
+
+CHARTS: dict[str, dict[str, Chart]] = {"zh": {}, "en": {}}
+
+
+def _parse_charts(text: str, src: str, title: str) -> list[Chart]:
+    out = []
+    text = FENCE.sub("", text)
+    for m in CHART.finditer(text):
+        meta = {}
+        for line in m.group(2).splitlines():
+            if ":" in line or "：" in line:
+                k, v = re.split(r"[:：]", line, maxsplit=1)
+                if CKEYS.get(k.strip()):
+                    meta[CKEYS[k.strip()]] = v.strip()
+        p, luck = _pillars(meta.get("pillars")), _pillars(meta.get("luck"))
+        ch = Chart(m.group(1), meta, m.group(3).strip(), src, title, p, luck)
+        ch.warnings = pillar_checks(p, meta.get("sex", ""), luck)
+        out.append(ch)
+    return out
+
+
+def _charts(lang: str) -> list[Chart]:
+    merged = dict(CHARTS["zh"])
+    if lang == "en":
+        merged.update(CHARTS["en"])
+    return sorted(merged.values(), key=lambda c: (c.src, c.order))
+
+
+def _judgement(ch: Chart, lang: str) -> dict:
+    """The author's latest note on this chart, if any (by date)."""
+    mine = [n for n in _all(lang) if n.meta.get("chart") == ch.id]
+    out = {"note": None}
+    for n in sorted(mine, key=lambda n: n.meta.get("date", "")):
+        out["note"] = n
+        for k in ("geju", "yong", "agree"):
+            if n.meta.get(k):
+                out[k] = n.meta[k]
+    return out
+
+
+def _effective(ch: Chart, lang: str, key: str = "geju"):
+    """(label, source) — author's label first, then the book's, else unlabelled."""
+    j = _judgement(ch, lang)
+    if j.get(key):
+        return j[key], "mine"
+    if ch.meta.get(key):
+        return ch.meta[key], "book"
+    return CL[lang]["none"], "none"
+
+
+ZHI_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]   # 子水 丑土 寅卯木 辰土 巳午火 未土 申酉金 戌土 亥水
+
+
+def _render_chart(ch: Chart, page, lang: str) -> str:
+    L = CL[lang]
+    head = [f'<a class="anno-id" href="#{ch.anchor}">{ch.id}</a>']
+    if ch.meta.get("who"):
+        head.append(f'<span class="ml-who">{html.escape(ch.meta["who"])}</span>')
+    if ch.meta.get("sex") in ("乾", "坤"):
+        head.append(f'<span class="ml-tag">{L["male"] if ch.meta["sex"] == "乾" else L["female"]}</span>')
+    if ch.day is not None:
+        head.append(f'<span class="ml-tag ml-cell">{GAN[ch.day]} · {ZHI[ch.month]}{L["month"]}</span>')
+    if ch.meta.get("page"):
+        head.append(f'<span class="ml-page">{html.escape(ch.meta.get("book", ""))} {html.escape(ch.meta["page"])}</span>')
+    grid = ""
+    if len(ch.pillars) == 4:
+        d = ch.day
+        cols = []
+        for i, (s, b) in enumerate(ch.pillars):
+            if i == 2:
+                god = L["day"]
+            else:
+                df, dp = (s // 2 - d // 2) % 5, int(s % 2 != d % 2)
+                god = TEN[df][dp]
+            cols.append(f'<div class="ml-col{" ml-day" if i == 2 else ""}"><small>{L["pos"][i]}</small>'
+                        f'<b class="wx{s // 2}">{GAN[s]}</b><b class="wx{ZHI_WX[b]}">{ZHI[b]}</b><em>{god}</em></div>')
+        grid = f'<div class="ml-grid">{"".join(cols)}</div>'
+    luck = ""
+    if ch.luck:
+        try:
+            a0 = int(re.sub(r"\D", "", ch.meta.get("start", "")) or 0)
+        except ValueError:
+            a0 = 0
+        cells = "".join(f'<span><small>{a0 + 10 * k if a0 else ""}</small>{GAN[s]}{ZHI[b]}</span>' for k, (s, b) in enumerate(ch.luck))
+        luck = f'<div class="ml-luck"><b>{L["luck"]}</b>{cells}</div>'
+    warn = "".join(f'<div class="ml-warn">⚠ {html.escape(w)}（{L["warn"]}）</div>' for w in ch.warnings)
+    foot = []
+    for k in ("geju", "yong"):
+        if ch.meta.get(k):
+            foot.append(f'{L["book"]}{L[k]}：{html.escape(ch.meta[k])}' if lang == "zh"
+                        else f'{L[k]} ({L["book"]}): {html.escape(ch.meta[k])}')
+    if ch.meta.get("textkind") in ("摘录", "excerpt"):
+        foot.append(L["excerpt"])
+    footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""
+    return (f'<div class="mingli" id="{ch.anchor}" markdown>\n'
+            f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{warn}\n\n'
+            f'<div class="yuanwen" markdown>\n{ch.body}\n</div>\n\n{footer}\n</div>')
+
+
+def _chart_link(ch: Chart, page) -> str:
+    return f"{_rel(_src_of(page), ch.src)}#{ch.anchor}"
+
+
+def _label_html(ch: Chart, lang: str) -> str:
+    label, src = _effective(ch, lang)
+    j = _judgement(ch, lang)
+    mark = {"mine": "批", "book": "书", "none": ""}[src] if lang == "zh" else {"mine": "A", "book": "B", "none": ""}[src]
+    diff = ' <span class="ml-diff">异</span>' if j.get("agree") in ("异", "differ") else ""
+    return (f'<span class="ml-src ml-src-{src}">{mark}</span> ' if mark else "") + html.escape(label) + diff
+
+
+def _chart_index(kind: str, page, lang: str) -> str:
+    L = CL[lang]
+    charts = [c for c in _charts(lang) if c.day is not None]
+    if not charts:
+        return L["nochart"]
+    if kind == "日干月令":
+        cell = {}
+        for c in charts:
+            cell.setdefault((c.day, c.month), []).append(c)
+        head = "".join(f"<th>{ZHI[b]}<small>M{k + 1}</small></th>" for k, b in enumerate(MONTHS))
+        rows = []
+        for s in range(10):
+            tds = []
+            for b in MONTHS:
+                cs = cell.get((s, b))
+                tds.append(f'<td class="on wx{s // 2}"><a href="#g-{s}-{b}">{len(cs)}</a></td>' if cs else "<td>·</td>")
+            rows.append(f'<tr><th class="wx{s // 2}">{GAN[s]}</th>{"".join(tds)}</tr>')
+        total = L["total"].format(n=len(charts), k=len(cell))
+        out = [f'<div class="ml-index"><div class="ml-count">{total}</div>'
+               f'<div class="ml-scroll"><table class="ml-table"><thead><tr><th>{L["cell"]}</th>{head}</tr></thead>'
+               f'<tbody>{"".join(rows)}</tbody></table></div></div>']
+        for s in range(10):
+            for b in MONTHS:
+                if (s, b) in cell:
+                    items = "".join(f'<li><a href="{_chart_link(c, page)}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
+                                    f' · {_gz_line(c)} · {_label_html(c, lang)}</li>' for c in cell[(s, b)])
+                    out.append(f'<div class="ml-group" id="g-{s}-{b}"><b>{GAN[s]} · {ZHI[b]}{L["month"]}</b><ul>{items}</ul></div>')
+        return "\n".join(out)
+    if kind == "格局":
+        groups = {}
+        for c in charts:
+            groups.setdefault(_effective(c, lang)[0], []).append(c)
+        out = []
+        for label in sorted(groups, key=lambda k: (k == L["none"], k)):
+            items = "".join(f'<li><a href="{_chart_link(c, page)}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
+                            f' · {_gz_line(c)} · {_label_html(c, lang)}</li>' for c in groups[label])
+            out.append(f'<div class="ml-group"><b>{html.escape(label)}</b> <small>{len(groups[label])}</small><ul>{items}</ul></div>')
+        return "\n".join(out)
+    if kind == "分歧":
+        rows = []
+        for c in charts:
+            j = _judgement(c, lang)
+            if j.get("agree") in ("异", "differ"):
+                n = j["note"]
+                rows.append(f'| [{c.id}]({_chart_link(c, page)}) | {c.meta.get("who", "")} | '
+                            f'{c.meta.get("geju", "—")} / {c.meta.get("yong", "—")} | '
+                            f'{j.get("geju", "—")} / {j.get("yong", "—")} | '
+                            f'[{n.id}]({_rel(_src_of(page), n.src)}#{n.anchor}) |')
+        if not rows:
+            return L["nodiff"]
+        hdr = ("| 编号 | 人物 | 书中 格局 / 用神 | 批注 格局 / 用神 | 注释 |" if lang == "zh"
+               else "| ID | Person | Book: pattern / useful | Author: pattern / useful | Note |")
+        return "\n".join([hdr, "|---|---|---|---|---|", *rows])
+    if kind == "全部":
+        hdr = (f"| {L['id']} | {L['who']} | {L['pillars']} | {L['cell']} | {L['geju']} | {L['where']} |")
+        rows = [hdr, "|---|---|---|---|---|---|"]
+        for c in charts:
+            rows.append(f'| [{c.id}]({_chart_link(c, page)}) | {c.meta.get("who", "")} | {_gz_line(c)} | '
+                        f'{GAN[c.day]} · {ZHI[c.month]} | {_label_html(c, lang)} | {c.meta.get("book", "")} {c.meta.get("page", "")} |')
+        return "\n".join(rows)
+    return ""
+
+
+def _gz_line(c: Chart) -> str:
+    return " ".join(GAN[s] + ZHI[b] for s, b in c.pillars)

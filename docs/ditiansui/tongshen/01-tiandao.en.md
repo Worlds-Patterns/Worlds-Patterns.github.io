@@ -16,21 +16,6 @@
 | *Chanwei* (Ren Tieqiao) | — | Base text |
 | *Buzhu* (Xu Lewu) | — | To be checked |
 
-## Glossary
-
-Three Origins (三元)
-:   The heavenly, earthly and human origins: the stems, the branches, and the stems hidden in the branches. In the terms of [Stems & Branches](../../concepts/ganzhi.md), these are the three layers of encoding. The first two are algebraically clean; the third has no unique definition.
-
-帝载 (*dizai*)
-:   Echoes the *Book of Odes* ("Daya · Wen Wang"): "上天之载，无声无臭" ("what Heaven carries out has neither sound nor smell"). It refers to the operation of Heaven.
-
-神功 (*shengong*)
-:   The workings of transformation: the changes of yin/yang and the five phases.
-
-## Reading
-
-The opening line states the text's premise: the chart system (the "Three Origins") is grounded in the order of Heaven. We report this as the text's own claim. Structurally, the line declares the three layers of symbols that the rest of the text operates on.
-
 ## Commentaries
 
 === "Original commentary (Liu Ji)"
