@@ -6,13 +6,14 @@
 <title>Worlds Patterns · 古籍研读</title>
 <meta name="description" content="Worlds Patterns：古籍原文、校勘、释义与研读笔记。">
 <style>
-  :root{--fg:#3e2723;--muted:#8d6e63;--bg:#fdfaf5;--card:#f5efe6;--accent:#a1887f;--link:#6d4c41}
-  @media (prefers-color-scheme:dark){:root{--fg:#efe6dc;--muted:#bcaaa4;--bg:#1e1a17;--card:#2a2420;--accent:#8d6e63;--link:#d7ccc8}}
-  body{max-width:720px;margin:4em auto;padding:0 1.2em;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;line-height:1.9;color:var(--fg);background:var(--bg)}
-  h1{font-size:2em;margin-bottom:.2em;letter-spacing:.05em}
+  :root{--fg:#18181b;--muted:#71717a;--bg:#ffffff;--card:#fafafa;--border:#e4e4e7;--accent:#4f46e5;--link:#4f46e5}
+  @media (prefers-color-scheme:dark){:root{--fg:#e4e4e7;--muted:#a1a1aa;--bg:#0b0b0f;--card:#16161c;--border:#27272a;--accent:#818cf8;--link:#a5b4fc}}
+  body{max-width:720px;margin:4em auto;padding:0 1.2em;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.9;color:var(--fg);background:var(--bg)}
+  h1{font-size:2.2em;font-weight:700;margin-bottom:.2em;letter-spacing:-.01em}
   .sub{color:var(--muted);margin-top:0}
   ul{list-style:none;padding:0}
-  li{border-left:4px solid var(--accent);padding:.7em 1em;margin:1em 0;background:var(--card)}
+  li{border:1px solid var(--border);border-radius:12px;padding:1em 1.2em;margin:1em 0;background:var(--card);transition:border-color .15s}
+  li:hover{border-color:var(--accent)}
   a{color:var(--link);font-weight:600;text-decoration:none}
   a:hover{text-decoration:underline}
   li span{font-size:.95em;color:var(--muted)}
