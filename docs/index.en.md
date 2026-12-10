@@ -128,34 +128,25 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 </div>
 </div>
 
-<!-- timeline:begin -->
 <div class="wp-section" id="history" markdown>
 
-<div class="wp-kicker">🕰️ 05 · HISTORY</div>
+<div class="wp-jr-head" markdown>
+<div markdown>
+<div class="wp-kicker">🕰️ 05 · JOURNEY</div>
 
-## Where bazi comes from, in eight steps
+## From hexagrams to bazi
 
-Bazi (“eight characters”) writes the year, month, day and hour of birth as four stem–branch pairs. On the left, how the method took shape; on the right, what was happening in Europe at the time.
-
-<div class="wp-tl">
-<div class="wp-tl-row wp-tl-head"><div class="wp-tl-cn">🌏 China · the cycle and bazi</div><div></div><div class="wp-tl-eu">🌍 Europe at the time</div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>c. 1250 BCE</b><span>Shang · Anyang</span></div><div class="wp-tl-t">The 60-name cycle on oracle bones</div><p>Ten stems paired with twelve branches make a cycle of sixty, used to number days. At this point it is only a calendar.</p></div><div class="wp-tl-axis"><i>🦴</i></div><div class="wp-tl-eu"><b>Same period</b><span>Mycenaean Greece (Bronze Age)</span></div></div>
-<div class="wp-tl-row wp-tl-gap"><div class="wp-tl-card">⏳ About two thousand years in between: the cycle stays in use, but only to count days and years</div><div class="wp-tl-axis"></div><div class="wp-tl-eu">Classical Greece and the Roman Empire fall in this stretch</div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>762–813</b><span>Tang</span></div><div class="wp-tl-t">Li Xuzhong: reading fate from a birth date</div><p>His epitaph, written by Han Yu, says he judged lifespan and rank from the stems and branches of the year, month and day of birth. He is usually counted as the first.</p></div><div class="wp-tl-axis"><i>📜</i></div><div class="wp-tl-eu"><b>800</b><span>Charlemagne crowned in Rome</span></div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>10th century</b><span>Five Dynasties · early Song</span></div><div class="wp-tl-t">Xu Ziping: the four pillars</div><p>Tradition credits him with adding the hour and letting the day stem stand for the person. The method still carries his name (<em>Ziping</em>), though little is reliably known about him.</p></div><div class="wp-tl-axis"><i>🧮</i></div><div class="wp-tl-eu"><b>962</b><span>Otto I crowned; the Holy Roman Empire begins</span></div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>13th century</b><span>Song</span></div><div class="wp-tl-t"><em>Yuanhai Ziping</em> <span class="zh">渊海子平</span></div><p>The earliest systematic textbook, usually attributed to Xu Dasheng of the Song. The editions that survive are Ming compilations.</p></div><div class="wp-tl-axis"><i>📘</i></div><div class="wp-tl-eu"><b>1271</b><span>Marco Polo sets out for the East</span></div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>1578</b><span>Ming</span></div><div class="wp-tl-t"><em>Sanming Tonghui</em> <span class="zh">三命通会</span></div><p>Wan Minying's encyclopedia, gathering the earlier methods into one work.</p></div><div class="wp-tl-axis"><i>📚</i></div><div class="wp-tl-eu"><b>1582</b><span>The Gregorian calendar reform</span></div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>18th century</b><span>Qing</span></div><div class="wp-tl-t"><em>Ziping Zhenquan</em> <span class="zh">子平真诠</span></div><p>By Shen Xiaozhan. It sorts charts into types (“patterns”) and reads much like a rule book.</p></div><div class="wp-tl-axis"><i>📐</i></div><div class="wp-tl-eu"><b>1769</b><span>Watt's improved steam engine</span></div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>born 1773</b><span>Qing</span></div><div class="wp-tl-t">Ren Tieqiao, <em>Ditiansui Chanwei</em> <span class="zh">滴天髓阐微</span></div><p>A commentary on the <em>Di Tian Sui</em> with 512 worked cases, his own chart among them. <a href="ditiansui/">Transcribed in full on this site →</a></p></div><div class="wp-tl-axis"><i>🔬</i></div><div class="wp-tl-eu"><b>1789</b><span>The French Revolution</span></div></div>
-<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>1935</b><span>Republic of China</span></div><div class="wp-tl-t">Wei Qianli, <em>Qianli Minggao</em> <span class="zh">千里命稿</span></div><p>A casebook by a modern practitioner. <a href="qianli/">Chart data and short excerpts on this site →</a></p></div><div class="wp-tl-axis"><i>🗂️</i></div><div class="wp-tl-eu"><b>1936</b><span>Turing publishes “On Computable Numbers”</span></div></div>
+</div>
+<p class="wp-jr-lead">Two sources, one merger, then book after book. Beside each stop is one thing happening in Europe at the time, only to give a sense of when.</p>
 </div>
 
-<p class="wp-limit"><b>Limit</b>　Dates follow the commonly given accounts. Reliable information about the early figures, Xu Ziping in particular, is scarce, and the date of the original <em>Di Tian Sui</em> is disputed. The Europe column is there only for a sense of time; it does not suggest any connection. This is a history of books, not evidence that the method works.</p>
+<!-- 来历 -->
+
+<p class="wp-limit"><b>Limit</b>　Dates follow the commonly given accounts and have not each been checked against primary sources. Reliable information about the early figures, Xu Ziping in particular, is scarce, and the date of the original <em>Di Tian Sui</em> is disputed. The Europe notes do not suggest any connection. This is a history of books, not evidence that the method works.</p>
 
 [Bazi in brief →](concepts/bazi.md)
 
 </div>
-<!-- timeline:end -->
 
 <div class="wp-section" id="library" markdown>
 

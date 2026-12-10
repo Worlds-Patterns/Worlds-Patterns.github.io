@@ -1,0 +1,150 @@
+# 首页「来历」时间线的数据。hooks/journey.py 读这个文件，替换页面里的 <!-- 来历 -->。
+# 加一部书：在 items 里加一条（year 用于排序，公元前写负数）。
+# 加一个书系（如本草）：在 tracks 里加一项，再给它的条目写上 track；有两个以上书系时页面自动出现筛选按钮。
+# 文字可含简单 HTML（<em>、<a>）。链接相对首页写，如 ditiansui/。
+
+tracks:
+  root:   {zh: 渊源, en: Sources, color: "#0f2a4a"}
+  mingli: {zh: 易与命理, en: Yi and bazi, color: "#315efb"}
+
+items:
+  - year: -1250
+    track: root
+    wide: true
+    icon: 🌱
+    when: {zh: 约前 1250 — 前 9 世纪 · 商 · 西周, en: c. 1250 – 9th century BCE · Shang · Western Zhou}
+    title: {zh: 两个源头：一套符号，一套计数, en: "Two sources: a code and a count"}
+    panels:
+      - label: {zh: 符号, en: The code}
+        color: "#315efb"
+        cover: 周易
+        cover_color: "#0f2a4a"
+        name: {zh: 《周易》, en: "<em>Zhouyi</em> 周易 (the <em>Yijing</em>)"}
+        text:
+          zh: 卦爻辞一般认为编成于西周。阴、阳两种爻叠三层得八卦，叠六层得六十四卦。
+          en: Its core text is usually dated to the Western Zhou. Two kinds of line, yin and yang, stack three deep into the 8 trigrams and six deep into the 64 hexagrams.
+      - label: {zh: 计数, en: The count}
+        color: "#22a06b"
+        art: jiazi
+        name: {zh: 六十干支, en: The cycle of sixty}
+        text:
+          zh: 商代甲骨（安阳，约前 1250 年起）上已有完整的六十干支表：十个天干配十二个地支，用来给日子编号。
+          en: Shang oracle bones (Anyang, from c. 1250 BCE) already carry the full table of sixty. Ten stems paired with twelve branches, used to number days.
+    body:
+      zh: 这时两者互不相干。一个用来占筮，一个用来数日子，都还和「按生日论命」无关。
+      en: At this point the two have nothing to do with each other. One is for divination, the other for counting days, and neither is yet about reading a life from a birth date.
+    synth:
+      zh: 后来的八字把这两样接到了一起：用干支记下出生的时刻，用阴阳五行解释这些符号之间的关系。
+      en: "Bazi later joined the two: the cycle records the moment of birth, and yin–yang and the five phases explain how the symbols relate."
+    eu:
+      - when: {zh: 约前 1250 年, en: c. 1250 BCE}
+        text: {zh: 希腊的迈锡尼文明, en: Mycenaean Greece}
+      - when: {zh: 约前 8 世纪, en: c. 8th century BCE}
+        text: {zh: 荷马史诗成形, en: The Homeric epics take shape}
+    tags:
+      - {zh: 阴阳, en: Yin–yang, href: concepts/yinyang/}
+      - {zh: 八卦, en: Trigrams, href: concepts/bagua/}
+      - {zh: 干支, en: Stems & branches, href: concepts/ganzhi/}
+
+  - year: -250
+    track: root
+    icon: 🔄
+    art: wuxing
+    when: {zh: 前 3 — 前 1 世纪 · 战国 · 西汉, en: 3rd – 1st century BCE · Warring States · Western Han}
+    title: {zh: 阴阳五行成为一套体系, en: Yin–yang and the five phases become a system}
+    body:
+      zh: 五行相生、相克成套的说法，到战国至汉代的文献里才出现；干支也在这一段各自配上了五行。解释《周易》的《易传》同样成于这个时期。
+      en: Systematic accounts of how the five phases generate and overcome one another first appear in Warring States and Han texts, and the stems and branches are each assigned a phase. The commentaries on the <em>Zhouyi</em> (the “Ten Wings”) date from the same period.
+    eu:
+      - when: {zh: 约前 300 年, en: c. 300 BCE}
+        text: {zh: 欧几里得《几何原本》, en: "Euclid's <em>Elements</em>"}
+    tags:
+      - {zh: 五行, en: Five phases, href: concepts/wuxing/}
+
+  - year: 800
+    track: mingli
+    icon: 📜
+    when: {zh: 762–813 · 唐, en: 762–813 · Tang}
+    title: {zh: 李虚中：用生日论命, en: "Li Xuzhong: reading a life from a birth date"}
+    body:
+      zh: 韩愈为他写的墓志说，他用人出生年、月、日的干支推断寿夭贵贱。通常把他算作第一人。
+      en: His epitaph, written by Han Yu, says he judged lifespan and rank from the stems and branches of the year, month and day of birth. He is usually counted as the first.
+    eu:
+      - when: {zh: 800 年, en: "800"}
+        text: {zh: 查理曼在罗马加冕, en: Charlemagne crowned in Rome}
+
+  - year: 950
+    track: mingli
+    icon: 🧮
+    when: {zh: 10 世纪 · 五代 · 宋初, en: 10th century · Five Dynasties · early Song}
+    title: {zh: 徐子平：定下四柱, en: "Xu Ziping: the four pillars"}
+    body:
+      zh: 相传由他加上时辰、改以日干代表本人，年、月、日、时四柱八个字由此定型。今天的方法仍叫「子平」，但他的生平资料很少。
+      en: Tradition credits him with adding the hour and letting the day stem stand for the person, which fixes the four pillars and their eight characters. The method still carries his name (<em>Ziping</em>), though little is reliably known about him.
+    eu:
+      - when: {zh: 962 年, en: "962"}
+        text: {zh: 奥托一世加冕，神圣罗马帝国开始, en: Otto I crowned; the Holy Roman Empire begins}
+
+  - year: 1250
+    track: mingli
+    icon: 📚
+    when: {zh: 13 — 18 世纪 · 宋 · 明 · 清, en: 13th – 18th century · Song · Ming · Qing}
+    title: {zh: 三部教材，把方法写成规则, en: Three textbooks turn the method into rules}
+    books:
+      - cover: 渊海子平
+        cover_color: "#5b8def"
+        name: {zh: 《渊海子平》, en: "<em>Yuanhai Ziping</em>"}
+        meta: {zh: 宋 · 13 世纪, en: Song · 13th c.}
+        text: {zh: 最早的系统教材，通常署徐大升。今本是明代合编。, en: The earliest systematic textbook, usually attributed to Xu Dasheng. Surviving editions are Ming compilations.}
+      - cover: 三命通会
+        cover_color: "#3b6fe0"
+        name: {zh: 《三命通会》, en: "<em>Sanming Tonghui</em>"}
+        meta: {zh: 明 · 1578, en: Ming · 1578}
+        text: {zh: 万民英编，把此前各家方法汇成一部百科全书。, en: "Wan Minying's encyclopedia, gathering the earlier methods into one work."}
+      - cover: 子平真诠
+        cover_color: "#1d3fc4"
+        name: {zh: 《子平真诠》, en: "<em>Ziping Zhenquan</em>"}
+        meta: {zh: 清 · 18 世纪, en: Qing · 18th c.}
+        text: {zh: 沈孝瞻著，按「格局」给命盘分类，写法接近规则手册。, en: By Shen Xiaozhan. It sorts charts into types (“patterns”) and reads much like a rule book.}
+    eu:
+      - when: {zh: 1271 年, en: "1271"}
+        text: {zh: 马可·波罗出发东行, en: Marco Polo sets out for the East}
+      - when: {zh: 1582 年, en: "1582"}
+        text: {zh: 格里高利改历，即今天的公历, en: The Gregorian calendar reform}
+      - when: {zh: 1769 年, en: "1769"}
+        text: {zh: 瓦特改良蒸汽机, en: "Watt's improved steam engine"}
+
+  - year: 1800
+    track: mingli
+    icon: 🔬
+    here: true
+    cover: 滴天髓阐微
+    cover_color: "#315efb"
+    when: {zh: 1773 年生 · 清, en: born 1773 · Qing}
+    title: {zh: 任铁樵《滴天髓阐微》, en: "Ren Tieqiao, <em>Ditiansui Chanwei</em>"}
+    body:
+      zh: 给《滴天髓》作注，附 512 个命例逐一分析，连自己的八字也写了进去。《滴天髓》原文的作者与年代存疑。
+      en: A commentary on the <em>Di Tian Sui</em> that works through 512 cases one by one, his own chart among them. The author and date of the original <em>Di Tian Sui</em> are disputed.
+    eu:
+      - when: {zh: 1789 年, en: "1789"}
+        text: {zh: 法国大革命, en: The French Revolution}
+    tags:
+      - {zh: 本站已全文录入 →, en: Transcribed in full on this site →, href: ditiansui/}
+      - {zh: 144 篇复盘, en: 144 case reviews, href: ditiansui/fupan/}
+
+  - year: 1935
+    track: mingli
+    icon: 🗂️
+    here: true
+    cover: 千里命稿
+    cover_color: "#64748b"
+    when: {zh: 1935 · 民国, en: 1935 · Republic of China}
+    title: {zh: 韦千里《千里命稿》, en: "Wei Qianli, <em>Qianli Minggao</em>"}
+    body:
+      zh: 近代执业者的命例集。仍在版权期内，本站只收命盘数据与必要节选。
+      en: A casebook by a modern practitioner. It is still in copyright, so this site carries only the chart data and short excerpts.
+    eu:
+      - when: {zh: 1936 年, en: "1936"}
+        text: {zh: 图灵发表《论可计算数》, en: Turing publishes “On Computable Numbers”}
+    tags:
+      - {zh: 命盘数据与节选 →, en: Chart data and excerpts →, href: qianli/}

@@ -64,9 +64,11 @@ extra_javascript:
   - assets/js/figures.js
   - assets/js/play.js
   - assets/js/script-toggle.js
+  - assets/js/journey.js
 
 hooks:
   - hooks/annotations.py
+  - hooks/journey.py
   - hooks/cachebust.py
 
 plugins:
