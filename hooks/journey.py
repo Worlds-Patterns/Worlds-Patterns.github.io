@@ -1,8 +1,8 @@
 """首页「来历」时间线：把 data/journey.yml 渲染成 HTML，替换页面里的 `<!-- 来历 -->`。
 
 数据里每条有 track（书系）。只有一个书系时不出筛选；有两个以上（不算 root）时，
-页面上方自动出现筛选按钮。书的封面是画出来的线装书样式，不用外部图片；
-以后要换成真实书影，在条目里加 `image: assets/...` 即可。
+页面上方自动出现筛选按钮。条目里有 `image: assets/...` 就用真实书影，
+没有就画一本线装书。卡片的错落排布和河道由 docs/assets/js/journey.js 负责。
 """
 import html
 import os
@@ -11,8 +11,8 @@ import yaml
 
 MARK = "<!-- 来历 -->"
 UI = {
-    "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收"},
-    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site"},
+    "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收", "end": "未完 · 以后收的书接在这里"},
+    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site", "end": "To be continued · later books join here"},
 }
 _data = {}
 
@@ -63,7 +63,7 @@ def _art(kind: str) -> str:
 
 def _eu(it, lang: str) -> str:
     rows = "".join(f'<div><b>{e["when"][lang]}</b><span>{e["text"][lang]}</span></div>' for e in it.get("eu", []))
-    return f'<div class="wp-jr-eu"><small>🌍 {UI[lang]["eu"]}</small>{rows}</div>' if rows else '<div class="wp-jr-eu"></div>'
+    return f'<div class="wp-jr-eu"><small>🌍 {UI[lang]["eu"]}</small>{rows}</div>' if rows else ""
 
 
 def _item(it, lang: str, tracks: dict, side: str = "") -> str:
@@ -89,10 +89,11 @@ def _item(it, lang: str, tracks: dict, side: str = "") -> str:
         card.append(f'<p class="wp-jr-synth">{it["synth"][lang]}</p>')
     if it.get("tags"):
         card.append('<div class="wp-jr-tags">' + "".join(f'<a href="{t["href"]}">{t[lang]}</a>' for t in it["tags"]) + "</div>")
+    card.append(_eu(it, lang))        # the Europe note sits at the foot of the card, so both banks stay full
     cls = "wp-jr-item" + (" wide" if it.get("wide") else f" {side}") + (" here" if it.get("here") else "")
     return (f'<div class="{cls}" data-track="{it["track"]}" style="--tc:{color}">'
             f'<div class="wp-jr-node"><i>{it.get("icon", "")}</i></div>'
-            f'<div class="wp-jr-card">{"".join(card)}</div>{_eu(it, lang)}</div>')
+            f'<div class="wp-jr-card">{"".join(card)}</div></div>')
 
 
 def render(lang: str) -> str:
@@ -108,7 +109,8 @@ def render(lang: str) -> str:
     for it in items:          # cards alternate sides; the script re-deals them after filtering
         out.append(_item(it, lang, tracks, "RL"[k % 2]))
         k += 0 if it.get("wide") else 1
-    return f'<div class="wp-jr-wrap">{chips}<div class="wp-jr" data-journey>{"".join(out)}</div></div>'
+    end = f'<div class="wp-jr-end"><span>{UI[lang]["end"]}</span></div>'
+    return f'<div class="wp-jr-wrap">{chips}<div class="wp-jr" data-journey>{"".join(out)}{end}</div></div>'
 
 
 def on_page_markdown(markdown, page, config, files, **kw):

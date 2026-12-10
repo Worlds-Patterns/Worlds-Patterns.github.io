@@ -1,44 +1,104 @@
-/* Homepage "journey" timeline: draws the river behind the cards and handles the track filter. */
+/* Homepage "journey" timeline.
+   1. layout(): on wide screens, slides each card up beside the previous one on the other bank, so the two
+      banks interlock instead of leaving half of every row empty. Without this script the cards simply stack.
+   2. draw(): a river that starts as two streams under the "two sources" card, joins at the first stop and
+      winds through every stop; small five-phase dots drift downstream.
+   3. the track filter (only rendered when there is more than one track). */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
   const WX = ["#22a06b", "#e5484d", "#d97706", "#71717a", "#3b82f6"];
+  const wideMq = window.matchMedia("(min-width: 761px)");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let uid = 0;
 
-  function wave(cx, H, amp, len, phase) {
-    let d = "";
-    for (let y = 0; y <= H; y += 8) {
-      const x = cx + amp * Math.sin(y / len + phase) + amp * 0.45 * Math.sin(y / (len * 0.37) + phase * 2.1);
-      d += (y ? "L" : "M") + x.toFixed(1) + " " + y;
+  function layout(el) {
+    const items = [...el.querySelectorAll(".wp-jr-item:not([hidden])")];
+    const end = el.querySelector(".wp-jr-end");
+    el.querySelectorAll(".wp-jr-item").forEach((it) => { it.style.marginTop = ""; });
+    if (end) end.style.marginTop = "";
+    if (!wideMq.matches) return;
+    const GAP = 26, top0 = () => el.getBoundingClientRect().top;
+    const bottom = { L: 0, R: 0 };
+    let prevTop = null, prevH = 0, last = null;
+    for (const it of items) {
+      const r = it.getBoundingClientRect();
+      const y = r.top - top0(), h = r.height;
+      if (it.classList.contains("wide")) {
+        bottom.L = bottom.R = y + h + 50;        // room for the two streams to meet
+        prevTop = null; last = y + h;
+        continue;
+      }
+      const side = it.classList.contains("L") ? "L" : "R";
+      let want = bottom[side] + GAP;
+      if (prevTop !== null) want = Math.max(want, prevTop + clamp(prevH * 0.42, 100, 210));
+      if (Math.abs(want - y) > 0.5) it.style.marginTop = (want - y) + "px";
+      bottom[side] = want + h; prevTop = want; prevH = h; last = want + h;
+    }
+    // the last card in the list may end above a taller card on the other bank
+    if (end && last !== null) end.style.marginTop = Math.max(0, Math.max(bottom.L, bottom.R) - last - 24) + "px";
+  }
+
+  /* smooth vertical-tangent curve through the stops; `sway` bows the segment when the stops share an x */
+  function through(pts, sway) {
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], dy = y1 - y0;
+      const s = Math.abs(x1 - x0) < 6 ? sway * (i % 2 ? 1 : -1) : 0;
+      d += ` C${(x0 + s).toFixed(1)} ${(y0 + dy * 0.5).toFixed(1)} ${(x1 + s).toFixed(1)} ${(y1 - dy * 0.5).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
     }
     return d;
   }
 
   function draw(el) {
-    const node = el.querySelector(".wp-jr-item:not([hidden]) .wp-jr-node");
-    if (!node) return;
     let svg = el.querySelector("svg.wp-jr-river");
     if (!svg) {
       svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "wp-jr-river");
       svg.setAttribute("aria-hidden", "true");
+      svg.dataset.id = "jr" + (++uid);
       el.prepend(svg);
     }
-    const box = el.getBoundingClientRect(), nb = node.getBoundingClientRect();
-    const W = Math.round(box.width), H = Math.round(box.height);
-    const cx = nb.left + nb.width / 2 - box.left;
-    const wide = W > 700, amp = wide ? 13 : 3;
+    const id = svg.dataset.id, box = el.getBoundingClientRect();
+    const W = Math.round(box.width), H = Math.round(box.height), wide = wideMq.matches;
+    const mid = (n) => { const b = n.getBoundingClientRect(); return [b.left + b.width / 2 - box.left, b.top + b.height / 2 - box.top]; };
+    const items = [...el.querySelectorAll(".wp-jr-item:not([hidden])")];
+    const stops = items.filter((it) => !wide || !it.classList.contains("wide")).map((it) => mid(it.querySelector(".wp-jr-node i")));
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
-    let dots = "", seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let y = 30, k = 0; y < H - 20; y += 46 + rnd() * 50, k++) {
-      const side = rnd() < 0.5 ? -1 : 1, off = (wide ? 14 : 5) + rnd() * (wide ? 22 : 5);
-      dots += `<circle cx="${(cx + side * off).toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.4 + rnd() * 1.8).toFixed(1)}" fill="${WX[k % 5]}" opacity=".38"/>`;
+    if (!stops.length) { svg.innerHTML = ""; return; }
+
+    // two streams leave the bottom edge of the "two sources" card and meet in the middle, above the first stop
+    let streams = "", head = [];
+    const src = wide && items[0] && items[0].classList.contains("wide") ? items[0].querySelector(".wp-jr-card") : null;
+    if (src) {
+      const c = src.getBoundingClientRect(), y0 = c.bottom - box.top, cx = c.left - box.left + c.width / 2;
+      const yc = y0 + Math.min(52, (stops[0][1] - y0) * 0.6);
+      [0.25, 0.75].forEach((f) => {
+        const x0 = c.left - box.left + c.width * f;
+        streams += `M${x0.toFixed(1)} ${y0.toFixed(1)} C${x0.toFixed(1)} ${(y0 + (yc - y0) * 0.9).toFixed(1)} ${(cx + (x0 - cx) * 0.45).toFixed(1)} ${(yc - 4).toFixed(1)} ${cx.toFixed(1)} ${yc.toFixed(1)}`;
+      });
+      head = [[cx, yc]];
+    }
+    const end = el.querySelector(".wp-jr-end span");
+    const tail = end ? [mid(end)[0], end.getBoundingClientRect().top - box.top - 4] : [stops[stops.length - 1][0], H - 8];
+    const main = through([...head, ...stops, tail], wide ? 26 : 7);
+
+    const bedW = wide ? 20 : 9, waterW = wide ? 7 : 3.5;
+    let dots = "";
+    const n = clamp(Math.round(H / 230), 3, 9), dur = clamp(H / 42, 12, 60);
+    for (let k = 0; k < n && !still.matches; k++) {
+      dots += `<circle r="${wide ? 3.2 : 2.4}" fill="${WX[k % 5]}" opacity=".9"><animateMotion dur="${dur.toFixed(1)}s" begin="-${((k * dur) / n).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${id}-p"/></animateMotion></circle>`;
     }
     svg.innerHTML =
-      `<path class="b1" d="${wave(cx, H, amp, 150, 0.4)}" stroke-width="${wide ? 22 : 9}"/>` +
-      `<path class="b2" d="${wave(cx, H, amp * 1.25, 210, 2.2)}" stroke-width="${wide ? 8 : 3.5}"/>` +
-      `<path class="core" d="${wave(cx, H, amp * 0.22, 260, 1.1)}"/>` + dots;
+      `<defs><linearGradient id="${id}-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">` +
+      `<stop offset="0" stop-color="#0f2a4a"/><stop offset=".18" stop-color="#315efb"/><stop offset=".7" stop-color="#3b82f6"/>` +
+      `<stop offset=".93" stop-color="#22a06b"/><stop offset="1" stop-color="#22a06b" stop-opacity="0"/></linearGradient></defs>` +
+      (streams ? `<path class="bed" d="${streams}" stroke-width="${bedW * 0.6}"/><path class="water" d="${streams}" stroke="url(#${id}-g)" stroke-width="${waterW * 0.6}"/><path class="current" d="${streams}" stroke-width="1.4"/>` : "") +
+      `<path class="bed" d="${main}" stroke-width="${bedW}"/>` +
+      `<path class="water" id="${id}-p" d="${main}" stroke="url(#${id}-g)" stroke-width="${waterW}"/>` +
+      `<path class="current" d="${main}" stroke-width="${wide ? 2 : 1.2}"/>` + dots;
   }
 
   function deal(el) {
@@ -53,9 +113,14 @@
     root.querySelectorAll("[data-journey]").forEach((el) => {
       if (el.dataset.ready) return;
       el.dataset.ready = "1";
-      draw(el);
-      if (window.ResizeObserver) new ResizeObserver(() => draw(el)).observe(el);
-      else window.addEventListener("resize", () => draw(el));
+      let queued = false;
+      const refresh = () => { layout(el); draw(el); };
+      const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; refresh(); }); } };
+      refresh();
+      if (window.ResizeObserver) new ResizeObserver(later).observe(el);
+      else window.addEventListener("resize", later);
+      el.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", later); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
       const chips = el.parentElement.querySelector(".wp-jr-chips");
       if (!chips) return;
       chips.querySelectorAll("button").forEach((btn) => {
@@ -66,7 +131,7 @@
             it.hidden = !!t && it.dataset.track !== t && it.dataset.track !== "root";
           });
           deal(el);
-          draw(el);
+          refresh();
         };
       });
     });

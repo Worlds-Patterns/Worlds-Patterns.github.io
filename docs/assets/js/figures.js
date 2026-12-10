@@ -161,11 +161,15 @@
         const g = el("g", { class: "wp-node" + (on ? " on" : ""), style: "cursor:pointer" }, svg);
         g.onclick = () => { sel = i; draw(); };
         el("circle", { cx: x, cy: y, r, fill: on ? "#eff6ff" : c.bg, stroke: WX_COL[i], "stroke-width": on ? 4 : 2.5 }, g);
-        const t1 = el("text", { x, y: y - 4, "text-anchor": "middle", "font-size": isEn() ? 14 : 19, "font-weight": 700, fill: c.fg }, g);
+        // English labels are too long for one line inside the circle: name, relation, group on three lines
+        const en = isEn(), parts = REL[d].split(" · ");
+        const t1 = el("text", { x, y: y - (en ? 11 : 4), "text-anchor": "middle", "font-size": en ? 14 : 19, "font-weight": 700, fill: c.fg }, g);
         t1.textContent = WX_EMOJI[i] + " " + P[i];
-        const t2 = el("text", { x, y: y + 18, "text-anchor": "middle", "font-size": isEn() ? 9.5 : 12, "font-weight": on ? 700 : 500,
-          fill: on ? c.accent : c.muted }, g);
-        t2.textContent = REL[d];
+        (en ? parts : [REL[d]]).forEach((txt, k) => {
+          const t = el("text", { x, y: y + (en ? 6 + k * 13 : 18), "text-anchor": "middle", "font-size": en ? (k ? 9.5 : 8.5) : 12,
+            "font-weight": on || (en && k) ? 700 : 500, fill: on ? c.accent : c.muted }, g);
+          t.textContent = txt;
+        });
       }
     }
     draw();

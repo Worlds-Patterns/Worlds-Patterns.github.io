@@ -11,7 +11,6 @@ hide:
 # Formal structure in classical Chinese texts
 
 <p class="wp-lead">Yin–yang is a bit. The eight trigrams are the Boolean cube. The five phases are a cyclic group of order 5. We use these structures as a way into classical Chinese knowledge systems: establish the texts, write annotations, and state the limits.</p>
-<p class="wp-sub">古籍里的形式结构 · <a href="../">中文 →</a></p>
 
 <div class="wp-path">
 <a href="#yinyang"><b>Yin–yang</b><code>Z₂</code></a><span class="arr">→</span>
