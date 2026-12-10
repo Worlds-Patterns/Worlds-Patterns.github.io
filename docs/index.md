@@ -128,9 +128,38 @@ hide:
 </div>
 </div>
 
+<!-- timeline:begin -->
+<div class="wp-section" id="history" markdown>
+
+<div class="wp-kicker">🕰️ 05 · 来历 · HISTORY</div>
+
+## 八字从哪来：八个节点
+
+八字把出生的年、月、日、时各写成一对干支，一共八个字。左边是这套方法怎样一步步成形，右边是欧洲同一时期在发生什么。
+
+<div class="wp-tl">
+<div class="wp-tl-row wp-tl-head"><div class="wp-tl-cn">🌏 中国 · 干支与八字</div><div></div><div class="wp-tl-eu">🌍 同一时期的欧洲</div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>约前 1250 年</b><span>商 · 安阳</span></div><div class="wp-tl-t">甲骨上的六十干支表</div><p>十个天干配十二个地支，六十个一轮，用来给日子编号。这时它只是日历。</p></div><div class="wp-tl-axis"><i>🦴</i></div><div class="wp-tl-eu"><b>同一时期</b><span>希腊的迈锡尼文明（青铜时代）</span></div></div>
+<div class="wp-tl-row wp-tl-gap"><div class="wp-tl-card">⏳ 中间约两千年：干支一直在用，但只用来纪日、纪年</div><div class="wp-tl-axis"></div><div class="wp-tl-eu">古希腊、罗马帝国都在这一段里</div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>762–813</b><span>唐</span></div><div class="wp-tl-t">李虚中：用生日论命</div><p>韩愈为他写的墓志说，他用人出生年、月、日的干支推断寿夭贵贱。通常把他算作第一人。</p></div><div class="wp-tl-axis"><i>📜</i></div><div class="wp-tl-eu"><b>800 年</b><span>查理曼在罗马加冕</span></div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>10 世纪</b><span>五代 · 宋初</span></div><div class="wp-tl-t">徐子平：定下四柱</div><p>相传由他加上时辰、改以日干代表本人。今天的方法仍叫「子平」，但他的生平资料很少。</p></div><div class="wp-tl-axis"><i>🧮</i></div><div class="wp-tl-eu"><b>962 年</b><span>奥托一世加冕，神圣罗马帝国开始</span></div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>13 世纪</b><span>宋</span></div><div class="wp-tl-t">《渊海子平》</div><p>最早的系统教材，通常署宋代徐大升。现在能看到的是明代的合编本。</p></div><div class="wp-tl-axis"><i>📘</i></div><div class="wp-tl-eu"><b>1271 年</b><span>马可·波罗出发东行</span></div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>1578</b><span>明</span></div><div class="wp-tl-t">《三命通会》</div><p>万民英编，把此前各家方法汇成一部百科全书。</p></div><div class="wp-tl-axis"><i>📚</i></div><div class="wp-tl-eu"><b>1582 年</b><span>格里高利改历，就是今天的公历</span></div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>18 世纪</b><span>清</span></div><div class="wp-tl-t">《子平真诠》</div><p>沈孝瞻著，按「格局」给命盘分类，写法接近一本规则手册。</p></div><div class="wp-tl-axis"><i>📐</i></div><div class="wp-tl-eu"><b>1769 年</b><span>瓦特改良蒸汽机</span></div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>1773 年生</b><span>清</span></div><div class="wp-tl-t">任铁樵《滴天髓阐微》</div><p>给《滴天髓》作注，附 512 个命例，连自己的八字也写了进去。<a href="ditiansui/">本站已全文录入 →</a></p></div><div class="wp-tl-axis"><i>🔬</i></div><div class="wp-tl-eu"><b>1789 年</b><span>法国大革命</span></div></div>
+<div class="wp-tl-row"><div class="wp-tl-card"><div class="wp-tl-when"><b>1935</b><span>民国</span></div><div class="wp-tl-t">韦千里《千里命稿》</div><p>近代执业者的命例集。<a href="qianli/">本站收录命盘数据与必要节选 →</a></p></div><div class="wp-tl-axis"><i>🗂️</i></div><div class="wp-tl-eu"><b>1936 年</b><span>图灵发表《论可计算数》</span></div></div>
+</div>
+
+<p class="wp-limit"><b>边界</b>　年代取通行说法。早期人物（尤其徐子平）的可靠资料很少，《滴天髓》原文的成书年代也有争议。欧洲一栏只为给个时间感，不表示两边有联系。这是一段书的历史，不是「它灵不灵」的证据。</p>
+
+[八字简史 →](concepts/bazi.md)
+
+</div>
+<!-- timeline:end -->
+
 <div class="wp-section" id="library" markdown>
 
-<div class="wp-kicker">📚 05 · 书架 · LIBRARY</div>
+<div class="wp-kicker">📚 06 · 书架 · LIBRARY</div>
 
 ## 一本一本地读
 
