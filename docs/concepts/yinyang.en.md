@@ -12,7 +12,7 @@
 
 The passage describes a construction that **adds one bit per step**: each "giving rise" stacks one more line on the figures already there.
 
-<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>Click any line to toggle it. Trigrams and hexagrams are read from the bottom line up; a solid (yang) line is 1 and a broken (yin) line is 0.</figcaption></figure>
+<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>The three levels are independent: click a line to flip just that line, and the name below updates. Trigrams and hexagrams are read from the bottom line up; a solid (yang) line is 1 and a broken (yin) line is 0.</figcaption></figure>
 
 ## Formalization
 

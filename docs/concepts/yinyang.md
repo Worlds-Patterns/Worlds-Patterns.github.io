@@ -12,7 +12,7 @@
 
 这段话描述的是一个**逐位展开**的过程：每「生」一次，就在已有的符号上再叠一爻。
 
-<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>点任意一爻切换阴阳。卦由下往上读，阳爻（实线）记 1，阴爻（断线）记 0。</figcaption></figure>
+<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>三层各自独立：点一爻，只把那一爻阴阳互换，下面随即写出现在是哪一个。卦由下往上读，阳爻（实线）记 1，阴爻（断线）记 0。</figcaption></figure>
 
 ## 形式化
 

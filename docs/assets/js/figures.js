@@ -27,7 +27,16 @@
     return s;
   }
 
-  /* ---------- 阴阳：两仪 → 四象 → 八卦 ---------- */
+  /* ---------- 阴阳：两仪 → 四象 → 八卦 ----------
+     每一层各自独立：点一爻，只换那一爻的阴阳；下面随即写出现在是哪一个（名字与二进制，自下而上读）。 */
+  const XIANG = { "11": ["太阳", "Greater Yang"], "10": ["少阴", "Lesser Yin"], "01": ["少阳", "Lesser Yang"], "00": ["太阴", "Greater Yin"] };
+  function bitsName(b) {
+    const k = b.join("");
+    if (b.length === 1) return isEn() ? (b[0] ? "yang" : "yin") : (b[0] ? "阳" : "阴");
+    if (b.length === 2) return XIANG[k][isEn() ? 1 : 0];
+    const t = TRI[k];
+    return t[1] + " " + (isEn() ? t[3] : t[0]);
+  }
   function bits(box) {
     box.innerHTML = "";
     const levels = [[1], [1, 0], [1, 0, 1]];
@@ -37,11 +46,22 @@
       d.className = "wp-lvl";
       const stack = document.createElement("div");
       stack.className = "wp-stack";
+      const now = document.createElement("span");
+      now.className = "wp-now";
+      const show = (flash) => {
+        now.replaceChildren(document.createTextNode(bitsName(b) + " "), Object.assign(document.createElement("code"), { textContent: b.join("") }));
+        if (flash) { now.classList.remove("flash"); void now.offsetWidth; now.classList.add("flash"); }
+      };
       b.forEach((v, i) => {
-        const y = yao(v, () => { b[i] ^= 1; y.className = "wp-yao " + (b[i] ? "y" : "n"); });
+        const y = yao(v, () => { b[i] ^= 1; y.className = "wp-yao " + (b[i] ? "y" : "n"); y.setAttribute("aria-pressed", b[i] ? "true" : "false"); show(true); });
+        y.setAttribute("role", "button"); y.tabIndex = 0; y.setAttribute("aria-pressed", v ? "true" : "false");
+        y.setAttribute("aria-label", isEn() ? `line ${i + 1} from the bottom: toggle yin/yang` : `自下第 ${i + 1} 爻：切换阴阳`);
+        y.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); y.click(); } });
         stack.appendChild(y);
       });
       d.appendChild(stack);
+      show(false);
+      d.appendChild(now);
       const n = document.createElement("span");
       n.className = "wp-n";
       n.textContent = "2" + ["¹", "²", "³"][li] + " = " + (1 << (li + 1));

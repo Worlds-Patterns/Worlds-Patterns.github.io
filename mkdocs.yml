@@ -68,12 +68,14 @@ extra_javascript:
   - assets/js/bazi.js
   - assets/js/jiangyi.js
   - assets/js/cards.js
+  - assets/js/kb.js
 
 hooks:
   - hooks/annotations.py
   - hooks/journey.py
   - hooks/jiangyi.py
   - hooks/cards.py
+  - hooks/kb.py
   - hooks/cachebust.py
 
 plugins:
@@ -182,6 +184,7 @@ plugins:
             命例索引: Chart Index
             注释索引: Annotations
             方法与边界: Scope & Method
+            结构化知识（试做）: Structured Knowledge (Draft)
             关于: About
             写作指南: Contributor Guide
             篇目模板: Chapter Template
@@ -294,7 +297,9 @@ nav:
           - 第一集: qianli/01-diyiji.md
   - 命例索引: charts.md
   - 注释索引: notes.md
-  - 方法与边界: method.md
+  - 方法与边界:
+      - method.md
+      - 结构化知识（试做）: kb.md
   - 关于:
       - about.md
       - 写作指南: guide/index.md
