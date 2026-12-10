@@ -137,8 +137,8 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 Each text comes with its original wording, collation notes and line-by-line annotations. The annotations are the core of this site: each has a permanent ID, can be cited and searched, and keeps its revision history.
 
 <div class="wp-books">
-<div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:2%"></i></div><div class="stat">1 of 64 chapters drafted</div></div>
-<div class="wp-book todo"><h3>Next</h3><div class="meta">To be decided</div></div>
+<div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:100%"></i></div><div class="stat"><em>Chanwei</em>: all 63 chapters · 512 charts · 142 case reviews (Chinese)</div></div>
+<div class="wp-book"><h3><a href="qianli/">Qianli Minggao 千里命稿</a></h3><div class="meta">Case collection · Wei Qianli · 1935 · still in copyright</div><div class="stat">Chart data for 101 cases · text quoted only where needed</div></div>
 <div class="wp-book todo"><h3>…</h3><div class="meta">All texts share the concept pages and annotation format</div></div>
 </div>
 
