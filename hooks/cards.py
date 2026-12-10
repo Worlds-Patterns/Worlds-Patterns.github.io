@@ -134,6 +134,33 @@ def _card(c, chap) -> str:
         f'<div class="fc-foot"><i class="wx{WX[c["phase"]]}"></i>{c["stem"]}{c["phase"]}日主 · {c["season"]}生{" · 女" if c["female"] else ""}<span>读全文 →</span></div></a>')
 
 
+REGION = {b: "东南西北"[((i - 2) % 12) // 3] for i, b in enumerate(ZHI)}   # 大运所走的方：寅卯辰东 巳午未南 申酉戌西 亥子丑北
+REG_WX = {"东": 0, "南": 1, "西": 3, "北": 4}
+
+
+def _forward(c) -> bool:
+    return GAN.index(c["lucks"][0][0]) == (GAN.index(c["pillars"][1][0]) + 1) % 10
+
+
+def _regions(c, n=6) -> str:
+    return "".join(REGION[x[1]] for x in c["lucks"][:n])
+
+
+def _opposite(by) -> list:
+    """同日干、同月令，大运一顺一逆、前六步所走的方至多两步相同，且四柱至少有三个字同位相同。"""
+    from itertools import combinations
+    out = []
+    for a, b in combinations(sorted(by), 2):
+        A, B = by[a], by[b]
+        if A["pillars"][2][0] != B["pillars"][2][0] or A["pillars"][1][1] != B["pillars"][1][1] or _forward(A) == _forward(B):
+            continue
+        ov = sum(x == y for x, y in zip(_regions(A), _regions(B)))
+        same = sum(x == y for x, y in zip("".join(A["pillars"]), "".join(B["pillars"])))
+        if ov <= 2 and same >= 3:
+            out.append((-same, a, b))
+    return [dict(a=a, b=b) for _, a, b in sorted(out)]
+
+
 def _side(c, other) -> str:
     e = html.escape
     fa, fb = "".join(c["pillars"]), "".join(other["pillars"])
@@ -144,7 +171,8 @@ def _side(c, other) -> str:
                f'<b class="wx{WX[ZHI_WX[z]]}{" df" if fa[2 * i + 1] != fb[2 * i + 1] else ""}">{z}</b></div>')
     return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{c["tier"]}</em></span>'
             f'<b>{e(c["who"])}</b><span class="dz-ht">{e(c["height"])}</span><div class="fc-pillars">{pl}</div>'
-            f'<small>大运 {" ".join(c["lucks"][:6])}</small></a>')
+            f'<small>大运{"顺" if _forward(c) else "逆"}行 {" ".join(c["lucks"][:6])}</small>'
+            f'<span class="dz-reg">{"".join(f"<i class=wx{REG_WX[r]}>{r}</i>" for r in _regions(c))}</span></a>')
 
 
 def _pair(p, by) -> str:
@@ -162,8 +190,10 @@ def _pair(p, by) -> str:
         tag = f"差 {len(d)} 字 · " + "、".join(d)
     else:
         tag = f"差 {len(d)} 字"
-    luck = "两人大运相同" if a["lucks"][:6] == b["lucks"][:6] else "两人大运不同"
+    luck = "两人大运相同" if a["lucks"][:6] == b["lucks"][:6] else ("大运一顺一逆" if _forward(a) != _forward(b) else "两人大运不同")
     said = f'<span class="dz-said">书中的说法：{p["said"]}</span>' if p.get("said") else '<span class="dz-said">书中没有把这两例放在一起</span>'
+    if p.get("tag"):
+        tag = p["tag"]
     q = ""
     if p.get("quotes"):
         q = f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} 原批</cite></p>'
@@ -180,6 +210,16 @@ def _duizhao(markdown: str) -> str:
               ("大同小异", "书中明说的对照里，相差三四个字的。", [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
               ("盘面不同，拿来对照", "两盘差得多，书中是为了说明同一条道理的正反两面而并举。", [p for p in _pairs if p.get("said") and bag(p) >= 5]),
               ("书中没有明说的", "程序在 144 例里逐对比较，找出相差不超过两个字、而书中没有放在一起讲的。", [p for p in _pairs if not p.get("said")])]
+    stated = {frozenset((p["a"], p["b"])): p for p in _pairs if p.get("said")}
+    opp = []
+    for o in _opposite(by):
+        p = dict(stated.get(frozenset((o["a"], o["b"])), o))
+        A, B = by[o["a"]], by[o["b"]]
+        same = sum(x == y for x, y in zip("".join(A["pillars"]), "".join(B["pillars"])))
+        p["tag"] = f"同为{A['pillars'][2][0]}日、生于{A['pillars'][1][1]}月 · 四柱 {same} 字同位"
+        opp.append(p)
+    groups.append(("原局相近、大运相反", "同一个日干、同一个月令，四柱至少三个字同位相同；而大运一顺一逆，前六步所走的方几乎不重合"
+                   "（方位：寅卯辰东、巳午未南、申酉戌西、亥子丑北）。书里「命好不如运好」一句，说的就是这种情形；书中明说的一组是 21·01 与 21·02：「此造不及前造，只因前造运行西北，此造运走东南」。", opp))
     out = []
     for title, sub, ps in groups:
         if ps:
