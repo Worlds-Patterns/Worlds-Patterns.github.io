@@ -290,7 +290,7 @@ def on_page_markdown(markdown, page, config, files, **kw):
 
 CHART = re.compile(r"^::: *命例 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
 CKEYS = {"书": "book", "页": "page", "人物": "who", "造": "sex", "四柱": "pillars", "大运": "luck",
-         "起运": "start", "格局": "geju", "用神": "yong", "原文": "textkind"}
+         "起运": "start", "格局": "geju", "用神": "yong", "原文": "textkind", "扫描": "scan"}
 GAN, ZHI = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
 WX = "木火土金水"
 TEN = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]]
@@ -299,12 +299,12 @@ MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]          # 月令 order: 寅 …
 CL = {
     "zh": {"geju": "格局", "yong": "用神", "agree": "与书", "pos": ["年", "月", "日", "时"], "luck": "大运",
            "day": "日主", "book": "书中", "mine": "批注", "none": "未批注", "male": "乾造", "female": "坤造",
-           "excerpt": "摘录 · 原书仍受版权保护，只录片段", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
+           "excerpt": "节选 · 全文见原书扫描", "scan": "原书扫描 ↗", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
            "who": "人物", "id": "编号", "where": "出处", "pillars": "四柱", "cell": "日干 · 月令",
            "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录"},
     "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
            "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "not yet annotated",
-           "male": "male", "female": "female", "excerpt": "Excerpt only: the book is still in copyright",
+           "male": "male", "female": "female", "excerpt": "Excerpt · full text in the scan", "scan": "Scan of the original ↗",
            "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
            "nodiff": "No disagreements with the books yet.", "warn": "as printed"},
@@ -482,6 +482,8 @@ def _render_chart(ch: Chart, page, lang: str) -> str:
                         else f'{L[k]} ({L["book"]}): {html.escape(ch.meta[k])}')
     if ch.meta.get("textkind") in ("摘录", "excerpt"):
         foot.append(L["excerpt"])
+    if ch.meta.get("scan"):
+        foot.append(f'<a href="{html.escape(ch.meta["scan"])}">{L["scan"]}</a>')
     footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""
     return (f'<div class="mingli" id="{ch.anchor}" markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{warn}\n\n'
