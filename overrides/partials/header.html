@@ -7,7 +7,7 @@
     <label class="md-header__button md-icon wp-menu" for="__drawer">
       {% include ".icons/material/menu.svg" %}
     </label>
-    <a class="wp-wordmark" href="{{ nav.homepage.url | url }}" aria-label="{{ config.site_name }}">Worlds <span>&amp;</span> Patterns</a>
+    <a class="wp-wordmark" href="{{ nav.homepage.url | url }}" aria-label="{{ config.site_name }}"><img class="wp-logo" src="{{ 'assets/logo.svg' | url }}" alt="" width="30" height="30">Worlds <span>&amp;</span> Patterns</a>
     <div class="wp-topnav">
       {% for item in nav %}
         <a href="{{ first_url(item) }}"{% if item.active %} class="active" aria-current="page"{% endif %}>{{ item.title }}</a>

@@ -8,6 +8,7 @@ edit_uri: edit/main/docs/
 copyright: "Worlds &amp; Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0"
 
 theme:
+  favicon: assets/logo.svg
   name: material
   custom_dir: overrides
   language: zh

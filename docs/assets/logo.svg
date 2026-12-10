@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Worlds &amp; Patterns">
+  <!-- 圆形花坛：外圈土台 + 五色花（木火土金水） -->
+  <ellipse cx="32" cy="52" rx="24" ry="7.5" fill="#e8eefc"/>
+  <ellipse cx="32" cy="52" rx="24" ry="7.5" fill="none" stroke="#315efb" stroke-width="2"/>
+  <ellipse cx="32" cy="51" rx="15" ry="4.2" fill="#ffffff" stroke="#c9d6fb" stroke-width="1"/>
+  <circle cx="11.5" cy="50" r="2.6" fill="#22a06b"/>
+  <circle cx="19" cy="56.8" r="2.6" fill="#e5484d"/>
+  <circle cx="32" cy="59" r="2.6" fill="#d97706"/>
+  <circle cx="45" cy="56.8" r="2.6" fill="#71717a"/>
+  <circle cx="52.5" cy="50" r="2.6" fill="#3b82f6"/>
+  <!-- 树干 -->
+  <path d="M29.6 51 L30.6 36 L33.4 36 L34.4 51 Z" fill="#0f2a4a"/>
+  <path d="M31.4 41 L26 35.5 M32.8 39.5 L38 34" stroke="#0f2a4a" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 树冠 -->
+  <circle cx="32" cy="20" r="13" fill="#22a06b"/>
+  <circle cx="21.5" cy="28" r="9" fill="#22a06b"/>
+  <circle cx="42.5" cy="28" r="9" fill="#22a06b"/>
+  <circle cx="32" cy="30" r="9" fill="#22a06b"/>
+  <circle cx="27" cy="15.5" r="5" fill="#4cc38a" opacity=".7"/>
+</svg>

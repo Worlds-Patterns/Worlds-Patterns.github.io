@@ -872,3 +872,5 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .md-typeset .mr-src { font-size: .56rem; color: var(--md-default-fg-color--light); margin-top: .3rem; overflow-wrap: anywhere; }
 .md-typeset .mr-card .ml-grid { grid-template-columns: repeat(4, minmax(0, 4.2rem)); }
 @media (max-width: 480px) { .md-typeset .mr-grid { grid-template-columns: 1fr; } }
+.wp-wordmark { display: inline-flex; align-items: center; gap: .4rem; }
+.wp-wordmark .wp-logo { width: 1.55rem; height: 1.55rem; flex: none; }
