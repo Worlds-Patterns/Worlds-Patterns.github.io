@@ -9,8 +9,8 @@ Each text has its own directory with the same layout: **introduction → origina
 
 | Text | Field | Concepts used | Progress |
 |------|-------|---------------|----------|
-| [Di Tian Sui 滴天髓](ditiansui/index.md) | Ziping birth-chart theory | [Five phases](concepts/wuxing.md), [Stems & branches](concepts/ganzhi.md), [Yin–yang](concepts/yinyang.md) | Text and case charts are being published chapter by chapter ([table](ditiansui/tongshen/index.md)), with the author's [case reviews](ditiansui/fupan/index.md); Chinese only for now |
-| [Qianli Minggao 千里命稿](qianli/index.md) | Ziping case collection (1935) | [Stems & branches](concepts/ganzhi.md), [Five phases](concepts/wuxing.md) | 4 charts recorded (excerpts) |
+| [Di Tian Sui 滴天髓](ditiansui/index.md) | Ziping birth-chart theory | [Five phases](concepts/wuxing.md), [Stems & branches](concepts/ganzhi.md), [Yin–yang](concepts/yinyang.md) | The whole *Chanwei* is transcribed and checked page by page against the scan: 34 chapters of the [Tongshen Lun](ditiansui/tongshen/index.md), 29 of the [Liuqin Lun](ditiansui/liuqin/index.md), 512 charts; 142 of the author's [case reviews](ditiansui/fupan/index.md) are published. Chinese only for now |
+| [Qianli Minggao 千里命稿](qianli/index.md) | Ziping case collection (1935) | [Stems & branches](concepts/ganzhi.md), [Five phases](concepts/wuxing.md) | Chart data for all 101 cases of volume 1; the text is quoted only where needed (4 cases), the rest is in the scan |
 
 ## Annotation IDs
 
