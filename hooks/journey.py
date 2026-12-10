@@ -12,10 +12,10 @@ from PIL import Image
 
 MARK = "<!-- 来历 -->"
 UI = {
-    "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收", "end": "未完 · 以后收的书接在这里",
-           "credits": "书影来源", "src": "来源 ↗"},
-    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site", "end": "To be continued · later books join here",
-           "credits": "Image sources", "src": "source ↗"},
+    "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收",
+           "credits": "书影来源", "src": "来源 ↗", "more": "作者与成书"},
+    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site",
+           "credits": "Image sources", "src": "source ↗", "more": "Author and date"},
 }
 _data = {}
 
@@ -105,12 +105,15 @@ def _eu(it, lang: str) -> str:
 def _item(it, lang: str, tracks: dict, side: str = "", base: str = "") -> str:
     color = tracks[it["track"]]["color"]
     card = [f'<div class="wp-jr-when">{it["when"][lang]}</div>', f'<div class="wp-jr-title">{it["title"][lang]}</div>']
+    if it.get("by"):
+        card.append(f'<div class="wp-jr-by">{it["by"][lang]}</div>')
     if it.get("panels"):
         ps = []
         for p in it["panels"]:
             pic = _pic(p, color, lang, base)
+            meta = f' <small>{p["meta"][lang]}</small>' if p.get("meta") else ""
             ps.append(f'<div class="wp-jr-panel" style="--pc:{p.get("color", color)}">{pic}<div><div class="wp-jr-plabel">{p["label"][lang]}</div>'
-                      f'<div class="wp-jr-pname">{p["name"][lang]}</div><p>{p["text"][lang]}</p></div></div>')
+                      f'<div class="wp-jr-pname">{p["name"][lang]}{meta}</div><p>{p["text"][lang]}</p></div></div>')
         card.append(f'<div class="wp-jr-panels">{"".join(ps)}</div>')
     pic = _pic(it, color, lang, base)
     if it.get("body"):
@@ -121,13 +124,21 @@ def _item(it, lang: str, tracks: dict, side: str = "", base: str = "") -> str:
                        f'<div class="wp-jr-pname">{b["name"][lang]} <small>{b["meta"][lang]}</small></div><p>{b["text"][lang]}</p></div></div>'
                        for b in it["books"])
         card.append(f'<div class="wp-jr-books">{rows}</div>')
+    if it.get("quote"):
+        q = it["quote"]
+        card.append(f'<blockquote class="wp-jr-quote">{q["text"][lang]}<cite>{q["src"][lang]}</cite></blockquote>')
     if it.get("synth"):
         card.append(f'<p class="wp-jr-synth">{it["synth"][lang]}</p>')
+    if it.get("more"):          # click to open: who wrote it, when, what the picture shows
+        rows = "".join(f'<dt>{m["q"][lang]}</dt><dd>{m["a"][lang]}</dd>' for m in it["more"])
+        label = it.get("more_label", {}).get(lang, UI[lang]["more"])
+        card.append(f'<details class="wp-jr-more"><summary>{label}</summary><dl>{rows}</dl></details>')
     if it.get("tags"):
         card.append('<div class="wp-jr-tags">' + "".join(f'<a href="{t["href"]}">{t[lang]}</a>' for t in it["tags"]) + "</div>")
     card.append(_eu(it, lang))        # the Europe note sits at the foot of the card, so both banks stay full
     cls = "wp-jr-item" + (" wide" if it.get("wide") else f" {side}") + (" here" if it.get("here") else "")
-    return (f'<div class="{cls}" data-track="{it["track"]}" style="--tc:{color}">'
+    stream = f' data-stream="{it["stream"]}"' if it.get("stream") else ""
+    return (f'<div class="{cls}" data-track="{it["track"]}"{stream} style="--tc:{color}">'
             f'<div class="wp-jr-node"><i>{it.get("icon", "")}</i></div>'
             f'<div class="wp-jr-card">{"".join(card)}</div></div>')
 
@@ -143,9 +154,9 @@ def render(lang: str, base: str = "") -> str:
                  + "</div>")
     out, k = [], 0
     for it in items:          # cards alternate sides; the script re-deals them after filtering
-        out.append(_item(it, lang, tracks, "RL"[k % 2], base))
+        out.append(_item(it, lang, tracks, "LR"[k % 2], base))
         k += 0 if it.get("wide") else 1
-    end = f'<div class="wp-jr-end"><span>{UI[lang]["end"]}</span></div>'
+    end = '<div class="wp-jr-end"></div>'          # where the river runs out; journey.js draws down to it
     return f'<div class="wp-jr-wrap">{chips}<div class="wp-jr" data-journey>{"".join(out)}{end}</div>{_credits(lang)}</div>'
 
 

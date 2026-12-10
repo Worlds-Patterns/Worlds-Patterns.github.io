@@ -69,21 +69,36 @@
     svg.setAttribute("height", H);
     if (!stops.length) { svg.innerHTML = ""; return; }
 
-    // two streams leave the bottom edge of the "two sources" card and meet in the middle, above the first stop
-    let streams = "", head = [];
+    // Two streams leave the bottom edge of the "two sources" card. Stops marked data-stream belong to the left
+    // source only: the left stream runs through them and the right one joins at the first unmarked stop.
+    // With no marked stop, the two meet in the middle above the first stop.
+    let streams = "", head = [], from = 0;
     const src = wide && items[0] && items[0].classList.contains("wide") ? items[0].querySelector(".wp-jr-card") : null;
+    const stopItems = items.filter((it) => !wide || !it.classList.contains("wide"));
     if (src) {
       const c = src.getBoundingClientRect(), y0 = c.bottom - box.top, cx = c.left - box.left + c.width / 2;
-      const yc = y0 + Math.min(52, (stops[0][1] - y0) * 0.6);
-      [0.25, 0.75].forEach((f) => {
-        const x0 = c.left - box.left + c.width * f;
-        streams += `M${x0.toFixed(1)} ${y0.toFixed(1)} C${x0.toFixed(1)} ${(y0 + (yc - y0) * 0.9).toFixed(1)} ${(cx + (x0 - cx) * 0.45).toFixed(1)} ${(yc - 4).toFixed(1)} ${cx.toFixed(1)} ${yc.toFixed(1)}`;
-      });
-      head = [[cx, yc]];
+      const xl = c.left - box.left + c.width * 0.25, xr = c.left - box.left + c.width * 0.75;
+      let pre = 0;
+      while (pre < stopItems.length - 1 && stopItems[pre].dataset.stream) pre++;
+      const f = (v) => v.toFixed(1);
+      if (pre) {
+        const [ax, ay] = stops[0], [mx, my] = stops[pre];
+        streams = `M${f(xl)} ${f(y0)} C${f(xl)} ${f(y0 + 64)} ${f(ax)} ${f(y0 - 6)} ${f(ax)} ${f(ay)}` +
+          through(stops.slice(0, pre + 1), 26).replace(/^M[^C]+/, "") +
+          ` M${f(xr)} ${f(y0)} C${f(xr)} ${f(y0 + (my - y0) * 0.55)} ${f(mx)} ${f(y0 + (my - y0) * 0.35)} ${f(mx)} ${f(my)}`;
+        from = pre;
+      } else {
+        const yc = y0 + Math.min(52, (stops[0][1] - y0) * 0.6);
+        [xl, xr].forEach((x0) => {
+          streams += `M${f(x0)} ${f(y0)} C${f(x0)} ${f(y0 + (yc - y0) * 0.9)} ${f(cx + (x0 - cx) * 0.45)} ${f(yc - 4)} ${f(cx)} ${f(yc)}`;
+        });
+        head = [[cx, yc]];
+      }
     }
-    const end = el.querySelector(".wp-jr-end span");
-    const tail = end ? [mid(end)[0], end.getBoundingClientRect().top - box.top - 4] : [stops[stops.length - 1][0], H - 8];
-    const main = through([...head, ...stops, tail], wide ? 26 : 7);
+    const end = el.querySelector(".wp-jr-end");
+    const lastX = stops[stops.length - 1][0];
+    const tail = end ? [wide ? mid(end)[0] : lastX, end.getBoundingClientRect().bottom - box.top - 4] : [lastX, H - 8];
+    const main = through([...head, ...stops.slice(from), tail], wide ? 26 : 7);
 
     const bedW = wide ? 20 : 9, waterW = wide ? 7 : 3.5;
     let dots = "";
@@ -105,7 +120,7 @@
     let k = 0;
     el.querySelectorAll(".wp-jr-item:not(.wide)").forEach((it) => {
       it.classList.remove("L", "R");
-      if (!it.hidden) it.classList.add("RL"[k++ % 2]);
+      if (!it.hidden) it.classList.add("LR"[k++ % 2]);
     });
   }
 
@@ -120,6 +135,7 @@
       if (window.ResizeObserver) new ResizeObserver(later).observe(el);
       else window.addEventListener("resize", later);
       el.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", later); });
+      el.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", refresh));
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
       const chips = el.parentElement.querySelector(".wp-jr-chips");
       if (!chips) return;
