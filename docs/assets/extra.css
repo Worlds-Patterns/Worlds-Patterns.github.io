@@ -729,3 +729,22 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .md-typeset .fc-empty { padding: 2rem; text-align: center; color: var(--md-default-fg-color--lighter); }
 @media (max-width: 720px) { .md-typeset .fc-grid { grid-template-columns: minmax(0, 1fr); } .md-typeset .fc ul.fc-stages li { grid-template-columns: 1.3rem minmax(0, 1fr); } .md-typeset .fc-stages b { grid-column: 2; } .md-typeset .fc-count { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .md-typeset a.fc-card { transition: none; } }
+
+/* ---- 对照命例（hooks/cards.py 的 _duizhao） ---- */
+.md-typeset .dz { border: 1px solid var(--fc-line); border-radius: 16px; padding: .7rem .8rem .75rem; margin: 0 0 .8rem; background: var(--md-default-bg-color); }
+.md-typeset .dz-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; font-size: .62rem; color: var(--md-default-fg-color--light); margin-bottom: .55rem; }
+.md-typeset .dz-tag { font-weight: 700; color: var(--md-accent-fg-color); background: var(--fc-soft); border-radius: 999px; padding: .05rem .6rem; font-size: .66rem; }
+.md-typeset .dz-luck { margin-left: auto; color: var(--md-default-fg-color--lighter); }
+.md-typeset .dz-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.md-typeset a.dz-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .6rem; align-items: center; background: var(--fc-soft); border-radius: 12px; padding: .55rem .65rem; color: var(--md-default-fg-color); text-decoration: none; min-width: 0; transition: box-shadow .15s; }
+.md-typeset a.dz-side:hover, .md-typeset a.dz-side:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--md-accent-fg-color) 45%, transparent); outline: none; }
+.md-typeset .dz-id { grid-column: 1; display: flex; gap: .4rem; align-items: center; font-size: .56rem; color: var(--md-default-fg-color--lighter); }
+.md-typeset .dz-id code { font-size: .56rem; background: none; padding: 0; color: inherit; } .md-typeset .dz-id em { font-style: normal; }
+.md-typeset .dz-side > b { grid-column: 1; font-size: .84rem; line-height: 1.35; color: var(--md-primary-bg-color); }
+.md-typeset .dz-ht { grid-column: 1; font-size: .64rem; color: var(--md-default-fg-color--light); }
+.md-typeset .dz-side .fc-pillars { grid-column: 2; grid-row: 1 / span 3; }
+.md-typeset .dz-side .fc-pl b.df { box-shadow: 0 0 0 2px var(--md-accent-fg-color); position: relative; z-index: 1; }
+.md-typeset .dz-side small { grid-column: 1 / -1; font-size: .56rem; color: var(--md-default-fg-color--lighter); letter-spacing: .02em; }
+.md-typeset .dz-q { margin: .6rem 0 0; font-size: .7rem; line-height: 1.75; color: var(--md-default-fg-color); border-left: 3px solid var(--fc-line); padding-left: .6rem; }
+.md-typeset .dz-q cite { display: block; font-style: normal; font-size: .58rem; color: var(--md-default-fg-color--lighter); }
+@media (max-width: 720px) { .md-typeset .dz-pair { grid-template-columns: minmax(0, 1fr); } .md-typeset .dz-luck { margin-left: 0; } }

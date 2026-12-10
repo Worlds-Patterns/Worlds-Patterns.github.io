@@ -10,9 +10,17 @@ import html
 import os
 import re
 
+import sys
+from collections import Counter
+
 import yaml
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from t2s import t2s  # noqa: E402
+
 MARK = "<!-- 复盘卡片 -->"
+MARK2 = "<!-- 对照命例 -->"
+POS = ["年干", "年支", "月干", "月支", "日干", "日支", "时干", "时支"]
 GAN, ZHI = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
 WX = {"木": 0, "火": 1, "土": 2, "金": 3, "水": 4}
 GAN_WX = {g: "木火土金水"[i // 2] for i, g in enumerate(GAN)}
@@ -21,6 +29,7 @@ TIERS = ["帝王将相", "高官", "中下级官员", "科名·读书人", "富�
 Y = {"吉": 6, "平": 17, "凶": 28}
 V = {"吉": "vg", "平": "vp", "凶": "vx"}
 _cards = []
+_book, _pairs = {}, []
 
 
 def on_pre_build(config, **kw):
@@ -37,6 +46,8 @@ def on_pre_build(config, **kw):
             p = re.search(r"^四柱:\s*(.+)$", m.group(2), flags=re.M)
             if p:
                 pillars[m.group(1)] = p.group(1).split()
+        for m in re.finditer(r"^::: 命例 (DTS·\d\d·\d\d)\n.*?\n---\n(.*?)\n:::", s, flags=re.S | re.M):
+            _book[m.group(1)] = re.sub(r"\s*<!--.*?-->\s*", "", m.group(2))
     _cards.clear()
     seen = set()
     for f in sorted(glob.glob(os.path.join(docs, "ditiansui", "fupan", "[0-9]*-[0-9]*.md"))):
@@ -67,6 +78,14 @@ def on_pre_build(config, **kw):
     extra = set(data) - seen
     if extra:
         raise SystemExit(f"fupan-cards: 卡片文字里有没有对应复盘页的编号：{sorted(extra)}")
+    with open(os.path.join(root, "data", "duizhao.yml"), encoding="utf-8") as f:
+        _pairs[:] = yaml.safe_load(f)
+    for p in _pairs:
+        if p["a"] not in seen or p["b"] not in seen:
+            raise SystemExit(f"duizhao: {p['a']} / {p['b']} 没有对应的复盘页")
+        for q in p.get("quotes", []):
+            if q not in _book[p["b"]]:
+                raise SystemExit(f"duizhao: 引句不在 {p['b']} 的原批里：{q}")
 
 
 def _curve(c) -> str:
@@ -115,7 +134,62 @@ def _card(c, chap) -> str:
         f'<div class="fc-foot"><i class="wx{WX[c["phase"]]}"></i>{c["stem"]}{c["phase"]}日主 · {c["season"]}生{" · 女" if c["female"] else ""}<span>读全文 →</span></div></a>')
 
 
+def _side(c, other) -> str:
+    e = html.escape
+    fa, fb = "".join(c["pillars"]), "".join(other["pillars"])
+    pl = ""
+    for i, p in enumerate(c["pillars"]):
+        g, z = p[0], p[1]
+        pl += (f'<div class="fc-pl{" day" if i == 2 else ""}"><b class="wx{WX[GAN_WX[g]]}{" df" if fa[2 * i] != fb[2 * i] else ""}">{g}</b>'
+               f'<b class="wx{WX[ZHI_WX[z]]}{" df" if fa[2 * i + 1] != fb[2 * i + 1] else ""}">{z}</b></div>')
+    return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{c["tier"]}</em></span>'
+            f'<b>{e(c["who"])}</b><span class="dz-ht">{e(c["height"])}</span><div class="fc-pillars">{pl}</div>'
+            f'<small>大运 {" ".join(c["lucks"][:6])}</small></a>')
+
+
+def _pair(p, by) -> str:
+    a, b = by[p["a"]], by[p["b"]]
+    fa, fb = "".join(a["pillars"]), "".join(b["pillars"])
+    d = [POS[i] for i in range(8) if fa[i] != fb[i]]
+    bag = sum((Counter(fa) - Counter(fb)).values())
+    if not d:
+        tag = "四柱全同"
+    elif d == ["时干", "时支"]:
+        tag = "差一个时辰（时支一换，时干随之而定）"
+    elif bag < len(d):
+        tag = f"用字只换了 {bag} 个，位置有调动（逐位比差 {len(d)} 字）"
+    elif len(d) <= 2:
+        tag = f"差 {len(d)} 字 · " + "、".join(d)
+    else:
+        tag = f"差 {len(d)} 字"
+    luck = "两人大运相同" if a["lucks"][:6] == b["lucks"][:6] else "两人大运不同"
+    said = f'<span class="dz-said">书中的说法：{p["said"]}</span>' if p.get("said") else '<span class="dz-said">书中没有把这两例放在一起</span>'
+    q = ""
+    if p.get("quotes"):
+        q = f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} 原批</cite></p>'
+    return (f'<div class="fc dz"><div class="dz-head"><span class="dz-tag">{tag}</span>{said}<span class="dz-luck">{luck}</span></div>'
+            f'<div class="dz-pair">{_side(a, b)}{_side(b, a)}</div>{q}</div>')
+
+
+def _duizhao(markdown: str) -> str:
+    by = {c["id"]: c for c in _cards}
+    def bag(p):
+        fa, fb = "".join(by[p["a"]]["pillars"]), "".join(by[p["b"]]["pillars"])
+        return sum((Counter(fa) - Counter(fb)).values())
+    groups = [("只换一两个字", "书中明说的对照里，两盘用字相差不超过两个的。", [p for p in _pairs if p.get("said") and bag(p) <= 2]),
+              ("大同小异", "书中明说的对照里，相差三四个字的。", [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
+              ("盘面不同，拿来对照", "两盘差得多，书中是为了说明同一条道理的正反两面而并举。", [p for p in _pairs if p.get("said") and bag(p) >= 5]),
+              ("书中没有明说的", "程序在 144 例里逐对比较，找出相差不超过两个字、而书中没有放在一起讲的。", [p for p in _pairs if not p.get("said")])]
+    out = []
+    for title, sub, ps in groups:
+        if ps:
+            out.append(f"## {title}\n\n{sub}共 {len(ps)} 组。\n\n" + "\n\n".join(_pair(p, by) for p in ps))
+    return markdown.replace(MARK2, "\n\n".join(out))
+
+
 def on_page_markdown(markdown, page, config, files, **kw):
+    if MARK2 in markdown:
+        return _duizhao(markdown)
     if MARK not in markdown:
         return markdown
     chaps = dict((n, t) for t, n in re.findall(r"^#+ (\S+) \{ #(\d\d) \}", markdown, flags=re.M))
