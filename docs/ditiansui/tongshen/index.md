@@ -12,7 +12,7 @@
 | 6 | [配合](06-peihe.md) | 卷一·一一 – 卷一·一四 | 2 | [2 篇](../fupan/index.md#06) |
 | 7 | [天干](07-tiangan.md) | 卷一·一四 – 卷一·二七 | — | — |
 | 8 | [地支](08-dizhi.md) | 卷一·二七 – 卷一·四二 | 13 | [13 篇](../fupan/index.md#08) |
-| 9 | [干支总论](09-ganzhi-zonglun.md) | 卷一·四二 – 卷一·七一 | 31 | [29 篇](../fupan/index.md#09) |
+| 9 | [干支总论](09-ganzhi-zonglun.md) | 卷一·四二 – 卷一·七一 | 31 | [30 篇](../fupan/index.md#09) |
 | 10 | [形象](10-xingxiang.md) | 卷一·七一 – 卷一·八七 | 20 | [20 篇](../fupan/index.md#10) |
 | 11 | [方局](11-fangju.md) | 卷一·八八 – 卷二·八 | 11 | [9 篇](../fupan/index.md#11) |
 | 12 | [八格](12-bage.md) | 卷二·八 – 卷二·一八 | 9 | [9 篇](../fupan/index.md#12) |
@@ -20,7 +20,7 @@
 | 14 | [精神](14-jingshen.md) | 卷二·二四 – 卷二·二八 | 3 | [3 篇](../fupan/index.md#14) |
 | 15 | [月令](15-yueling.md) | 卷二·二八 – 卷二·三一 | 2 | [2 篇](../fupan/index.md#15) |
 | 16 | [生时](16-shengshi.md) | 卷二·三一 – 卷二·三三 | — | — |
-| 17 | [衰旺](17-shuaiwang.md) | 卷二·三三 – 卷二·四六 | 20 | [18 篇](../fupan/index.md#17) |
+| 17 | [衰旺](17-shuaiwang.md) | 卷二·三三 – 卷二·四六 | 20 | [19 篇](../fupan/index.md#17) |
 | 18 | [中和](18-zhonghe.md) | 卷二·四六 – 卷二·四九 | 2 | [2 篇](../fupan/index.md#18) |
 | 19 | [源流](19-yuanliu.md) | 卷二·四九 – 卷二·五五 | 4 | [3 篇](../fupan/index.md#19) |
 | 20 | [通关](20-tongguan.md) | 卷二·五五 – 卷二·五八 | 4 | [4 篇](../fupan/index.md#20) |

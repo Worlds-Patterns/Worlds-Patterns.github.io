@@ -137,7 +137,7 @@ hide:
 每部书包括原文、校勘和逐句注释。注释是这个网站的核心：每条都有固定编号，可以引用、检索，并保留修订历史。
 
 <div class="wp-books">
-<div class="wp-book"><h3><a href="ditiansui/">滴天髓</a></h3><div class="meta">子平命理 · 通神论 / 六亲论 · 作者与年代存疑</div><div class="bar"><i style="width:100%"></i></div><div class="stat">《阐微》63 篇全文 · 512 命例 · 142 篇复盘</div></div>
+<div class="wp-book"><h3><a href="ditiansui/">滴天髓</a></h3><div class="meta">子平命理 · 通神论 / 六亲论 · 作者与年代存疑</div><div class="bar"><i style="width:100%"></i></div><div class="stat">《阐微》63 篇全文 · 512 命例 · 144 篇复盘</div></div>
 <div class="wp-book"><h3><a href="qianli/">千里命稿</a></h3><div class="meta">命例集 · 韦千里 · 1935 · 仍在版权期</div><div class="stat">第一集 101 造盘面 · 原文只作必要节选</div></div>
 <div class="wp-book todo"><h3>……</h3><div class="meta">每部书共用概念页与注释体例</div></div>
 </div>

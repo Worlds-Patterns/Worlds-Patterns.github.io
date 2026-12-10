@@ -9,7 +9,7 @@
 
 | 书 | 领域 | 用到的概念 | 进度 |
 |----|------|-----------|------|
-| [滴天髓](ditiansui/index.md) | 子平命理 | [五行](concepts/wuxing.md)、[干支](concepts/ganzhi.md)、[阴阳](concepts/yinyang.md) | 《阐微》全书已录完并逐页对校：[通神论](ditiansui/tongshen/index.md) 34 篇、[六亲论](ditiansui/liuqin/index.md) 29 篇，命例 512 造；[命例复盘](ditiansui/fupan/index.md) 已发 142 篇 |
+| [滴天髓](ditiansui/index.md) | 子平命理 | [五行](concepts/wuxing.md)、[干支](concepts/ganzhi.md)、[阴阳](concepts/yinyang.md) | 《阐微》全书已录完并逐页对校：[通神论](ditiansui/tongshen/index.md) 34 篇、[六亲论](ditiansui/liuqin/index.md) 29 篇，命例 512 造；[命例复盘](ditiansui/fupan/index.md) 已发 144 篇 |
 | [千里命稿](qianli/index.md) | 子平命例集（1935） | [干支](concepts/ganzhi.md)、[五行](concepts/wuxing.md) | 第一集 101 造盘面已录；原文只作必要节选（4 例），其余见原书扫描 |
 
 ## 编号规则
