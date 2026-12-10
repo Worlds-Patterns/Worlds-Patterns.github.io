@@ -101,7 +101,7 @@ hide:
 [五行 →](concepts/wuxing.md) · 再乘上阴阳就是十天干：[干支 ↓](#ganzhi)
 
 </div>
-<figure class="wp-fig"><svg data-fig="wuxing" viewBox="0 0 400 380"></svg><figcaption>绿色流动虚线为相生（+1），红色内接五角星为相克（+2）。点任意一行，以它为日主，看其余四行分别是哪一类十神。</figcaption></figure>
+<figure class="wp-fig"><div data-fig="wx-table"></div><figcaption>五行两两之间的关系只取决于编号之差：同 +0、生 +1、克 +2、被克 +3、被生 +4。上方的图是同一张表的另一种画法。</figcaption></figure>
 </div>
 </div>
 

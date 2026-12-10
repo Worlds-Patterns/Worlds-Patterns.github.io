@@ -371,3 +371,14 @@ html { scroll-behavior: smooth; }
 .ml-src { display: inline-block; font-size: .55rem; border-radius: 4px; padding: 0 .25rem; border: 1px solid var(--wp-line); color: var(--md-default-fg-color--light); }
 .ml-src-mine { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
 .ml-diff { display: inline-block; font-size: .55rem; border-radius: 4px; padding: 0 .25rem; color: #fff; background: var(--wp-warm); }
+
+/* ---------- 五行关系表 ---------- */
+.wp-wxt { display: grid; grid-template-columns: 5.2rem repeat(5, 1fr); gap: 4px; font-size: .68rem; }
+.wp-wxt .hd { text-align: center; font-weight: 700; color: var(--md-default-fg-color--light); padding: .2rem 0; }
+.wp-wxt .rh { border: 1px solid var(--wp-line); background: var(--md-default-bg-color); border-radius: 8px; font: inherit; font-weight: 700; color: var(--c); cursor: pointer; padding: .3rem .2rem; }
+.wp-wxt .rh.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); }
+.wp-wxt .c { display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 8px; padding: .3rem 0; background: var(--wp-panel); color: var(--md-default-fg-color--light); opacity: .55; transition: opacity .15s, background .15s; }
+.wp-wxt .c b { font-weight: 700; color: var(--c); }
+.wp-wxt .c small { font-family: var(--md-code-font-family); font-size: .55rem; }
+.wp-wxt .c.inv b { opacity: .7; }
+.wp-wxt .c.on { opacity: 1; background: color-mix(in srgb, var(--c) 14%, transparent); }
