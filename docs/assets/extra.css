@@ -874,17 +874,12 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 @media (max-width: 480px) { .md-typeset .mr-grid { grid-template-columns: 1fr; } }
 .wp-wordmark { display: inline-flex; align-items: center; gap: .4rem; }
 .wp-wordmark .wp-logo { width: 1.75rem; height: 1.75rem; flex: none; }
-/* 首页图鉴预览 */
-.wp-fig.tj { padding: 1rem 1.1rem; }
-.md-typeset .tj-h { font-size: .62rem; font-weight: 600; color: var(--md-default-fg-color--light); margin: .1rem 0 .45rem; }
-.md-typeset .tj-stems { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin-bottom: .9rem; }
-.md-typeset .tj-st { display: flex; flex-direction: column; align-items: center; padding: .4rem .2rem .35rem; border: 1px solid var(--wp-line); border-radius: 12px; background: var(--md-default-bg-color); color: inherit; transition: transform .15s, border-color .15s; }
-.md-typeset .tj-st:hover { transform: translateY(-2px); border-color: var(--md-accent-fg-color); }
-.md-typeset .tj-st b { font-size: 1.35rem; line-height: 1.3; color: var(--c); }
-.md-typeset .tj-st small { font-size: .56rem; color: var(--md-default-fg-color--light); white-space: nowrap; }
-.md-typeset .tj-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
-.md-typeset .tj-g { display: flex; flex-direction: column; align-items: center; padding: .4rem .2rem; border-radius: 12px; background: var(--wp-panel); color: inherit; transition: transform .15s; }
-.md-typeset .tj-g:hover { transform: translateY(-2px); }
-.md-typeset .tj-g span { font-size: 1rem; }
-.md-typeset .tj-g b { font-size: .78rem; color: var(--md-accent-fg-color); }
-.md-typeset .tj-g small { font-size: .54rem; color: var(--md-default-fg-color--light); text-align: center; }
+
+/* 首页图鉴预览：两个图鉴一个切换，卡片正文只露一截 */
+.md-typeset .jy-peek { margin-top: 1rem; }
+.md-typeset .jy-tabs { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--wp-panel); margin: 0 0 .8rem; }
+.md-typeset .jy-tabs button { border: 0; background: none; font: inherit; font-size: .74rem; font-weight: 600; color: var(--md-default-fg-color--light); padding: .3rem .95rem; border-radius: 999px; cursor: pointer; }
+.md-typeset .jy-tabs button.on { background: var(--md-default-bg-color); color: var(--md-accent-fg-color); box-shadow: 0 2px 8px rgba(15,42,74,.1); }
+.md-typeset .jy-pane[hidden] { display: none; }
+.md-typeset .jy-peek .jy-body { max-height: 25rem; overflow: hidden; position: relative; }
+.md-typeset .jy-peek .jy-more { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.2rem 1.3rem .9rem; background: linear-gradient(transparent, var(--md-default-bg-color) 62%); font-size: .76rem; font-weight: 600; color: var(--k); }

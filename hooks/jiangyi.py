@@ -6,7 +6,6 @@
 没有脚本时所有人物卡依次排开，照样能读；脚本（docs/assets/js/jiangyi.js）只管切换。
 """
 import html
-import json
 import os
 import re
 
@@ -117,13 +116,10 @@ def _strip_rules(s: str) -> str:
 
 # ---------- 十天干 ----------
 
-def _tiangan(base: str) -> str:
+def _stems_jy(peek: str = "") -> str:
+    """十天干的头像 + 人物卡。peek 非空时是首页预览：卡片正文截一段，末尾放一个去全文的链接（文字即 peek）。"""
     src = _src["tiangan"]
-    top = _sections(src, 2)
-    intro = _strip_rules(_sections(top[0][1], 1)[1][1])
-    sec1, sec2, sec3 = (dict(top[1:])[k] for k in [t for t, _ in top[1:]])
-    out = [f'<div class="jy-intro">{_block(intro)}</div>']
-
+    sec3 = _sections(src, 2)[3][1]
     # 逐干：头像 + 人物卡
     stems = []
     for title, body in _sections(sec3, 3)[1:]:
@@ -154,13 +150,25 @@ def _tiangan(base: str) -> str:
             body += (f'<div class="jy-it"><h4>{_inline(it["label"])}</h4>' + (f'<p>{_inline(it["text"])}</p>' if it["text"] else "")
                      + (f'<div class="jy-subs">{sub}</div>' if sub else "") + "</div>")
         prev, nxt = stems[(i - 1) % 10][0], stems[(i + 1) % 10][0]
+        more = f'<a class="jy-more" href="jiangyi/tiangan/#jy-{stem}">{peek} →</a>' if peek else ""
         sheets.append(
-            f'<section class="jy-sheet" data-i="{i}" id="jy-{stem}" style="--k:var(--jy-{WX[ph]})"><div class="jy-face">'
+            f'<section class="jy-sheet" data-i="{i}"' + ('' if peek else f' id="jy-{stem}"') + f' style="--k:var(--jy-{WX[ph]})"><div class="jy-face">'
             f'<span class="jy-yy">{"阴" if i % 2 else "阳"}干 · 第 {i + 1} 位</span><div class="jy-glyph">{stem}</div><div class="jy-emo">{STEM_EMO[stem]}</div>'
             f'<h3>{n1}<span>{n2}</span></h3><div class="jy-kw">{STEM_KW[stem]}</div>'
             f'<div class="jy-nav"><button type="button" data-go="-1">← {prev}</button><button type="button" data-go="1">{nxt} →</button></div></div>'
-            f'<div class="jy-body">{body}</div></section>')
-    out.append(f'<div class="jy" data-jy><div class="jy-roster jy-r10">{roster}</div>{"".join(sheets)}</div>')
+            f'<div class="jy-body">{body}{more}</div></section>')
+    return f'<div class="jy" data-jy><div class="jy-roster jy-r10">{roster}</div>{"".join(sheets)}</div>'
+
+
+
+def _tiangan(base: str) -> str:
+    src = _src["tiangan"]
+    top = _sections(src, 2)
+    intro = _strip_rules(_sections(top[0][1], 1)[1][1])
+    sec1, sec2, sec3 = (dict(top[1:])[k] for k in [t for t, _ in top[1:]])
+    out = [f'<div class="jy-intro">{_block(intro)}</div>']
+
+    out.append(_stems_jy())
 
     # 一、总纲：两种阴阳划分 + 总表
     s1 = dict(_sections(sec1, 3)[1:])
@@ -200,6 +208,41 @@ def _tiangan(base: str) -> str:
 
 # ---------- 十神 ----------
 
+def _groups_jy(peek: str = "") -> str:
+    """十神五组的头像 + 人物卡；peek 同 _stems_jy。"""
+    src = _src["shishen"]
+    top = _sections(src, 2)
+    loc_text = _sections(_sections(top[1][1], 3)[1][1], 4)[0][1]
+    sec2 = top[2][1]
+    defs = {}
+    for ln in re.findall(r"^- (\*\*.+)$", loc_text, flags=re.M):
+        defs[re.match(r"\*\*(.+?)（", ln).group(1)] = ln
+    # 逐组：日干选择 + 头像 + 人物卡
+    groups = []
+    for title, body in _sections(sec2, 3)[1:]:
+        m = re.match(r"\d+\. (.+?) —— (.+?) · (.+)$", title)
+        subs = [(t, _strip_rules(b)) for t, b in _sections(body, 4)[1:]]
+        groups.append((m.group(1), m.group(2), m.group(3), subs))
+    if [g[0] for g in groups] != [g[0] for g in GROUPS]:
+        raise SystemExit("jiangyi: 十神讲义的五组顺序应为 印枭、比劫、食伤、财才、官杀")
+    roster = "".join(
+        f'<button type="button" class="jy-av" data-i="{i}" style="--k:var(--md-accent-fg-color)" aria-label="{name}：{a}"><b>{name[:2]}</b><small>{" · ".join(GROUPS[i][2])}</small><small>{a}</small></button>'
+        for i, (name, a, b, _) in enumerate(groups))
+    sheets = []
+    for i, (name, a, b, subs) in enumerate(groups):
+        body = "".join(f'<div class="jy-it"><h4>{html.escape(t)}</h4><div class="jy-prose">{_block(x)}</div></div>' for t, x in subs)
+        prev, nxt = groups[(i - 1) % 5][0], groups[(i + 1) % 5][0]
+        more = f'<a class="jy-more" href="jiangyi/shishen/#jy-{name}">{peek} →</a>' if peek else ""
+        sheets.append(
+            f'<section class="jy-sheet" data-i="{i}" style="--k:var(--md-accent-fg-color)"' + ('' if peek else f' id="jy-{name}"') + '><div class="jy-face">'
+            f'<span class="jy-yy">第 {i + 1} 组</span><div class="jy-glyph jy-g2">{name[:2]}</div><div class="jy-emo">{GROUPS[i][1]}</div>'
+            f'<h3>{a}<span>{b}</span></h3><div class="jy-def">{_inline(defs[name])}</div>'
+            f'<div class="jy-nav"><button type="button" data-go="-1">← {prev[:2]}</button><button type="button" data-go="1">{nxt[:2]} →</button></div></div>'
+            f'<div class="jy-body">{body}{more}</div></section>')
+    return f'<div class="jy" data-jy><div class="jy-roster jy-r5">{roster}</div>{"".join(sheets)}</div>'
+
+
+
 def _shishen(base: str) -> str:
     src = _src["shishen"]
     top = _sections(src, 2)
@@ -215,36 +258,7 @@ def _shishen(base: str) -> str:
     table = {re.sub(r"\*", "", r[0]): r[1:] for r in rows[2:]}          # 十神 → 十个日干下的字
     if len(table) != 10 or any(len(v) != 10 for v in table.values()):
         raise SystemExit("jiangyi: 十神速查总表应为 10 行 × 10 列")
-    defs = {}
-    for ln in re.findall(r"^- (\*\*.+)$", loc_text, flags=re.M):
-        defs[re.match(r"\*\*(.+?)（", ln).group(1)] = ln
-
-    # 逐组：日干选择 + 头像 + 人物卡
-    groups = []
-    for title, body in _sections(sec2, 3)[1:]:
-        m = re.match(r"\d+\. (.+?) —— (.+?) · (.+)$", title)
-        subs = [(t, _strip_rules(b)) for t, b in _sections(body, 4)[1:]]
-        groups.append((m.group(1), m.group(2), m.group(3), subs))
-    if [g[0] for g in groups] != [g[0] for g in GROUPS]:
-        raise SystemExit("jiangyi: 十神讲义的五组顺序应为 印枭、比劫、食伤、财才、官杀")
-    day = "".join(f'<button type="button" data-d="{i}" style="--k:var(--jy-{WX["木火土金水"[i // 2]]})">{g}</button>' for i, g in enumerate(GAN))
-    roster = "".join(
-        f'<button type="button" class="jy-av" data-i="{i}" style="--k:var(--md-accent-fg-color)" aria-label="{name}：{a}"><b>{name[:2]}</b><small>{" · ".join(GROUPS[i][2])}</small><small>{a}</small></button>'
-        for i, (name, a, b, _) in enumerate(groups))
-    sheets = []
-    for i, (name, a, b, subs) in enumerate(groups):
-        body = "".join(f'<div class="jy-it"><h4>{html.escape(t)}</h4><div class="jy-prose">{_block(x)}</div></div>' for t, x in subs)
-        cur = "".join(f'<div class="jy-cur" data-god="{g}"><b>{g}</b><span></span></div>' for g in GROUPS[i][2])
-        prev, nxt = groups[(i - 1) % 5][0], groups[(i + 1) % 5][0]
-        sheets.append(
-            f'<section class="jy-sheet" data-i="{i}" style="--k:var(--md-accent-fg-color)" id="jy-{name}"><div class="jy-face">'
-            f'<span class="jy-yy">第 {i + 1} 组</span><div class="jy-glyph jy-g2">{name[:2]}</div><div class="jy-emo">{GROUPS[i][1]}</div>'
-            f'<h3>{a}<span>{b}</span></h3><div class="jy-def">{_inline(defs[name])}</div>'
-            f'<div class="jy-nav"><button type="button" data-go="-1">← {prev[:2]}</button><button type="button" data-go="1">{nxt[:2]} →</button></div></div>'
-            f'<div class="jy-body">{body}</div></section>')
-    data = html.escape(json.dumps(table, ensure_ascii=False), quote=True)
-    out.append(f'<div class="jy" data-jy data-gods="{data}">'
-               f'<div class="jy-roster jy-r5">{roster}</div>{"".join(sheets)}</div>')
+    out.append(_groups_jy())
 
     # 一、总纲
     out.append(f"\n## {top[1][0].split('、', 1)[-1]}\n")
@@ -265,6 +279,24 @@ def _shishen(base: str) -> str:
     out.append(f'<div class="jy-three jy-camps">{boxes}</div>')
     out.append(f'<div class="jy-prose">{_block(quote)}</div>')
     return "\n".join(_flat(x) if x.startswith("<") else x for x in out)
+
+
+PEEK = re.compile(r"<!-- 讲义预览:(\w+) -->")
+PEEK_TXT = {"zh": ("十天干", "十神", "读完整张卡"), "en": ("Ten Stems", "Ten Gods", "Read the full card")}
+
+
+def _peek(lang: str) -> str:
+    """首页预览：两个图鉴放在一个切换里，卡片正文只露一截。"""
+    a, b, more = PEEK_TXT[lang]
+    return _flat(f'<div class="jy-peek" data-jy-tabs><div class="jy-tabs" role="tablist">'
+                 f'<button type="button" class="on">📇 {a}</button><button type="button">🧭 {b}</button></div>'
+                 f'<div class="jy-pane">{_stems_jy(more)}</div><div class="jy-pane">{_groups_jy(more)}</div></div>')
+
+
+def on_page_content(html_, page, config, files, **kw):
+    """首页预览放在 markdown 区块里面，原样 HTML 会被再解析一遍，所以等页面转成 HTML 之后再换进去。"""
+    p = PEEK.search(html_)
+    return html_.replace(p.group(0), _peek(p.group(1))) if p else html_
 
 
 def on_page_markdown(markdown, page, config, files, **kw):
