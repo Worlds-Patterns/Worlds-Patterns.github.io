@@ -170,6 +170,48 @@ plugins:
             命例复盘: Case Reviews
             六亲论: Liuqin Lun (Applications)
             千里命稿: Qianli Minggao
+            周易: Zhouyi
+            上经: Upper Canon
+            下经: Lower Canon
+            六十干支: The Sexagenary Cycle
+            易传: The Ten Wings
+            彖传: Tuan
+            象传: Xiang
+            文言传: Wenyan
+            系辞上传: Xici I
+            系辞下传: Xici II
+            说卦传: Shuogua
+            序卦传: Xugua
+            杂卦传: Zagua
+            阴阳五行文献: Yin–Yang & Five-Phase Texts
+            尚书·洪范: Hong Fan (Book of Documents)
+            吕氏春秋·应同: Ying Tong (Lüshi Chunqiu)
+            礼记·月令: Yue Ling (Book of Rites)
+            淮南子·天文训: Tianwen (Huainanzi)
+            春秋繁露·五行诸篇: Five-Phase Chapters (Chunqiu Fanlu)
+            李虚中命书: Li Xuzhong Mingshu
+            提要与原序: Abstract and Preface
+            提要: Siku Abstract
+            卷上: Juan I
+            卷中: Juan II
+            卷下: Juan III
+            珞琭子赋注: Luoluzi, with Xu Ziping's Commentary
+            渊海子平: Yuanhai Ziping
+            论述（工作本）: Discussions (working copy)
+            三命通会: Sanming Tonghui
+            卷一: Juan 1
+            卷二: Juan 2
+            卷三: Juan 3
+            卷四: Juan 4
+            卷五: Juan 5
+            卷六: Juan 6
+            卷七: Juan 7
+            卷八: Juan 8
+            卷九: Juan 9
+            卷十: Juan 10
+            卷十一: Juan 11
+            卷十二: Juan 12
+            子平真诠: Ziping Zhenquan
             第一集: Volume 1
             命例索引: Chart Index
             注释索引: Annotations
@@ -206,6 +248,58 @@ nav:
   - 互动: play.md
   - 书架:
       - library.md
+      - 周易:
+          - zhouyi/index.md
+          - 上经: zhouyi/shangjing.md
+          - 下经: zhouyi/xiajing.md
+      - 六十干支: liushi-jiazi/index.md
+      - 易传:
+          - yizhuan/index.md
+          - 彖传: yizhuan/tuan.md
+          - 象传: yizhuan/xiang.md
+          - 文言传: yizhuan/wenyan.md
+          - 系辞上传: yizhuan/xici-shang.md
+          - 系辞下传: yizhuan/xici-xia.md
+          - 说卦传: yizhuan/shuogua.md
+          - 序卦传: yizhuan/xugua.md
+          - 杂卦传: yizhuan/zagua.md
+      - 阴阳五行文献:
+          - yinyang-wuxing/index.md
+          - 尚书·洪范: yinyang-wuxing/hongfan.md
+          - 吕氏春秋·应同: yinyang-wuxing/yingtong.md
+          - 礼记·月令: yinyang-wuxing/yueling.md
+          - 淮南子·天文训: yinyang-wuxing/tianwen.md
+          - 春秋繁露·五行诸篇: yinyang-wuxing/fanlu.md
+      - 李虚中命书:
+          - lixuzhong/index.md
+          - 提要与原序: lixuzhong/tiyao.md
+          - 卷上: lixuzhong/juan-shang.md
+          - 卷中: lixuzhong/juan-zhong.md
+          - 卷下: lixuzhong/juan-xia.md
+      - 珞琭子赋注:
+          - luolu/index.md
+          - 提要: luolu/tiyao.md
+          - 卷上: luolu/juan-shang.md
+          - 卷下: luolu/juan-xia.md
+      - 渊海子平:
+          - yuanhai/index.md
+          - 论述（工作本）: yuanhai/gongzuoben.md
+      - 三命通会:
+          - sanming/index.md
+          - 提要: sanming/tiyao.md
+          - 卷一: sanming/juan-01.md
+          - 卷二: sanming/juan-02.md
+          - 卷三: sanming/juan-03.md
+          - 卷四: sanming/juan-04.md
+          - 卷五: sanming/juan-05.md
+          - 卷六: sanming/juan-06.md
+          - 卷七: sanming/juan-07.md
+          - 卷八: sanming/juan-08.md
+          - 卷九: sanming/juan-09.md
+          - 卷十: sanming/juan-10.md
+          - 卷十一: sanming/juan-11.md
+          - 卷十二: sanming/juan-12.md
+      - 子平真诠: zhenquan/index.md
       - 滴天髓:
           - 导读: ditiansui/index.md
           - 通神论:

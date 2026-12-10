@@ -392,6 +392,12 @@ def on_page_content(html_text, page, config, files, **kw):
     L = CL[_lang(config)]
     simp = _rewrite(html_text, t2s)
     trad = _rewrite(html_text, lambda x: x, strip_ids=True)
+
+    def toc_t2s(items):          # the sidebar TOC follows the default (simplified) reading copy
+        for it in items:
+            it.title = t2s(it.title)
+            toc_t2s(it.children)
+    toc_t2s(page.toc)
     return (f'<div class="sc-bar" role="group" aria-label="{L["sc"]}">'
             f'<button type="button" class="sc-on" data-sc="simp">{L["simp"]}</button>'
             f'<button type="button" data-sc="trad">{L["trad"]}</button></div>\n'

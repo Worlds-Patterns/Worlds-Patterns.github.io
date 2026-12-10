@@ -579,3 +579,17 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
   .wp-bz-steps > div { grid-template-columns: 2.2rem minmax(0, 1fr); }
   .wp-bz-steps p { grid-column: 1 / -1; }
 }
+
+/* ================= 书架：照录的古籍全文页 ================= */
+.md-typeset .guji { font-family: var(--yuanwen-font); font-size: .84rem; line-height: 2.05; letter-spacing: .02em; }
+.md-typeset .guji h2, .md-typeset .guji h3 { font-family: var(--md-text-font-family); letter-spacing: 0; }
+.md-typeset .guji .yuanwen { font-size: 1.06em; margin: 1em 0 .6em; padding: .55em 1em; }
+.md-typeset .guji .yuanwen + p { margin-top: .4em; }
+/* 原书小注（双行小字） */
+.md-typeset .zhu { font-size: .8em; color: var(--md-default-fg-color--light); margin: 0 .2em; }
+/* 整理者所附异文与校记，不是原书文字 */
+.md-typeset .jiao { font-family: var(--md-text-font-family); font-size: .66em; color: var(--wp-faint); margin: 0 .1em; }
+.md-typeset .jiao::before { content: "〔"; } .md-typeset .jiao::after { content: "〕"; }
+/* Unicode 里没有的四库字形，以近似字代替 */
+.md-typeset .sk-glyph { border-bottom: 1px dotted var(--md-accent-fg-color); cursor: help; }
+.md-typeset .gua-trig { font-family: var(--md-code-font-family); font-size: .64rem; color: var(--wp-faint); letter-spacing: .12em; margin: -.5rem 0 0; }

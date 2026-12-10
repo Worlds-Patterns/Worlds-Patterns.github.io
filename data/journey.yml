@@ -127,6 +127,12 @@ items:
   - zh: 干支
     en: Stems & branches
     href: concepts/ganzhi/
+  - zh: 《周易》原文 →
+    en: Zhouyi text →
+    href: zhouyi/
+  - zh: 六十干支表 →
+    en: The table of sixty →
+    href: liushi-jiazi/
 - year: -400
   track: root
   stream: code
@@ -179,6 +185,9 @@ items:
   - zh: 阴阳
     en: Yin–yang
     href: concepts/yinyang/
+  - zh: 十翼原文 →
+    en: The Ten Wings →
+    href: yizhuan/
   cover: 易传
   image: assets/books/yizhuan-xici.webp
   image_src: https://commons.wikimedia.org/wiki/File:ZHSY000002_%E5%91%A8%E6%98%93%E6%B3%A8%E7%96%8F%E5%8D%81%E4%B8%89%E5%8D%B7_(%E9%AD%8F)%E7%8E%8B%E5%BC%BC(%E6%99%89)%E9%9F%93%E5%BA%B7%E4%BC%AF_%E6%B3%A8(%E5%94%90)%E5%AD%94%E7%A9%8E%E9%81%94_%E7%96%8F_%E5%AE%8B%E5%85%A9%E6%B5%99%E6%9D%B1%E8%B7%AF%E8%8C%B6%E9%B9%BD%E5%8F%B8%E5%88%BB%E5%AE%8B%E5%85%83%E9%81%9E%E4%BF%AE%E6%9C%AC.pdf
@@ -228,6 +237,9 @@ items:
   - zh: 五行
     en: Five phases
     href: concepts/wuxing/
+  - zh: 洪范、月令、繁露等原文 →
+    en: Hong Fan, Yue Ling, Fanlu … →
+    href: yinyang-wuxing/
 - year: 800
   track: mingli
   icon: 📜
@@ -269,6 +281,10 @@ items:
     text:
       zh: 查理曼在罗马加冕
       en: Charlemagne crowned in Rome
+  tags:
+  - zh: 《李虚中命书》全文 →
+    en: The book under his name →
+    href: lixuzhong/
   cover: 李虚中命书
   image: assets/books/li-xuzhong-mingshu.webp
   image_src: https://commons.wikimedia.org/wiki/File:CADAL06066015_%E6%9D%8E%E8%99%9B%E4%B8%AD%E5%91%BD%E6%9B%B8%C2%B7%E5%8D%B7%E4%B8%8A~%E5%8D%B7%E4%B8%8B.djvu
@@ -313,6 +329,10 @@ items:
     text:
       zh: 奥托一世加冕，神圣罗马帝国开始
       en: Otto I crowned; the Holy Roman Empire begins
+  tags:
+  - zh: 题徐子平注的《珞琭子赋注》→
+    en: The commentary under his name →
+    href: luolu/
 - year: 1250
   track: mingli
   icon: 📚
@@ -358,6 +378,10 @@ items:
     text:
       zh: 马可·波罗出发东行
       en: Marco Polo sets out for the East
+  tags:
+  - zh: 书目与工作本 →
+    en: Record and working copy →
+    href: yuanhai/
 - year: 1578
   track: mingli
   icon: 🗃️
@@ -403,6 +427,10 @@ items:
     text:
       zh: 格里高利改历，即今天的公历
       en: The Gregorian calendar reform
+  tags:
+  - zh: 四库本十二卷全文 →
+    en: All 12 juan (Siku edition) →
+    href: sanming/
 - year: 1750
   track: mingli
   icon: 📐
@@ -448,6 +476,10 @@ items:
     text:
       zh: 瓦特改良蒸汽机
       en: Watt's improved steam engine
+  tags:
+  - zh: 书目与扫描 →
+    en: Record and scan →
+    href: zhenquan/
 - year: 1800
   track: mingli
   icon: 🔬

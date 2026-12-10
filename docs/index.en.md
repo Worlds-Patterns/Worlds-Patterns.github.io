@@ -17,7 +17,7 @@ hide:
 <a href="#bagua"><b>Trigrams</b><code>{0,1}³</code></a><span class="arr">→</span>
 <a href="#wuxing"><b>Five phases</b><code>Z₅</code></a><span class="arr">→</span>
 <a href="#ganzhi"><b>Stems & branches</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
-<a href="#library"><b>Library</b><code>Di Tian Sui …</code></a>
+<a href="#library"><b>Library</b><code>Zhouyi … Di Tian Sui …</code></a>
 </div>
 
 <a class="wp-cta" href="play/">🎮 Try the interactive puzzles</a><a class="wp-cta ghost" href="#library">📚 Library</a>
@@ -158,6 +158,11 @@ Each book is presented as a transcription of the original text, with collation n
 <div class="wp-books">
 <div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:100%"></i></div><div class="stat"><em>Chanwei</em> commentary: all 63 chapters (in Chinese) · 512 charts · 144 case reviews</div></div>
 <div class="wp-book"><h3><a href="qianli/">Qianli Minggao 千里命稿</a></h3><div class="meta">Casebook · Wei Qianli · 1935 · still in copyright</div><div class="stat">Chart data for 101 cases · brief quotations only</div></div>
+<div class="wp-book"><h3><a href="zhouyi/">Zhouyi · Ten Wings</a></h3><div class="meta">64 hexagrams · the commentaries · the sexagenary cycle</div><div class="stat">Full text (in Chinese) · Wikisource edition · hexagram lines machine-checked</div></div>
+<div class="wp-book"><h3><a href="yinyang-wuxing/">Yin–yang and five-phase texts</a></h3><div class="meta">Hong Fan · Ying Tong · Yue Ling · Huainanzi · Chunqiu Fanlu</div><div class="stat">5 texts in full (in Chinese)</div></div>
+<div class="wp-book"><h3><a href="lixuzhong/">Li Xuzhong Mingshu · Luoluzi</a></h3><div class="meta">Tang–Song fate books · Siku edition</div><div class="stat">Both in full (in Chinese), unpunctuated · not yet checked against scans</div></div>
+<div class="wp-book"><h3><a href="sanming/">Sanming Tonghui 三命通会</a></h3><div class="meta">Ming · Wan Minying · an encyclopedia</div><div class="stat">Siku edition, all 12 <em>juan</em> (in Chinese) · not yet checked against scans</div></div>
+<div class="wp-book"><h3><a href="yuanhai/">Yuanhai Ziping · Ziping Zhenquan</a></h3><div class="meta">Song–Ming textbook · Qing book of patterns</div><div class="stat">Yuanhai: stopgap working copy · Zhenquan: text not yet transcribed</div></div>
 <div class="wp-book todo"><h3>…</h3><div class="meta">Every book uses the same concept pages and annotation format</div></div>
 </div>
 

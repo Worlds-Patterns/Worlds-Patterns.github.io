@@ -1,0 +1,6 @@
+# Yuanhai Ziping 渊海子平
+
+Attributed to Xu Sheng (Dasheng) of the late Song, it is the earliest surviving systematic textbook of the Ziping school: the Ten Gods, the patterns, the auspicious and baleful “stars” and many mnemonic rhymes; most later books start from it (see the [timeline](../index.md)). All surviving editions are Ming, generally thought to combine Xu's *Yuanyuan* with another work called *Yuanhai*, with additions.
+
+!!! warning "The text here is a working copy, not a base text"
+    This site transcribes each book from a named base edition. For the *Yuanhai Ziping* we have not found a usable transcription that names its edition: the Wikisource page is marked “no source”, most of it has been converted to simplified characters, and it covers only part of the book's discussions. The [working copy](gongzuoben.md) reproduces that page as a stopgap, for finding things rather than for citation, until it can be replaced by a transcription from a scanned Ming edition, such as the [National Central Library (Taipei) copy on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NCL-06593_%E5%88%BB%E4%BA%AC%E8%87%BA%E5%A2%9E%E8%A3%9C%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8.pdf).

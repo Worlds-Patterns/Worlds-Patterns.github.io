@@ -18,7 +18,7 @@ hide:
 <a href="#bagua"><b>八卦</b><code>{0,1}³</code></a><span class="arr">→</span>
 <a href="#wuxing"><b>五行</b><code>Z₅</code></a><span class="arr">→</span>
 <a href="#ganzhi"><b>干支</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
-<a href="#library"><b>书架</b><code>滴天髓 …</code></a>
+<a href="#library"><b>书架</b><code>周易 … 滴天髓 …</code></a>
 </div>
 
 <a class="wp-cta" href="play/">🎮 开始互动闯关</a><a class="wp-cta ghost" href="#library">📚 书架</a>
@@ -159,6 +159,11 @@ hide:
 <div class="wp-books">
 <div class="wp-book"><h3><a href="ditiansui/">滴天髓</a></h3><div class="meta">子平命理 · 通神论 / 六亲论 · 作者与年代存疑</div><div class="bar"><i style="width:100%"></i></div><div class="stat">《阐微》63 篇全文 · 512 命例 · 144 篇复盘</div></div>
 <div class="wp-book"><h3><a href="qianli/">千里命稿</a></h3><div class="meta">命例集 · 韦千里 · 1935 · 仍在版权期</div><div class="stat">第一集 101 造盘面 · 原文只作必要节选</div></div>
+<div class="wp-book"><h3><a href="zhouyi/">周易 · 易传</a></h3><div class="meta">经文 64 卦 · 十翼 · 附六十干支</div><div class="stat">全文 · 维基文库整理本 · 卦画与爻题经机器核对</div></div>
+<div class="wp-book"><h3><a href="yinyang-wuxing/">阴阳五行文献</a></h3><div class="meta">洪范 · 应同 · 月令 · 天文训 · 春秋繁露</div><div class="stat">5 篇全文 · 维基文库整理本</div></div>
+<div class="wp-book"><h3><a href="lixuzhong/">李虚中命书 · 珞琭子赋注</a></h3><div class="meta">唐宋命书 · 四库本 · 托名李虚中 / 题徐子平注</div><div class="stat">两书全文 · 未加标点 · 待与扫描对校</div></div>
+<div class="wp-book"><h3><a href="sanming/">三命通会</a></h3><div class="meta">明 · 万民英 · 命理百科</div><div class="stat">四库本 12 卷全文 · 待与扫描对校</div></div>
+<div class="wp-book"><h3><a href="yuanhai/">渊海子平 · 子平真诠</a></h3><div class="meta">宋明子平教材 · 清代格局之书</div><div class="stat">渊海子平：过渡用的工作本 · 子平真诠：原文待录</div></div>
 <div class="wp-book todo"><h3>……</h3><div class="meta">每部书共用概念页与注释体例</div></div>
 </div>
 

@@ -28,6 +28,7 @@ jobs:
         run: |
           python formal/ganzhi.py
           python formal/bagua.py && python formal/charts.py
+          python formal/zhouyi.py
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v3
         with:
