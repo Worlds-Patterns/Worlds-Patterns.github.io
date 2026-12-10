@@ -122,6 +122,18 @@ plugins:
             通关: Bridging
             官杀: Officer and Killings
             伤官: Hurting Officer
+            清气: Clear Qi
+            浊气: Turbid Qi
+            真神: True Spirit
+            假神: False Spirit
+            刚柔: Hard and Soft
+            顺逆: With and Against the Flow
+            寒暖: Cold and Warm
+            燥湿: Dry and Damp
+            隐显: Hidden and Manifest
+            众寡: Many and Few
+            震兑: Zhen and Dui
+            坎离: Kan and Li
             命例复盘: Case Reviews
             六亲论: Liuqin Lun (Applications)
             千里命稿: Qianli Minggao
@@ -180,6 +192,16 @@ nav:
               - ditiansui/tongshen/14-jingshen.md
               - ditiansui/tongshen/15-yueling.md
               - ditiansui/tongshen/16-shengshi.md
+              - ditiansui/tongshen/17-shuaiwang.md
+              - ditiansui/tongshen/18-zhonghe.md
+              - ditiansui/tongshen/19-yuanliu.md
+              - ditiansui/tongshen/20-tongguan.md
+              - ditiansui/tongshen/21-guansha.md
+              - ditiansui/tongshen/22-shangguan.md
+              - ditiansui/tongshen/23-qingqi.md
+              - ditiansui/tongshen/24-zhuoqi.md
+              - ditiansui/tongshen/25-zhenshen.md
+              - ditiansui/tongshen/26-jiashen.md
           - 命例复盘: ditiansui/fupan/index.md
           - 六亲论:
               - ditiansui/liuqin/index.md

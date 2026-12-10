@@ -447,6 +447,18 @@ def pillar_checks(p: list, sex: str, luck: list) -> list[str]:
                 if idx60(s, b) != e or s % 2 != b % 2:
                     out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（{'顺' if step > 0 else '逆'}行），书作{GAN[s]}{ZHI[b]}")
                     break
+        elif luck:
+            # 乾坤未注：顺、逆两种排法都对不上才算不合，按差得少的一种报告
+            m, best = idx60(*p[1]), None
+            for step in (1, -1):
+                bad = [(k, (m + step * (k + 1)) % 60) for k, (s, b) in enumerate(luck)
+                       if s % 2 != b % 2 or idx60(s, b) != (m + step * (k + 1)) % 60]
+                if best is None or len(bad) < len(best[1]):
+                    best = (step, bad)
+            if best[1]:
+                k, e = best[1][0]
+                s, b = luck[k]
+                out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（按{'顺' if best[0] > 0 else '逆'}行），书作{GAN[s]}{ZHI[b]}")
     return out
 
 
