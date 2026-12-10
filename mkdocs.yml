@@ -91,6 +91,7 @@ plugins:
             首页: Home
             概念: Concepts
             概览: Overview
+            八字简史: Bazi in Brief
             阴阳: Yin–Yang
             八卦: Trigrams
             五行: Five Phases
@@ -194,6 +195,7 @@ nav:
   - 首页: index.md
   - 概念:
       - 概览: concepts/index.md
+      - 八字简史: concepts/bazi.md
       - 阴阳: concepts/yinyang.md
       - 八卦: concepts/bagua.md
       - 五行: concepts/wuxing.md

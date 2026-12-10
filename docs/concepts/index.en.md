@@ -1,5 +1,7 @@
 # Concepts
 
+New to the subject? Start with [What is bazi?](bazi.md): when it began, what the main books are, and what this site does not claim.
+
 These concepts are the shared substrate of classical Chinese texts on divination, medicine and calendrics. Every concept page follows the same order:
 
 1. **Sources.** The earliest or most authoritative textual source.
