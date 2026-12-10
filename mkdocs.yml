@@ -67,11 +67,13 @@ extra_javascript:
   - assets/js/journey.js
   - assets/js/bazi.js
   - assets/js/jiangyi.js
+  - assets/js/cards.js
 
 hooks:
   - hooks/annotations.py
   - hooks/journey.py
   - hooks/jiangyi.py
+  - hooks/cards.py
   - hooks/cachebust.py
 
 plugins:
