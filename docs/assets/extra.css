@@ -874,3 +874,7 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 @media (max-width: 480px) { .md-typeset .mr-grid { grid-template-columns: 1fr; } }
 .wp-wordmark { display: inline-flex; align-items: center; gap: .4rem; }
 .wp-wordmark .wp-logo { width: 1.75rem; height: 1.75rem; flex: none; }
+/* 首页题图 */
+.wp-hero-art { display: flex; justify-content: center; }
+.wp-hero-art img { width: 100%; max-width: 30rem; height: auto; }
+@media (max-width: 960px) { .wp-hero-art img { max-width: 20rem; } }

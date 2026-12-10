@@ -1,4 +1,5 @@
 ---
+title: 首页
 hide:
   - navigation
   - toc
@@ -24,7 +25,7 @@ hide:
 <a class="wp-cta" href="play/">🎮 开始互动闯关</a><a class="wp-cta ghost" href="#library">📚 书架</a>
 
 </div>
-<div class="wp-fig" data-fig="hero-play"></div>
+<div class="wp-hero-art"><img src="assets/hero.webp" srcset="assets/hero-600.webp 600w, assets/hero.webp 900w" sizes="(max-width: 960px) 80vw, 30rem" alt="一棵大树，石砌的圆形花坛，一个小男孩在花坛沿上走" width="900" height="858"></div>
 </div>
 
 
