@@ -76,6 +76,7 @@ hooks:
   - hooks/jiangyi.py
   - hooks/cards.py
   - hooks/kb.py
+  - hooks/mingren.py
   - hooks/cachebust.py
 
 plugins:
@@ -109,6 +110,7 @@ plugins:
             十天干图鉴: The Ten Stems
             十神图鉴: The Ten Gods
             互动: Interactive
+            名人: Notable People
             书架: Library
             书: Books
             滴天髓: Di Tian Sui
@@ -221,11 +223,10 @@ nav:
       - 八卦: concepts/bagua.md
       - 五行: concepts/wuxing.md
       - 干支: concepts/ganzhi.md
-      - 讲义:
-          - jiangyi/index.md
-          - 十天干图鉴: jiangyi/tiangan.md
-          - 十神图鉴: jiangyi/shishen.md
+      - 十天干图鉴: jiangyi/tiangan.md
+      - 十神图鉴: jiangyi/shishen.md
   - 互动: play.md
+  - 名人: mingren.md
   - 书:
       - 书架: library.md
       - 滴天髓:

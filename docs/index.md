@@ -123,6 +123,8 @@ hide:
 
 [🎮 第 3 关：一张表](play.md#lv-gods) · [🎮 第 4 关：六十配对](play.md#lv-jiazi) · [干支详解 →](concepts/ganzhi.md)
 
+[📇 十天干图鉴 →](jiangyi/tiangan.md) · [🧭 十神图鉴 →](jiangyi/shishen.md)
+
 </div>
 <div class="wp-fig" data-fig="stems"></div>
 </div>

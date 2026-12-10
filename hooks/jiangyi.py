@@ -229,7 +229,7 @@ def _shishen(base: str) -> str:
         raise SystemExit("jiangyi: 十神讲义的五组顺序应为 印枭、比劫、食伤、财才、官杀")
     day = "".join(f'<button type="button" data-d="{i}" style="--k:var(--jy-{WX["木火土金水"[i // 2]]})">{g}</button>' for i, g in enumerate(GAN))
     roster = "".join(
-        f'<button type="button" class="jy-av" data-i="{i}" data-off="{GROUPS[i][3]}" aria-label="{name}：{a}"><b>{name[:2]}</b><small>{" · ".join(GROUPS[i][2])}</small><small>{a}</small></button>'
+        f'<button type="button" class="jy-av" data-i="{i}" style="--k:var(--md-accent-fg-color)" aria-label="{name}：{a}"><b>{name[:2]}</b><small>{" · ".join(GROUPS[i][2])}</small><small>{a}</small></button>'
         for i, (name, a, b, _) in enumerate(groups))
     sheets = []
     for i, (name, a, b, subs) in enumerate(groups):
@@ -237,14 +237,13 @@ def _shishen(base: str) -> str:
         cur = "".join(f'<div class="jy-cur" data-god="{g}"><b>{g}</b><span></span></div>' for g in GROUPS[i][2])
         prev, nxt = groups[(i - 1) % 5][0], groups[(i + 1) % 5][0]
         sheets.append(
-            f'<section class="jy-sheet" data-i="{i}" data-off="{GROUPS[i][3]}" id="jy-{name}"><div class="jy-face">'
+            f'<section class="jy-sheet" data-i="{i}" style="--k:var(--md-accent-fg-color)" id="jy-{name}"><div class="jy-face">'
             f'<span class="jy-yy">第 {i + 1} 组</span><div class="jy-glyph jy-g2">{name[:2]}</div><div class="jy-emo">{GROUPS[i][1]}</div>'
             f'<h3>{a}<span>{b}</span></h3><div class="jy-def">{_inline(defs[name])}</div>'
-            f'<div class="jy-curs"><small>日干为 <i class="jy-dayname">甲</i> 时，这一组是</small>{cur}</div>'
             f'<div class="jy-nav"><button type="button" data-go="-1">← {prev[:2]}</button><button type="button" data-go="1">{nxt[:2]} →</button></div></div>'
             f'<div class="jy-body">{body}</div></section>')
     data = html.escape(json.dumps(table, ensure_ascii=False), quote=True)
-    out.append(f'<div class="jy" data-jy data-gods="{data}"><div class="jy-day"><span>先选一个日干（代表「我」）：</span>{day}</div>'
+    out.append(f'<div class="jy" data-jy data-gods="{data}">'
                f'<div class="jy-roster jy-r5">{roster}</div>{"".join(sheets)}</div>')
 
     # 一、总纲

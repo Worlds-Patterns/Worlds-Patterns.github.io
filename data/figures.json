@@ -1,0 +1,2404 @@
+{
+ "figures": [
+  {
+   "name": "艾伦·图灵",
+   "en": "Alan Turing",
+   "field": "计算与信息",
+   "what": "提出图灵机模型，奠定计算理论；二战中参与破译恩尼格玛",
+   "rel": "Astro-Databank 评级 A（凭记忆，非出生证）",
+   "date": "1912-06-23",
+   "julian": "",
+   "lunar": "",
+   "time": "02:15",
+   "hour_certain": true,
+   "death": "1954-06-07",
+   "place": "Maida Vale, London, UK",
+   "sex": "男",
+   "pillars": [
+    "壬子",
+    "丙午",
+    "庚午",
+    "丁丑"
+   ],
+   "luck": [
+    "丁未",
+    "戊申",
+    "己酉",
+    "庚戌",
+    "辛亥",
+    "壬子",
+    "癸丑",
+    "甲寅"
+   ],
+   "forward": true,
+   "start": 4.8,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alan_Turing",
+    "https://www.astro.com/astro-databank/Turing,_Alan_Mathison",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/"
+   ]
+  },
+  {
+   "name": "尼古拉·特斯拉",
+   "en": "Nikola Tesla",
+   "field": "技术与发明",
+   "what": "发明交流感应电动机，推动多相交流输电系统应用",
+   "rel": "仅据传记/家族传说，无带时间的出生记录；ADB评级未获取；近似",
+   "date": "1856-07-10",
+   "julian": "",
+   "lunar": "",
+   "time": "00:00",
+   "hour_certain": true,
+   "death": "1943-01-07",
+   "place": "Smiljan, Croatia (then Austrian Empire, Military Frontier)",
+   "sex": "男",
+   "pillars": [
+    "丙辰",
+    "乙未",
+    "甲午",
+    "甲子"
+   ],
+   "luck": [
+    "丙申",
+    "丁酉",
+    "戊戌",
+    "己亥",
+    "庚子",
+    "辛丑",
+    "壬寅",
+    "癸卯"
+   ],
+   "forward": true,
+   "start": 9.5,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nikola_Tesla",
+    "https://www.astro.com/astrology/in_mdbtesla_e.htm",
+    "https://www.pbs.org/newshour/science/5-things-you-didnt-know-about-nikola-tesla",
+    "https://teslauniverse.com/nikola-tesla/timeline"
+   ]
+  },
+  {
+   "name": "卡尔·林奈",
+   "en": "Carl Linnaeus",
+   "field": "化学与生命科学",
+   "what": "创立双名法，奠定现代生物分类学",
+   "rel": "Astro-Databank 评级 A（据检索）；自传给出一小时范围，非精确到分",
+   "date": "1707-05-23",
+   "julian": "",
+   "lunar": "",
+   "time": "00:30",
+   "hour_certain": false,
+   "death": "1778-01-10",
+   "place": "Råshult, Stenbrohult parish, Småland, Sweden",
+   "sex": "男",
+   "pillars": [
+    "丁亥",
+    "乙巳",
+    "甲辰",
+    "甲子"
+   ],
+   "luck": [
+    "甲辰",
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉"
+   ],
+   "forward": false,
+   "start": 5.6,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Carl_Linnaeus",
+    "https://www.astro.com/astro-databank/Linnaeus,_Carolus"
+   ]
+  },
+  {
+   "name": "艾萨克·牛顿",
+   "en": "Isaac Newton",
+   "field": "物理",
+   "what": "提出运动定律与万有引力，创立微积分，研究光学",
+   "rel": "Astro-Databank 评级 C（近似或校正，无原始记录）",
+   "date": "1643-01-04",
+   "julian": "",
+   "lunar": "",
+   "time": "01:30",
+   "hour_certain": false,
+   "death": "1727-03-31",
+   "place": "Woolsthorpe Manor, Woolsthorpe-by-Colsterworth, Lincolnshire, England, UK",
+   "sex": "男",
+   "pillars": [
+    "壬午",
+    "壬子",
+    "庚戌",
+    "丁丑"
+   ],
+   "luck": [
+    "癸丑",
+    "甲寅",
+    "乙卯",
+    "丙辰",
+    "丁巳",
+    "戊午",
+    "己未",
+    "庚申"
+   ],
+   "forward": true,
+   "start": 0.4,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Isaac_Newton",
+    "https://www.astro.com/astro-databank/Newton,_Isaac"
+   ]
+  },
+  {
+   "name": "戈特弗里德·威廉·莱布尼茨",
+   "en": "Gottfried Wilhelm Leibniz",
+   "field": "数学",
+   "what": "独立创立微积分并设计沿用至今的符号，阐述二进制",
+   "rel": "同时代家庭记录（就时代而言可靠）；读法有歧义：18:15或18:45",
+   "date": "1646-07-01",
+   "julian": "",
+   "lunar": "",
+   "time": "18:15",
+   "hour_certain": true,
+   "death": "1716-11-14",
+   "place": "Leipzig, Saxony, Germany",
+   "sex": "男",
+   "pillars": [
+    "丙戌",
+    "甲午",
+    "甲子",
+    "癸酉"
+   ],
+   "luck": [
+    "乙未",
+    "丙申",
+    "丁酉",
+    "戊戌",
+    "己亥",
+    "庚子",
+    "辛丑",
+    "壬寅"
+   ],
+   "forward": true,
+   "start": 1.8,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz",
+    "https://link.springer.com/chapter/10.1007/978-3-663-05995-0_2"
+   ]
+  },
+  {
+   "name": "莱昂哈德·欧拉",
+   "en": "Leonhard Euler",
+   "field": "数学",
+   "what": "在分析、数论、图论与力学多领域奠基，引入e等记号",
+   "rel": "",
+   "date": "1707-04-15",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1783-09-18",
+   "place": "Basel, Switzerland",
+   "sex": "男",
+   "pillars": [
+    "丁亥",
+    "甲辰",
+    "丙寅"
+   ],
+   "luck": [
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申"
+   ],
+   "forward": false,
+   "start": 3.3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Leonhard_Euler"
+   ]
+  },
+  {
+   "name": "卡尔·弗里德里希·高斯",
+   "en": "Carl Friedrich Gauss",
+   "field": "数学",
+   "what": "奠定现代数论，提出最小二乘法，研究曲面几何与地磁",
+   "rel": "Astro-Databank 评级 X（有日期无时间）",
+   "date": "1777-04-30",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1855-02-23",
+   "place": "Braunschweig (Brunswick), Germany",
+   "sex": "男",
+   "pillars": [
+    "丁酉",
+    "甲辰",
+    "己丑"
+   ],
+   "luck": [
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申"
+   ],
+   "forward": false,
+   "start": 8.7,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss",
+    "https://www.astro.com/astro-databank/Gauss,_Carl_Friedrich"
+   ]
+  },
+  {
+   "name": "查尔斯·达尔文",
+   "en": "Charles Darwin",
+   "field": "化学与生命科学",
+   "what": "提出自然选择进化论，著《物种起源》",
+   "rel": "",
+   "date": "1809-02-12",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1882-04-19",
+   "place": "The Mount, Shrewsbury, Shropshire, England, UK",
+   "sex": "男",
+   "pillars": [
+    "己巳",
+    "丙寅",
+    "己未"
+   ],
+   "luck": [
+    "乙丑",
+    "甲子",
+    "癸亥",
+    "壬戌",
+    "辛酉",
+    "庚申",
+    "己未",
+    "戊午"
+   ],
+   "forward": false,
+   "start": 2.8,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Charles_Darwin"
+   ]
+  },
+  {
+   "name": "阿尔伯特·爱因斯坦",
+   "en": "Albert Einstein",
+   "field": "物理",
+   "what": "提出狭义与广义相对论，解释光电效应，获1921年诺贝尔奖",
+   "rel": "Astro-Databank 评级 AA（有出生证/记录）；用乌尔姆地方平时",
+   "date": "1879-03-14",
+   "julian": "",
+   "lunar": "",
+   "time": "11:30",
+   "hour_certain": true,
+   "death": "1955-04-18",
+   "place": "Ulm, Württemberg, Germany",
+   "sex": "男",
+   "pillars": [
+    "己卯",
+    "丁卯",
+    "丙申",
+    "甲午"
+   ],
+   "luck": [
+    "丙寅",
+    "乙丑",
+    "甲子",
+    "癸亥",
+    "壬戌",
+    "辛酉",
+    "庚申",
+    "己未"
+   ],
+   "forward": false,
+   "start": 2.8,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "https://www.astro.com/astro-databank/Einstein,_Albert"
+   ]
+  },
+  {
+   "name": "玛丽·居里",
+   "en": "Marie Curie",
+   "field": "物理",
+   "what": "研究放射性，发现钋和镭，两获诺贝尔奖",
+   "rel": "未证实：据称出自教区出生记录，但记录与ADB条目均未核查；慎用",
+   "date": "1867-11-07",
+   "julian": "",
+   "lunar": "",
+   "time": "12:00",
+   "hour_certain": true,
+   "death": "1934-07-04",
+   "place": "Warsaw, Poland (then Congress Poland, Russian Empire)",
+   "sex": "女",
+   "pillars": [
+    "丁卯",
+    "庚戌",
+    "辛卯",
+    "甲午"
+   ],
+   "luck": [
+    "辛亥",
+    "壬子",
+    "癸丑",
+    "甲寅",
+    "乙卯",
+    "丙辰",
+    "丁巳",
+    "戊午"
+   ],
+   "forward": true,
+   "start": 0.1,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Marie_Curie",
+    "https://www.astrotheme.com/astrology/Marie_Curie",
+    "https://panchangbodh.com/marie-curie-kundali"
+   ]
+  },
+  {
+   "name": "约翰·冯·诺依曼",
+   "en": "John von Neumann",
+   "field": "计算与信息",
+   "what": "提出存储程序计算机结构，奠基博弈论与量子力学数学框架",
+   "rel": "Astro-Databank 评级 X（有日期无时间）",
+   "date": "1903-12-28",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1957-02-08",
+   "place": "Budapest, Hungary",
+   "sex": "男",
+   "pillars": [
+    "癸卯",
+    "甲子",
+    "庚寅"
+   ],
+   "luck": [
+    "癸亥",
+    "壬戌",
+    "辛酉",
+    "庚申",
+    "己未",
+    "戊午",
+    "丁巳",
+    "丙辰"
+   ],
+   "forward": false,
+   "start": 6.7,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_von_Neumann",
+    "https://www.astro.com/astro-databank/Von_Neumann,_John"
+   ]
+  },
+  {
+   "name": "克劳德·香农",
+   "en": "Claude Shannon",
+   "field": "计算与信息",
+   "what": "创立信息论，用布尔逻辑分析开关电路，奠定数字通信基础",
+   "rel": "Astro-Databank 评级 AX（日期有记录，无时间）",
+   "date": "1916-04-30",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "2001-02-24",
+   "place": "Petoskey, Michigan, USA",
+   "sex": "男",
+   "pillars": [
+    "丙辰",
+    "壬辰",
+    "丁酉"
+   ],
+   "luck": [
+    "癸巳",
+    "甲午",
+    "乙未",
+    "丙申",
+    "丁酉",
+    "戊戌",
+    "己亥",
+    "庚子"
+   ],
+   "forward": true,
+   "start": 1.7,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Claude_Shannon",
+    "https://www.astro.com/astro-databank/Shannon,_Claude"
+   ]
+  },
+  {
+   "name": "库尔特·哥德尔",
+   "en": "Kurt Gödel",
+   "field": "数学",
+   "what": "证明不完备性定理，揭示形式公理系统的局限",
+   "rel": "",
+   "date": "1906-04-28",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1978-01-14",
+   "place": "Brno (Brünn), Czech Republic (then Austria-Hungary)",
+   "sex": "男",
+   "pillars": [
+    "丙午",
+    "壬辰",
+    "壬寅"
+   ],
+   "luck": [
+    "癸巳",
+    "甲午",
+    "乙未",
+    "丙申",
+    "丁酉",
+    "戊戌",
+    "己亥",
+    "庚子"
+   ],
+   "forward": true,
+   "start": 2.7,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del"
+   ]
+  },
+  {
+   "name": "斯里尼瓦瑟·拉马努金",
+   "en": "Srinivasa Ramanujan",
+   "field": "数学",
+   "what": "在数论、无穷级数、整数分拆与模拟θ函数上留下大量结果",
+   "rel": "Astro-Databank 评级 B（传记）；宜用埃罗德地方平时",
+   "date": "1887-12-22",
+   "julian": "",
+   "lunar": "",
+   "time": "18:00",
+   "hour_certain": true,
+   "death": "1920-04-26",
+   "place": "Erode, Tamil Nadu, India (then Madras Presidency)",
+   "sex": "男",
+   "pillars": [
+    "丁亥",
+    "壬子",
+    "辛酉",
+    "丁酉"
+   ],
+   "luck": [
+    "辛亥",
+    "庚戌",
+    "己酉",
+    "戊申",
+    "丁未",
+    "丙午",
+    "乙巳",
+    "甲辰"
+   ],
+   "forward": false,
+   "start": 5,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan",
+    "https://www.astro.com/astro-databank/Ramanujan,_Srinivasa"
+   ]
+  },
+  {
+   "name": "理查德·费曼",
+   "en": "Richard Feynman",
+   "field": "物理",
+   "what": "发展量子电动力学，提出费曼图，获1965年诺贝尔奖",
+   "rel": "",
+   "date": "1918-05-11",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1988-02-15",
+   "place": "Queens, New York City, USA",
+   "sex": "男",
+   "pillars": [
+    "戊午",
+    "丁巳",
+    "戊午"
+   ],
+   "luck": [
+    "戊午",
+    "己未",
+    "庚申",
+    "辛酉",
+    "壬戌",
+    "癸亥",
+    "甲子",
+    "乙丑"
+   ],
+   "forward": true,
+   "start": 8.6,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Richard_Feynman"
+   ]
+  },
+  {
+   "name": "查尔斯·巴贝奇",
+   "en": "Charles Babbage",
+   "field": "计算与信息",
+   "what": "设计差分机与分析机，提出可编程通用计算机构想",
+   "rel": "",
+   "date": "1791-12-26",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1871-10-18",
+   "place": "Walworth (probably 44 Crosby Row, Walworth Road), London, UK",
+   "sex": "男",
+   "pillars": [
+    "辛亥",
+    "庚子",
+    "壬寅"
+   ],
+   "luck": [
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰"
+   ],
+   "forward": false,
+   "start": 6.5,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Charles_Babbage"
+   ]
+  },
+  {
+   "name": "阿达·洛芙莱斯",
+   "en": "Ada Lovelace",
+   "field": "计算与信息",
+   "what": "为分析机写出首个公开发表的算法",
+   "rel": "",
+   "date": "1815-12-10",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1852-11-27",
+   "place": "13 Piccadilly Terrace, London, UK",
+   "sex": "女",
+   "pillars": [
+    "乙亥",
+    "戊子",
+    "辛卯"
+   ],
+   "luck": [
+    "己丑",
+    "庚寅",
+    "辛卯",
+    "壬辰",
+    "癸巳",
+    "甲午",
+    "乙未",
+    "丙申"
+   ],
+   "forward": true,
+   "start": 9,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ada_Lovelace",
+    "https://mathshistory.st-andrews.ac.uk/DNB/Lovelace.html"
+   ]
+  },
+  {
+   "name": "乔治·布尔",
+   "en": "George Boole",
+   "field": "数学",
+   "what": "创立布尔代数，后成为数字电路与计算机逻辑的基础",
+   "rel": "",
+   "date": "1815-11-02",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1864-12-08",
+   "place": "Lincoln, Lincolnshire, England, UK",
+   "sex": "男",
+   "pillars": [
+    "乙亥",
+    "丙戌",
+    "癸丑"
+   ],
+   "luck": [
+    "乙酉",
+    "甲申",
+    "癸未",
+    "壬午",
+    "辛巳",
+    "庚辰",
+    "己卯",
+    "戊寅"
+   ],
+   "forward": false,
+   "start": 8.1,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/George_Boole"
+   ]
+  },
+  {
+   "name": "詹姆斯·克拉克·麦克斯韦",
+   "en": "James Clerk Maxwell",
+   "field": "物理",
+   "what": "建立麦克斯韦方程组统一电磁理论，发展气体分子运动论",
+   "rel": "",
+   "date": "1831-06-13",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1879-11-05",
+   "place": "14 India Street, Edinburgh, Scotland, UK",
+   "sex": "男",
+   "pillars": [
+    "辛卯",
+    "甲午",
+    "乙卯"
+   ],
+   "luck": [
+    "癸巳",
+    "壬辰",
+    "辛卯",
+    "庚寅",
+    "己丑",
+    "戊子",
+    "丁亥",
+    "丙戌"
+   ],
+   "forward": false,
+   "start": 2.3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/James_Clerk_Maxwell"
+   ]
+  },
+  {
+   "name": "迈克尔·法拉第",
+   "en": "Michael Faraday",
+   "field": "物理",
+   "what": "发现电磁感应，提出电解定律，为发电机与电动机奠基",
+   "rel": "Astro-Databank 评级 X（有日期无时间）",
+   "date": "1791-09-22",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1867-08-25",
+   "place": "Newington Butts, Surrey (now London Borough of Southwark), UK",
+   "sex": "男",
+   "pillars": [
+    "辛亥",
+    "丁酉",
+    "丁卯"
+   ],
+   "luck": [
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰",
+    "辛卯",
+    "庚寅",
+    "己丑"
+   ],
+   "forward": false,
+   "start": 4.9,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Michael_Faraday",
+    "https://www.astro.com/astro-databank/Faraday,_Michael"
+   ]
+  },
+  {
+   "name": "托马斯·爱迪生",
+   "en": "Thomas Edison",
+   "field": "技术与发明",
+   "what": "发明留声机，改良实用白炽灯，建立电力配送系统",
+   "rel": "Rodden 评级 DD（数据不可靠，转引自Astrotheme），无可用时间",
+   "date": "1847-02-11",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1931-10-18",
+   "place": "Milan, Ohio, USA",
+   "sex": "男",
+   "pillars": [
+    "丁未",
+    "壬寅",
+    "丁丑"
+   ],
+   "luck": [
+    "辛丑",
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午"
+   ],
+   "forward": false,
+   "start": 2.4,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Thomas_Edison",
+    "https://www.astrotheme.com/astrology/Thomas_Edison"
+   ]
+  },
+  {
+   "name": "路易·巴斯德",
+   "en": "Louis Pasteur",
+   "field": "化学与生命科学",
+   "what": "确立细菌致病学说，发明巴氏消毒法，研制狂犬病疫苗",
+   "rel": "民事出生登记（相当于AA）；时间由申报人报告，取整到小时；地方平时",
+   "date": "1822-12-27",
+   "julian": "",
+   "lunar": "",
+   "time": "02:00",
+   "hour_certain": true,
+   "death": "1895-09-28",
+   "place": "Dole, Jura, France",
+   "sex": "男",
+   "pillars": [
+    "壬午",
+    "壬子",
+    "乙酉",
+    "丁丑"
+   ],
+   "luck": [
+    "癸丑",
+    "甲寅",
+    "乙卯",
+    "丙辰",
+    "丁巳",
+    "戊午",
+    "己未",
+    "庚申"
+   ],
+   "forward": true,
+   "start": 3.3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Louis_Pasteur",
+    "https://fr.wikipedia.org/wiki/Louis_Pasteur"
+   ]
+  },
+  {
+   "name": "格雷戈尔·孟德尔",
+   "en": "Gregor Mendel",
+   "field": "化学与生命科学",
+   "what": "通过豌豆杂交实验发现遗传定律，奠定遗传学",
+   "rel": "",
+   "date": "1822-07-20",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1884-01-06",
+   "place": "Hynčice (Heinzendorf bei Odrau), Czech Republic (then Austrian Silesia)",
+   "sex": "男",
+   "pillars": [
+    "壬午",
+    "丁未",
+    "乙巳"
+   ],
+   "luck": [
+    "戊申",
+    "己酉",
+    "庚戌",
+    "辛亥",
+    "壬子",
+    "癸丑",
+    "甲寅",
+    "乙卯"
+   ],
+   "forward": true,
+   "start": 6.2,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Gregor_Mendel"
+   ]
+  },
+  {
+   "name": "约翰内斯·开普勒",
+   "en": "Johannes Kepler",
+   "field": "天文与地理",
+   "what": "提出行星运动三定律，为牛顿万有引力理论提供依据",
+   "rel": "本人自记（约A/B级）；视太阳时，加约7分为地方平时",
+   "date": "1572-01-06",
+   "julian": "1571-12-27",
+   "lunar": "",
+   "time": "14:30",
+   "hour_certain": true,
+   "death": "1630-11-15",
+   "place": "Weil der Stadt, Baden-Württemberg, Germany",
+   "sex": "男",
+   "pillars": [
+    "辛未",
+    "辛丑",
+    "己亥",
+    "辛未"
+   ],
+   "luck": [
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳"
+   ],
+   "forward": false,
+   "start": 0.2,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Johannes_Kepler",
+    "https://www.astro.com/astrowiki/en/Johannes_Kepler",
+    "https://www.goodreads.com/author_blog_posts/25190607-rectifying-kepler-s-birth-chart"
+   ]
+  },
+  {
+   "name": "伽利略·伽利莱",
+   "en": "Galileo Galilei",
+   "field": "天文与地理",
+   "what": "用望远镜观测天体，研究落体运动，支持日心说",
+   "rel": "弱至中等：Astrodienst称A级，但各条目日期与时间不一；非出生记录",
+   "date": "1564-02-25",
+   "julian": "1564-02-15",
+   "lunar": "",
+   "time": "15:30",
+   "hour_certain": false,
+   "death": "1642-01-08",
+   "place": "Pisa, Tuscany, Italy",
+   "sex": "男",
+   "pillars": [
+    "甲子",
+    "丙寅",
+    "丁未",
+    "戊申"
+   ],
+   "luck": [
+    "丁卯",
+    "戊辰",
+    "己巳",
+    "庚午",
+    "辛未",
+    "壬申",
+    "癸酉",
+    "甲戌"
+   ],
+   "forward": true,
+   "start": 3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Galileo_Galilei",
+    "https://www.astro.com/astrowiki/de/Galileo_Galilei"
+   ]
+  },
+  {
+   "name": "尼古拉·哥白尼",
+   "en": "Nicolaus Copernicus",
+   "field": "天文与地理",
+   "what": "在《天体运行论》中提出日心说",
+   "rel": "星盘传统，非出生记录；16:48被认为过于精确，可能出自校正",
+   "date": "1473-02-28",
+   "julian": "1473-02-19",
+   "lunar": "",
+   "time": "16:48",
+   "hour_certain": false,
+   "death": "1543-05-24",
+   "place": "Toruń (Thorn), Poland (then Royal Prussia)",
+   "sex": "男",
+   "pillars": [
+    "癸巳",
+    "甲寅",
+    "甲寅",
+    "壬申"
+   ],
+   "luck": [
+    "癸丑",
+    "壬子",
+    "辛亥",
+    "庚戌",
+    "己酉",
+    "戊申",
+    "丁未",
+    "丙午"
+   ],
+   "forward": false,
+   "start": 8.3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Nicolaus_Copernicus",
+    "https://www.astro.com/astrowiki/en/Nicolaus_Copernicus",
+    "https://doaj.org/article/a609408e613b46849cc44bdf09a00faf"
+   ]
+  },
+  {
+   "name": "布莱兹·帕斯卡",
+   "en": "Blaise Pascal",
+   "field": "数学",
+   "what": "与费马共同奠定概率论，研究流体静力学，制造机械计算器",
+   "rel": "Astro-Databank 评级 X（有日期无时间）",
+   "date": "1623-06-19",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1662-08-19",
+   "place": "Clermont-Ferrand, France",
+   "sex": "男",
+   "pillars": [
+    "癸亥",
+    "戊午",
+    "辛亥"
+   ],
+   "luck": [
+    "丁巳",
+    "丙辰",
+    "乙卯",
+    "甲寅",
+    "癸丑",
+    "壬子",
+    "辛亥",
+    "庚戌"
+   ],
+   "forward": false,
+   "start": 4.4,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Blaise_Pascal",
+    "https://www.astro.com/astro-databank/Pascal,_Blaise"
+   ]
+  },
+  {
+   "name": "勒内·笛卡尔",
+   "en": "René Descartes",
+   "field": "思想与文学",
+   "what": "创立解析几何，提出“我思故我在”，开启近代哲学",
+   "rel": "",
+   "date": "1596-03-31",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1650-02-11",
+   "place": "La Haye en Touraine (now Descartes, Indre-et-Loire), France",
+   "sex": "男",
+   "pillars": [
+    "丙申",
+    "辛卯",
+    "庚午"
+   ],
+   "luck": [
+    "壬辰",
+    "癸巳",
+    "甲午",
+    "乙未",
+    "丙申",
+    "丁酉",
+    "戊戌",
+    "己亥"
+   ],
+   "forward": true,
+   "start": 1.4,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ren%C3%A9_Descartes"
+   ]
+  },
+  {
+   "name": "亚历山大·冯·洪堡",
+   "en": "Alexander von Humboldt",
+   "field": "天文与地理",
+   "what": "考察美洲，开创植物地理学，著《宇宙》",
+   "rel": "Astro-Databank 评级 X（有日期无时间）",
+   "date": "1769-09-14",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1859-05-06",
+   "place": "Berlin, Germany (Prussia)",
+   "sex": "男",
+   "pillars": [
+    "己丑",
+    "癸酉",
+    "甲子"
+   ],
+   "luck": [
+    "壬申",
+    "辛未",
+    "庚午",
+    "己巳",
+    "戊辰",
+    "丁卯",
+    "丙寅",
+    "乙丑"
+   ],
+   "forward": false,
+   "start": 2.3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alexander_von_Humboldt",
+    "https://www.astro.com/astro-databank/Von_Humboldt,_Alexander"
+   ]
+  },
+  {
+   "name": "阿尔弗雷德·拉塞尔·华莱士",
+   "en": "Alfred Russel Wallace",
+   "field": "化学与生命科学",
+   "what": "与达尔文各自提出自然选择学说，划出华莱士线",
+   "rel": "",
+   "date": "1823-01-08",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1913-11-07",
+   "place": "Llanbadoc, near Usk, Monmouthshire, Wales, UK",
+   "sex": "男",
+   "pillars": [
+    "壬午",
+    "癸丑",
+    "丁酉"
+   ],
+   "luck": [
+    "甲寅",
+    "乙卯",
+    "丙辰",
+    "丁巳",
+    "戊午",
+    "己未",
+    "庚申",
+    "辛酉"
+   ],
+   "forward": true,
+   "start": 9,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Alfred_Russel_Wallace"
+   ]
+  },
+  {
+   "name": "埃米·诺特",
+   "en": "Emmy Noether",
+   "field": "数学",
+   "what": "奠基抽象代数的环与理想理论，提出联系对称与守恒的诺特定理",
+   "rel": "Astro-Databank 评级 AA（有出生记录）；用地方平时",
+   "date": "1882-03-23",
+   "julian": "",
+   "lunar": "",
+   "time": "20:00",
+   "hour_certain": true,
+   "death": "1935-04-14",
+   "place": "Erlangen, Bavaria, Germany",
+   "sex": "女",
+   "pillars": [
+    "壬午",
+    "癸卯",
+    "辛酉",
+    "戊戌"
+   ],
+   "luck": [
+    "壬寅",
+    "辛丑",
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未"
+   ],
+   "forward": false,
+   "start": 6,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Emmy_Noether",
+    "https://www.astro.com/astro-databank/Noether,_Emmy"
+   ]
+  },
+  {
+   "name": "诺伯特·维纳",
+   "en": "Norbert Wiener",
+   "field": "计算与信息",
+   "what": "创立控制论，提出维纳过程，研究调和分析",
+   "rel": "",
+   "date": "1894-11-26",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1964-03-18",
+   "place": "Columbia, Missouri, USA",
+   "sex": "男",
+   "pillars": [
+    "甲午",
+    "乙亥",
+    "壬申"
+   ],
+   "luck": [
+    "丙子",
+    "丁丑",
+    "戊寅",
+    "己卯",
+    "庚辰",
+    "辛巳",
+    "壬午",
+    "癸未"
+   ],
+   "forward": true,
+   "start": 3.4,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Norbert_Wiener"
+   ]
+  },
+  {
+   "name": "伯恩哈德·黎曼",
+   "en": "Bernhard Riemann",
+   "field": "数学",
+   "what": "创立黎曼几何，提出黎曼ζ函数与黎曼猜想，推进复分析",
+   "rel": "",
+   "date": "1826-09-17",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1866-07-20",
+   "place": "Breselenz (Jameln), Lower Saxony, Germany (Kingdom of Hanover)",
+   "sex": "男",
+   "pillars": [
+    "丙戌",
+    "丁酉",
+    "乙丑"
+   ],
+   "luck": [
+    "戊戌",
+    "己亥",
+    "庚子",
+    "辛丑",
+    "壬寅",
+    "癸卯",
+    "甲辰",
+    "乙巳"
+   ],
+   "forward": true,
+   "start": 7.1,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Bernhard_Riemann"
+   ]
+  },
+  {
+   "name": "亨利·庞加莱",
+   "en": "Henri Poincaré",
+   "field": "数学",
+   "what": "开创代数拓扑，研究三体问题，为混沌理论与相对论铺路",
+   "rel": "Astro-Databank 评级 AA（引自出生记录）；地方平时",
+   "date": "1854-04-29",
+   "julian": "",
+   "lunar": "",
+   "time": "01:00",
+   "hour_certain": true,
+   "death": "1912-07-17",
+   "place": "Nancy, Meurthe-et-Moselle, France",
+   "sex": "男",
+   "pillars": [
+    "甲寅",
+    "戊辰",
+    "辛未",
+    "己丑"
+   ],
+   "luck": [
+    "己巳",
+    "庚午",
+    "辛未",
+    "壬申",
+    "癸酉",
+    "甲戌",
+    "乙亥",
+    "丙子"
+   ],
+   "forward": true,
+   "start": 2.3,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Henri_Poincar%C3%A9",
+    "https://www.astro.com/astro-databank/Poincar%C3%A9,_Henri"
+   ]
+  },
+  {
+   "name": "尼尔斯·玻尔",
+   "en": "Niels Bohr",
+   "field": "物理",
+   "what": "提出玻尔原子模型与互补原理，获1922年诺贝尔奖",
+   "rel": "Astro-Databank 评级 DD（矛盾/未核实），此处未采用该时间",
+   "date": "1885-10-07",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1962-11-18",
+   "place": "Copenhagen, Denmark",
+   "sex": "男",
+   "pillars": [
+    "乙酉",
+    "乙酉",
+    "乙未"
+   ],
+   "luck": [
+    "甲申",
+    "癸未",
+    "壬午",
+    "辛巳",
+    "庚辰",
+    "己卯",
+    "戊寅",
+    "丁丑"
+   ],
+   "forward": false,
+   "start": 10,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Niels_Bohr",
+    "https://www.astro.com/astro-databank/Bohr,_Niels"
+   ]
+  },
+  {
+   "name": "埃尔温·薛定谔",
+   "en": "Erwin Schrödinger",
+   "field": "物理",
+   "what": "创立波动力学，提出薛定谔方程，获1933年诺贝尔奖",
+   "rel": "Astro-Databank 中无时间（仅见星盘标题，未获完整条目）",
+   "date": "1887-08-12",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1961-01-04",
+   "place": "Vienna (Erdberg), Austria",
+   "sex": "男",
+   "pillars": [
+    "丁亥",
+    "戊申",
+    "己酉"
+   ],
+   "luck": [
+    "丁未",
+    "丙午",
+    "乙巳",
+    "甲辰",
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子"
+   ],
+   "forward": false,
+   "start": 1.5,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger"
+   ]
+  },
+  {
+   "name": "维尔纳·海森堡",
+   "en": "Werner Heisenberg",
+   "field": "物理",
+   "what": "创立矩阵力学，提出不确定性原理，获1932年诺贝尔奖",
+   "rel": "Astro-Databank 评级 AA（出生证）；用中欧时间，非地方平时",
+   "date": "1901-12-05",
+   "julian": "",
+   "lunar": "",
+   "time": "16:45",
+   "hour_certain": true,
+   "death": "1976-02-01",
+   "place": "Würzburg, Bavaria, Germany",
+   "sex": "男",
+   "pillars": [
+    "辛丑",
+    "己亥",
+    "丁巳",
+    "戊申"
+   ],
+   "luck": [
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰",
+    "辛卯"
+   ],
+   "forward": false,
+   "start": 9.2,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Werner_Heisenberg",
+    "https://www.astro.com/astro-databank/Heisenberg,_Werner"
+   ]
+  },
+  {
+   "name": "保罗·狄拉克",
+   "en": "Paul Dirac",
+   "field": "物理",
+   "what": "提出狄拉克方程，预言反物质，参与奠基量子电动力学",
+   "rel": "Astro-Databank 评级 C（校正/近似），此处未采用该时间",
+   "date": "1902-08-08",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1984-10-20",
+   "place": "Bristol, England, UK",
+   "sex": "男",
+   "pillars": [
+    "壬寅",
+    "丁未",
+    "癸亥"
+   ],
+   "luck": [
+    "戊申",
+    "己酉",
+    "庚戌",
+    "辛亥",
+    "壬子",
+    "癸丑",
+    "甲寅",
+    "乙卯"
+   ],
+   "forward": true,
+   "start": 0,
+   "near_term": true,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Paul_Dirac",
+    "https://www.astro.com/astro-databank/Dirac,_Paul"
+   ]
+  },
+  {
+   "name": "马克斯·普朗克",
+   "en": "Max Planck",
+   "field": "物理",
+   "what": "提出能量量子化与普朗克常数，开创量子理论，获1918年诺奖",
+   "rel": "",
+   "date": "1858-04-23",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1947-10-04",
+   "place": "Kiel, Schleswig-Holstein, Germany (then Duchy of Holstein)",
+   "sex": "男",
+   "pillars": [
+    "戊午",
+    "丙辰",
+    "丙戌"
+   ],
+   "luck": [
+    "丁巳",
+    "戊午",
+    "己未",
+    "庚申",
+    "辛酉",
+    "壬戌",
+    "癸亥",
+    "甲子"
+   ],
+   "forward": true,
+   "start": 4.1,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Max_Planck"
+   ]
+  },
+  {
+   "name": "德米特里·门捷列夫",
+   "en": "Dmitri Mendeleev",
+   "field": "化学与生命科学",
+   "what": "发现元素周期律，编制元素周期表并预言未知元素",
+   "rel": "Astro-Databank 评级 C（校正，无记录）",
+   "date": "1834-02-08",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1907-02-02",
+   "place": "Verkhnie Aremzyani, near Tobolsk, Siberia, Russia",
+   "sex": "男",
+   "pillars": [
+    "甲午",
+    "丙寅",
+    "丙寅"
+   ],
+   "luck": [
+    "丁卯",
+    "戊辰",
+    "己巳",
+    "庚午",
+    "辛未",
+    "壬申",
+    "癸酉",
+    "甲戌"
+   ],
+   "forward": true,
+   "start": 8.6,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+    "https://www.astro.com/astro-databank/Mendeleev,_Dmitri"
+   ]
+  },
+  {
+   "name": "格奥尔格·康托尔",
+   "en": "Georg Cantor",
+   "field": "数学",
+   "what": "创立集合论，引入超限数，证明实数集不可数",
+   "rel": "",
+   "date": "1845-03-03",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1918-01-06",
+   "place": "Saint Petersburg, Russia",
+   "sex": "男",
+   "pillars": [
+    "乙巳",
+    "戊寅",
+    "丁亥"
+   ],
+   "luck": [
+    "丁丑",
+    "丙子",
+    "乙亥",
+    "甲戌",
+    "癸酉",
+    "壬申",
+    "辛未",
+    "庚午"
+   ],
+   "forward": false,
+   "start": 9.2,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Georg_Cantor"
+   ]
+  },
+  {
+   "name": "大卫·希尔伯特",
+   "en": "David Hilbert",
+   "field": "数学",
+   "what": "公理化几何，提出23个数学问题，发展希尔伯特空间与形式主义",
+   "rel": "Astro-Databank 评级 AA（传记引出生记录）；地方平时",
+   "date": "1862-01-23",
+   "julian": "",
+   "lunar": "",
+   "time": "13:00",
+   "hour_certain": true,
+   "death": "1943-02-14",
+   "place": "Königsberg (now Kaliningrad, Russia) or Wehlau (now Znamensk, Kaliningrad Oblast, Russia), then Prussia",
+   "sex": "男",
+   "pillars": [
+    "辛酉",
+    "辛丑",
+    "丁丑",
+    "丁未"
+   ],
+   "luck": [
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳"
+   ],
+   "forward": false,
+   "start": 6,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/David_Hilbert",
+    "https://www.astro.com/astro-databank/Hilbert,_David"
+   ]
+  },
+  {
+   "name": "格蕾丝·霍珀",
+   "en": "Grace Hopper",
+   "field": "计算与信息",
+   "what": "开发早期编译器A-0，推动COBOL语言的设计",
+   "rel": "",
+   "date": "1906-12-09",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "1992-01-01",
+   "place": "New York City (Manhattan), USA",
+   "sex": "女",
+   "pillars": [
+    "丙午",
+    "庚子",
+    "丁亥"
+   ],
+   "luck": [
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰"
+   ],
+   "forward": false,
+   "start": 0.6,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Grace_Hopper"
+   ]
+  },
+  {
+   "name": "艾兹赫尔·戴克斯特拉",
+   "en": "Edsger Dijkstra",
+   "field": "计算与信息",
+   "what": "提出最短路径算法与信号量，倡导结构化程序设计",
+   "rel": "",
+   "date": "1930-05-11",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "2002-08-06",
+   "place": "Rotterdam, Netherlands",
+   "sex": "男",
+   "pillars": [
+    "庚午",
+    "辛巳",
+    "辛酉"
+   ],
+   "luck": [
+    "壬午",
+    "癸未",
+    "甲申",
+    "乙酉",
+    "丙戌",
+    "丁亥",
+    "戊子",
+    "己丑"
+   ],
+   "forward": true,
+   "start": 8.7,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Edsger_W._Dijkstra"
+   ]
+  },
+  {
+   "name": "约翰·麦卡锡",
+   "en": "John McCarthy",
+   "field": "计算与信息",
+   "what": "提出“人工智能”一词，发明Lisp语言，获1971年图灵奖",
+   "rel": "",
+   "date": "1927-09-04",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "2011-10-24",
+   "place": "Boston, Massachusetts, USA",
+   "sex": "男",
+   "pillars": [
+    "丁卯",
+    "戊申",
+    "辛丑"
+   ],
+   "luck": [
+    "丁未",
+    "丙午",
+    "乙巳",
+    "甲辰",
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子"
+   ],
+   "forward": false,
+   "start": 9,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)"
+   ]
+  },
+  {
+   "name": "马文·明斯基",
+   "en": "Marvin Minsky",
+   "field": "计算与信息",
+   "what": "共同创建MIT人工智能实验室，著《心智社会》",
+   "rel": "",
+   "date": "1927-08-09",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "2016-01-24",
+   "place": "New York City, USA",
+   "sex": "男",
+   "pillars": [
+    "丁卯",
+    "戊申",
+    "乙亥"
+   ],
+   "luck": [
+    "丁未",
+    "丙午",
+    "乙巳",
+    "甲辰",
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子"
+   ],
+   "forward": false,
+   "start": 0.4,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Marvin_Minsky"
+   ]
+  },
+  {
+   "name": "赫伯特·西蒙（司马贺）",
+   "en": "Herbert Simon",
+   "field": "计算与信息",
+   "what": "提出有限理性，开创人工智能研究，获诺贝尔经济学奖与图灵奖",
+   "rel": "",
+   "date": "1916-06-15",
+   "julian": "",
+   "lunar": "",
+   "time": "",
+   "hour_certain": null,
+   "death": "2001-02-09",
+   "place": "Milwaukee, Wisconsin, USA",
+   "sex": "男",
+   "pillars": [
+    "丙辰",
+    "甲午",
+    "癸未"
+   ],
+   "luck": [
+    "乙未",
+    "丙申",
+    "丁酉",
+    "戊戌",
+    "己亥",
+    "庚子",
+    "辛丑",
+    "壬寅"
+   ],
+   "forward": true,
+   "start": 7.2,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Herbert_A._Simon"
+   ]
+  },
+  {
+   "name": "史蒂夫·乔布斯",
+   "en": "Steve Jobs",
+   "field": "技术与发明",
+   "what": "联合创立苹果公司，主导Mac、iPod、iPhone，执掌皮克斯",
+   "rel": "据称为出生证数据（转引Astrotheme的AA），未直接核查；太平洋标准时间",
+   "date": "1955-02-24",
+   "julian": "",
+   "lunar": "",
+   "time": "19:15",
+   "hour_certain": true,
+   "death": "2011-10-05",
+   "place": "San Francisco, California, USA",
+   "sex": "男",
+   "pillars": [
+    "乙未",
+    "戊寅",
+    "丙辰",
+    "戊戌"
+   ],
+   "luck": [
+    "丁丑",
+    "丙子",
+    "乙亥",
+    "甲戌",
+    "癸酉",
+    "壬申",
+    "辛未",
+    "庚午"
+   ],
+   "forward": false,
+   "start": 6.8,
+   "near_term": false,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Steve_Jobs",
+    "https://www.astrotheme.com/astrology/Steve_Jobs",
+    "https://panchangbodh.com/steve-jobs-kundali"
+   ]
+  },
+  {
+   "name": "李时珍",
+   "en": "Li Shizhen",
+   "field": "化学与生命科学",
+   "what": "编著《本草纲目》，系统整理明代以前的药物知识",
+   "rel": "",
+   "date": "1518-07-13",
+   "julian": "1518-07-03",
+   "lunar": "明正德十三年五月二十六日",
+   "time": "",
+   "hour_certain": null,
+   "death": "1593",
+   "place": "蕲州 (Qizhou town, Qichun County, Huanggang, Hubei, China)",
+   "sex": "男",
+   "pillars": [
+    "戊寅",
+    "己未",
+    "甲子"
+   ],
+   "luck": [
+    "庚申",
+    "辛酉",
+    "壬戌",
+    "癸亥",
+    "甲子",
+    "乙丑",
+    "丙寅",
+    "丁卯"
+   ],
+   "forward": true,
+   "start": 8.8,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/李时珍",
+    "https://en.wikipedia.org/wiki/Li_Shizhen"
+   ]
+  },
+  {
+   "name": "徐光启",
+   "en": "Xu Guangqi",
+   "field": "数学",
+   "what": "与利玛窦合译《几何原本》，主持编修《崇祯历书》，著《农政全书》",
+   "rel": "",
+   "date": "1562-05-04",
+   "julian": "1562-04-24",
+   "lunar": "明嘉靖四十一年三月二十一日",
+   "time": "",
+   "hour_certain": null,
+   "death": "1633-11-08",
+   "place": "上海县城太卿坊 (old walled city of Shanghai, China)",
+   "sex": "男",
+   "pillars": [
+    "壬戌",
+    "甲辰",
+    "乙巳"
+   ],
+   "luck": [
+    "乙巳",
+    "丙午",
+    "丁未",
+    "戊申",
+    "己酉",
+    "庚戌",
+    "辛亥",
+    "壬子"
+   ],
+   "forward": true,
+   "start": 0.7,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/徐光启",
+    "https://en.wikipedia.org/wiki/Xu_Guangqi"
+   ]
+  },
+  {
+   "name": "徐霞客（徐弘祖）",
+   "en": "Xu Xiake",
+   "field": "天文与地理",
+   "what": "遍游各地考察山川地貌，著《徐霞客游记》",
+   "rel": "",
+   "date": "1587-01-05",
+   "julian": "",
+   "lunar": "明万历十四年十一月二十七日",
+   "time": "",
+   "hour_certain": null,
+   "death": "1641-03-08",
+   "place": "南直隶江阴县马镇南旸岐 (Jiangyin, Jiangsu, China)",
+   "sex": "男",
+   "pillars": [
+    "丙戌",
+    "庚子",
+    "丁巳"
+   ],
+   "luck": [
+    "辛丑",
+    "壬寅",
+    "癸卯",
+    "甲辰",
+    "乙巳",
+    "丙午",
+    "丁未",
+    "戊申"
+   ],
+   "forward": true,
+   "start": 0.2,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/徐霞客",
+    "https://en.wikipedia.org/wiki/Xu_Xiake"
+   ]
+  },
+  {
+   "name": "王阳明（王守仁）",
+   "en": "Wang Yangming",
+   "field": "思想与文学",
+   "what": "创立心学，提出“知行合一”“致良知”，影响东亚思想",
+   "rel": "年谱仅记“夜”；流行资料中的亥时是推断，非记载时辰",
+   "date": "1472-11-09",
+   "julian": "1472-10-31",
+   "lunar": "明成化八年壬辰九月三十日",
+   "time": "",
+   "hour_certain": null,
+   "death": "1529-01-09",
+   "place": "浙江绍兴府余姚县瑞云楼 (Yuyao, Zhejiang, China)",
+   "sex": "男",
+   "pillars": [
+    "壬辰",
+    "辛亥",
+    "癸亥"
+   ],
+   "luck": [
+    "壬子",
+    "癸丑",
+    "甲寅",
+    "乙卯",
+    "丙辰",
+    "丁巳",
+    "戊午",
+    "己未"
+   ],
+   "forward": true,
+   "start": 9.2,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/王陽明",
+    "https://en.wikipedia.org/wiki/Wang_Yangming",
+    "https://zh.wikisource.org/wiki/陽明先生集要_(四部叢刊本)/年譜"
+   ]
+  },
+  {
+   "name": "朱熹",
+   "en": "Zhu Xi",
+   "field": "思想与文学",
+   "what": "集理学之大成，作《四书章句集注》，后成为科举标准",
+   "rel": "其父当时所写书信，最可靠的传统记录；精度一个时辰，12:00为中点",
+   "date": "1130-10-25",
+   "julian": "1130-10-18",
+   "lunar": "宋建炎四年庚戌九月十五日午时",
+   "time": "12:00",
+   "hour_certain": true,
+   "death": "1200-04-23",
+   "place": "南剑州尤溪县郑氏草堂 (Youxi County, Sanming, Fujian, China)",
+   "sex": "男",
+   "pillars": [
+    "庚戌",
+    "丙戌",
+    "甲寅",
+    "庚午"
+   ],
+   "luck": [
+    "丁亥",
+    "戊子",
+    "己丑",
+    "庚寅",
+    "辛卯",
+    "壬辰",
+    "癸巳",
+    "甲午"
+   ],
+   "forward": true,
+   "start": 4.6,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/朱熹",
+    "https://en.wikipedia.org/wiki/Zhu_Xi",
+    "https://zh.wikisource.org/wiki/晦庵先生朱文公文集_(四部叢刊本)/續集卷第八",
+    "https://zh.wikisource.org/wiki/史傳三編_(四庫全書本)/卷06"
+   ]
+  },
+  {
+   "name": "苏轼（苏东坡）",
+   "en": "Su Shi",
+   "field": "思想与文学",
+   "what": "以诗词文章与书画著称，开创豪放词风，列唐宋八大家",
+   "rel": "南宋年谱（卒后数十年编），传统记录，精度一个时辰；06:00为中点",
+   "date": "1037-01-14",
+   "julian": "1037-01-08",
+   "lunar": "宋景祐三年丙子十二月十九日乙卯时",
+   "time": "06:00",
+   "hour_certain": true,
+   "death": "1101-08-24",
+   "place": "眉州眉山 (Meishan, Sichuan, China)",
+   "sex": "男",
+   "pillars": [
+    "丙子",
+    "辛丑",
+    "癸亥",
+    "乙卯"
+   ],
+   "luck": [
+    "壬寅",
+    "癸卯",
+    "甲辰",
+    "乙巳",
+    "丙午",
+    "丁未",
+    "戊申",
+    "己酉"
+   ],
+   "forward": true,
+   "start": 6.9,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/苏轼",
+    "https://en.wikipedia.org/wiki/Su_Shi",
+    "https://zh.wikisource.org/wiki/東坡先生年譜"
+   ]
+  },
+  {
+   "name": "曾国藩",
+   "en": "Zeng Guofan",
+   "field": "思想与文学",
+   "what": "创建湘军镇压太平天国，推动洋务运动",
+   "rel": "门人据家族资料编的年谱，可靠传统记录；精度一个时辰；22:00为中点",
+   "date": "1811-11-26",
+   "julian": "",
+   "lunar": "清嘉庆十六年辛未十月十一日亥时",
+   "time": "22:00",
+   "hour_certain": true,
+   "death": "1872-03-12",
+   "place": "湖南长沙府湘乡县白杨坪 (now Heye town, Shuangfeng County, Loudi, Hunan, China)",
+   "sex": "男",
+   "pillars": [
+    "辛未",
+    "己亥",
+    "丙辰",
+    "己亥"
+   ],
+   "luck": [
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰",
+    "辛卯"
+   ],
+   "forward": false,
+   "start": 6.1,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/曾国藩",
+    "https://en.wikipedia.org/wiki/Zeng_Guofan",
+    "https://zh.wikisource.org/wiki/曾文正公年譜"
+   ]
+  },
+  {
+   "name": "华罗庚",
+   "en": "Hua Luogeng",
+   "field": "数学",
+   "what": "研究解析数论与多复变函数，推动中国现代数学研究",
+   "rel": "",
+   "date": "1910-11-12",
+   "julian": "",
+   "lunar": "庚戌年十月十一 (computed from the Gregorian date, not source-stated)",
+   "time": "",
+   "hour_certain": null,
+   "death": "1985-06-12",
+   "place": "江苏金坛 (Jintan, Changzhou, Jiangsu, China)",
+   "sex": "男",
+   "pillars": [
+    "庚戌",
+    "丁亥",
+    "辛巳"
+   ],
+   "luck": [
+    "戊子",
+    "己丑",
+    "庚寅",
+    "辛卯",
+    "壬辰",
+    "癸巳",
+    "甲午",
+    "乙未"
+   ],
+   "forward": true,
+   "start": 8.6,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/华罗庚",
+    "https://en.wikipedia.org/wiki/Hua_Luogeng",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Hua/"
+   ]
+  },
+  {
+   "name": "钱学森",
+   "en": "Qian Xuesen",
+   "field": "技术与发明",
+   "what": "参与创建喷气推进实验室，主持中国导弹与航天事业，创立工程控制论",
+   "rel": "",
+   "date": "1911-12-11",
+   "julian": "",
+   "lunar": "辛亥年十月廿一 (computed from the Gregorian date, not source-stated)",
+   "time": "",
+   "hour_certain": null,
+   "death": "2009-10-31",
+   "place": "上海 (Shanghai, China; ancestral home Hangzhou)",
+   "sex": "男",
+   "pillars": [
+    "辛亥",
+    "庚子",
+    "乙卯"
+   ],
+   "luck": [
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰"
+   ],
+   "forward": false,
+   "start": 1,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/钱学森",
+    "https://en.wikipedia.org/wiki/Qian_Xuesen",
+    "https://www.gov.cn/gjjg/2008-12/25/content_1187389.htm"
+   ]
+  },
+  {
+   "name": "陈省身",
+   "en": "Shiing-Shen Chern",
+   "field": "数学",
+   "what": "提出陈类，发展陈-韦伊理论，推动现代整体微分几何",
+   "rel": "",
+   "date": "1911-10-28",
+   "julian": "",
+   "lunar": "辛亥年九月初七 (computed for 28 October; 26 October would be 九月初五)",
+   "time": "",
+   "hour_certain": null,
+   "death": "2004-12-03",
+   "place": "浙江嘉兴秀水县 (Jiaxing, Zhejiang, China)",
+   "sex": "男",
+   "pillars": [
+    "辛亥",
+    "戊戌",
+    "辛未"
+   ],
+   "luck": [
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰",
+    "辛卯",
+    "庚寅"
+   ],
+   "forward": false,
+   "start": 6.2,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/陈省身",
+    "https://en.wikipedia.org/wiki/Shiing-Shen_Chern",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Chern/",
+    "https://chern-memorial.nankai.edu.cn/",
+    "https://doi.org/10.1098/rsbm.2014.0018"
+   ]
+  },
+  {
+   "name": "吴健雄",
+   "en": "Chien-Shiung Wu",
+   "field": "物理",
+   "what": "以吴实验证实β衰变中宇称不守恒，参与曼哈顿计划",
+   "rel": "",
+   "date": "1912-05-31",
+   "julian": "",
+   "lunar": "壬子年四月十五 (computed from the Gregorian date, not source-stated)",
+   "time": "",
+   "hour_certain": null,
+   "death": "1997-02-16",
+   "place": "江苏太仓浏河镇 (Liuhe, Taicang, Jiangsu, China)",
+   "sex": "女",
+   "pillars": [
+    "壬子",
+    "乙巳",
+    "丁未"
+   ],
+   "luck": [
+    "甲辰",
+    "癸卯",
+    "壬寅",
+    "辛丑",
+    "庚子",
+    "己亥",
+    "戊戌",
+    "丁酉"
+   ],
+   "forward": false,
+   "start": 8.4,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/吴健雄",
+    "https://en.wikipedia.org/wiki/Chien-Shiung_Wu"
+   ]
+  },
+  {
+   "name": "陈景润",
+   "en": "Chen Jingrun",
+   "field": "数学",
+   "what": "证明陈氏定理（“1+2”），推进哥德巴赫猜想研究",
+   "rel": "",
+   "date": "1933-05-22",
+   "julian": "",
+   "lunar": "癸酉年四月廿八 (computed from the Gregorian date, not source-stated)",
+   "time": "",
+   "hour_certain": null,
+   "death": "1996-03-19",
+   "place": "福建闽侯县城门镇胪雷村 (Lulei village, now Cangshan District, Fuzhou, Fujian, China)",
+   "sex": "男",
+   "pillars": [
+    "癸酉",
+    "丁巳",
+    "戊子"
+   ],
+   "luck": [
+    "丙辰",
+    "乙卯",
+    "甲寅",
+    "癸丑",
+    "壬子",
+    "辛亥",
+    "庚戌",
+    "己酉"
+   ],
+   "forward": false,
+   "start": 5.4,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/陈景润",
+    "https://en.wikipedia.org/wiki/Chen_Jingrun",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Chen_Jingrun/"
+   ]
+  },
+  {
+   "name": "鲁迅（周树人）",
+   "en": "Lu Xun",
+   "field": "思想与文学",
+   "what": "著《狂人日记》《阿Q正传》，开创中国现代白话小说",
+   "rel": "",
+   "date": "1881-09-25",
+   "julian": "",
+   "lunar": "清光绪七年辛巳八月初三日",
+   "time": "",
+   "hour_certain": null,
+   "death": "1936-10-19",
+   "place": "浙江绍兴府会稽县东昌坊口 (Shaoxing, Zhejiang, China)",
+   "sex": "男",
+   "pillars": [
+    "辛巳",
+    "丁酉",
+    "壬戌"
+   ],
+   "luck": [
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰",
+    "辛卯",
+    "庚寅",
+    "己丑"
+   ],
+   "forward": false,
+   "start": 5.9,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/鲁迅",
+    "https://en.wikipedia.org/wiki/Lu_Xun"
+   ]
+  },
+  {
+   "name": "胡适",
+   "en": "Hu Shih",
+   "field": "思想与文学",
+   "what": "倡导白话文运动，参与领导新文化运动",
+   "rel": "弱：中文维基无出处陈述，未核实原始来源；14:00仅为时辰中点",
+   "date": "1891-12-17",
+   "julian": "",
+   "lunar": "清光绪十七年辛卯十一月十七日 (computed from the Gregorian date; matches the traditionally cited lunar birthday)",
+   "time": "14:00",
+   "hour_certain": true,
+   "death": "1962-02-24",
+   "place": "江苏松江府川沙厅 (Chuansha, now Pudong, Shanghai, China; ancestral home Jixi, Anhui)",
+   "sex": "男",
+   "pillars": [
+    "辛卯",
+    "庚子",
+    "丁丑",
+    "丁未"
+   ],
+   "luck": [
+    "己亥",
+    "戊戌",
+    "丁酉",
+    "丙申",
+    "乙未",
+    "甲午",
+    "癸巳",
+    "壬辰"
+   ],
+   "forward": false,
+   "start": 3.3,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikipedia.org/wiki/胡適",
+    "https://en.wikipedia.org/wiki/Hu_Shih"
+   ]
+  },
+  {
+   "name": "任铁樵",
+   "en": "Ren Tieqiao",
+   "field": "命理典籍",
+   "what": "清代人，为古籍《滴天髓》作注，撰成《滴天髓阐微》",
+   "rel": "作者在书中自述四柱，四柱可靠；所附历日疑为编者注，但相符；08:00为中点",
+   "date": "1773-06-07",
+   "julian": "",
+   "lunar": "清乾隆三十八年癸巳四月十八日辰时",
+   "time": "08:00",
+   "hour_certain": true,
+   "death": "",
+   "place": "",
+   "sex": "男",
+   "pillars": [
+    "癸巳",
+    "戊午",
+    "丙午",
+    "壬辰"
+   ],
+   "luck": [
+    "丁巳",
+    "丙辰",
+    "乙卯",
+    "甲寅",
+    "癸丑",
+    "壬子",
+    "辛亥",
+    "庚戌"
+   ],
+   "forward": false,
+   "start": 0.5,
+   "near_term": false,
+   "sources": [
+    "https://zh.wikisource.org/wiki/滴天髓闡微"
+   ]
+  },
+  {
+   "name": "韦千里",
+   "en": "Wei Qianli",
+   "field": "命理典籍",
+   "what": "著《千里命稿》《八字提要》等书，先后在上海、香港执业",
+   "rel": "弱至中等：据网文转述的自刊资料，未核对原书；内部自洽；08:00为中点",
+   "date": "1911-03-31",
+   "julian": "",
+   "lunar": "辛亥年三月初二 (computed) ; 八字 辛亥 辛卯 庚子 庚辰",
+   "time": "08:00",
+   "hour_certain": true,
+   "death": "1988-10-14",
+   "place": "浙江嘉兴 (Jiaxing, Zhejiang, China)",
+   "sex": "男",
+   "pillars": [
+    "辛亥",
+    "辛卯",
+    "庚子",
+    "庚辰"
+   ],
+   "luck": [
+    "庚寅",
+    "己丑",
+    "戊子",
+    "丁亥",
+    "丙戌",
+    "乙酉",
+    "甲申",
+    "癸未"
+   ],
+   "forward": false,
+   "start": 8.1,
+   "near_term": false,
+   "sources": [
+    "https://www.163.com/dy/article/KV0TS89P0556CBBY.html",
+    "https://www.toutiao.com/zixun/7489337535278893083/",
+    "https://ah.lib.nccu.edu.tw/bitstream/140.119/139436/1/63.pdf"
+   ]
+  }
+ ],
+ "author_notes": [
+  {
+   "members": [
+    "卡尔·林奈",
+    "李时珍"
+   ],
+   "label": "格局相同，大运一顺一逆",
+   "by": "作者",
+   "note": "作者的判断；本库只记录，不另作评判"
+  }
+ ]
+}

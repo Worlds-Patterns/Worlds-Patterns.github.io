@@ -122,6 +122,8 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 
 [🎮 Puzzle 3: One table](play.md#lv-gods) · [🎮 Puzzle 4: Sixty pairs](play.md#lv-jiazi) · [Stems & branches →](concepts/ganzhi.md)
 
+[📇 The Ten Stems →](jiangyi/tiangan.md) · [🧭 The Ten Gods →](jiangyi/shishen.md)
+
 </div>
 <div class="wp-fig" data-fig="stems"></div>
 </div>

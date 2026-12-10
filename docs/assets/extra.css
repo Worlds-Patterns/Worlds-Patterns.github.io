@@ -849,3 +849,26 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .md-typeset ul.xp-lrel li { border-radius: 8px; background: none; padding: .1rem 0; border-bottom: 1px dashed var(--wp-line); }
 .md-typeset ul.xp-lrel li span { margin-right: .5rem; }
 .md-typeset .xp-note { margin: .5rem .7rem .6rem; font-size: .58rem; line-height: 1.6; color: var(--md-default-fg-color--light); }
+/* 名人命盘 */
+.md-typeset .mr-sum { color: var(--md-default-fg-color--light); font-size: .72rem; }
+.md-typeset .mr-nav { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: .4rem 0 1rem; font-size: .7rem; }
+.md-typeset .mr-nav a { padding: .1rem .55rem; border-radius: 999px; background: var(--wp-panel); }
+.md-typeset .mr-nav em { font-style: normal; margin-left: .25rem; color: var(--md-default-fg-color--light); font-size: .6rem; }
+.md-typeset .mr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: .9rem; }
+.md-typeset .mr-card { border: 1px solid var(--wp-line); border-radius: 14px; padding: .8rem .9rem .6rem; background: var(--md-default-bg-color); min-width: 0; }
+.md-typeset .mr-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; }
+.md-typeset .mr-top h3 { margin: 0; font-size: .95rem; }
+.md-typeset .mr-en { font-size: .62rem; color: var(--md-default-fg-color--light); }
+.md-typeset .mr-life { margin-left: auto; font-size: .62rem; color: var(--md-default-fg-color--light); }
+.md-typeset .mr-what { margin: .35rem 0; font-size: .7rem; }
+.md-typeset .mr-born { font-size: .62rem; color: var(--md-default-fg-color--light); }
+.md-typeset .mr-relnote { font-size: .58rem; color: var(--md-default-fg-color--lighter); margin-top: .1rem; }
+.md-typeset .mr-rel { display: inline-block; margin-left: .2rem; padding: 0 .4rem; border-radius: 7px; font-size: .56rem; font-weight: 700; }
+.md-typeset .mr-rel.ok { color: #16794f; background: rgba(34,160,107,.12); }
+.md-typeset .mr-rel.weak { color: #a15c00; background: rgba(217,119,6,.12); }
+.md-typeset .mr-rel.none { color: var(--md-default-fg-color--light); background: var(--wp-panel); }
+.md-typeset .mr-note { font-size: .64rem; margin: .2rem 0 .3rem; padding: .2rem .5rem; border-radius: 8px; background: var(--wp-panel); color: var(--md-accent-fg-color); }
+.md-typeset .ml-col.mr-none b { color: var(--md-default-fg-color--lighter); }
+.md-typeset .mr-src { font-size: .56rem; color: var(--md-default-fg-color--light); margin-top: .3rem; overflow-wrap: anywhere; }
+.md-typeset .mr-card .ml-grid { grid-template-columns: repeat(4, minmax(0, 4.2rem)); }
+@media (max-width: 480px) { .md-typeset .mr-grid { grid-template-columns: 1fr; } }
