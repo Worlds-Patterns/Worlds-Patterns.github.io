@@ -46,6 +46,7 @@ import html
 import os
 import posixpath
 import re
+import textwrap
 from dataclasses import dataclass, field
 
 BLOCK = re.compile(r"^::: *注 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
@@ -78,7 +79,28 @@ LABELS = {
 }
 
 KIND_EN = {"结构": "Structure", "考证": "Philology", "释义": "Gloss", "批评": "Critique",
-           "比较": "Comparison", "疑问": "Open question"}
+           "比较": "Comparison", "疑问": "Open question", "复盘": "Case review"}
+
+# 复盘：作者对一个命例的六段式分析
+REVIEW_SECTIONS = ["原批判断逻辑", "八字原局核心做功方式", "功用神判断", "各步大运喜忌判断", "总体八字评价", "特别标出"]
+REVIEW_EN = ["How the original commentary reasons", "How the natal chart works", "Functional and useful gods",
+             "Each luck pillar: favourable or not", "Overall assessment", "Flagged"]
+REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?([1-6])[.、．)）]?[ \t]*(" + "|".join(REVIEW_SECTIONS) + r")[ \t]*[:：]?[ \t]*", re.M)
+
+
+def _review_body(body: str, lang: str) -> str:
+    """Split a 复盘 note into its six numbered sections; 特别标出 is highlighted."""
+    parts = REVIEW_SPLIT.split(body)
+    if len(parts) < 4:
+        return body
+    out = [parts[0].strip()] if parts[0].strip() else []
+    for i in range(1, len(parts), 3):
+        name, text = parts[i + 1], textwrap.dedent(parts[i + 2].strip("\n")).strip()
+        k = REVIEW_SECTIONS.index(name)
+        head = name if lang == "zh" else f"{REVIEW_EN[k]} ({name})"
+        cls = "rv-sec rv-flag" if name == "特别标出" else "rv-sec"
+        out.append(f'<div class="{cls}" markdown>\n<div class="rv-h"><span>{k + 1}</span>{head}</div>\n\n{text}\n</div>')
+    return "\n\n".join(out)
 
 
 @dataclass
@@ -195,11 +217,21 @@ def _render(note: Note, page, config, lang: str) -> str:
         foot.append(f"{L['concepts']}：{concepts}" if lang == "zh" else f"{L['concepts']}: {concepts}")
     foot.append(f'<a href="#" class="anno-cite" data-cite="{html.escape(cite)}" data-done="{L["copied"]}">{L["cite"]}</a>')
     foot.append(f"[{L['history']}]({history})")
+    body, title, cls = note.body, "", "anno"
+    if kind == "复盘":
+        cls = "anno anno-review"
+        body = _review_body(note.body, lang)
+        ch = CHARTS["zh"].get(note.meta.get("chart", ""))
+        if ch:
+            book = re.sub(r"[《》]", "", ch.meta.get("book", ""))
+            who = ch.meta.get("who") or _gz_line(ch)
+            title = (f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>' if lang == "zh"
+                     else f'<div class="rv-title">Case review · {html.escape(book)}: {html.escape(who)}</div>')
     return (
-        f'<div class="anno" id="{note.anchor}" markdown>\n'
+        f'<div class="{cls}" id="{note.anchor}" markdown>\n'
         f'<div class="anno-head"><a class="anno-id" href="#{note.anchor}">{note.id}</a>'
-        f'{status}<span class="anno-kind">{kind_shown}</span></div>\n\n'
-        f"{note.body}\n\n"
+        f'{status}<span class="anno-kind">{kind_shown}</span></div>\n{title}\n\n'
+        f"{body}\n\n"
         f'<div class="anno-foot" markdown>\n{" · ".join(foot)}\n</div>\n'
         f"</div>"
     )
@@ -266,12 +298,12 @@ MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]          # 月令 order: 寅 …
 
 CL = {
     "zh": {"geju": "格局", "yong": "用神", "agree": "与书", "pos": ["年", "月", "日", "时"], "luck": "大运",
-           "day": "日主", "book": "书中", "mine": "批注", "none": "未标注", "male": "乾造", "female": "坤造",
+           "day": "日主", "book": "书中", "mine": "批注", "none": "未批注", "male": "乾造", "female": "坤造",
            "excerpt": "摘录 · 原书仍受版权保护，只录片段", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
            "who": "人物", "id": "编号", "where": "出处", "pillars": "四柱", "cell": "日干 · 月令",
            "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录"},
     "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
-           "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "unlabelled",
+           "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "not yet annotated",
            "male": "male", "female": "female", "excerpt": "Excerpt only: the book is still in copyright",
            "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
@@ -399,12 +431,11 @@ def _judgement(ch: Chart, lang: str) -> dict:
 
 
 def _effective(ch: Chart, lang: str, key: str = "geju"):
-    """(label, source) — author's label first, then the book's, else unlabelled."""
+    """(label, source). Cross-book grouping uses only the author's labels: each book has its own
+    system of pattern names, so a book's label is shown for reference but never used as a group."""
     j = _judgement(ch, lang)
     if j.get(key):
         return j[key], "mine"
-    if ch.meta.get(key):
-        return ch.meta[key], "book"
     return CL[lang]["none"], "none"
 
 
@@ -464,9 +495,12 @@ def _chart_link(ch: Chart, page) -> str:
 def _label_html(ch: Chart, lang: str) -> str:
     label, src = _effective(ch, lang)
     j = _judgement(ch, lang)
-    mark = {"mine": "批", "book": "书", "none": ""}[src] if lang == "zh" else {"mine": "A", "book": "B", "none": ""}[src]
-    diff = ' <span class="ml-diff">异</span>' if j.get("agree") in ("异", "differ") else ""
-    return (f'<span class="ml-src ml-src-{src}">{mark}</span> ' if mark else "") + html.escape(label) + diff
+    out = (f'<span class="ml-src ml-src-mine">{"批" if lang == "zh" else "A"}</span> ' if src == "mine" else "") + html.escape(label)
+    if j.get("agree") in ("异", "differ"):
+        out += ' <span class="ml-diff">异</span>'
+    if ch.meta.get("geju"):
+        out += f' <span class="ml-src">{"书" if lang == "zh" else "book"}：{html.escape(ch.meta["geju"])}</span>'
+    return out
 
 
 def _chart_index(kind: str, page, lang: str) -> str:
