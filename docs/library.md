@@ -9,13 +9,14 @@
 
 | 书 | 领域 | 用到的概念 | 进度 |
 |----|------|-----------|------|
-| [滴天髓](ditiansui/index.md) | 子平命理 | [五行](concepts/wuxing.md)、[干支](concepts/ganzhi.md)、[阴阳](concepts/yinyang.md) | 64 篇中 1 篇草稿 |
+| [滴天髓](ditiansui/index.md) | 子平命理 | [五行](concepts/wuxing.md)、[干支](concepts/ganzhi.md)、[阴阳](concepts/yinyang.md) | 原文与命例逐篇发布中，见[篇目表](ditiansui/tongshen/index.md)；[命例复盘](ditiansui/fupan/index.md)同步发布 |
 | [千里命稿](qianli/index.md) | 子平命例集（1935） | [干支](concepts/ganzhi.md)、[五行](concepts/wuxing.md) | 已录 4 例（摘录） |
 
 ## 编号规则
 
 - 注释：`书码·篇·句·序`，例如 `DTS·1.1·a` 是《滴天髓》第 1 篇第 1 句的第 a 条注释。
-- 命例：`书码·卷·序`，例如 `QLMG·1·01` 是《千里命稿》第一集第 1 例；对它的批注编为 `QLMG·1·01·a`。
+- 命例：`书码·篇（或卷）·序`，例如 `DTS·08·03` 是《滴天髓阐微》第 8 篇的第 3 个命例，`QLMG·1·01` 是《千里命稿》第一集第 1 例。
+- 对命例的批注在命例编号后加一个字母：复盘用 `·r`（`DTS·08·03·r`），其他批注用 `·a`、`·b`……
 
 书码：
 

@@ -37,7 +37,13 @@
 
 作者对命例的判断写在普通注释里，加上 `命例 / 格局 / 用神 / 与书（同|异）` 字段。
 跨书索引（`<!-- 命例:日干月令 -->`、`<!-- 命例:格局 -->`、`<!-- 命例:分歧 -->`、
-`<!-- 命例:全部 -->`）优先采用作者的判断，没有时才用书中的说法并标明来源。
+`<!-- 命例:全部 -->`）只按作者的判断归类；书中的说法仅作参考显示。
+
+`<!-- 命例卡:ID -->` 在别的页面（如复盘页）再显示一次该命例的盘面与原文。
+
+照录繁体底本的页面在页首元数据写 `底本: 繁体`：
+- 构建时生成简体阅读文本（见 t2s.py），页面上可切换「简体 / 繁体底本」，源文件只存底本；
+- `<!-- p:卷一·四 -->` 显示为底本页码标记。
 """
 
 from __future__ import annotations
@@ -46,8 +52,13 @@ import html
 import os
 import posixpath
 import re
+import sys
 import textwrap
 from dataclasses import dataclass, field
+from html.parser import HTMLParser
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from t2s import t2s  # noqa: E402
 
 BLOCK = re.compile(r"^::: *注 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
 H1 = re.compile(r"^# +(.+)$", re.M)
@@ -67,7 +78,8 @@ def _outside_code(text: str, fn):
 KEYS = {"类型": "kind", "kind": "kind", "日期": "date", "date": "date",
         "概念": "concepts", "concepts": "concepts", "状态": "status", "status": "status",
         "命例": "chart", "chart": "chart", "格局": "geju", "pattern": "geju",
-        "用神": "yong", "useful": "yong", "与书": "agree", "vs_book": "agree"}
+        "用神": "yong", "useful": "yong", "与书": "agree", "vs_book": "agree",
+        "题": "rtitle", "title": "rtitle"}
 
 LABELS = {
     "zh": {"concepts": "概念", "cite": "引用本条", "copied": "已复制引用", "history": "修订历史",
@@ -85,7 +97,8 @@ KIND_EN = {"结构": "Structure", "考证": "Philology", "释义": "Gloss", "批
 REVIEW_SECTIONS = ["原批判断逻辑", "八字原局核心做功方式", "功用神判断", "各步大运喜忌判断", "总体八字评价", "特别标出"]
 REVIEW_EN = ["How the original commentary reasons", "How the natal chart works", "Functional and useful gods",
              "Each luck pillar: favourable or not", "Overall assessment", "Flagged"]
-REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?([1-6])[.、．)）]?[ \t]*(" + "|".join(REVIEW_SECTIONS) + r")[ \t]*[:：]?[ \t]*", re.M)
+REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?(?:\*\*)?([1-6])[.、．)）]?[ \t]*(" + "|".join(REVIEW_SECTIONS)
+                          + r")[ \t]*[:：]?[ \t]*(?:\*\*)?[ \t]*[:：]?[ \t]*", re.M)
 
 
 def _review_body(body: str, lang: str) -> str:
@@ -222,7 +235,9 @@ def _render(note: Note, page, config, lang: str) -> str:
         cls = "anno anno-review"
         body = _review_body(note.body, lang)
         ch = CHARTS["zh"].get(note.meta.get("chart", ""))
-        if ch:
+        if note.meta.get("rtitle"):
+            title = f'<div class="rv-title">{html.escape(note.meta["rtitle"])}</div>'
+        elif ch:
             book = re.sub(r"[《》]", "", ch.meta.get("book", ""))
             who = ch.meta.get("who") or _gz_line(ch)
             title = (f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>' if lang == "zh"
@@ -280,7 +295,79 @@ def on_page_markdown(markdown, page, config, files, **kw):
     for m in set(re.findall(r"<!-- 注释:(\S+?) -->", markdown)):
         sel = [n for n in _all(lang) if m in n.concepts]
         markdown = markdown.replace(f"<!-- 注释:{m} -->", _table(sel, page, lang))
+    for cid in set(re.findall(r"<!-- 命例卡:(\S+?) -->", markdown)):
+        ch = charts.get(cid)
+        card = _render_chart(ch, page, lang, embed=True) if ch else f"`{cid}`"
+        markdown = markdown.replace(f"<!-- 命例卡:{cid} -->", card)
+    markdown = PAGE_MARK.sub(lambda m: f'<span class="pg" title="{CL[lang]["pg"]}">{html.escape(m.group(1))}</span>', markdown)
     return markdown
+
+
+PAGE_MARK = re.compile(r"<!-- p:(.*?) -->")
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class _Rewriter(HTMLParser):
+    """Re-emit HTML unchanged except for text nodes, which go through `conv`.
+    Text inside annotation cards (the author's own words), code and scripts is left alone."""
+
+    def __init__(self, conv, strip_ids=False):
+        super().__init__(convert_charrefs=False)
+        self.conv, self.strip_ids, self.out, self.stack = conv, strip_ids, [], []
+
+    def _skipping(self):
+        return bool(self.stack) and self.stack[-1][1]
+
+    def handle_starttag(self, tag, attrs):
+        raw = self.get_starttag_text()
+        if self.strip_ids:
+            raw = re.sub(r'\s(?:id|name)="[^"]*"', "", raw)
+        cls = (dict(attrs).get("class") or "").split()
+        if tag not in VOID:
+            self.stack.append((tag, self._skipping() or tag in ("script", "style", "code", "pre") or "anno" in cls))
+        self.out.append(raw)
+
+    def handle_startendtag(self, tag, attrs):
+        self.out.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+        self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        self.out.append(data if self._skipping() else self.conv(data))
+
+    def handle_entityref(self, name):
+        self.out.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.out.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.out.append(f"<!--{data}-->")
+
+
+def _rewrite(html_text: str, conv, strip_ids=False) -> str:
+    r = _Rewriter(conv, strip_ids)
+    r.feed(html_text)
+    r.close()
+    return "".join(r.out)
+
+
+def on_page_content(html_text, page, config, files, **kw):
+    """Pages that record a traditional-character base text get a simplified reading copy."""
+    if str(page.meta.get("底本", "")) not in ("繁体", "繁"):
+        return html_text
+    L = CL[_lang(config)]
+    simp = _rewrite(html_text, t2s)
+    trad = _rewrite(html_text, lambda x: x, strip_ids=True)
+    return (f'<div class="sc-bar" role="group" aria-label="{L["sc"]}">'
+            f'<button type="button" class="sc-on" data-sc="simp">{L["simp"]}</button>'
+            f'<button type="button" data-sc="trad">{L["trad"]}</button></div>\n'
+            f'<div class="sc sc-simp">{simp}</div>\n<div class="sc sc-trad" hidden>{trad}</div>')
 
 
 
@@ -301,13 +388,17 @@ CL = {
            "day": "日主", "book": "书中", "mine": "批注", "none": "未批注", "male": "乾造", "female": "坤造",
            "excerpt": "节选 · 全文见原书扫描", "scan": "原书扫描 ↗", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
            "who": "人物", "id": "编号", "where": "出处", "pillars": "四柱", "cell": "日干 · 月令",
-           "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录"},
+           "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录",
+           "pg": "底本页码", "sc": "文字", "simp": "简体", "trad": "繁体 · 底本原貌", "review": "作者复盘",
+           "inbook": "在原书中的位置"},
     "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
            "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "not yet annotated",
            "male": "male", "female": "female", "excerpt": "Excerpt · full text in the scan", "scan": "Scan of the original ↗",
            "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
-           "nodiff": "No disagreements with the books yet.", "warn": "as printed"},
+           "nodiff": "No disagreements with the books yet.", "warn": "as printed",
+           "pg": "page in the base edition", "sc": "Script", "simp": "Simplified", "trad": "Traditional · as printed",
+           "review": "Author's case review", "inbook": "In the book"},
 }
 
 
@@ -442,9 +533,11 @@ def _effective(ch: Chart, lang: str, key: str = "geju"):
 ZHI_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]   # 子水 丑土 寅卯木 辰土 巳午火 未土 申酉金 戌土 亥水
 
 
-def _render_chart(ch: Chart, page, lang: str) -> str:
+def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
     L = CL[lang]
-    head = [f'<a class="anno-id" href="#{ch.anchor}">{ch.id}</a>']
+    here = _src_of(page)
+    home = f"{_rel(here, ch.src)}#{ch.anchor}" if embed else f"#{ch.anchor}"
+    head = [f'<a class="anno-id" href="{home}">{ch.id}</a>']
     if ch.meta.get("who"):
         head.append(f'<span class="ml-who">{html.escape(ch.meta["who"])}</span>')
     if ch.meta.get("sex") in ("乾", "坤"):
@@ -484,10 +577,16 @@ def _render_chart(ch: Chart, page, lang: str) -> str:
         foot.append(L["excerpt"])
     if ch.meta.get("scan"):
         foot.append(f'<a href="{html.escape(ch.meta["scan"])}">{L["scan"]}</a>')
+    note = _judgement(ch, lang).get("note")
+    if note and note.src != here:
+        foot.append(f'<a class="ml-review" href="{_rel(here, note.src)}#{note.anchor}">{L["review"]} →</a>')
+    if embed:
+        foot.append(f'<a href="{home}">{L["inbook"]} →</a>')
     footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""
-    return (f'<div class="mingli" id="{ch.anchor}" markdown>\n'
+    ident = "" if embed else f' id="{ch.anchor}"'
+    return (f'<div class="mingli"{ident} markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{warn}\n\n'
-            f'<div class="yuanwen" markdown>\n{ch.body}\n</div>\n\n{footer}\n</div>')
+            f'<div class="ml-body" markdown>\n{t2s(ch.body) if embed else ch.body}\n</div>\n\n{footer}\n</div>')
 
 
 def _chart_link(ch: Chart, page) -> str:

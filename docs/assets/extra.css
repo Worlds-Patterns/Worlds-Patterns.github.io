@@ -352,6 +352,8 @@ html { scroll-behavior: smooth; }
 .ml-luck small { font-size: .55rem; color: var(--md-default-fg-color--light); margin-right: .15rem; }
 .ml-warn { font-size: .62rem; color: var(--wp-warm); }
 .md-typeset .mingli .yuanwen { margin: .5rem 0; }
+.md-typeset .mingli .ml-body { font-family: var(--yuanwen-font); font-size: .78rem; line-height: 1.95; border-left: 2px solid var(--wp-line); padding: .1rem 0 .1rem .9rem; margin: .7rem 0 .9rem; }
+.md-typeset .mingli .ml-body p { margin: .45em 0; }
 .md-typeset .mingli .anno-foot { border-radius: 0 0 10px 0; }
 .ml-index { border: 1px solid var(--wp-line); border-radius: 14px; padding: .6rem .7rem; box-shadow: var(--wp-shadow); }
 .ml-count { display: inline-block; font-family: var(--md-code-font-family); font-size: .65rem; color: #15803d; background: #ecfdf3; border: 1px solid #b7ebc9; border-radius: 8px; padding: .1rem .55rem; margin-bottom: .5rem; }
@@ -392,3 +394,14 @@ html { scroll-behavior: smooth; }
 .rv-h span { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--wp-panel); border: 1px solid var(--wp-line); font-size: .62rem; color: var(--md-accent-fg-color); }
 .md-typeset .rv-flag { background: color-mix(in srgb, var(--wp-warm) 8%, transparent); border: 1px dashed var(--wp-warm); border-radius: 10px; padding: .3rem .8rem .4rem; }
 .md-typeset .rv-flag .rv-h span { color: #fff; background: var(--wp-warm); border-color: var(--wp-warm); }
+
+/* 底本页：简繁切换与页码标记 */
+.md-typeset .sc-bar { display: inline-flex; border: 1px solid var(--wp-line); border-radius: 999px; overflow: hidden; margin: 0 0 .8rem; font-size: .68rem; }
+.md-typeset .sc-bar button { padding: .25rem .8rem; color: var(--md-default-fg-color--light); background: transparent; cursor: pointer; }
+.md-typeset .sc-bar button + button { border-left: 1px solid var(--wp-line); }
+.md-typeset .sc-bar button.sc-on { background: var(--md-accent-fg-color--transparent); color: var(--md-accent-fg-color); font-weight: 600; }
+.md-typeset .sc[hidden] { display: none; }
+.md-typeset .pg { font-family: var(--md-text-font-family); font-size: .58rem; font-style: normal; font-weight: 400; color: var(--md-default-fg-color--lighter); border: 1px solid var(--wp-line); border-radius: 4px; padding: 0 .25rem; margin: 0 .2rem; vertical-align: .12em; white-space: nowrap; user-select: none; }
+.md-typeset .ml-review { font-weight: 600; }
+.md-typeset .src-line { font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: -.4rem; }
+.md-typeset p > .pg:only-child { margin: 0; }

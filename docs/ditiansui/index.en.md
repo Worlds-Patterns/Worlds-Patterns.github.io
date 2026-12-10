@@ -26,8 +26,31 @@ This site reads it as **a pre-modern symbolic rule system** and asks three quest
 |------|---------|
 | [Scope & Method](../method.md) | Object of study, standards of evidence, translation conventions |
 | [Stems & Branches](../concepts/ganzhi.md) | Algebraic description of the stems and branches; every claim is [checked in code](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/blob/main/formal/ganzhi.py) |
-| [Tongshen Lun](tongshen/index.md) | The principles section, chapter by chapter: text → collation → gloss → commentaries → annotations |
-| [Liuqin Lun](liuqin/index.md) | The applications section |
+| [Tongshen Lun](tongshen/index.md) | The principles section, chapter by chapter, transcribed as printed: the verse, the original note, Ren Tieqiao's commentary and the book's case charts |
+| [Case reviews](fupan/index.md) | The author's six-part review of each case chart in the book |
+| [Liuqin Lun](liuqin/index.md) | The applications section (not yet transcribed) |
+
+## Base edition and conventions { #底本与体例 }
+
+**Base edition.** *Di Tian Sui Chanwei*, commentary by Ren Tieqiao, edited by Li Yutian, Shanghai: Dadong Shuju, 1947 (four *juan*). The text here is transcribed page by page from a scan of that printing. The prefaces and Li Yutian's primer bound in front of it are not part of Ren's book and are left out for now.
+
+**Verbatim.** The text follows the print; nothing is corrected or supplied.
+
+- Variant and old character forms are kept. Obvious misprints are kept too and listed in collation notes.
+- Punctuation is the print's own 「。」 and 「、」; none is added.
+- Three layers are set apart: the *Di Tian Sui* verse (large type), the **original note** (原注) and **Ren's commentary** (任氏曰). Each case chart is a numbered card.
+- Small boxed labels in the text (e.g. `卷一·六`) are page numbers of the base edition.
+
+**Simplified reading text.** Each page shows by default a simplified-character text converted mechanically from the base text; a switch at the top returns to the traditional text as printed. Only character forms change. Where the two differ, the traditional text is authoritative.
+
+**Proofreading.** Two checks are applied to the transcription:
+
+1. Chart rules: the four pillars and luck pillars of every chart are checked against the month-stem, hour-stem and luck-direction rules; failures are re-read on the scan, and misprints in the book itself are kept and flagged.
+2. Collation: the transcription is compared character by character with an e-text circulating online, and every difference is looked up on the scan. The e-text is a later recension with additions and rewrites, so it only points to places to check and is never followed against the print.
+
+Errors may remain. Please report them in the [repository](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/issues) with the base-edition page number.
+
+**Chart numbers.** `DTS·chapter·n`; for example `DTS·08·03` is the third chart of chapter 8 (*Earthly Branches*). The author's review of a chart adds `·r`.
 
 !!! note "Status"
-    Work in progress. Finished chapters appear in the sidebar; the rest are listed on each section's index page. Untranslated pages fall back to Chinese.
+    The Tongshen Lun is being published chapter by chapter; see the [chapter table](tongshen/index.md). Chapter texts and case reviews are in Chinese only for now.

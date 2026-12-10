@@ -63,6 +63,7 @@ extra_javascript:
   - assets/katex/contrib/auto-render.min.js
   - assets/js/figures.js
   - assets/js/play.js
+  - assets/js/script-toggle.js
 
 hooks:
   - hooks/annotations.py
@@ -100,6 +101,28 @@ plugins:
             导读: Introduction
             通神论: Tongshen Lun (Principles)
             天道: The Way of Heaven
+            地道: The Way of Earth
+            人道: The Way of Man
+            知命: Knowing Fate
+            理气: Principle and Qi
+            配合: Matching
+            天干: Stems
+            地支: Branches
+            干支总论: Stems and Branches Together
+            形象: Form and Image
+            方局: Directions and Frames
+            八格: The Eight Patterns
+            体用: Substance and Function
+            精神: Essence and Spirit
+            月令: The Month in Command
+            生时: The Birth Hour
+            衰旺: Weak and Strong
+            中和: Balance
+            源流: Source and Flow
+            通关: Bridging
+            官杀: Officer and Killings
+            伤官: Hurting Officer
+            命例复盘: Case Reviews
             六亲论: Liuqin Lun (Applications)
             千里命稿: Qianli Minggao
             第一集: Volume 1
@@ -141,7 +164,13 @@ nav:
           - 导读: ditiansui/index.md
           - 通神论:
               - ditiansui/tongshen/index.md
-              - 天道: ditiansui/tongshen/01-tiandao.md
+              - ditiansui/tongshen/01-tiandao.md
+              - ditiansui/tongshen/02-didao.md
+              - ditiansui/tongshen/03-rendao.md
+              - ditiansui/tongshen/04-zhiming.md
+              - ditiansui/tongshen/05-liqi.md
+              - ditiansui/tongshen/06-peihe.md
+          - 命例复盘: ditiansui/fupan/index.md
           - 六亲论:
               - ditiansui/liuqin/index.md
       - 千里命稿:

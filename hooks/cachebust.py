@@ -3,7 +3,8 @@ import hashlib
 import os
 import re
 
-ASSETS = ["assets/extra.css", "assets/katex.js", "assets/js/figures.js", "assets/js/play.js"]
+ASSETS = ["assets/extra.css", "assets/katex.js", "assets/js/figures.js", "assets/js/play.js",
+          "assets/js/script-toggle.js"]
 _versions = {}
 
 

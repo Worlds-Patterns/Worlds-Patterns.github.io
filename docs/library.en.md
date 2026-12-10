@@ -9,7 +9,7 @@ Each text has its own directory with the same layout: **introduction → origina
 
 | Text | Field | Concepts used | Progress |
 |------|-------|---------------|----------|
-| [Di Tian Sui 滴天髓](ditiansui/index.md) | Ziping birth-chart theory | [Five phases](concepts/wuxing.md), [Stems & branches](concepts/ganzhi.md), [Yin–yang](concepts/yinyang.md) | 1 of 64 chapters drafted |
+| [Di Tian Sui 滴天髓](ditiansui/index.md) | Ziping birth-chart theory | [Five phases](concepts/wuxing.md), [Stems & branches](concepts/ganzhi.md), [Yin–yang](concepts/yinyang.md) | Text and case charts are being published chapter by chapter ([table](ditiansui/tongshen/index.md)), with the author's [case reviews](ditiansui/fupan/index.md); Chinese only for now |
 | [Qianli Minggao 千里命稿](qianli/index.md) | Ziping case collection (1935) | [Stems & branches](concepts/ganzhi.md), [Five phases](concepts/wuxing.md) | 4 charts recorded (excerpts) |
 
 ## Annotation IDs
