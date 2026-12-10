@@ -655,6 +655,29 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
             f'{body}\n\n{footer}\n</div>')
 
 
+def on_post_build(config, **kw):
+    """assets/charts.json: every chart's pillars and where it lives, for the birthday tool on the Play page."""
+    import json
+    by_chart = {}
+    for n in sorted(_all("zh"), key=lambda n: n.meta.get("date", "")):
+        if n.meta.get("chart"):
+            by_chart[n.meta["chart"]] = n
+    rows = []
+    for ch in _charts("zh"):
+        if ch.day is None:
+            continue
+        note = by_chart.get(ch.id)
+        rows.append({"id": ch.id, "p": " ".join(GAN[s] + ZHI[b] for s, b in ch.pillars), "d": ch.day, "m": ch.month,
+                     "u": f"{_site_dir(ch.src)[1:]}/#{ch.anchor}",
+                     "r": f"{_site_dir(note.src)[1:]}/#{note.anchor}" if note else ""})
+    out = os.path.join(config["site_dir"], "assets")
+    if os.path.basename(os.path.normpath(config["site_dir"])) == "en":      # the English build lives in site/en; write to the root
+        out = os.path.join(os.path.dirname(os.path.normpath(config["site_dir"])), "assets")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "charts.json"), "w", encoding="utf-8") as f:
+        json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def _chart_link(ch: Chart, page) -> str:
     return f"{_rel(_src_of(page), ch.src)}#{ch.anchor}"
 

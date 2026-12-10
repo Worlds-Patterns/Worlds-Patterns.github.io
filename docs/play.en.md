@@ -5,9 +5,15 @@ hide:
 
 # 🎮 Play
 
-Four short levels, a few minutes each. Play first; the structure behind each level is revealed when you finish it. Progress is saved in your browser.
+Start by converting your own birthday into eight characters, then try four short levels. Each takes a few minutes: play first, and the structure behind it is revealed when you finish. Progress is saved in your browser.
 
 <div class="wp-progress" data-play="progress"></div>
+
+<div class="wp-level wp-level-me" id="lv-me" markdown>
+<div class="wp-level-head"><h2>🎂 Start with yourself · a birthday as eight characters</h2><span class="tag">Calendar arithmetic · deterministic</span></div>
+<p class="goal">The eight characters are not a “result”. They are the moment of birth written another way: year, month, day and hour, each as a stem–branch pair. Enter a birthday, watch the conversion step by step, then see which charts in the books fall in the same cell as yours.</p>
+<div data-bazi></div>
+</div>
 
 <div class="wp-level" id="lv-cube" markdown>
 <div class="wp-level-head"><h2>🧊 Level 1 · Trigram walk</h2><span class="tag">Trigrams · {0,1}³</span></div>

@@ -23,5 +23,6 @@
 - 首页「来历」时间线的内容在 `data/journey.yml`（中英文都在里面），由 `hooks/journey.py` 渲染到 `<!-- 来历 -->`。加一部书就加一条；加一个书系（如本草）就在 `tracks` 里加一项，页面会自动出现筛选按钮。封面是 CSS 画的线装书，要用真实书影时给条目加 `image:`（图片须公版或有授权，放 `docs/assets/`）。年代只写通行说法并保留「边界」说明。
 - 结构性断言必须在 `formal/` 中有对应检查，提交前运行：
   `python formal/ganzhi.py && python formal/bagua.py && python formal/charts.py && mkdocs build --strict`
+- 互动页的「生日 → 四柱」换算在 `docs/assets/js/bazi.js`（纯历法，页面上写明了约定与误差）；改动后运行 `node formal/bazi_calendar.test.js`。它只换算并指到同格命例，不加任何解读。
 - 视觉：清新白蓝色调（强调色 #315efb、Inter 字体、灰色导航、等宽大写小标签、浅灰分段控件）；可以用 emoji；不用祥云、星空、太极图、金色或神秘主义插画。暂不链接 ai4s.fyi。
 - 内容立场：转述古籍的宇宙论主张而不认可；不主张任何预测效力（见 `docs/method.md`）。

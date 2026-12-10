@@ -5,9 +5,15 @@ hide:
 
 # 🎮 互动闯关
 
-四个小关卡，每关几分钟。先动手玩，通关后揭晓背后的结构。进度保存在你的浏览器里。
+先把自己的生日换算成八个字，再玩四个小关卡：每关几分钟，先动手，通关后揭晓背后的结构。进度保存在你的浏览器里。
 
 <div class="wp-progress" data-play="progress"></div>
+
+<div class="wp-level wp-level-me" id="lv-me" markdown>
+<div class="wp-level-head"><h2>🎂 先从你自己开始 · 生日变成八个字</h2><span class="tag">历法换算 · 确定性</span></div>
+<p class="goal">八字不是算出来的「结果」，而是把出生时刻换一种写法：年、月、日、时各写成一对干支。填一个生日，看它一步步怎么换算，再看看书里有哪些命例和你落在同一格。</p>
+<div data-bazi></div>
+</div>
 
 <div class="wp-level" id="lv-cube" markdown>
 <div class="wp-level-head"><h2>🧊 第 1 关 · 一爻之变</h2><span class="tag">八卦 · {0,1}³</span></div>
