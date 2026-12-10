@@ -134,6 +134,35 @@ plugins:
             众寡: Many and Few
             震兑: Zhen and Dui
             坎离: Kan and Li
+            夫妻: Husband and Wife
+            子女: Children
+            父母: Parents
+            兄弟: Siblings
+            何知章: The "How to Know" Verses
+            女命章: Women's Charts
+            小儿: Infants
+            才德: Talent and Virtue
+            奋郁: Rising and Stifled
+            恩怨: Gratitude and Grudge
+            闲神: Idle Gods
+            从象: Following Forms
+            化象: Transforming Forms
+            假从: False Following
+            假化: False Transformation
+            顺局: Flowing Configurations
+            反局: Reversed Configurations
+            战局: Warring Configurations
+            合局: Combining Configurations
+            君象: The Ruler Form
+            臣象: The Minister Form
+            母象: The Mother Form
+            子象: The Child Form
+            性情: Temperament
+            疾病: Illness
+            出身: Origins
+            地位: Rank
+            岁运: Years and Luck Periods
+            贞元: Zhen and Yuan (End and Beginning)
             命例复盘: Case Reviews
             六亲论: Liuqin Lun (Applications)
             千里命稿: Qianli Minggao
@@ -209,8 +238,21 @@ nav:
               - ditiansui/tongshen/31-yinxian.md
               - ditiansui/tongshen/32-zhonggua.md
               - ditiansui/tongshen/33-zhendui.md
+              - ditiansui/tongshen/34-kanli.md
           - 六亲论:
               - ditiansui/liuqin/index.md
+              - ditiansui/liuqin/35-fuqi.md
+              - ditiansui/liuqin/36-zinv.md
+              - ditiansui/liuqin/37-fumu.md
+              - ditiansui/liuqin/38-xiongdi.md
+              - ditiansui/liuqin/39-hezhi.md
+              - ditiansui/liuqin/40-nvming.md
+              - ditiansui/liuqin/41-xiaoer.md
+              - ditiansui/liuqin/42-caide.md
+              - ditiansui/liuqin/43-fenyu.md
+              - ditiansui/liuqin/44-enyuan.md
+              - ditiansui/liuqin/45-xianshen.md
+              - ditiansui/liuqin/46-congxiang.md
           - 命例复盘: ditiansui/fupan/index.md
       - 千里命稿:
           - qianli/index.md
