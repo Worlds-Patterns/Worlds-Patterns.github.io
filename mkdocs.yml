@@ -1,11 +1,11 @@
-site_name: Worlds Patterns
+site_name: "Worlds & Patterns"
 site_description: 古籍里的形式结构：阴阳、八卦、五行，以及一部部古籍的原文与注释
 site_author: dekunsun
 site_url: https://sundekun.com/
 repo_url: https://github.com/Worlds-Patterns/Worlds-Patterns.github.io
 repo_name: Worlds-Patterns
 edit_uri: edit/main/docs/
-copyright: Worlds Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0
+copyright: "Worlds &amp; Patterns · 原文属公有领域 · 注释 CC BY-NC-SA 4.0"
 
 theme:
   name: material

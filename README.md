@@ -1,4 +1,4 @@
-# Worlds Patterns
+# Worlds & Patterns
 
 古籍里的形式结构 · Formal structure in classical Chinese texts
 

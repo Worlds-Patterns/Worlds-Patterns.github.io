@@ -240,7 +240,7 @@ def _render(note: Note, page, config, lang: str) -> str:
     kind_shown = KIND_EN.get(kind, kind) if lang == "en" else kind
     author = config["extra"].get("annotator", "")
     date = note.meta.get("date", "")
-    cite = f"{author}. {note.title}, note {note.id}. Worlds Patterns, {date}. {url}"
+    cite = f"{author}. {note.title}, note {note.id}. Worlds & Patterns, {date}. {url}"
     status = ""
     if note.meta.get("status") in ("示例", "example"):
         status = f'<span class="anno-status">{L["example"]}</span>'

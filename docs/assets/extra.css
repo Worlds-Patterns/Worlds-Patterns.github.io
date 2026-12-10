@@ -92,7 +92,7 @@
   background: var(--yuanwen-bg);
 }
 
-/* ================= Worlds Patterns：首页、概念页图解、注释卡片 ================= */
+/* ================= Worlds & Patterns：首页、概念页图解、注释卡片 ================= */
 :root { --wp-line: #dbe7f7; --wp-faint: #94a3b8; --wp-warm: #ea580c; --wp-panel: #f5f9ff; --wp-shadow: 0 6px 24px rgba(49, 94, 251, 0.07); }
 [data-md-color-scheme="slate"] { --wp-line: #22365a; --wp-faint: #6b7f9e; --wp-warm: #fb923c; --wp-panel: #111e33; --wp-shadow: none; }
 

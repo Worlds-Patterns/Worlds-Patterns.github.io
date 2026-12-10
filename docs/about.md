@@ -1,6 +1,6 @@
 # 关于
 
-**Worlds Patterns** 是一个研读古代典籍的项目。我们把前现代的知识体系当作研究对象：整理文本，分析结构，记录推理规则，诚实地标出边界。入口是阴阳、八卦、五行等[概念](concepts/index.md)的形式结构；主体是[书架](library.md)上一部部古籍的原文和逐句注释。
+**Worlds & Patterns** 是一个研读古代典籍的项目。我们把前现代的知识体系当作研究对象：整理文本，分析结构，记录推理规则，诚实地标出边界。入口是阴阳、八卦、五行等[概念](concepts/index.md)的形式结构；主体是[书架](library.md)上一部部古籍的原文和逐句注释。
 
 - GitHub：[Worlds-Patterns](https://github.com/Worlds-Patterns)
 - 主页：[sundekun.com](https://sundekun.com)
