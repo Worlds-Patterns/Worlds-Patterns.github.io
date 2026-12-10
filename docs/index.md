@@ -124,18 +124,31 @@ hide:
 
 [🎮 第 3 关：一张表](play.md#lv-gods) · [🎮 第 4 关：六十配对](play.md#lv-jiazi) · [干支详解 →](concepts/ganzhi.md)
 
-[📇 十天干图鉴 →](jiangyi/tiangan.md) · [🧭 十神图鉴 →](jiangyi/shishen.md)
-
 </div>
 <div class="wp-fig" data-fig="stems"></div>
 </div>
+</div>
+
+<div class="wp-section" id="tujian" markdown>
+
+<div class="wp-kicker">📇 05 · 图鉴 · CARDS</div>
+
+## 十个字，十种关系
+
+结构讲完，再看传统给它们配的「画」：每个天干一张人物卡，每组十神一张关系卡，各配一段短视频。这些取象是约定俗成的联想，照录以便读懂古书，不主张它们能预测一个人。
+
+<div class="wp-books">
+<div class="wp-book"><h3><a href="jiangyi/tiangan/">📇 十天干图鉴</a></h3><div class="meta">甲乙丙丁戊己庚辛壬癸 · 五种材质各分阴阳</div><div class="stat">十张人物卡 · 一段视频</div></div>
+<div class="wp-book"><h3><a href="jiangyi/shishen/">🧭 十神图鉴</a></h3><div class="meta">印枭 · 比劫 · 食伤 · 财才 · 官杀</div><div class="stat">五组关系卡 · 一段视频</div></div>
+</div>
+
 </div>
 
 <div class="wp-section" id="history" markdown>
 
 <div class="wp-jr-head" markdown>
 <div markdown>
-<div class="wp-kicker">🕰️ 05 · 来历 · JOURNEY</div>
+<div class="wp-kicker">🕰️ 06 · 来历 · JOURNEY</div>
 
 ## 从卦象到八字
 
@@ -153,14 +166,14 @@ hide:
 
 <div class="wp-section" id="library" markdown>
 
-<div class="wp-kicker">📚 06 · 书架 · LIBRARY</div>
+<div class="wp-kicker">📚 07 · 书架 · LIBRARY</div>
 
 ## 一本一本地读
 
 每部书包括原文、校勘和逐句注释。注释是这个网站的核心：每条都有固定编号，可以引用、检索，并保留修订历史。
 
 <div class="wp-books">
-<div class="wp-book"><h3><a href="ditiansui/">滴天髓</a></h3><div class="meta">子平命理 · 通神论 / 六亲论 · 作者与年代存疑</div><div class="bar"><i style="width:100%"></i></div><div class="stat">《阐微》63 篇全文 · 512 命例 · 144 篇复盘</div></div>
+<div class="wp-book"><h3><a href="ditiansui/">滴天髓</a></h3><div class="meta">子平命理 · 通神论 / 六亲论 · 作者与年代存疑</div><div class="bar"><i style="width:100%"></i></div><div class="stat">《阐微》63 篇全文 · 512 命例 · 144 篇作者复盘 · 152 篇补编复盘</div></div>
 <div class="wp-book"><h3><a href="qianli/">千里命稿</a></h3><div class="meta">命例集 · 韦千里 · 1935 · 仍在版权期</div><div class="stat">第一集 101 造盘面 · 原文只作必要节选</div></div>
 <div class="wp-book todo"><h3>……</h3><div class="meta">每部书共用概念页与注释体例</div></div>
 </div>

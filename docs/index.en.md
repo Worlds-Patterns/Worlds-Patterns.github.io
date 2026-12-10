@@ -123,18 +123,31 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 
 [🎮 Puzzle 3: One table](play.md#lv-gods) · [🎮 Puzzle 4: Sixty pairs](play.md#lv-jiazi) · [Stems & branches →](concepts/ganzhi.md)
 
-[📇 The Ten Stems →](jiangyi/tiangan.md) · [🧭 The Ten Gods →](jiangyi/shishen.md)
-
 </div>
 <div class="wp-fig" data-fig="stems"></div>
 </div>
+</div>
+
+<div class="wp-section" id="tujian" markdown>
+
+<div class="wp-kicker">📇 05 · CARDS</div>
+
+## Ten stems, ten relations
+
+After the structure, the pictures tradition attached to it: a character card for each stem and a card for each group of the Ten Gods, each with a short video. These images are conventional associations, recorded so the old texts can be read; we do not claim they predict anything about a person.
+
+<div class="wp-books">
+<div class="wp-book"><h3><a href="jiangyi/tiangan/">📇 The Ten Stems</a></h3><div class="meta">Jia to Gui · five materials, each yin and yang</div><div class="stat">ten character cards · one video</div></div>
+<div class="wp-book"><h3><a href="jiangyi/shishen/">🧭 The Ten Gods</a></h3><div class="meta">five groups of relations to the day stem</div><div class="stat">five relation cards · one video</div></div>
+</div>
+
 </div>
 
 <div class="wp-section" id="history" markdown>
 
 <div class="wp-jr-head" markdown>
 <div markdown>
-<div class="wp-kicker">🕰️ 05 · HISTORY</div>
+<div class="wp-kicker">🕰️ 06 · HISTORY</div>
 
 ## From hexagram lines to birth charts
 
@@ -152,14 +165,14 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 
 <div class="wp-section" id="library" markdown>
 
-<div class="wp-kicker">📚 06 · LIBRARY</div>
+<div class="wp-kicker">📚 07 · LIBRARY</div>
 
 ## Collated texts and commentaries
 
 Each book is presented as a transcription of the original text, with collation notes and our line-by-line annotations. The annotations are the core of the site: each has a permanent ID, can be cited and searched, and keeps its revision history.
 
 <div class="wp-books">
-<div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:100%"></i></div><div class="stat"><em>Chanwei</em> commentary: all 63 chapters (in Chinese) · 512 charts · 144 case reviews</div></div>
+<div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:100%"></i></div><div class="stat"><em>Chanwei</em> commentary: all 63 chapters (in Chinese) · 512 charts · 144 case reviews by the author · 152 supplementary reviews (in Chinese)</div></div>
 <div class="wp-book"><h3><a href="qianli/">Qianli Minggao 千里命稿</a></h3><div class="meta">Casebook · Wei Qianli · 1935 · still in copyright</div><div class="stat">Chart data for 101 cases · brief quotations only</div></div>
 <div class="wp-book todo"><h3>…</h3><div class="meta">Every book uses the same concept pages and annotation format</div></div>
 </div>
