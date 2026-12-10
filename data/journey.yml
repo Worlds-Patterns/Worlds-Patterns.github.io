@@ -19,6 +19,10 @@ items:
         color: "#315efb"
         cover: 周易
         cover_color: "#0f2a4a"
+        image: assets/books/zhouyi-zhushu.webp
+        image_src: "https://commons.wikimedia.org/wiki/File:ZHSY000002_%E5%91%A8%E6%98%93%E6%B3%A8%E7%96%8F%E5%8D%81%E4%B8%89%E5%8D%B7_(%E9%AD%8F)%E7%8E%8B%E5%BC%BC(%E6%99%89)%E9%9F%93%E5%BA%B7%E4%BC%AF_%E6%B3%A8(%E5%94%90)%E5%AD%94%E7%A9%8E%E9%81%94_%E7%96%8F_%E5%AE%8B%E5%85%A9%E6%B5%99%E6%9D%B1%E8%B7%AF%E8%8C%B6%E9%B9%BD%E5%8F%B8%E5%88%BB%E5%AE%8B%E5%85%83%E9%81%9E%E4%BF%AE%E6%9C%AC.pdf"
+        image_note: {zh: "《周易注疏》线装影印本的封面，底本为宋两浙东路茶盐司刻本", en: "Cover of a thread-bound facsimile of the Zhouyi zhushu; the original is a Song-dynasty printing"}
+        image_license: {zh: "Wikimedia Commons，公有领域", en: "Wikimedia Commons, public domain"}
         name: {zh: 《周易》, en: "<em>Zhouyi</em> 周易 (the <em>Yijing</em>)"}
         text:
           zh: 卦爻辞一般认为编成于西周。阴、阳两种爻叠三层得八卦，叠六层得六十四卦。
@@ -26,6 +30,11 @@ items:
       - label: {zh: 计数, en: The count}
         color: "#22a06b"
         art: jiazi
+        image: assets/books/oracle-bone-ganzhi.webp
+        image_bare: true
+        image_src: "https://commons.wikimedia.org/wiki/File:%E5%B9%B2%E6%94%AF%E8%A1%A8_-_Shang_Inscribed_Ox_Bone_(9830634253).png"
+        image_note: {zh: "刻有干支表的商代牛骨（局部）", en: "Shang ox bone inscribed with a stem-branch table (detail)"}
+        image_license: {zh: "摄影 HenryLi，Wikimedia Commons，CC BY-SA 4.0；本站裁切", en: "photo by HenryLi, Wikimedia Commons, CC BY-SA 4.0; cropped"}
         name: {zh: 六十干支, en: The cycle of sixty}
         text:
           zh: 商代甲骨（安阳，约前 1250 年起）上已有完整的六十干支表：十个天干配十二个地支，用来给日子编号。
@@ -93,16 +102,28 @@ items:
     books:
       - cover: 渊海子平
         cover_color: "#5b8def"
+        image: assets/books/yuanhai-ziping.webp
+        image_src: "https://commons.wikimedia.org/wiki/File:NCL-06593_%E5%88%BB%E4%BA%AC%E8%87%BA%E5%A2%9E%E8%A3%9C%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8.pdf"
+        image_note: {zh: "《刻京台增补渊海子平大全》卷首插图「造化玄机」，台北「国家图书馆」藏本", en: "Frontispiece of an enlarged edition of the Yuanhai Ziping, National Central Library, Taipei"}
+        image_license: {zh: "Wikimedia Commons，公有领域；本站裁切", en: "Wikimedia Commons, public domain; cropped"}
         name: {zh: 《渊海子平》, en: "<em>Yuanhai Ziping</em>"}
         meta: {zh: 宋 · 13 世纪, en: Song · 13th c.}
         text: {zh: 最早的系统教材，通常署徐大升。今本是明代合编。, en: The earliest systematic textbook, usually attributed to Xu Dasheng. Surviving editions are Ming compilations.}
       - cover: 三命通会
         cover_color: "#3b6fe0"
+        image: assets/books/sanming-tonghui.webp
+        image_src: "https://commons.wikimedia.org/wiki/File:CADAL06066037_%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%C2%B7%E5%8D%B7%E4%B8%80.djvu"
+        image_note: {zh: "《四库全书》本《三命通会》提要首页，浙江大学 CADAL 扫描", en: "First page of the Siku Quanshu copy of the Sanming Tonghui, scanned by Zhejiang University (CADAL)"}
+        image_license: {zh: "Wikimedia Commons，公有领域；本站裁切", en: "Wikimedia Commons, public domain; cropped"}
         name: {zh: 《三命通会》, en: "<em>Sanming Tonghui</em>"}
         meta: {zh: 明 · 1578, en: Ming · 1578}
         text: {zh: 万民英编，把此前各家方法汇成一部百科全书。, en: "Wan Minying's encyclopedia, gathering the earlier methods into one work."}
       - cover: 子平真诠
         cover_color: "#1d3fc4"
+        image: assets/books/ziping-zhenquan.webp
+        image_src: "https://commons.wikimedia.org/wiki/File:NLC416-11jh010455-35296_%E5%AD%90%E5%B9%B3%E7%9C%9F%E8%A9%AE.pdf"
+        image_note: {zh: "《子平真诠》民国上海世界图书馆印本的书名页，中国国家图书馆藏本", en: "Title page of a Republican-era Shanghai printing of the Ziping Zhenquan, National Library of China"}
+        image_license: {zh: "Wikimedia Commons，公有领域；本站裁切", en: "Wikimedia Commons, public domain; cropped"}
         name: {zh: 《子平真诠》, en: "<em>Ziping Zhenquan</em>"}
         meta: {zh: 清 · 18 世纪, en: Qing · 18th c.}
         text: {zh: 沈孝瞻著，按「格局」给命盘分类，写法接近规则手册。, en: By Shen Xiaozhan. It sorts charts into types (“patterns”) and reads much like a rule book.}
@@ -120,6 +141,9 @@ items:
     here: true
     cover: 滴天髓阐微
     cover_color: "#315efb"
+    image: assets/books/ditiansui-chanwei.webp
+    image_note: {zh: "《滴天髓阐微》1947 年上海大东书局版封面", en: "Cover of the Ditiansui Chanwei, Shanghai: Dadong Shuju, 1947"}
+    image_license: {zh: "本站底本的扫描件；公有领域", en: "from the scan used as this site's base text; public domain"}
     when: {zh: 1773 年生 · 清, en: born 1773 · Qing}
     title: {zh: 任铁樵《滴天髓阐微》, en: "Ren Tieqiao, <em>Ditiansui Chanwei</em>"}
     body:

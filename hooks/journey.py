@@ -8,11 +8,14 @@ import html
 import os
 
 import yaml
+from PIL import Image
 
 MARK = "<!-- 来历 -->"
 UI = {
-    "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收", "end": "未完 · 以后收的书接在这里"},
-    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site", "end": "To be continued · later books join here"},
+    "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收", "end": "未完 · 以后收的书接在这里",
+           "credits": "书影来源", "src": "来源 ↗"},
+    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site", "end": "To be continued · later books join here",
+           "credits": "Image sources", "src": "source ↗"},
 }
 _data = {}
 
@@ -28,6 +31,14 @@ def on_pre_build(config, **kw):
             p = os.path.join(config["docs_dir"], tag["href"].rstrip("/"))
             if not (os.path.exists(p + ".md") or os.path.exists(os.path.join(p, "index.md"))):
                 raise SystemExit(f"journey.yml: link target not found: {tag['href']}")
+        for pic in [it, *it.get("panels", []), *it.get("books", [])]:
+            if pic.get("image"):
+                if not os.path.exists(os.path.join(config["docs_dir"], pic["image"])):
+                    raise SystemExit(f"journey.yml: image not found: {pic['image']}")
+                if not pic.get("image_license"):      # every real image must say where it is from and under what terms
+                    raise SystemExit(f"journey.yml: image without image_license: {pic['image']}")
+                with Image.open(os.path.join(config["docs_dir"], pic["image"])) as im:
+                    pic["_size"] = im.size            # written into the <img> so the page does not jump when it loads
     d["items"].sort(key=lambda it: it["year"])
     _data.clear()
     _data.update(d)
@@ -37,10 +48,35 @@ def _lang(config) -> str:
     return "en" if str(config["theme"]["language"] or "zh").startswith("en") else "zh"
 
 
-def _cover(title: str, color: str, image: str = "") -> str:
-    if image:
-        return f'<img class="wp-bk-img" src="{html.escape(image)}" alt="{html.escape(title)}" loading="lazy">'
-    return f'<span class="wp-bk" style="--bk:{color}" aria-hidden="true"><b>{html.escape(title)}</b></span>'
+def _pic(d: dict, color: str, lang: str, base: str) -> str:
+    """Picture for an item, panel or book: a real image if `image` is set, else the drawn cover, else a diagram."""
+    if d.get("image"):
+        note = html.escape(d.get("image_note", {}).get(lang, d.get("cover", "")))
+        w, h = d["_size"]
+        img = f'<img class="wp-bk-img" src="{base}{html.escape(d["image"])}" alt="{note}" width="{w}" height="{h}" loading="lazy">'
+        cls = "wp-bk-real bare" if d.get("image_bare") else "wp-bk-real"
+        if d.get("image_src"):
+            return f'<a class="{cls}" href="{html.escape(d["image_src"])}" target="_blank" rel="noopener" title="{note}">{img}</a>'
+        return f'<span class="{cls}" title="{note}">{img}</span>'
+    if d.get("cover"):
+        return (f'<span class="wp-bk" style="--bk:{d.get("cover_color", color)}" aria-hidden="true">'
+                f'<b>{html.escape(d["cover"])}</b></span>')
+    return _art(d.get("art", ""))
+
+
+def _credits(lang: str) -> str:
+    """Sources and licences of every real image, gathered from the data file."""
+    rows = []
+    for it in _data["items"]:
+        for d in [it, *it.get("panels", []), *it.get("books", [])]:
+            if d.get("image"):
+                note = d.get("image_note", {}).get(lang, d.get("cover", ""))
+                lic = d.get("image_license", {}).get(lang, "")
+                src = f' <a href="{html.escape(d["image_src"])}" target="_blank" rel="noopener">{UI[lang]["src"]}</a>' if d.get("image_src") else ""
+                rows.append(f"<span>{note}（{lic}）{src}</span>" if lang == "zh" else f"<span>{note} ({lic}){src}</span>")
+    if not rows:
+        return ""
+    return f'<div class="wp-jr-credits"><b>{UI[lang]["credits"]}</b>{"".join(rows)}</div>'
 
 
 def _art(kind: str) -> str:
@@ -66,22 +102,22 @@ def _eu(it, lang: str) -> str:
     return f'<div class="wp-jr-eu"><small>🌍 {UI[lang]["eu"]}</small>{rows}</div>' if rows else ""
 
 
-def _item(it, lang: str, tracks: dict, side: str = "") -> str:
+def _item(it, lang: str, tracks: dict, side: str = "", base: str = "") -> str:
     color = tracks[it["track"]]["color"]
     card = [f'<div class="wp-jr-when">{it["when"][lang]}</div>', f'<div class="wp-jr-title">{it["title"][lang]}</div>']
     if it.get("panels"):
         ps = []
         for p in it["panels"]:
-            pic = _cover(p["cover"], p.get("cover_color", color), p.get("image", "")) if p.get("cover") else _art(p.get("art", ""))
+            pic = _pic(p, color, lang, base)
             ps.append(f'<div class="wp-jr-panel" style="--pc:{p.get("color", color)}">{pic}<div><div class="wp-jr-plabel">{p["label"][lang]}</div>'
                       f'<div class="wp-jr-pname">{p["name"][lang]}</div><p>{p["text"][lang]}</p></div></div>')
         card.append(f'<div class="wp-jr-panels">{"".join(ps)}</div>')
-    pic = _cover(it["cover"], it.get("cover_color", color), it.get("image", "")) if it.get("cover") else _art(it.get("art", ""))
+    pic = _pic(it, color, lang, base)
     if it.get("body"):
         body = f'<p>{it["body"][lang]}</p>'
         card.append(f'<div class="wp-jr-media">{pic}{body}</div>' if pic else body)
     if it.get("books"):
-        rows = "".join(f'<div class="wp-jr-book">{_cover(b["cover"], b.get("cover_color", color), b.get("image", ""))}<div>'
+        rows = "".join(f'<div class="wp-jr-book">{_pic(b, color, lang, base)}<div>'
                        f'<div class="wp-jr-pname">{b["name"][lang]} <small>{b["meta"][lang]}</small></div><p>{b["text"][lang]}</p></div></div>'
                        for b in it["books"])
         card.append(f'<div class="wp-jr-books">{rows}</div>')
@@ -96,7 +132,7 @@ def _item(it, lang: str, tracks: dict, side: str = "") -> str:
             f'<div class="wp-jr-card">{"".join(card)}</div></div>')
 
 
-def render(lang: str) -> str:
+def render(lang: str, base: str = "") -> str:
     tracks, items = _data["tracks"], _data["items"]
     used = [t for t in tracks if t != "root" and any(it["track"] == t for it in items)]
     chips = ""
@@ -107,13 +143,14 @@ def render(lang: str) -> str:
                  + "</div>")
     out, k = [], 0
     for it in items:          # cards alternate sides; the script re-deals them after filtering
-        out.append(_item(it, lang, tracks, "RL"[k % 2]))
+        out.append(_item(it, lang, tracks, "RL"[k % 2], base))
         k += 0 if it.get("wide") else 1
     end = f'<div class="wp-jr-end"><span>{UI[lang]["end"]}</span></div>'
-    return f'<div class="wp-jr-wrap">{chips}<div class="wp-jr" data-journey>{"".join(out)}{end}</div></div>'
+    return f'<div class="wp-jr-wrap">{chips}<div class="wp-jr" data-journey>{"".join(out)}{end}</div>{_credits(lang)}</div>'
 
 
 def on_page_markdown(markdown, page, config, files, **kw):
     if MARK in markdown:
-        markdown = markdown.replace(MARK, render(_lang(config)))
+        base = "../" * len([x for x in page.url.split("/") if x])      # raw HTML: MkDocs does not rewrite these paths
+        markdown = markdown.replace(MARK, render(_lang(config), base))
     return markdown

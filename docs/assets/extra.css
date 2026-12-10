@@ -426,7 +426,7 @@ html { scroll-behavior: smooth; }
 .wp-jr-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .4rem 2rem; margin-bottom: 1.4rem; }
 .md-typeset .wp-jr-head h2 { font-size: 1.9rem; margin: .3rem 0 0; }
 .md-typeset .wp-jr-lead { flex: 1 1 22rem; max-width: 30rem; margin: 0; font-size: .78rem; color: var(--md-default-fg-color--light); }
-.wp-jr { position: relative; padding: .6rem 0 .4rem; }
+.wp-jr { position: relative; padding: .6rem 0 .4rem; display: flex; flex-direction: column; }   /* flex: margins between stops do not collapse, so journey.js can add to them */
 .wp-jr-river { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
 .wp-jr-river path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .wp-jr-river .bed { stroke: var(--md-accent-fg-color); opacity: .1; }
@@ -483,7 +483,14 @@ html { scroll-behavior: smooth; }
 .wp-bk::before { content: ""; position: absolute; top: .28rem; bottom: .28rem; right: .34rem; border-right: 1px solid rgba(255, 255, 255, .6); }
 .wp-bk::after { content: ""; position: absolute; top: .28rem; bottom: .28rem; right: 0; width: .34rem; background: repeating-linear-gradient(180deg, rgba(255,255,255,.6) 0 1.5px, transparent 1.5px 33%); }
 .wp-bk b { position: absolute; left: .3rem; top: .3rem; width: 1em; box-sizing: content-box; max-height: 3.1rem; word-break: break-all; text-align: center; background: #fff; color: #171719; font-family: var(--yuanwen-font); font-size: .56rem; font-weight: 700; line-height: 1.12; padding: .2rem .14rem; border-radius: 1px; overflow: hidden; }
-.wp-bk-img { flex: none; width: 3rem; height: 4.1rem; object-fit: cover; border-radius: 3px; box-shadow: 0 4px 10px rgba(15, 42, 74, .2); }
+/* A real book: a photo or scan (see image_* in data/journey.yml); links to its source when there is one */
+.wp-bk-real { flex: none; display: block; line-height: 0; border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 6px 16px rgba(15, 42, 74, .24); transition: transform .18s ease; }
+a.wp-bk-real:hover { transform: translateY(-2px) rotate(-1.5deg); }
+.wp-bk-img { display: block; width: 4.4rem; height: auto; }
+.wp-bk-real.bare { background: none; box-shadow: none; border-radius: 0; }
+.wp-jr-credits { margin: .9rem auto 0; max-width: 46rem; font-size: .6rem; line-height: 1.7; color: var(--md-default-fg-color--light); text-align: center; }
+.wp-jr-credits span { display: block; }
+.wp-jr-credits b { display: block; margin: 0; }
 .wp-jr-art { flex: none; width: 3.6rem; height: auto; }
 .wp-jr-panel .wp-jr-art { width: 3.9rem; margin-top: .2rem; }
 .wp-jr-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
@@ -501,6 +508,7 @@ html { scroll-behavior: smooth; }
   .wp-jr-panel { padding: .7rem .75rem; gap: .7rem; }
   .wp-bk { width: 2.5rem; height: 3.4rem; }
   .wp-bk b { font-size: .5rem; max-height: 2.6rem; }
+  .wp-bk-img { width: 3.4rem; }
   .wp-jr-art, .wp-jr-panel .wp-jr-art { width: 2.5rem; }
   .wp-jr-media, .wp-jr-book { gap: .65rem; }
 }

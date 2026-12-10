@@ -20,7 +20,7 @@
 - 照录繁体底本的页面在页首写 `底本: 繁体`：源文件只存底本原文（繁体、底本句读、`<!-- p:卷一·六 -->` 页码标记），简体阅读文本由 `hooks/t2s.py` 在构建时生成，不要手工写简体版。改字只能依据扫描件，并在提交说明里写明页码。
 - 《滴天髓阐微》：章节页在 `docs/ditiansui/tongshen/NN-拼音.md`，命例编号 `DTS·章·序`（与作者复盘的编号一致）；复盘一例一页，在 `docs/ditiansui/fupan/章-序.md`，用 `<!-- 命例卡:ID -->` 引盘面，注释编号 `DTS·章·序·r`，`题:` 字段写复盘标题。复盘正文是作者原话，不改写。
 - 仍受版权保护的书（如韦千里著作，2038 年前）：以作者原创注释为主要发表内容；原著只录盘面数据和必要节选（标 `原文: 摘录`），并用 `扫描:` 字段链接原书扫描。不公开全文。
-- 首页「来历」时间线的内容在 `data/journey.yml`（中英文都在里面），由 `hooks/journey.py` 渲染到 `<!-- 来历 -->`。加一部书就加一条；加一个书系（如本草）就在 `tracks` 里加一项，页面会自动出现筛选按钮。封面是 CSS 画的线装书，要用真实书影时给条目加 `image:`（图片须公版或有授权，放 `docs/assets/`）。年代只写通行说法并保留「边界」说明。
+- 首页「来历」时间线的内容在 `data/journey.yml`（中英文都在里面），由 `hooks/journey.py` 渲染到 `<!-- 来历 -->`。加一部书就加一条；加一个书系（如本草）就在 `tracks` 里加一项，页面会自动出现筛选按钮。书影用真书：条目里写 `image:`（放 `docs/assets/books/`）、`image_note`（中英说明）、`image_license`（来源与授权，必填，缺了构建报错）、`image_src`（来源页链接），时间线下方的「书影来源」由这些字段自动生成；图片须公版或有授权，仍在版权期的书（如《千里命稿》）不写 `image`，用 CSS 画的线装书封面。卡片的交错排布和河道在 `docs/assets/js/journey.js`。
 - 结构性断言必须在 `formal/` 中有对应检查，提交前运行：
   `python formal/ganzhi.py && python formal/bagua.py && python formal/charts.py && mkdocs build --strict`
 - 互动页的「生日 → 四柱」换算在 `docs/assets/js/bazi.js`（纯历法，页面上写明了约定与误差）；改动后运行 `node formal/bazi_calendar.test.js`。它只换算并指到同格命例，不加任何解读。
