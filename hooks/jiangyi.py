@@ -286,11 +286,10 @@ PEEK_TXT = {"zh": ("十天干", "十神", "读完整张卡"), "en": ("Ten Stems"
 
 
 def _peek(lang: str) -> str:
-    """首页预览：两个图鉴放在一个切换里，卡片正文只露一截。"""
+    """首页预览：十天干、十神两块上下排开，卡片正文只露一截。"""
     a, b, more = PEEK_TXT[lang]
-    return _flat(f'<div class="jy-peek" data-jy-tabs><div class="jy-tabs" role="tablist">'
-                 f'<button type="button" class="on">📇 {a}</button><button type="button">🧭 {b}</button></div>'
-                 f'<div class="jy-pane">{_stems_jy(more)}</div><div class="jy-pane">{_groups_jy(more)}</div></div>')
+    return _flat(f'<div class="jy-peek"><div class="jy-ph2">📇 {a}</div>{_stems_jy(more)}'
+                 f'<div class="jy-ph2">🧭 {b}</div>{_groups_jy(more)}</div>')
 
 
 def on_page_content(html_, page, config, files, **kw):

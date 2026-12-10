@@ -35,15 +35,7 @@
     show(at >= 0 ? at : 0);
     requestAnimationFrame(() => el.classList.add("live"));
   }
-  // 首页预览：十天干 / 十神 两个图鉴之间切换
-  function tabs(el) {
-    if (el.dataset.ready) return; el.dataset.ready = "1";
-    const bs = [...el.querySelectorAll(".jy-tabs button")], ps = [...el.querySelectorAll(".jy-pane")];
-    const pick = (k) => { bs.forEach((b, j) => { b.classList.toggle("on", j === k); b.setAttribute("aria-selected", j === k); }); ps.forEach((p, j) => { p.hidden = j !== k; }); };
-    bs.forEach((b, k) => b.addEventListener("click", () => pick(k)));
-    pick(0);
-  }
-  const init = (root) => { root.querySelectorAll("[data-jy]").forEach(setup); root.querySelectorAll("[data-jy-tabs]").forEach(tabs); };
+  const init = (root) => { root.querySelectorAll("[data-jy]").forEach(setup); };
   if (window.document$) document$.subscribe(({ body }) => init(body));
   else document.addEventListener("DOMContentLoaded", () => init(document.body));
 })();

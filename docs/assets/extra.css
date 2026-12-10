@@ -875,11 +875,9 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .wp-wordmark { display: inline-flex; align-items: center; gap: .4rem; }
 .wp-wordmark .wp-logo { width: 1.75rem; height: 1.75rem; flex: none; }
 
-/* 首页图鉴预览：两个图鉴一个切换，卡片正文只露一截 */
+/* 首页图鉴预览：十天干、十神两块，卡片正文只露一截 */
 .md-typeset .jy-peek { margin-top: 1rem; }
-.md-typeset .jy-tabs { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--wp-panel); margin: 0 0 .8rem; }
-.md-typeset .jy-tabs button { border: 0; background: none; font: inherit; font-size: .74rem; font-weight: 600; color: var(--md-default-fg-color--light); padding: .3rem .95rem; border-radius: 999px; cursor: pointer; }
-.md-typeset .jy-tabs button.on { background: var(--md-default-bg-color); color: var(--md-accent-fg-color); box-shadow: 0 2px 8px rgba(15,42,74,.1); }
-.md-typeset .jy-pane[hidden] { display: none; }
 .md-typeset .jy-peek .jy-body { max-height: 25rem; overflow: hidden; position: relative; }
 .md-typeset .jy-peek .jy-more { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.2rem 1.3rem .9rem; background: linear-gradient(transparent, var(--md-default-bg-color) 62%); font-size: .76rem; font-weight: 600; color: var(--k); }
+.md-typeset .jy-ph2 { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; }
+.md-typeset .jy-peek > .jy-ph2:first-child { margin-top: .4rem; }
