@@ -61,7 +61,7 @@ def on_post_build(config, **kw):
         ya = ys.get("author", {})
         if ya.get("quote"):
             ya = dict(ya, quote=t2s(ya["quote"]))
-        rows.append(dict(id=g["id"], who=c.get("who", ""), ht=c.get("height", ""), pl=pl.get(g["id"], ([], ""))[0], ch=pl.get(g["id"], ([], ""))[1],
+        rows.append(dict(id=g["id"], who=c.get("who", ""), ht=" · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))), pl=pl.get(g["id"], ([], ""))[0], ch=pl.get(g["id"], ([], ""))[1],
                          slug=g["id"][4:].replace("·", "-"), A=A, R=R, B=B, M=M, Y=dict(a=ya, r=ys.get("reviewer", {})), D=g.get("differs", []), Q=g.get("open_questions", [])))
     d = os.path.join(config["site_dir"], "assets", "data")
     os.makedirs(d, exist_ok=True)

@@ -181,7 +181,7 @@ def _side(c, other) -> str:
         pl += (f'<div class="fc-pl{" day" if i == 2 else ""}"><b class="wx{WX[GAN_WX[g]]}{" df" if fa[2 * i] != fb[2 * i] else ""}">{g}</b>'
                f'<b class="wx{WX[ZHI_WX[z]]}{" df" if fa[2 * i + 1] != fb[2 * i + 1] else ""}">{z}</b></div>')
     return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{html.escape(" · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))) or "原批未载结局")}</em></span>'
-            f'<b>{e(c["who"])}</b><span class="dz-ht">{e(c["height"])}</span><div class="fc-pillars">{pl}</div>'
+            f'<b>{e(c["who"])}</b><span class="dz-ht">{e(" · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))))}</span><div class="fc-pillars">{pl}</div>'
             f'<small>大运{"顺" if _forward(c) else "逆"}行 {" ".join(c["lucks"][:6])}</small>'
             f'<span class="dz-reg">{"".join(f"<i class=wx{REG_WX[r]}>{r}</i>" for r in _regions(c))}</span></a>')
 
@@ -281,11 +281,11 @@ def on_page_markdown(markdown, page, config, files, **kw):
     for c in _cards:
         for t in dict.fromkeys(b["tag"] for b in (c.get("book") or [])):
             cnt[t] = cnt.get(t, 0) + 1
-    top = sorted((t for t in cnt if cnt[t] >= 3 and not t.startswith("假设")), key=lambda t: -cnt[t])
+    top = sorted((t for t in cnt if cnt[t] >= 3 and not t.startswith("假设")), key=lambda t: -cnt[t])[:16]
     tiers = "".join(f'<button type="button" class="fc-chip" data-k="tag" data-v="{html.escape(t)}">{html.escape(t)}<em>{cnt[t]}</em></button>' for t in top)
     phs = "".join(f'<button type="button" class="fc-chip" data-k="ph" data-v="{p}"><i class="wx{WX[p]}"></i>{p}<em>{sum(1 for c in _cards if c["phase"] == p)}</em></button>' for p in WX)
     tagrow = f'<div class="fc-chips"><span>原批所载</span>{tiers}</div>' if tiers else ''
-    bar = (f'<div class="fc-bar" hidden><input type="search" placeholder="搜：知县、破家、甲子、关键词…" aria-label="搜索命例">'
+    bar = (f'<div class="fc-bar" hidden><input type="search" placeholder="搜：知县、破家、丧妻、甲子…（标签与原文都能搜）" aria-label="搜索命例">'
            f'{tagrow}<div class="fc-chips"><span>日主</span>{phs}</div>'
            f'<div class="fc-seg" data-seg="dense"><button type="button" data-v="" class="on">完整</button><button type="button" data-v="1">紧凑</button></div>'
            f'<span class="fc-legend"><span class="vg"><i></i>吉</span><span class="vp"><i></i>平</span><span class="vx"><i></i>凶</span></span>'
