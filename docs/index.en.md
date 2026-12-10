@@ -130,15 +130,19 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 
 <div class="wp-section" id="tujian" markdown>
 
+<div class="wp-grid" markdown>
+<div markdown>
+
 <div class="wp-kicker">📇 05 · CARDS</div>
 
 ## Ten stems, ten relations
 
 After the structure, the pictures tradition attached to it: a character card for each stem and a card for each group of the Ten Gods, each with a short video.
 
-<div class="wp-books">
-<div class="wp-book"><h3><a href="jiangyi/tiangan/">📇 The Ten Stems</a></h3><div class="meta">Jia to Gui · five materials, each yin and yang</div><div class="stat">ten character cards · one video</div></div>
-<div class="wp-book"><h3><a href="jiangyi/shishen/">🧭 The Ten Gods</a></h3><div class="meta">five groups of relations to the day stem</div><div class="stat">five relation cards · one video</div></div>
+[📇 The Ten Stems →](jiangyi/tiangan.md) · [🧭 The Ten Gods →](jiangyi/shishen.md)
+
+</div>
+<div class="wp-fig tj"><div class="tj-h">Ten stems · click one for its card</div><div class="tj-stems"><a class="tj-st" href="jiangyi/tiangan/#jy-甲"><b class="wx0">甲</b><small>参天栋梁</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-乙"><b class="wx0">乙</b><small>藤萝花草</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-丙"><b class="wx1">丙</b><small>太阳光焰</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-丁"><b class="wx1">丁</b><small>灯烛星光</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-戊"><b class="wx2">戊</b><small>高岗城垣</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-己"><b class="wx2">己</b><small>田园湿壤</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-庚"><b class="wx3">庚</b><small>剑戟顽铁</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-辛"><b class="wx3">辛</b><small>珠玉首饰</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-壬"><b class="wx4">壬</b><small>江河湖海</small></a><a class="tj-st" href="jiangyi/tiangan/#jy-癸"><b class="wx4">癸</b><small>雨露清泉</small></a></div><div class="tj-h">Ten Gods · five groups around the day stem</div><div class="tj-groups"><a class="tj-g" href="jiangyi/shishen/#jy-印枭组"><span>🛡️</span><b>印枭</b><small>保障与靠山</small></a><a class="tj-g" href="jiangyi/shishen/#jy-比劫组"><span>🤝</span><b>比劫</b><small>同侪与手足</small></a><a class="tj-g" href="jiangyi/shishen/#jy-食伤组"><span>🎨</span><b>食伤</b><small>天赋与自由</small></a><a class="tj-g" href="jiangyi/shishen/#jy-财才组"><span>💰</span><b>财才</b><small>物欲与深情</small></a><a class="tj-g" href="jiangyi/shishen/#jy-官杀组"><span>⚖️</span><b>官杀</b><small>权柄与高压</small></a></div></div>
 </div>
 
 </div>
