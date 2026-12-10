@@ -24,7 +24,7 @@ hide:
 <a class="wp-cta" href="play/">🎮 Try the interactive puzzles</a><a class="wp-cta ghost" href="#library">📚 Library</a>
 
 </div>
-<div class="wp-hero-art"><img src="../assets/hero.webp" srcset="../assets/hero-600.webp 600w, ../assets/hero.webp 900w" sizes="(max-width: 960px) 80vw, 30rem" alt="A large tree above a round stone flowerbed, with a small boy walking along its rim" width="900" height="858"></div>
+<div class="wp-fig" data-fig="hero-play"></div>
 </div>
 
 
