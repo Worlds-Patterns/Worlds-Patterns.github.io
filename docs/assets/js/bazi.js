@@ -131,26 +131,26 @@
           `The year turns at the Start of Spring (about 4 February), not on 1 January. This date counts as ${r.solarYear}: (${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${yStem}; mod 12 = ${r.year[1]} → ${BRANCHES[r.year[1]]}.`)],
         [T("月柱", "Month"), name(r.month), T(
           `月按节气换。此刻太阳黄经约 ${r.lon.toFixed(2)}°，已过${term}（${termDeg}°），是${BRANCHES[r.month[1]]}月。${yStem}年的正月是${firstMonth}，往后数 ${r.mIdx} 个月 → ${name(r.month)}。`,
-          `Months turn at twelve fixed points of the sun's path. The sun's longitude was about ${r.lon.toFixed(2)}°, past ${term} (${termDeg}°), which makes it the ${BRANCHES[r.month[1]]} month. In a ${yStem} year the first month is ${firstMonth}; counting ${r.mIdx} on gives ${name(r.month)}.`)],
+          `Months turn at twelve fixed points of the sun's path. The sun's longitude was about ${r.lon.toFixed(2)}°, past ${term} (${termDeg}°), which makes it the ${BRANCHES[r.month[1]]} month. In a ${yStem} year the first month is ${firstMonth}; counting forward ${r.mIdx} month(s) gives ${name(r.month)}.`)],
         [T("日柱", "Day"), name(r.day), T(
           `日子只是六十一轮往下数，和年月无关。儒略日数 ${r.dayJdn}，(${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${name(r.day)}。${r.late ? "23 点以后按次日算。" : ""}`,
-          `Days simply count round the cycle of sixty, independent of year and month. Julian day number ${r.dayJdn}; (${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${name(r.day)}.${r.late ? " From 23:00 the next day is used." : ""}`)],
+          `Days are counted straight through the cycle of sixty, independently of year and month. Julian day number ${r.dayJdn}; (${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${name(r.day)}.${r.late ? " From 23:00 onward the date counts as the next day." : ""}`)],
       ];
       if (r.hour) {
         steps.push([T("时柱", "Hour"), name(r.hour), T(
           `每两小时一个时辰，${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} 属${BRANCHES[r.hour[1]]}时。${STEMS[ds]}日的子时是${STEMS[mod((ds % 5) * 2, 10)]}子，数到${BRANCHES[r.hour[1]]} → ${name(r.hour)}。`,
-          `The day has twelve two-hour periods; ${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} falls in the ${BRANCHES[r.hour[1]]} hour. On a ${STEMS[ds]} day the first (子) hour is ${STEMS[mod((ds % 5) * 2, 10)]}子; counting on to ${BRANCHES[r.hour[1]]} gives ${name(r.hour)}.`)]);
+          `The day has twelve two-hour periods; ${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} falls in the ${BRANCHES[r.hour[1]]} hour. On a ${STEMS[ds]} day the first (子) hour is ${STEMS[mod((ds % 5) * 2, 10)]}子; counting forward to ${BRANCHES[r.hour[1]]} gives ${name(r.hour)}.`)]);
       }
       const warn = r.toTerm < 0.03 ? `<p class="wp-bz-warn">⚠ ${T(
         "这个时刻离交节不到半小时。本页的太阳位置公式误差约 15 分钟，月柱（立春前后还包括年柱）可能差一位，请以专业历表为准。",
-        "This moment is within about half an hour of a month boundary. The formula used here is good to roughly 15 minutes, so the month pillar (and, around the Start of Spring, the year pillar) may be off by one.")}</p>` : "";
+        "This moment is within about half an hour of a month boundary. The solar-position formula used here is accurate to about 15 minutes, so the month pillar (and, around the Start of Spring, the year pillar) may be off by one.")}</p>` : "";
       out.innerHTML =
         `<div class="wp-bz-chart"><div class="ml-grid">${cols}</div><div class="wp-bz-tally">${bars}</div></div>${warn}` +
         `<div class="wp-bz-steps">${steps.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join("")}</div>` +
         `<div class="wp-bz-cell"></div>` +
-        `<p class="wp-limit"><b>${T("边界", "Limit")}</b>　${T(
+        `<p class="wp-limit"><b>${T("边界", "Scope note")}</b>　${T(
           "到这里为止全是历法换算，结果是确定的，换谁来算都一样。这八个字「说明」什么，是各家书里的解读，本站只整理这些解读，不做预测。按钟表时间计算，未做真太阳时校正。",
-          "Everything up to here is calendar arithmetic: the result is fixed and anyone would get the same. What the eight characters are taken to mean is the books' interpretation; this site documents those readings and makes no predictions. Clock time is used, with no correction to true solar time.")}</p>`;
+          "Everything up to this point is calendar arithmetic. The result is deterministic: anyone who does the calculation gets the same eight characters. What those characters are taken to mean is a matter of interpretation in the books; this site documents those readings and makes no predictions. The calculation uses clock time, with no correction to true solar time.")}</p>`;
       charts(base).then((list) => {
         const cell = out.querySelector(".wp-bz-cell");
         if (!cell || !list.length) return;
@@ -160,12 +160,12 @@
         const item = (c) => `<li><a href="${pre}${c.u}"><code>${c.id}</code></a> <span>${c.p}</span>` + (c.r ? ` <a class="rv" href="${pre}${c.r}">${T("复盘", "review")} →</a>` : "") + `</li>`;
         const head = T(
           `书里按「日干 × 月支」把命例分成 120 格。你在 <b>${STEMS[ds]}日 · ${BRANCHES[r.month[1]]}月</b> 这一格，本站收录的命例里有 <b>${same.length}</b> 个同格：`,
-          `The books sort charts into 120 cells by day stem × month branch. Yours is the <b>${STEMS[ds]} day · ${BRANCHES[r.month[1]]} month</b> cell; <b>${same.length}</b> of the charts recorded on this site share it:`);
-        cell.innerHTML = `<h3>${T("📚 书里和你同一格的命例", "📚 Charts in the books that share your cell")}</h3><p>${head}</p>` +
+          `Charts can be sorted into 120 cells by day stem × month branch. Yours is the <b>${STEMS[ds]} day · ${BRANCHES[r.month[1]]} month</b> cell; <b>${same.length}</b> of the charts transcribed on this site fall in the same cell:`);
+        cell.innerHTML = `<h3>${T("📚 书里和你同一格的命例", "📚 Charts in the books that fall in the same cell")}</h3><p>${head}</p>` +
           (exact.length ? `<p class="wp-bz-exact">${T("其中四柱完全相同的：", "With exactly the same four pillars: ")}${exact.map((c) => `<a href="${pre}${c.u}"><code>${c.id}</code></a>`).join(" ")}</p>` : "") +
           (same.length ? `<ul class="wp-bz-list">${same.slice(0, 12).map(item).join("")}</ul>` : "") +
           (same.length > 12 ? `<p><a href="${pre}charts/">${T(`还有 ${same.length - 12} 个，见命例索引 →`, `${same.length - 12} more in the chart index →`)}</a></p>` : "") +
-          `<p class="wp-bz-note">${T("同格只表示日干和出生月份相同，书里对这些命例的判断各不相同。", "Sharing a cell only means the same day stem and birth month. The books judge these charts very differently from one another.")}</p>`;
+          `<p class="wp-bz-note">${T("同格只表示日干和出生月份相同，书里对这些命例的判断各不相同。", "Falling in the same cell means only that the day stem and birth month are the same. The books reach very different verdicts on these charts.")}</p>`;
       });
       out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }

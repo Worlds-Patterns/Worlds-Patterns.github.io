@@ -25,11 +25,11 @@ items:
     en: c. 1250 – 9th century BCE · Shang · Western Zhou
   title:
     zh: 两个源头：一套符号，一套计数
-    en: 'Two sources: a code and a count'
+    en: 'Two independent roots: binary lines and the sixty-day count'
   panels:
   - label:
       zh: 符号
-      en: The code
+      en: Binary lines
     color: '#315efb'
     cover: 周易
     cover_color: '#0f2a4a'
@@ -49,10 +49,10 @@ items:
       en: Western Zhou · no single author
     text:
       zh: 卦爻辞一般认为编成于西周。阴、阳两种爻叠三层得八卦，叠六层得六十四卦。
-      en: Its core text is usually dated to the Western Zhou. Two kinds of line, yin and yang, stack three deep into the 8 trigrams and six deep into the 64 hexagrams.
+      en: 'The core text is usually dated to the Western Zhou. Its figures are built from two kinds of line, yin and yang: three lines make one of the 8 trigrams, and six make one of the 64 hexagrams.'
   - label:
       zh: 计数
-      en: The count
+      en: The sixty-day count
     color: '#22a06b'
     art: jiazi
     image: assets/books/oracle-bone-ganzhi.webp
@@ -66,38 +66,38 @@ items:
       en: photo by HenryLi, Wikimedia Commons, CC BY-SA 4.0; cropped
     name:
       zh: 六十干支
-      en: The cycle of sixty
+      en: The sexagenary cycle
     meta:
       zh: 商代已用来纪日
-      en: in use by the Shang
+      en: already in use under the Shang
     text:
       zh: 商代甲骨（安阳，约前 1250 年起）上已有完整的六十干支表：十个天干配十二个地支，用来给日子编号。
-      en: Shang oracle bones (Anyang, from c. 1250 BCE) already carry the full table of sixty. Ten stems paired with twelve branches, used to number days.
+      en: 'Shang oracle bones from Anyang (from about 1250 BCE) already carry the complete table of sixty: ten stems paired with twelve branches, used to number the days.'
   body:
     zh: 这时两者互不相干。一个用来占筮，一个用来数日子，都还和「按生日论命」无关。
-    en: At this point the two have nothing to do with each other. One is for divination, the other for counting days, and neither is yet about reading a life from a birth date.
+    en: At this stage the two have nothing to do with each other. One is used for divination and the other for counting days, and neither has anything to do with reading a life from a date of birth.
   synth:
     zh: 后来的八字把这两样接到了一起：用干支记下出生的时刻，用阴阳五行解释这些符号之间的关系。
-    en: 'Bazi later joined the two: the cycle records the moment of birth, and yin–yang and the five phases explain how the symbols relate.'
+    en: 'Bazi later joined the two: the sixty-name cycle records the moment of birth, and yin–yang and the five phases supply the rules for how the symbols relate.'
   more:
   - q:
       zh: 《周易》是谁写的
-      en: Who wrote the Zhouyi
+      en: Who wrote the Zhouyi?
     a:
       zh: 传统说法是伏羲画八卦，周文王叠成六十四卦并作卦辞，周公作爻辞。现代研究一般认为，卦爻辞是西周的占筮记录和韵语逐步汇编而成，不出于一人之手。
-      en: Tradition says Fu Xi drew the trigrams, King Wen of Zhou doubled them into hexagrams and wrote the hexagram statements, and the Duke of Zhou wrote the line statements. Modern scholarship generally takes the statements to be Western Zhou divination records and verse, gathered over time by more than one hand.
+      en: According to tradition, Fu Xi drew the trigrams, King Wen of Zhou doubled them into hexagrams and wrote the hexagram statements, and the Duke of Zhou wrote the line statements. Modern scholars generally regard the statements as Western Zhou divination records and verse, compiled over time by more than one hand.
   - q:
       zh: 这里说的只是「经」
-      en: This is the core text only
+      en: Core text only
     a:
       zh: 《周易》分经、传两部分。这一站说的是经：六十四个卦画和它们的卦辞、爻辞。解释经文的《易传》晚了几百年，见下一站。
-      en: 'The <em>Zhouyi</em> has a core text and a set of commentaries. This stop is the core: the 64 hexagram figures with their statements. The commentaries, the “Ten Wings”, are several centuries later; see the next stop.'
+      en: 'The <em>Zhouyi</em> consists of a core text and a set of commentaries. This stop covers the core: the 64 hexagram figures and their statements. The commentaries, known as the “Ten Wings”, are several centuries later; see the next stop.'
   - q:
       zh: 干支有作者吗
-      en: Does the cycle have an author
+      en: Does the cycle have an author?
     a:
       zh: 没有。它是一套计数办法，商代用来纪日，六十天一轮。用干支纪年、纪月、纪时辰是后来的事，八字要等这四样齐了才排得出来。
-      en: No. It is a way of counting. The Shang used it to number days, sixty to a round. Using it for years, months and hours came later, and a bazi chart needs all four.
+      en: No. It is a counting scheme. The Shang used it to number days in rounds of sixty. Its use for years, months and hours came later, and a bazi chart needs all four.
   - q:
       zh: 图上是什么
       en: What the pictures show
@@ -142,11 +142,11 @@ items:
     en: traditionally ascribed to Confucius · now usually dated to Warring States – early Han, by several hands
   body:
     zh: 解释《周易》的十篇文字，又叫「十翼」。它第一次把阴、阳明确成一对概念：「一阴一阳之谓道」（《系辞上》）。卦和爻从此不只是占问吉凶的记号，也被当作描述变化的一套模型。后来的命理借用的就是这套阴阳语汇。《易传》自己不讲五行生克，也不讲按生日论命。
-    en: 'Ten commentaries on the <em>Zhouyi</em>. They are the first to make yin and yang an explicit pair: “one yin and one yang: that is called the Way” (<em>Xici</em> I). From here on the lines and hexagrams are not only tokens for asking about luck; they are also treated as a model of change. Later chart reading borrows this vocabulary. The Ten Wings themselves say nothing about the cycle of the five phases, or about reading a life from a birth date.'
+    en: 'Ten commentaries on the <em>Zhouyi</em>. They are the first texts to treat yin and yang as an explicit pair of concepts: “the alternation of yin and yang is what is called the Way” (<em>Xici</em> I). From this point the lines and hexagrams are no longer only signs for answering questions about good or bad fortune; they are also read as a model of change. Later chart reading borrows this vocabulary. The Ten Wings themselves say nothing about the generating and controlling cycles of the five phases, or about reading a life from a date of birth.'
   more:
   - q:
       zh: 十篇是哪十篇
-      en: Which ten
+      en: The ten texts
     a:
       zh: 《彖传》上下、《象传》上下、《系辞传》上下、《文言传》、《说卦传》、《序卦传》、《杂卦传》。
       en: <em>Tuan</em> I–II, <em>Xiang</em> I–II, <em>Xici</em> I–II, <em>Wenyan</em>, <em>Shuogua</em>, <em>Xugua</em>, <em>Zagua</em>.
@@ -155,19 +155,19 @@ items:
       en: Authorship
     a:
       zh: 《史记·孔子世家》说：「孔子晚而喜《易》，序《彖》《系》《象》《说卦》《文言》。」此后两千年多把它归于孔子。北宋欧阳修《易童子问》已经怀疑其中几篇不是孔子所作。近代以来，从用语、思想和引书来看，多数学者认为各篇成于战国到汉初，出于多人之手。1973 年长沙马王堆汉墓（下葬于前 168 年）出土的帛书《周易》带有《系辞》等传文，篇目和文字与今本不全相同，可见那时文本还没有完全定型。
-      en: The <em>Shiji</em> says that Confucius “in his later years delighted in the <em>Yi</em>” and arranged the <em>Tuan</em>, <em>Xici</em>, <em>Xiang</em>, <em>Shuogua</em> and <em>Wenyan</em>, and for two thousand years they were mostly taken as his. Ouyang Xiu (11th century) already doubted that several of them were. On grounds of vocabulary, ideas and the texts they quote, most scholars now date them from the Warring States to the early Han and to more than one author. The silk <em>Zhouyi</em> found in 1973 in a tomb at Mawangdui (closed in 168 BCE) includes the <em>Xici</em> and other commentaries, with contents and wording that differ from the received text, so the text was not yet fixed at that date.
+      en: According to the <em>Shiji</em>, Confucius “in his later years took delight in the <em>Yi</em>” and put in order the <em>Tuan</em>, <em>Xici</em>, <em>Xiang</em>, <em>Shuogua</em> and <em>Wenyan</em>, and for two thousand years these texts were generally accepted as his. Ouyang Xiu (11th century) already doubted that several of them were by Confucius. Judging by their vocabulary, their ideas and the texts they quote, most scholars now date them between the Warring States and the early Han and assign them to more than one author. The silk manuscript of the <em>Zhouyi</em> found in 1973 in a tomb at Mawangdui (sealed in 168 BCE) includes the <em>Xici</em> and other commentaries. Their contents and wording differ from the received text, which shows that the text had not yet been fixed at that date.
   - q:
       zh: 它改了什么
       en: What it changed
     a:
       zh: 「形而上者谓之道，形而下者谓之器」（《系辞上》）把卦象从一次次具体的占断，提到一般原理的层面。《象传》从卦象引出对人的要求，如「天行健，君子以自强不息」「地势坤，君子以厚德载物」。本站阴阳页开头引的「易有太极，是生两仪，两仪生四象，四象生八卦」也出自《系辞上》。
-      en: “What is above form is called the Way; what is within form is called the vessel” (<em>Xici</em> I) lifts the figures from single acts of divination to general principle. The <em>Xiang</em> draws rules of conduct from the figures, for example “Heaven moves with vigour; the noble person strengthens himself without rest.” The line quoted at the head of this site's yin–yang page, “the Great Ultimate generates the two modes, the two modes the four images, the four images the eight trigrams”, is also from <em>Xici</em> I.
+      en: “What lies beyond physical form is called the Way; what has physical form is called a vessel” (<em>Xici</em> I), a vessel being any concrete thing. The sentence moves the figures from individual acts of divination to the level of general principle. The <em>Xiang</em> draws rules of conduct from the figures, for example “Heaven moves with unfailing strength; the noble person likewise strives without ceasing.” The passage quoted at the head of this site's yin–yang page, on the Supreme Ultimate giving rise to the two polarities, the four bigrams and the eight trigrams, is also from <em>Xici</em> I.
   - q:
       zh: 为什么没有自己的封面
-      en: Why it has no cover of its own
+      en: Why there is no cover
     a:
       zh: 《易传》历来不单独成书，而是附在《周易》经文后面，或者拆开放到各卦之下，所以没有自己的封面。图上是宋刻《周易注疏》里《系辞上》的一页，这一页正在疏解「一阴一阳之谓道」。
-      en: 'The Ten Wings never circulated as a separate book. They are printed after the core text of the <em>Zhouyi</em>, or split up and placed under each hexagram, so they have no cover of their own. The picture is a page of <em>Xici</em> I from the Song printing of the <em>Zhouyi zhushu</em>; this page carries the sub-commentary on “one yin and one yang: that is called the Way”.'
+      en: The Ten Wings never circulated as a separate book. They are printed after the core text of the <em>Zhouyi</em>, or divided up and placed under each hexagram, so they have no cover of their own. The picture shows a page of <em>Xici</em> I from the Song printing of the <em>Zhouyi zhushu</em>. This page carries the sub-commentary on “the alternation of yin and yang is what is called the Way”.
   eu:
   - when:
       zh: 约前 387 年
@@ -184,7 +184,7 @@ items:
   image_src: https://commons.wikimedia.org/wiki/File:ZHSY000002_%E5%91%A8%E6%98%93%E6%B3%A8%E7%96%8F%E5%8D%81%E4%B8%89%E5%8D%B7_(%E9%AD%8F)%E7%8E%8B%E5%BC%BC(%E6%99%89)%E9%9F%93%E5%BA%B7%E4%BC%AF_%E6%B3%A8(%E5%94%90)%E5%AD%94%E7%A9%8E%E9%81%94_%E7%96%8F_%E5%AE%8B%E5%85%A9%E6%B5%99%E6%9D%B1%E8%B7%AF%E8%8C%B6%E9%B9%BD%E5%8F%B8%E5%88%BB%E5%AE%8B%E5%85%83%E9%81%9E%E4%BF%AE%E6%9C%AC.pdf
   image_note:
     zh: 宋刻《周易注疏》卷十一《系辞上》的一页（影印本），正在疏解「一阴一阳之谓道」
-    en: 'A page of Xici I in the Song printing of the Zhouyi zhushu (facsimile), with the sub-commentary on “one yin and one yang: that is called the Way”'
+    en: A page of Xici I in the Song printing of the Zhouyi zhushu (facsimile), with the sub-commentary on “the alternation of yin and yang is what is called the Way”
   image_license:
     zh: Wikimedia Commons，公有领域；本站裁切
     en: Wikimedia Commons, public domain; cropped
@@ -203,20 +203,20 @@ items:
     en: no single author · Zou Yan, the <em>Lüshi Chunqiu</em>, Dong Zhongshu and others
   body:
     zh: 五行相生、相克成套的说法，到战国至汉代的文献里才出现；十个天干、十二个地支也在这一段各自配上了五行和阴阳。到这里，上面两个源头才第一次接到一起。
-    en: Systematic accounts of how the five phases generate and overcome one another first appear in Warring States and Han texts. In the same period each of the ten stems and twelve branches is assigned a phase and a polarity. This is where the two sources above first meet.
+    en: Systematic accounts of how the five phases generate and control one another first appear in Warring States and Han texts. In the same period each of the ten stems and twelve branches is assigned a phase and a polarity. This is where the two roots above first come together.
   more:
   - q:
       zh: 更早的五行
       en: The five phases before this
     a:
       zh: 《尚书·洪范》已经列出水、火、木、金、土五项和各自的性质，但没有相生相克的循环。本站五行页引的就是这一段。
-      en: The “Great Plan” chapter of the <em>Shangshu</em> already lists water, fire, wood, metal and earth with their properties, but has no cycle of generating and overcoming. This is the passage quoted on this site's five-phases page.
+      en: The <em>Hong Fan</em> (“Great Plan”) chapter of the <em>Book of Documents</em> already lists water, fire, wood, metal and earth with their properties, but it describes no generating or controlling cycle. This is the passage quoted on this site's five-phases page.
   - q:
       zh: 谁把它做成体系
       en: Who made it a system
     a:
       zh: 战国邹衍用「五德终始」讲朝代更替，著作已佚，见《史记》转述。《吕氏春秋》十二纪和《礼记·月令》把五行配到四季和月份。西汉董仲舒《春秋繁露》明说五行「比相生而间相胜」，也就是相邻的相生、隔一位的相克。《淮南子·天文训》里已有天干地支配五行的记载。
-      en: 'Zou Yan (Warring States) explained the succession of dynasties by a cycle of five powers; his writings are lost and known from the <em>Shiji</em>. The <em>Lüshi Chunqiu</em> and the “Monthly Ordinances” assign the phases to seasons and months. Dong Zhongshu (Western Han) states the rule outright: neighbours generate, every second one overcomes. The <em>Huainanzi</em> already records which phase each stem and branch belongs to.'
+      en: 'Zou Yan (Warring States) explained the succession of dynasties by a cycle of five powers. His writings are lost and are known only through the <em>Shiji</em>. The <em>Lüshi Chunqiu</em> and the “Monthly Ordinances” assign the phases to seasons and months. Dong Zhongshu (Western Han) states the rule outright: each phase generates the next and controls the next but one. The <em>Huainanzi</em> already records which phase each stem and branch belongs to.'
   eu:
   - when:
       zh: 约前 300 年
@@ -236,32 +236,32 @@ items:
     en: 762–813 · Tang
   title:
     zh: 李虚中：用生日论命
-    en: 'Li Xuzhong: reading a life from a birth date'
+    en: 'Li Xuzhong: reading fate from a date of birth'
   by:
     zh: 字常容 · 元和年间官至殿中侍御史 · 传世有《李虚中命书》
     en: a Tang court censor · a <em>Li Xuzhong Mingshu</em> survives under his name
   body:
     zh: 韩愈为他写的墓志说，他用人出生年、月、日的干支推断寿夭贵贱。通常把他算作第一人。
-    en: His epitaph, written by Han Yu, says he judged lifespan and rank from the stems and branches of the year, month and day of birth. He is usually counted as the first.
+    en: His epitaph, written by Han Yu, says that he judged a person's lifespan and rank from the stems and branches of the year, month and day of birth. He is usually counted as the first to read fate this way.
   more:
   - q:
       zh: 依据
       en: The evidence
     a:
       zh: 韩愈《殿中侍御史李君墓志铭》：「以人之始生年月日所直日辰支干，相生胜衰死王相，斟酌推人寿夭贵贱利不利。」通常理解为只用年、月、日三柱，不用时辰；也有人认为「日辰」已经包括时辰。
-      en: Han Yu's epitaph says he took “the stems and branches of the year, month and day on which a person was born” and weighed how they generate, overcome, flourish and decline, to judge lifespan, rank and fortune. This is usually read as three pillars, without the hour, though some read the wording as including the hour.
+      en: Han Yu's epitaph says that he took “the stems and branches of the year, month and day on which a person was born” and weighed how they generate and control one another and whether they are strong or in decline, in order to judge lifespan, rank and fortune. This is usually read as three pillars, without the hour, though some scholars read the wording as including the hour.
   - q:
       zh: 《李虚中命书》
       en: The book under his name
     a:
       zh: 传世的《李虚中命书》三卷，题鬼谷子撰、李虚中注，收入《四库全书》。《四库全书总目》认为它是后人托名之作，不是李虚中本人所写。所以它是早期命理的材料，却不能直接当作李虚中的方法。
-      en: The <em>Li Xuzhong Mingshu</em> in three <em>juan</em> is presented as a text by Guiguzi with Li's commentary, and is included in the <em>Siku Quanshu</em>. The Siku editors judged it a later work written under his name. It is material for the early history of chart reading, but not direct evidence of his own method.
+      en: The <em>Li Xuzhong Mingshu</em>, in three <em>juan</em>, is presented as a text by Guiguzi with Li's commentary, and it is included in the <em>Siku Quanshu</em>. The Siku editors judged it to be a later work issued under his name. It is a source for the early history of chart reading, but not direct evidence of his own method.
   - q:
       zh: 图上是什么
       en: What the picture shows
     a:
       zh: 《四库全书》本《李虚中命书》提要的第一页。上面写着：旧本题鬼谷子撰、唐李虚中注；虚中字常容，进士及第，元和中官至殿中侍御史，韩愈为他作墓志；「后世传星命之学者，皆以虚中为祖」。
-      en: The first page of the Siku editors' abstract of the book. It says that the old copies name Guiguzi as author and Li Xuzhong as commentator, that Li passed the examinations and rose to court censor, that Han Yu wrote his epitaph, and that “later transmitters of chart reading all take Xuzhong as their founder”.
+      en: The first page of the Siku editors' abstract of the book. It says that the old copies name Guiguzi as author and Li Xuzhong as commentator, that Li passed the examinations and rose to court censor, that Han Yu wrote his epitaph, and that “all later practitioners of chart reading regard Xuzhong as their founder”.
   eu:
   - when:
       zh: 800 年
@@ -292,7 +292,7 @@ items:
     en: personal name Juyi · no contemporary record
   body:
     zh: 相传由他加上时辰、改以日干代表本人，年、月、日、时四柱八个字由此定型。今天的方法仍叫「子平」，但他的生平资料很少。
-    en: Tradition credits him with adding the hour and letting the day stem stand for the person, which fixes the four pillars and their eight characters. The method still carries his name (<em>Ziping</em>), though little is reliably known about him.
+    en: Tradition credits him with adding the hour and with letting the day stem stand for the person, which gives the four pillars and eight characters used ever since. The method still carries his name (<em>Ziping</em>), though little is reliably known about him.
   more:
   - q:
       zh: 依据
@@ -305,7 +305,7 @@ items:
       en: Why the two changes matter
     a:
       zh: 以日干为「我」，其余七个字才有了统一的参照点，每个字相对日干的关系就是「十神」。本站首页的天干表演示的就是这件事。
-      en: Once the day stem is “me”, the other seven characters have a single point of reference, and the relation of each to the day stem is its “Ten God”. The stem table on this site's home page shows exactly this.
+      en: Once the day stem stands for the person, the other seven characters share a single point of reference, and the relation of each to the day stem is one of the “Ten Gods” (ten relational roles, not deities). The table of stems on this site's home page shows exactly this.
   eu:
   - when:
       zh: 962 年
@@ -337,14 +337,14 @@ items:
     en: attributed to Xu Sheng (Dasheng), Song · surviving editions are Ming compilations
   body:
     zh: 把子平一派的口诀和论述汇成一书：十神、格局、神煞和各种赋文都在里面。后来的书大多从它出发。
-    en: 'It gathers the verses and discussions of the Ziping school into one book: the Ten Gods, the patterns, the “spirits and killers”, and many rhymed pieces. Most later books start from it.'
+    en: 'It gathers the verses and discussions of the Ziping school into one book: the Ten Gods, the chart patterns, the auspicious and baleful “stars” (神煞), and many mnemonic rhymes. Most later books take it as their starting point.'
   more:
   - q:
       zh: 作者与版本
       en: Author and editions
     a:
       zh: 署名徐升，字大升，宋末人，生平不详。今天能见到的都是明代刊本，一般认为是明人把徐氏的《渊源》与另一部《渊海》合编并增补而成，各家刊本内容多少不一。
-      en: It carries the name of Xu Sheng, courtesy name Dasheng, of the late Song, about whom little is known. All surviving editions are Ming. They are generally thought to combine Xu's <em>Yuanyuan</em> with another work called <em>Yuanhai</em>, with additions, and the editions differ in what they contain.
+      en: The book carries the name of Xu Sheng (courtesy name Dasheng) of the late Song, about whom little is known. All surviving editions are Ming. They are generally thought to combine Xu's <em>Yuanyuan</em> with another work called <em>Yuanhai</em>, with later additions, and the editions differ in what they contain.
   - q:
       zh: 图上是什么
       en: What the picture shows
@@ -382,14 +382,14 @@ items:
     en: compiled by Wan Minying (Yuwu) · 12 <em>juan</em>
   body:
     zh: 把此前各家方法汇到一起，不同的说法并列保存，还收了大量命例。清代收入《四库全书》。
-    en: It brings the earlier methods together, keeps rival accounts side by side, and includes a large number of charts. In the Qing it was copied into the <em>Siku Quanshu</em>.
+    en: It brings the earlier methods together, sets rival accounts side by side, and includes a large number of charts. In the Qing it was copied into the <em>Siku Quanshu</em>.
   more:
   - q:
       zh: 作者
       en: Author
     a:
       zh: 万民英，号育吾，明嘉靖二十九年（1550）进士。《四库全书总目》说，明代以来谈命的人都把这部书当作总汇。
-      en: Wan Minying, known as Yuwu, passed the palace examination in 1550. The Siku editors remark that since the Ming everyone who discussed charts had treated this book as the general compendium.
+      en: Wan Minying, known as Yuwu, passed the palace examination in 1550. The Siku editors remark that from the Ming onward everyone who wrote on chart reading treated this book as the standard compendium.
   - q:
       zh: 图上是什么
       en: What the picture shows
@@ -427,14 +427,14 @@ items:
     en: by Shen Xiaozhan · palace graduate of 1739
   body:
     zh: 全书只做一件事：以月令定「格局」，再看格局成不成。它给命盘分类，写法接近一本规则手册。
-    en: 'The whole book does one thing: it fixes a chart''s “pattern” from the month branch and then asks whether the pattern holds. It sorts charts into types and reads much like a rule book.'
+    en: 'The whole book does one thing: it determines a chart''s “pattern” (格局) from the month branch and then asks whether the pattern holds or is broken. It sorts charts into types and reads much like a rulebook.'
   more:
   - q:
       zh: 作者与流传
       en: Author and transmission
     a:
       zh: 沈孝瞻，浙江山阴（今绍兴）人。书稿在他身后由胡焜倬于乾隆四十一年（1776）刊行。民国时徐乐吾作《子平真诠评注》，此后流传更广。
-      en: Shen Xiaozhan was from Shanyin (now Shaoxing), Zhejiang. The manuscript was printed after his death by Hu Kunzhuo in 1776. Xu Lewu's annotated edition of the 1930s made it widely read.
+      en: Shen Xiaozhan came from Shanyin (now Shaoxing) in Zhejiang. The manuscript was printed after his death, in 1776, by Hu Kunzhuo. Xu Lewu's annotated edition of the 1930s made it widely read.
   - q:
       zh: 图上是什么
       en: What the picture shows
@@ -457,7 +457,7 @@ items:
   image: assets/books/ditiansui-chanwei.webp
   image_note:
     zh: 《滴天髓阐微》1947 年上海大东书局版封面
-    en: 'Cover of the Ditiansui Chanwei, Shanghai: Dadong Shuju, 1947'
+    en: 'Cover of the Di Tian Sui Chanwei, Shanghai: Dadong Shuju, 1947'
   image_license:
     zh: 本站底本的扫描件；公有领域
     en: from the scan used as this site's base text; public domain
@@ -466,17 +466,17 @@ items:
     en: born 1773 · Qing
   title:
     zh: 任铁樵《滴天髓阐微》：给口诀配上五百个案例
-    en: 'Ren Tieqiao, <em>Ditiansui Chanwei</em>: five hundred cases for a book of verse'
+    en: 'Ren Tieqiao''s <em>Di Tian Sui Chanwei</em>: five hundred worked cases for a book of maxims'
   by:
     zh: 《滴天髓》原文旧题宋京图撰、明刘基注 · 任铁樵增注
-    en: the verse is ascribed to Jing Tu (Song) with notes by Liu Ji (Ming) · commentary by Ren Tieqiao
+    en: verse ascribed to Jing Tu (Song), with notes ascribed to Liu Ji (Ming) · commentary by Ren Tieqiao
   body:
     zh: 《滴天髓》原文是一篇只讲原则的韵文。任铁樵逐句作注，并配上 512 个命例：每条规则后面跟着真实的命盘、他的推断和这个人后来的境遇。一部口诀由此变成了「规则 + 案例」的书。他只认五行生克和气势，书里三十多处直斥旧说为「谬」。他把自己的八字也放了进去，并写下学命的缘由：
-    en: 'The <em>Di Tian Sui</em> itself is a short text in verse that states principles and gives no examples. Ren Tieqiao comments on it line by line and adds 512 charts: each rule is followed by real charts, his reasoning, and what became of the person. A book of maxims becomes a book of rules with worked cases. He accepts only the relations among the five phases and the balance of forces in a chart, and more than thirty times he calls an older doctrine simply “wrong”. He includes his own chart, and says why he took up the subject:'
+    en: 'The <em>Di Tian Sui</em> itself is a short text in verse that states principles and gives no examples. Ren Tieqiao comments on it line by line and adds 512 charts: each rule is followed by real charts, his reasoning, and what became of the person. In his hands a book of maxims becomes a book of rules with worked examples. He argues only from the relations among the five phases and the balance of forces in a chart, and more than thirty times he dismisses an older doctrine as simply “wrong”. He includes his own chart and explains why he took up the subject:'
   quote:
     text:
       zh: 猶憶未學命時、請人推算、一味虛褒、以爲名利自如、後竟一毫不驗、豈不痛哉
-      en: “I remember that before I had studied charts I asked others to read mine. They gave nothing but empty praise and said fame and fortune would come of themselves. Not a word of it came true. How could that not hurt?”
+      en: “I still remember that, before I had learned to read charts, I asked others to read mine. They offered nothing but flattery and told me that fame and fortune would come of their own accord. Not one word of it came true. How could that not be painful?”
     src:
       zh: 卷二·六八，任氏自述 · <a href="ditiansui/fupan/21-13/">这个盘的复盘 →</a>
       en: <em>juan</em> 2, p. 68, on his own chart · <a href="ditiansui/fupan/21-13/">review of this chart →</a>
@@ -489,25 +489,25 @@ items:
       en: Who wrote the verse
     a:
       zh: 旧题宋代京图撰、明代刘基（伯温）注，两说都没有可靠的证据，作者和成书年代存疑。
-      en: It is traditionally ascribed to Jing Tu of the Song with notes by Liu Ji of the Ming. Neither attribution has reliable support, and both author and date are uncertain.
+      en: It is traditionally ascribed to Jing Tu of the Song, with notes by Liu Ji of the Ming. Neither attribution has reliable support, and both the author and the date are uncertain.
   - q:
       zh: 任铁樵
       en: Ren Tieqiao
     a:
       zh: 生于乾隆三十八年四月十八日辰时（1773 年），这是他在书里自己写的。同一段说他中年家产散尽，此后以推命为业。
-      en: Born in 1773; the date and hour are given in the book in his own words. The same passage says that he lost the family property in middle age and afterwards made his living by reading charts.
+      en: Born in 1773. He gives the date and hour himself in the book. The same passage says that he lost the family property in middle age and afterwards made his living by reading charts.
   - q:
       zh: 为什么本站读这一部
       en: Why this site reads this book
     a:
       zh: 规则后面紧跟案例，案例里有盘、有推理、有结局，是现成的「规则—推理—结果」材料。本站作者已对其中 144 例写了六段式复盘。要注意：这些案例是任铁樵自己挑的，结局在先、解释在后，不能当作预测有效的证据。
-      en: 'Rules are followed directly by cases, and each case has a chart, a line of reasoning and an outcome: ready-made material of the form rule, inference, result. The author of this site has written six-part reviews of 144 of them. One caution: Ren chose the cases himself, and the outcomes were known before the explanations were written, so they are not evidence that the method predicts.'
+      en: 'Each rule is followed directly by cases, and each case has a chart, a line of reasoning and an outcome: ready-made material in the form rule, inference, outcome. This site has six-part reviews of 144 of the cases. One caution: Ren chose the cases himself, and the outcomes were known before the explanations were written, so they are not evidence that the method predicts anything.'
   - q:
       zh: 底本
       en: Base text
     a:
       zh: 上海大东书局 1947 年版，四卷，李雨田校订。图为这一版的封面。
-      en: 'Shanghai: Dadong Shuju, 1947, four <em>juan</em>, collated by Li Yutian. The picture is the cover of this edition.'
+      en: 'Shanghai: Dadong Shuju, 1947, four <em>juan</em>, collated by Li Yutian. The picture shows the cover of this edition.'
   eu:
   - when:
       zh: 1789 年
@@ -517,7 +517,7 @@ items:
       en: The French Revolution
   tags:
   - zh: 144 篇作者复盘 →
-    en: 144 case reviews by the author →
+    en: 144 case reviews →
     href: ditiansui/fupan/
   - zh: 原书与命例
     en: The book and its charts
@@ -539,20 +539,20 @@ items:
     en: by Wei Qianli · Shanghai, 1935
   body:
     zh: 一位近代执业者的命例集：101 个命盘，各附批语，当事人多是他同时代的人。书仍在版权期内，本站只收命盘数据与必要节选。
-    en: 'A casebook by a modern practitioner: 101 charts, each with his commentary, most of them of his contemporaries. The book is still in copyright, so this site carries only the chart data and short excerpts.'
+    en: 'A casebook by a twentieth-century practitioner: 101 charts, most of them of his contemporaries, each with his commentary. Because the works of Wei Qianli (1911–1988) are still in copyright, this site gives only the factual chart data and brief quotations, alongside our own commentary.'
   more:
   - q:
       zh: 作者怎么看自己的工作
-      en: How the author saw his own work
+      en: How Wei saw his own work
     a:
       zh: 序言里说：「余不敢謂知命，不過謂推命。」意思是不敢说懂得命，只是把盘推演出来。
-      en: 'The preface says: “I do not claim to know fate; I only claim to work charts out.”'
+      en: 'The preface says: “I would not claim to know fate, only to calculate it.”'
   - q:
       zh: 版本
       en: Editions
     a:
       zh: 网上流传的「全文」多是拼合本，掺入了他另一部书的内容，还有后人加的格局标注。本站只以 1935 年原刊为准，校勘见书页。封面是画的，因为原书仍在版权期。
-      en: The “complete text” that circulates online is mostly a composite, mixed with material from another of his books and with pattern labels added by a later hand. This site follows the 1935 printing only; the collation is on the book's page. The cover here is drawn, because the book is still in copyright.
+      en: 'The “complete text” that circulates online is largely a composite: it mixes in material from another of his books and carries pattern labels added by a later hand. This site follows the 1935 printing only; the collation is on the book''s page. The cover shown here is a drawing, because the book is still in copyright.'
   eu:
   - when:
       zh: 1936 年
@@ -562,5 +562,5 @@ items:
       en: Turing publishes “On Computable Numbers”
   tags:
   - zh: 命盘数据与节选 →
-    en: Chart data and excerpts →
+    en: Chart data and brief quotations →
     href: qianli/

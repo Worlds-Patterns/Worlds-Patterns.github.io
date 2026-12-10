@@ -1,7 +1,7 @@
 # Qianli Minggao
 
 !!! info "How this site presents the book"
-    What this site publishes is mainly **the author's own annotations**. The book itself (Wei Qianli 韦千里, 1935) is still in copyright, so it appears only in necessary excerpts: for each chart we record the chart data (four pillars, luck periods and other factual information) with its page number, and we quote the book's commentary only where an annotation needs the sentences that carry the judgement. For the full text, see the [scan of the National Library of China copy on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NLC416-01jh000372-10197_%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF.pdf). The chart pages are in Chinese; there is no English translation of the book on this site.
+    Because the works of Wei Qianli 韦千里 (1911–1988) are still in copyright, this site does not reproduce the book (1935). For each chart it records only the factual chart data (the four pillars, the luck periods and the page number), and it quotes Wei's commentary only briefly, where one of **our own annotations** needs the sentences that carry his verdict. For the full text, see the [scan of the National Library of China copy on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NLC416-01jh000372-10197_%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF.pdf). The chart pages are in Chinese, and the site carries no English translation of the book.
 
 ## Bibliographic record
 
@@ -11,21 +11,21 @@
 | Author | Wei Qianli 韦千里, signing as 松庐主人 |
 | Publication | June 1935 (Republic year 24), Wei's office (韦氏命苑), 11 Daqing Li, Nanjing Road, Shanghai; paperback, priced at six *jiao* |
 | Base text | The copy in the National Library of China (NLC416-17jh002565); a scan of another copy is on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NLC416-01jh000372-10197_%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF.pdf) |
-| Kind of book | A casebook: 101 charts, each with a commentary |
+| Type | A casebook: 101 charts, each with Wei's commentary |
 
 ## The preface
 
-The book has a single preface, by the author, signed 「民國乙亥夏日浙江嘉興韋千里謹識於春申寓次」 (summer 1935, Shanghai). It lists earlier writers on chart reading, sets the case for believing in fate beside the case against, and then states his own position and what the book is:
+The book has a single preface, by the author, signed 「民國乙亥夏日浙江嘉興韋千里謹識於春申寓次」 (summer 1935, Shanghai). It lists earlier writers on chart reading, sets the case for believing in fate beside the case against it, and then states Wei's own position and what the book is:
 
 <div class="yuanwen" markdown>
 余不敢謂知命，不過謂推命。溯自行道以還，所見富貴之命固多，貧賤之命實亦不少。茲特先集百餘則，公諸同好，並加批註，藉助研究資料。
 </div>
 
-In English, roughly: "I do not claim to know fate; I only claim to work charts out. Since I began to practise I have seen many charts of the rich and high-ranking, and no few of the poor and humble. Here I gather a first hundred or so, with comments, and offer them to those who share the interest, as material for study."
+In English, roughly: "I would not claim to know fate, only to calculate it. In the years since I began to practise I have seen many charts of the rich and eminent, and a good many of the poor and obscure as well. I have gathered a first hundred or so here, with my comments, and offer them to others who share the interest as material for study."
 
 ## The text that circulates online
 
-The "complete *Qianli Minggao*" found online is mostly a composite:
+The "complete *Qianli Minggao*" that circulates online is largely a composite:
 
 | Part of the online text | Where it actually comes from |
 |---|---|
@@ -41,18 +41,18 @@ This site follows the 1935 printing only.
 
 | 1935 printing | Online text | Note |
 |---|---|---|
-| 唐**李淳風**有言 | 唐**吕才**有言 | The saying 「长平坑卒…南阳贵士…」 is from Lü Cai's 《叙禄命》. The 1935 printing names the wrong man; the online text corrects it, but is then no longer what was printed |
+| 唐**李淳風**有言 | 唐**吕才**有言 | The saying 「长平坑卒…南阳贵士…」 is from Lü Cai's 《叙禄命》. The 1935 printing names the wrong man. The online text corrects this, and in doing so departs from what was printed |
 | 命**固可信**乎 / 命**固不可信**乎 | 夫命**不可信**乎 / 命**不可信**乎 | The 1935 printing asks the question both ways |
 | 寧必生當六合 | 未必尽逢六合 | |
 | 有從**無違** | 有从**不背** | |
-| 余不敢謂**知命**，**不過**謂推命 | 余不敢谓**之命**，**只**谓推命**而已** | With 「之」 for 「知」 the contrast between knowing fate and working a chart out is lost |
+| 余不敢謂**知命**，**不過**謂推命 | 余不敢谓**之命**，**只**谓推命**而已** | With 「之」 in place of 「知」, the contrast between knowing fate and calculating it is lost |
 | **創作創述**，則吾豈敢 | **若云创作**，则吾岂敢 | |
 | 如**蒙**巨碩**宏達** | 如**莹**巨硕**宏文** | |
 
 ## Contents
 
-| Part | Charts | Progress |
+| Part | Charts | Status |
 |---|---|---|
-| [Volume 1](01-diyiji.md) | from QLMG·1·01 | 4 charts recorded |
+| [Volume 1](01-diyiji.md) | QLMG·1·01 to QLMG·1·101 | Chart data for all 101; text quoted for 4 |
 
-For all charts across books, see the [Chart Index](../charts.md).
+For the charts of all books together, see the [Chart Index](../charts.md).

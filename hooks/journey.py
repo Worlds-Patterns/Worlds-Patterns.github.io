@@ -14,7 +14,7 @@ MARK = "<!-- 来历 -->"
 UI = {
     "zh": {"all": "全部", "eu": "同期欧洲", "here": "本站已收",
            "credits": "书影来源", "src": "来源 ↗", "more": "作者与成书"},
-    "en": {"all": "All", "eu": "Europe at the time", "here": "On this site",
+    "en": {"all": "All", "eu": "Meanwhile in Europe", "here": "On this site",
            "credits": "Image sources", "src": "source ↗", "more": "Author and date"},
 }
 _data = {}
@@ -55,9 +55,13 @@ def _pic(d: dict, color: str, lang: str, base: str) -> str:
         w, h = d["_size"]
         img = f'<img class="wp-bk-img" src="{base}{html.escape(d["image"])}" alt="{note}" width="{w}" height="{h}" loading="lazy">'
         cls = "wp-bk-real bare" if d.get("image_bare") else "wp-bk-real"
-        if d.get("image_src"):
-            return f'<a class="{cls}" href="{html.escape(d["image_src"])}" target="_blank" rel="noopener" title="{note}">{img}</a>'
-        return f'<span class="{cls}" title="{note}">{img}</span>'
+        # click enlarges the picture in place; the link to the source sits in the caption of the enlarged view
+        lic = d.get("image_license", {})
+        lic = html.escape(lic.get(lang, "") if isinstance(lic, dict) else str(lic))
+        src = f' data-src="{html.escape(d["image_src"])}"' if d.get("image_src") else ""
+        tip = "点击放大" if lang == "zh" else "Click to enlarge"
+        return (f'<button type="button" class="{cls}" data-zoom data-note="{note}" data-lic="{lic}"{src} '
+                f'title="{tip}" aria-label="{tip}: {note}">{img}</button>')
     if d.get("cover"):
         return (f'<span class="wp-bk" style="--bk:{d.get("cover_color", color)}" aria-hidden="true">'
                 f'<b>{html.escape(d["cover"])}</b></span>')

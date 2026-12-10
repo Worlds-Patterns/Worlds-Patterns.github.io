@@ -124,7 +124,39 @@
     });
   }
 
+  /* 书影：点开在本页放大，说明和来源链接放在图下 */
+  function zoom(btn) {
+    const en = document.documentElement.lang.startsWith("en");
+    const im = btn.querySelector("img");
+    const box = document.createElement("div");
+    box.className = "wp-zoom";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    const fig = document.createElement("figure");
+    const big = document.createElement("img");
+    big.src = im.currentSrc || im.src; big.alt = im.alt;
+    const cap = document.createElement("figcaption");
+    cap.textContent = btn.dataset.note + (btn.dataset.lic ? (en ? " (" + btn.dataset.lic + ")" : "（" + btn.dataset.lic + "）") : "");
+    if (btn.dataset.src) {
+      const a = document.createElement("a");
+      a.href = btn.dataset.src; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = en ? "Source ↗" : "来源 ↗";
+      cap.append(" ", a);
+    }
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "wp-zoom-x"; x.textContent = "×";
+    x.setAttribute("aria-label", en ? "Close" : "关闭");
+    fig.append(big, cap); box.append(fig, x);
+    const close = () => { box.remove(); document.removeEventListener("keydown", key); btn.focus(); };
+    const key = (e) => { if (e.key === "Escape") close(); };
+    box.addEventListener("click", (e) => { if (!e.target.closest("a")) close(); });
+    document.addEventListener("keydown", key);
+    document.body.appendChild(box);
+    x.focus();
+  }
+
   function init(root) {
+    root.querySelectorAll("[data-zoom]").forEach((b) => { if (!b.dataset.z) { b.dataset.z = "1"; b.addEventListener("click", () => zoom(b)); } });
     root.querySelectorAll("[data-journey]").forEach((el) => {
       if (el.dataset.ready) return;
       el.dataset.ready = "1";

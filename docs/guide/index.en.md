@@ -26,7 +26,7 @@ A page has three layers, kept apart:
 1. **Source text.** Transcribed character for character from the base edition, keeping its character forms and its punctuation; no punctuation is added. The canonical text goes inside `<div class="yuanwen" markdown>`; the head of the page names the base edition and page.
    For a base edition in traditional characters, put `底本: 繁体` in the page metadata and mark the pages of the base edition in the body with `<!-- p:卷一·六 -->`. The source file stores only the base text; the simplified reading text is generated at build time, and the reader can switch between the two.
 2. **Collation.** Only where editions differ, and only the facts of the difference.
-3. **The author's annotations.** Written in the syntax below, directly after the passage or the chart they comment on.
+3. **Annotations.** Written in the syntax below, directly after the passage or the chart they comment on.
 
 Earlier commentaries (the original note, Ren Tieqiao, Xu Lewu and others) belong to the source layer. They are transcribed in the order of the base edition, each paragraph opening with `**原注**`, `**任氏曰**` and so on. There are no unsigned "glossary" or "paraphrase" sections: an explanation is written as a signed annotation.
 
@@ -47,10 +47,10 @@ Body of the annotation. Markdown and formulas such as $\mathbb{Z}_5$ are support
 - **ID**: `book code · chapter · sentence · letter`, unique across the site. Once published it is never changed, so that links from elsewhere keep working.
 - **类型** (kind): 结构 structure, 考证 textual evidence, 释义 explanation, 批评 critique, 比较 comparison, 疑问 open question.
 - **概念** (concepts): names of [concept pages](../concepts/index.md) (阴阳, 八卦, 五行, 干支, 天干, 地支, 十神). The annotation then appears under "Related annotations" on those pages.
-- **状态** (status, optional): `示例` marks a placeholder; the page shows "example, to be rewritten by the author".
+- **状态** (status, optional): `示例` marks a placeholder; the page shows "Example; to be replaced".
 - The English version goes in the `.en.md` file under the same ID. The English key names are `kind / date / concepts / status`.
 
-At build time an annotation becomes a card with an anchor, a "cite this" link and a "revision history" link, and is collected into the [Notes Index](../notes.md).
+At build time an annotation becomes a card with an anchor, a "cite this" link and a "revision history" link, and is added to the [annotation index](../notes.md).
 
 ## Charts
 

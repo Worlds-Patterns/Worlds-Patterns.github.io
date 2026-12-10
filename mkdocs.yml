@@ -99,7 +99,7 @@ plugins:
             八卦: Trigrams
             五行: Five Phases
             干支: Stems & Branches
-            互动: Play
+            互动: Interactive
             书架: Library
             滴天髓: Di Tian Sui
             导读: Introduction
@@ -172,7 +172,7 @@ plugins:
             千里命稿: Qianli Minggao
             第一集: Volume 1
             命例索引: Chart Index
-            注释索引: Notes Index
+            注释索引: Annotations
             方法与边界: Scope & Method
             关于: About
             写作指南: Contributor Guide

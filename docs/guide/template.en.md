@@ -16,7 +16,7 @@ First paragraph of the source text, character for character.
 日期: YYYY-MM-DD
 概念: 五行
 ---
-The author's annotation (leave the block out if there is none).
+Your annotation (leave the block out if there is none).
 :::
 
 <div class="yuanwen" markdown>

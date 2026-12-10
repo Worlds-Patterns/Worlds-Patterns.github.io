@@ -1,6 +1,6 @@
 # Liuqin Lun (Applications)
 
-The *Liuqin Lun* (六亲论) applies the principles to human affairs: spouse, children, parents, siblings, temperament, illness, career and timing. The chapters and their order follow the source edition (*Ditiansui Chanwei*, Dadong Shuju 1947, volumes 3 and 4). Chart numbers continue from the *Tongshen Lun*, so this part starts at chapter 35. The chapter pages are in Chinese only for now; see the [introduction](../index.md) for the edition and the transcription rules.
+The *Liuqin Lun* (六亲论) applies the principles to human affairs: spouse, children, parents, siblings, temperament, illness, career and timing. The chapters and their order follow the source edition (*Di Tian Sui Chanwei*, Dadong Shuju 1947, volumes 3 and 4). Chart numbers continue from the *Tongshen Lun*, so this part starts at chapter 35. The chapter pages are in Chinese only for now; see the [introduction](../index.md) for the edition and the transcription rules.
 
 | # | Chapter | Pages in the source | Charts |
 |---|---------|---------------------|--------|

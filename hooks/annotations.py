@@ -87,16 +87,16 @@ LABELS = {
            "none": "暂无注释。", "example": "示例，待作者改写"},
     "en": {"concepts": "Concepts", "cite": "Cite", "copied": "Citation copied", "history": "History",
            "id": "ID", "where": "Location", "kind": "Kind", "date": "Date", "excerpt": "Excerpt",
-           "none": "No notes yet.", "example": "Example, to be rewritten by the author"},
+           "none": "No annotations yet.", "example": "Example; to be replaced"},
 }
 
-KIND_EN = {"结构": "Structure", "考证": "Philology", "释义": "Gloss", "批评": "Critique",
+KIND_EN = {"结构": "Structure", "考证": "Textual note", "释义": "Explanation", "批评": "Critique",
            "比较": "Comparison", "疑问": "Open question", "复盘": "Case review"}
 
 # 复盘：作者对一个命例的六段式分析
 REVIEW_SECTIONS = ["原批判断逻辑", "八字原局核心做功方式", "功用神判断", "各步大运喜忌判断", "总体八字评价", "特别标出"]
-REVIEW_EN = ["How the original commentary reasons", "How the natal chart works", "Functional and useful gods",
-             "Each luck pillar: favourable or not", "Overall assessment", "Flagged"]
+REVIEW_EN = ["The reasoning of the book's commentary", "How the natal chart works", "Functional and useful gods",
+             "Each luck period: favourable or not", "Overall assessment", "Points to note"]
 REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?(?:\*\*)?([1-6])[.、．)）]?[ \t]*(" + "|".join(REVIEW_SECTIONS)
                           + r")[ \t]*[:：]?[ \t]*(?:\*\*)?[ \t]*[:：]?[ \t]*", re.M)
 
@@ -420,14 +420,14 @@ CL = {
            "pg": "底本页码", "sc": "文字", "simp": "简体", "trad": "繁体 · 底本原貌", "review": "作者复盘",
            "inbook": "在原书中的位置"},
     "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
-           "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "not yet annotated", "reviewed": "reviewed (no pattern label yet)",
+           "luck": "Luck periods", "day": "Day stem", "book": "book", "mine": "ours", "none": "not yet annotated", "reviewed": "reviewed (no pattern label yet)",
            "male": "male", "female": "female", "excerpt": "Excerpt · full text in the scan", "dataonly": "Chart data only · text in the scan", "scan": "Scan of the original ↗",
            "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
            "nodiff": "No disagreements with the books yet.", "warn": "as printed",
            "pg": "page in the base edition", "sc": "Script", "simp": "Simplified", "trad": "Traditional · as printed",
-           "review": "Author's case review", "inbook": "In the book",
-           "tr": "The book's commentary · English translation", "orig": "Original text"},
+           "review": "Our case review", "inbook": "In the book",
+           "tr": "The book's commentary · English translation", "orig": "Original Chinese text"},
 }
 
 

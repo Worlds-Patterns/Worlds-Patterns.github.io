@@ -28,7 +28,7 @@
 | [干支](../concepts/ganzhi.md) | 天干地支的代数描述，每条断言都有[代码验证](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/blob/main/formal/ganzhi.py) |
 | [通神论](tongshen/index.md) | 原理部分，逐篇照录：《滴天髓》原文、原注、任铁樵增注与书中命例 |
 | [命例复盘](fupan/index.md) | 作者对书中命例的逐例复盘，六段式 |
-| [六亲论](liuqin/index.md) | 应用部分（待录） |
+| [六亲论](liuqin/index.md) | 应用部分，29 篇，体例同通神论 |
 
 ## 底本与体例 { #底本与体例 }
 
@@ -54,4 +54,4 @@
 **命例编号。** `DTS·章·序`，如 `DTS·08·03` 是第 8 篇「地支」的第 3 个命例。作者的复盘编号在其后加 `·r`。
 
 !!! note "进度"
-    通神论正在逐篇发布，进度见[篇目表](tongshen/index.md)；六亲论待录。
+    通神论 34 篇、六亲论 29 篇已全部录完并逐页对校，见[通神论篇目表](tongshen/index.md)和[六亲论篇目表](liuqin/index.md)。命例复盘已发 144 篇。

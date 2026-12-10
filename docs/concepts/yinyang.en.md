@@ -6,13 +6,13 @@
 易有太极，是生两仪，两仪生四象，四象生八卦。
 </div>
 
-"In change there is the Supreme Ultimate, which produces the two modes; the two modes produce the four images; the four images produce the eight trigrams." (*Xici* I, *Book of Changes*.) The two modes are yin and yang; the four images are the four combinations of two lines; the eight trigrams are the eight combinations of three lines.
+"In the *Changes* there is the Supreme Ultimate. It gives rise to the two polarities; the two polarities give rise to the four bigrams; the four bigrams give rise to the eight trigrams." (*Xici* I, *Book of Changes*.) The two polarities (两仪) are yin and yang. The four bigrams (四象, literally "four images") are the four possible pairs of lines, and the eight trigrams are the eight possible triples.
 
 ## Structure
 
-The passage describes a **bit-by-bit expansion**: each "production" stacks one more line onto the existing figures.
+The passage describes a construction that **adds one bit per step**: each "giving rise" stacks one more line on the figures already there.
 
-<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>Click any line to toggle it. Figures read bottom to top; a solid (yang) line is 1, a broken (yin) line is 0.</figcaption></figure>
+<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>Click any line to toggle it. Trigrams and hexagrams are read from the bottom line up; a solid (yang) line is 1 and a broken (yin) line is 0.</figcaption></figure>
 
 ## Formalization
 
@@ -22,16 +22,16 @@ $$
 |\{0,1\}^1| = 2,\quad |\{0,1\}^2| = 4,\quad |\{0,1\}^3| = 8,\quad |\{0,1\}^6| = 64 .
 $$
 
-The "opposition" of yin and yang is negation $x \mapsto 1 - x$ in $\mathbb{Z}_2$. Applied line by line to an $n$-line figure it is bitwise NOT (the "complement" 错卦 of the trigram tradition).
+The opposition of yin and yang is negation, $x \mapsto 1 - x$ in $\mathbb{Z}_2$. Applied to every line of an $n$-line figure, it is bitwise NOT, which the trigram tradition calls the "complement" (错卦).
 
-**A note from intellectual history.** In his 1703 *Explication de l'Arithmétique Binaire*, Leibniz pointed out that the Fu Xi ordering of the 64 hexagrams, transmitted through Shao Yong, coincides with the binary numbers 0 to 63. This is a historical fact. It shows the arrangement is combinatorially regular; it does not show any scientific validity. The correspondence is checked in [`formal/bagua.py`](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/blob/main/formal/bagua.py).
+**A historical note.** In his 1703 *Explication de l'Arithmétique Binaire*, Leibniz pointed out that the Fu Xi ordering of the 64 hexagrams, which goes back to Shao Yong (11th century), matches the binary numbers 0 to 63. This shows that the arrangement is combinatorially regular. It is not evidence of any scientific validity. The correspondence is checked in [`formal/bagua.py`](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/blob/main/formal/bagua.py).
 
-## Limits
+## Scope and limits
 
-- **Follows from the structure:** the number of figures ($2^n$), and that opposition is negation.
-- **Convention:** what yin and yang are associated with (sun/moon, male/female, motion/rest, …) is a classification that varies by text and school.
-- **Not claimed:** that yin–yang is a physical entity, or that the binary isomorphism means the ancients "discovered" a law of nature.
+- **Follows from the structure:** the number of figures ($2^n$), and the fact that opposition is negation.
+- **Convention:** the things yin and yang are associated with (sun and moon, male and female, motion and rest, …). These classifications vary from text to text and school to school.
+- **Not claimed:** that yin and yang are physical entities, or that the match with binary numbers means the ancients "discovered" a law of nature.
 
-## Related notes
+## Related annotations
 
 <!-- 注释:阴阳 -->
