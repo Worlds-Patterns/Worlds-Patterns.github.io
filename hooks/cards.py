@@ -284,9 +284,9 @@ def on_page_markdown(markdown, page, config, files, **kw):
     top = sorted((t for t in cnt if cnt[t] >= 3 and not t.startswith("假设")), key=lambda t: -cnt[t])
     tiers = "".join(f'<button type="button" class="fc-chip" data-k="tag" data-v="{html.escape(t)}">{html.escape(t)}<em>{cnt[t]}</em></button>' for t in top)
     phs = "".join(f'<button type="button" class="fc-chip" data-k="ph" data-v="{p}"><i class="wx{WX[p]}"></i>{p}<em>{sum(1 for c in _cards if c["phase"] == p)}</em></button>' for p in WX)
+    tagrow = f'<div class="fc-chips"><span>原批所载</span>{tiers}</div>' if tiers else ''
     bar = (f'<div class="fc-bar" hidden><input type="search" placeholder="搜：知县、破家、甲子、关键词…" aria-label="搜索命例">'
-           (f'<div class="fc-chips"><span>原批所载</span>{tiers}</div>' if tiers else '') + f'<div class="fc-chips"><span>日主</span>{phs}</div>'
-           f''
+           f'{tagrow}<div class="fc-chips"><span>日主</span>{phs}</div>'
            f'<div class="fc-seg" data-seg="dense"><button type="button" data-v="" class="on">完整</button><button type="button" data-v="1">紧凑</button></div>'
            f'<span class="fc-legend"><span class="vg"><i></i>吉</span><span class="vp"><i></i>平</span><span class="vx"><i></i>凶</span></span>'
            f'<span class="fc-count"></span></div>')
