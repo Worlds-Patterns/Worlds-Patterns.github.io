@@ -25,7 +25,6 @@ GAN, ZHI = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌�
 WX = {"木": 0, "火": 1, "土": 2, "金": 3, "水": 4}
 GAN_WX = {g: "木火土金水"[i // 2] for i, g in enumerate(GAN)}
 ZHI_WX = dict(zip(ZHI, "水土木木土火火土金金土水"))
-TIERS = ["帝王将相", "高官", "中下级官员", "科名·读书人", "富商·富户", "平常", "困顿·破败", "夭折·凶亡", "未载"]
 Y = {"吉": 6, "平": 17, "凶": 28}
 V = {"吉": "vg", "平": "vp", "凶": "vx"}
 _cards = []
@@ -59,11 +58,14 @@ def on_pre_build(config, **kw):
         t = re.search(r"^# (.)(.)(..)(坤|女)?造", s, flags=re.M)
         lk = re.search(r"核定大运（.*?）[：:]\s*(.*)", s)
         d = data.get(cid)
+        if d is None and "\n来源: 补编\n" in s:      # 补编复盘暂无卡片文字，只进按章目录
+            continue
         if not (t and lk and d and cid in pillars):
             raise SystemExit(f"fupan-cards: {cid} 缺标题、核定大运、盘面或卡片文字")
         luck = re.findall(r"`(..)`", lk.group(1))
-        if d["tier"] not in TIERS:
-            raise SystemExit(f"fupan-cards: {cid} 的 tier「{d['tier']}」不在九档之内")
+        for b in d.get("book") or []:
+            if not b.get("tag") or not b.get("quote") or b["quote"] not in _book.get(cid, ""):
+                raise SystemExit(f"fupan-cards: {cid} 的结局标签「{b.get('tag')}」引句不在原批里：{b.get('quote')}")
         used = []
         for g in d["luck"]:
             if g["v"] not in Y:
@@ -122,12 +124,21 @@ def _card(c, chap) -> str:
         f'<div class="fc-pl{" day" if i == 2 else ""}"><b class="wx{WX[GAN_WX[p[0]]]}">{p[0]}</b><b class="wx{WX[ZHI_WX[p[1]]]}">{p[1]}</b></div>'
         for i, p in enumerate(c["pillars"]))
     stages = "".join(f'<li><i class="{V[g["v"]]}">{g["v"]}</i><em>{e(g["stage"])} · {" ".join(g["steps"])}</em><b>{e(g["note"])}</b></li>' for g in c["luck"])
-    text = " ".join([c["id"], c["who"], c["height"], c["tier"], c["life"], c["point_title"], c["point"], chap, c["stem"] + c["phase"],
+    book = c.get("book") or []
+    tags = [b["tag"] for b in book]
+    qs = []
+    for b in book:
+        if b["quote"] not in qs:
+            qs.append(b["quote"])
+    tg = "".join(f'<span class="{"hyp" if t.startswith("假设") else ""}">{e(t)}</span>' for t in dict.fromkeys(tags))
+    bk = (f'<div class="fc-book"><div class="fc-tags">{tg}</div><p>「{e(t2s("……".join(qs)))}」<cite>原批</cite></p></div>' if book
+          else '<div class="fc-book"><p class="none">原批没有交代此人的结局。</p></div>' if "book" in c else "")
+    text = " ".join([c["id"], c["who"], " ".join(tags), t2s(" ".join(qs)), c["life"], c["point_title"], c["point"], chap, c["stem"] + c["phase"],
                      c["season"], "".join(c["pillars"]), "".join(c["lucks"])] + [g["note"] for g in c["luck"]])
     return (
-        f'<a class="fc-card" href="{c["slug"]}/" data-tier="{c["tier"]}" data-ph="{c["phase"]}" data-ch="{c["slug"][:2]}" data-chn="{e(chap)}" data-q="{e(text, quote=True)}">'
-        f'<div class="fc-top"><code>{c["id"]}</code><span>{e(chap)}</span><span class="fc-tier">{c["tier"]}</span></div>'
-        f'<div class="fc-who"><h3>{e(c["who"])}</h3><span>{e(c["height"])}</span></div><p class="fc-life">{e(c["life"])}</p>'
+        f'<a class="fc-card" href="{c["slug"]}/" data-tags="{e("|".join(dict.fromkeys(tags)), quote=True)}" data-ph="{c["phase"]}" data-ch="{c["slug"][:2]}" data-chn="{e(chap)}" data-q="{e(text, quote=True)}">'
+        f'<div class="fc-top"><code>{c["id"]}</code><span>{e(chap)}</span></div>'
+        f'<div class="fc-who"><h3>{e(c["who"])}</h3></div>{bk}<p class="fc-life">{e(c["life"])}</p>'
         f'<div class="fc-pt"><small>特别标出</small><b>{e(c["point_title"])}</b><p>{e(c["point"])}</p></div>'
         f'<div class="fc-chart"><small>四柱（年月日时）</small><small>八步大运 · 每步约十年 →</small><div class="fc-pillars">{pl}</div>{_curve(c)}</div>'
         f'<ul class="fc-stages">{stages}</ul>'
@@ -169,7 +180,7 @@ def _side(c, other) -> str:
         g, z = p[0], p[1]
         pl += (f'<div class="fc-pl{" day" if i == 2 else ""}"><b class="wx{WX[GAN_WX[g]]}{" df" if fa[2 * i] != fb[2 * i] else ""}">{g}</b>'
                f'<b class="wx{WX[ZHI_WX[z]]}{" df" if fa[2 * i + 1] != fb[2 * i + 1] else ""}">{z}</b></div>')
-    return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{c["tier"]}</em></span>'
+    return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{html.escape(" · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))) or "原批未载结局")}</em></span>'
             f'<b>{e(c["who"])}</b><span class="dz-ht">{e(c["height"])}</span><div class="fc-pillars">{pl}</div>'
             f'<small>大运{"顺" if _forward(c) else "逆"}行 {" ".join(c["lucks"][:6])}</small>'
             f'<span class="dz-reg">{"".join(f"<i class=wx{REG_WX[r]}>{r}</i>" for r in _regions(c))}</span></a>')
@@ -266,14 +277,18 @@ def on_page_markdown(markdown, page, config, files, **kw):
             out.append(f'<div class="fc-gh"><b>{chaps.get(ch, ch)}</b><span>第 {ch} 篇 · {k} 例</span></div>')
             last = ch
         out.append(_card(c, chaps.get(ch, ch)))
-    tiers = "".join(f'<button type="button" class="fc-chip" data-k="tier" data-v="{t}">{t}<em>{sum(1 for c in _cards if c["tier"] == t)}</em></button>'
-                    for t in TIERS if any(c["tier"] == t for c in _cards))
+    cnt = {}
+    for c in _cards:
+        for t in dict.fromkeys(b["tag"] for b in (c.get("book") or [])):
+            cnt[t] = cnt.get(t, 0) + 1
+    top = sorted((t for t in cnt if cnt[t] >= 3 and not t.startswith("假设")), key=lambda t: -cnt[t])
+    tiers = "".join(f'<button type="button" class="fc-chip" data-k="tag" data-v="{html.escape(t)}">{html.escape(t)}<em>{cnt[t]}</em></button>' for t in top)
     phs = "".join(f'<button type="button" class="fc-chip" data-k="ph" data-v="{p}"><i class="wx{WX[p]}"></i>{p}<em>{sum(1 for c in _cards if c["phase"] == p)}</em></button>' for p in WX)
     bar = (f'<div class="fc-bar" hidden><input type="search" placeholder="搜：知县、破家、甲子、关键词…" aria-label="搜索命例">'
-           f'<div class="fc-chips"><span>人生结局</span>{tiers}</div><div class="fc-chips"><span>日主</span>{phs}</div>'
-           f'<div class="fc-seg" data-seg="by"><button type="button" data-v="ch" class="on">按书中章节</button><button type="button" data-v="tier">按人生结局</button></div>'
+           (f'<div class="fc-chips"><span>原批所载</span>{tiers}</div>' if tiers else '') + f'<div class="fc-chips"><span>日主</span>{phs}</div>'
+           f''
            f'<div class="fc-seg" data-seg="dense"><button type="button" data-v="" class="on">完整</button><button type="button" data-v="1">紧凑</button></div>'
            f'<span class="fc-legend"><span class="vg"><i></i>吉</span><span class="vp"><i></i>平</span><span class="vx"><i></i>凶</span></span>'
            f'<span class="fc-count"></span></div>')
-    wall = f'<div class="fc" data-cards data-tiers="{"|".join(TIERS)}">{bar}<div class="fc-grid">{"".join(out)}</div><p class="fc-empty" hidden>没有符合条件的命例</p></div>'
+    wall = f'<div class="fc" data-cards>{bar}<div class="fc-grid">{"".join(out)}</div><p class="fc-empty" hidden>没有符合条件的命例</p></div>'
     return markdown.replace(MARK, wall)

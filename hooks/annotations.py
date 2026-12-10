@@ -79,7 +79,7 @@ KEYS = {"类型": "kind", "kind": "kind", "日期": "date", "date": "date",
         "概念": "concepts", "concepts": "concepts", "状态": "status", "status": "status",
         "命例": "chart", "chart": "chart", "格局": "geju", "pattern": "geju",
         "用神": "yong", "useful": "yong", "与书": "agree", "vs_book": "agree",
-        "题": "rtitle", "title": "rtitle"}
+        "题": "rtitle", "title": "rtitle", "来源": "source", "source": "source"}
 
 LABELS = {
     "zh": {"concepts": "概念", "cite": "引用本条", "copied": "已复制引用", "history": "修订历史",
@@ -238,6 +238,8 @@ def _render(note: Note, page, config, lang: str) -> str:
     url = (page.canonical_url or "") + "#" + note.anchor
     kind = note.meta.get("kind", "")
     kind_shown = KIND_EN.get(kind, kind) if lang == "en" else kind
+    if kind == "复盘" and note.meta.get("source") == "补编":
+        kind_shown = "补编复盘 · 先行审阅本" if lang == "zh" else "Supplementary review (draft)"
     author = config["extra"].get("annotator", "")
     date = note.meta.get("date", "")
     cite = f"{author}. {note.title}, note {note.id}. Worlds & Patterns, {date}. {url}"
@@ -583,7 +585,7 @@ def _effective(ch: Chart, lang: str, key: str = "geju"):
     j = _judgement(ch, lang)
     if j.get(key):
         return j[key], "mine"
-    if j.get("note") is not None:          # reviewed by the author, no pattern label given yet
+    if j.get("note") is not None and j["note"].meta.get("source") != "补编":   # reviewed by the author, no pattern label given yet
         return CL[lang]["reviewed"], "reviewed"
     return CL[lang]["none"], "none"
 
@@ -639,7 +641,8 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
         foot.append(f'<a href="{html.escape(ch.meta["scan"])}">{L["scan"]}</a>')
     note = _judgement(ch, lang).get("note")
     if note and note.src != here:
-        foot.append(f'<a class="ml-review" href="{_href(here, note.src)}#{note.anchor}">{L["review"]} →</a>')
+        rl = L["review"] if note.meta.get("source") != "补编" else ("补编复盘" if lang == "zh" else "Supplementary review")
+        foot.append(f'<a class="ml-review" href="{_href(here, note.src)}#{note.anchor}">{rl} →</a>')
     if embed:
         foot.append(f'<a href="{home}">{L["inbook"]} →</a>')
     footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""

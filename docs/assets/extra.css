@@ -813,3 +813,11 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .md-typeset .dz-see { margin: 1.6rem 0 0; border: 1px solid var(--wp-line); border-radius: 14px; padding: .6rem .8rem; font-size: .7rem; background: color-mix(in srgb, var(--md-accent-fg-color) 5%, var(--md-default-bg-color)); }
 .md-typeset .dz-see ul { list-style: none; margin: .3rem 0 .2rem; padding: 0; } .md-typeset .dz-see li { margin-left: 0; } .md-typeset .dz-see li { margin: .15rem 0; display: flex; flex-wrap: wrap; gap: 0 .6rem; align-items: baseline; }
 .md-typeset .dz-see li code { font-size: .62rem; } .md-typeset .dz-see li span { color: var(--md-default-fg-color--light); font-size: .62rem; } .md-typeset .dz-see .dz-all { font-size: .64rem; }
+/* 卡片：原批所载（替代结局分级） */
+.md-typeset .fc-book { margin: .1rem 0 .35rem; }
+.md-typeset .fc-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .2rem; }
+.md-typeset .fc-tags span { font-size: .6rem; font-weight: 700; color: var(--md-accent-fg-color); background: var(--fc-soft); border-radius: 7px; padding: 0 .4rem; }
+.md-typeset .fc-tags span.hyp { color: var(--md-default-fg-color--light); font-weight: 500; border: 1px dashed var(--md-default-fg-color--lighter); background: none; }
+.md-typeset .fc-book p { margin: 0; font-size: .64rem; line-height: 1.55; color: var(--md-default-fg-color--light); }
+.md-typeset .fc-book p cite { font-style: normal; margin-left: .3rem; font-size: .56rem; opacity: .8; }
+.md-typeset .fc-book p.none { font-style: italic; }
