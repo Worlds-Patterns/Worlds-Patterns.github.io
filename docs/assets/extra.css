@@ -354,6 +354,10 @@ html { scroll-behavior: smooth; }
 .md-typeset .mingli .yuanwen { margin: .5rem 0; }
 .md-typeset .mingli .ml-body { font-family: var(--yuanwen-font); font-size: .78rem; line-height: 1.95; border-left: 2px solid var(--wp-line); padding: .1rem 0 .1rem .9rem; margin: .7rem 0 .9rem; }
 .md-typeset .mingli .ml-body p { margin: .45em 0; }
+.md-typeset .mingli .ml-lab { font-size: .64rem; font-weight: 600; letter-spacing: .02em; color: var(--md-default-fg-color--light); margin: .8rem 0 0; }
+.md-typeset .mingli .ml-tr { font-size: .76rem; line-height: 1.7; margin: .25rem 0 .9rem; }
+.md-typeset .mingli .ml-tr p { margin: .45em 0; }
+.md-typeset .mingli .ml-lab + .ml-body { margin-top: .35rem; }
 .md-typeset .mingli .anno-foot { border-radius: 0 0 10px 0; }
 .ml-index { border: 1px solid var(--wp-line); border-radius: 14px; padding: .6rem .7rem; box-shadow: var(--wp-shadow); }
 .ml-count { display: inline-block; font-family: var(--md-code-font-family); font-size: .65rem; color: #15803d; background: #ecfdf3; border: 1px solid #b7ebc9; border-radius: 8px; padding: .1rem .55rem; margin-bottom: .5rem; }

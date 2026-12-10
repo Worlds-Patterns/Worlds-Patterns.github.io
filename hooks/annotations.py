@@ -152,10 +152,25 @@ def _parse(text: str, src: str, title: str) -> list[Note]:
     return out
 
 
+def _load_chart_en(docs: str):
+    """translations/*.charts.en.md: `## ID` then the English translation of that chart's commentary."""
+    CHART_EN.clear()
+    d = os.path.join(os.path.dirname(os.path.abspath(docs)), "translations")
+    if not os.path.isdir(d):
+        return
+    for n in sorted(os.listdir(d)):
+        if n.endswith(".charts.en.md"):
+            parts = TR_HEAD.split(open(os.path.join(d, n), encoding="utf-8").read())
+            for cid, body in zip(parts[1::2], parts[2::2]):
+                if body.strip():
+                    CHART_EN[cid] = body.strip()
+
+
 def on_pre_build(config, **kw):
     for d in (*NOTES.values(), *CHARTS.values()):
         d.clear()
     docs = config["docs_dir"]
+    _load_chart_en(docs)
     for root, _, names in os.walk(docs):
         for n in names:
             if not n.endswith(".md"):
@@ -186,6 +201,17 @@ def _all(lang: str) -> list[Note]:
 
 def _rel(from_src: str, to_src: str) -> str:
     return posixpath.relpath(to_src, posixpath.dirname(from_src) or ".")
+
+
+def _site_dir(src: str) -> str:
+    """docs path -> built URL directory: a/b/x.md -> /a/b/x, a/index.md -> /a"""
+    p = "/" + src[:-3]
+    return p[:-6] or "/" if p.endswith("/index") else p
+
+
+def _href(from_src: str, to_src: str) -> str:
+    """Link for raw HTML, which MkDocs does not rewrite: relative URL between the built pages."""
+    return posixpath.relpath(_site_dir(to_src), _site_dir(from_src)) + "/"
 
 
 def _concept_links(note: Note, page_src: str, config, lang: str) -> str:
@@ -400,7 +426,8 @@ CL = {
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
            "nodiff": "No disagreements with the books yet.", "warn": "as printed",
            "pg": "page in the base edition", "sc": "Script", "simp": "Simplified", "trad": "Traditional · as printed",
-           "review": "Author's case review", "inbook": "In the book"},
+           "review": "Author's case review", "inbook": "In the book",
+           "tr": "The book's commentary · English translation", "orig": "Original text"},
 }
 
 
@@ -510,6 +537,8 @@ class Chart:
 
 
 CHARTS: dict[str, dict[str, Chart]] = {"zh": {}, "en": {}}
+CHART_EN: dict[str, str] = {}          # chart id -> English translation of the book's commentary
+TR_HEAD = re.compile(r"^## +(\S+)[ \t]*$", re.M)
 
 
 def _parse_charts(text: str, src: str, title: str) -> list[Chart]:
@@ -565,7 +594,7 @@ ZHI_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]   # 子水 丑土 寅卯木 辰土
 def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
     L = CL[lang]
     here = _src_of(page)
-    home = f"{_rel(here, ch.src)}#{ch.anchor}" if embed else f"#{ch.anchor}"
+    home = f"{_href(here, ch.src)}#{ch.anchor}" if embed else f"#{ch.anchor}"
     head = [f'<a class="anno-id" href="{home}">{ch.id}</a>']
     if ch.meta.get("who"):
         head.append(f'<span class="ml-who">{html.escape(ch.meta["who"])}</span>')
@@ -610,14 +639,20 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
         foot.append(f'<a href="{html.escape(ch.meta["scan"])}">{L["scan"]}</a>')
     note = _judgement(ch, lang).get("note")
     if note and note.src != here:
-        foot.append(f'<a class="ml-review" href="{_rel(here, note.src)}#{note.anchor}">{L["review"]} →</a>')
+        foot.append(f'<a class="ml-review" href="{_href(here, note.src)}#{note.anchor}">{L["review"]} →</a>')
     if embed:
         foot.append(f'<a href="{home}">{L["inbook"]} →</a>')
     footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""
     ident = "" if embed else f' id="{ch.anchor}"'
+    body = f'<div class="ml-body" markdown>\n{t2s(ch.body) if embed else ch.body}\n</div>'
+    tr = CHART_EN.get(ch.id) if lang == "en" else None
+    if tr:      # English site: the translation, then the book's own words
+        tr = f'<div class="ml-tr" markdown>\n{tr}\n</div>'
+        body = (f'<div class="ml-lab">{L["tr"]}</div>\n{tr}\n\n<div class="ml-lab">{L["orig"]}</div>\n{body}' if embed
+                else f'{body}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
     return (f'<div class="mingli"{ident} markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{warn}\n\n'
-            f'<div class="ml-body" markdown>\n{t2s(ch.body) if embed else ch.body}\n</div>\n\n{footer}\n</div>')
+            f'{body}\n\n{footer}\n</div>')
 
 
 def _chart_link(ch: Chart, page) -> str:
@@ -659,7 +694,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
         for s in range(10):
             for b in MONTHS:
                 if (s, b) in cell:
-                    items = "".join(f'<li><a href="{_chart_link(c, page)}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
+                    items = "".join(f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
                                     f' · {_gz_line(c)} · {_label_html(c, lang)}</li>' for c in cell[(s, b)])
                     out.append(f'<div class="ml-group" id="g-{s}-{b}"><b>{GAN[s]} · {ZHI[b]}{L["month"]}</b><ul>{items}</ul></div>')
         return "\n".join(out)
@@ -669,7 +704,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
             groups.setdefault(_effective(c, lang)[0], []).append(c)
         out = []
         for label in sorted(groups, key=lambda k: (k == L["none"], k == L["reviewed"], k)):
-            items = "".join(f'<li><a href="{_chart_link(c, page)}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
+            items = "".join(f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
                             f' · {_gz_line(c)} · {_label_html(c, lang)}</li>' for c in groups[label])
             out.append(f'<div class="ml-group"><b>{html.escape(label)}</b> <small>{len(groups[label])}</small><ul>{items}</ul></div>')
         return "\n".join(out)
