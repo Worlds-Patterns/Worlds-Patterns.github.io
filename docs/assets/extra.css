@@ -821,3 +821,31 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .md-typeset .fc-book p { margin: 0; font-size: .64rem; line-height: 1.55; color: var(--md-default-fg-color--light); }
 .md-typeset .fc-book p cite { font-style: normal; margin-left: .3rem; font-size: .56rem; opacity: .8; }
 .md-typeset .fc-book p.none { font-style: italic; }
+/* 细盘（命例卡下方可展开） */
+.md-typeset details.xp { margin: .2rem 0 .5rem; border: 1px solid var(--wp-line); border-radius: 10px; background: var(--md-default-bg-color); box-shadow: none; font-size: .68rem; }
+.md-typeset details.xp > summary { padding: .35rem .7rem; font-size: .66rem; font-weight: 600; color: var(--md-accent-fg-color); cursor: pointer; background: none; }
+.md-typeset details.xp > summary::before, .md-typeset details.xp > summary::after { display: none; }
+.md-typeset details.xp > summary::marker { color: var(--md-accent-fg-color); }
+.md-typeset details.xp[open] > summary { border-bottom: 1px solid var(--wp-line); }
+.md-typeset details.xp > :not(summary) { margin-left: .7rem; margin-right: .7rem; }
+.md-typeset table.xp-t { display: table; width: auto; margin: .5rem .7rem; font-size: .66rem; border: 0; box-shadow: none; }
+.md-typeset table.xp-t th, .md-typeset table.xp-t td { padding: .2rem .55rem; text-align: center; border: 0; border-bottom: 1px solid var(--wp-line); background: none; vertical-align: top; }
+.md-typeset table.xp-t tbody th { text-align: left; font-weight: 500; color: var(--md-default-fg-color--light); white-space: nowrap; }
+.md-typeset table.xp-t thead th { font-weight: 500; color: var(--md-default-fg-color--light); font-size: .6rem; }
+.md-typeset .xp b { color: var(--c); font-weight: 700; }
+.md-typeset .xp i { font-style: normal; font-size: .58rem; color: var(--md-default-fg-color--light); margin-left: .05rem; }
+.md-typeset table.xp-t td span { display: block; line-height: 1.5; }
+.md-typeset .xp-h { font-size: .6rem; font-weight: 600; color: var(--md-default-fg-color--light); margin-top: .5rem; }
+.md-typeset .xp-luck { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem .7rem; }
+.md-typeset .xp-l { display: flex; flex-direction: column; align-items: center; min-width: 2.6rem; padding: .2rem .15rem; border: 1px solid var(--wp-line); border-radius: 8px; line-height: 1.4; }
+.md-typeset .xp-l small { font-size: .52rem; color: var(--md-default-fg-color--light); }
+.md-typeset .xp-l b { font-size: .85rem; }
+.md-typeset .xp-l em { font-style: normal; font-size: .55rem; color: var(--md-default-fg-color--light); }
+.md-typeset ul.xp-rel { list-style: none; margin: .3rem .7rem; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
+.md-typeset ul.xp-rel li { margin: 0; padding: .05rem .45rem; border-radius: 999px; background: var(--wp-panel); font-size: .62rem; }
+.md-typeset ul.xp-rel li span { color: var(--md-default-fg-color--light); margin-right: .25rem; }
+.md-typeset ul.xp-rel li b { color: var(--md-accent-fg-color); font-weight: 600; }
+.md-typeset ul.xp-lrel { flex-direction: column; }
+.md-typeset ul.xp-lrel li { border-radius: 8px; background: none; padding: .1rem 0; border-bottom: 1px dashed var(--wp-line); }
+.md-typeset ul.xp-lrel li span { margin-right: .5rem; }
+.md-typeset .xp-note { margin: .5rem .7rem .6rem; font-size: .58rem; line-height: 1.6; color: var(--md-default-fg-color--light); }

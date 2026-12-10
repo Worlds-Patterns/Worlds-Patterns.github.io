@@ -58,7 +58,8 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from t2s import t2s  # noqa: E402
+from t2s import t2s
+import xipan  # noqa: E402
 
 BLOCK = re.compile(r"^::: *注 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
 H1 = re.compile(r"^# +(.+)$", re.M)
@@ -628,6 +629,7 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
         cells = "".join(f'<span><small>{a0 + 10 * k if a0 else ""}</small>{_show(x)}</span>' for k, x in enumerate(ch.luck))
         luck = f'<div class="ml-luck"><b>{L["luck"]}</b>{cells}</div>'
     warn = "".join(f'<div class="ml-warn">⚠ {html.escape(w)}（{L["warn"]}）</div>' for w in ch.warnings)
+    xp = xipan.detail([GAN[s] + ZHI[b] for s, b in ch.pillars], [_show(x) for x in ch.luck], lang) if len(ch.pillars) == 4 else ""
     foot = []
     for k in ("geju", "yong"):
         if ch.meta.get(k):
@@ -654,7 +656,7 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
         body = (f'<div class="ml-lab">{L["tr"]}</div>\n{tr}\n\n<div class="ml-lab">{L["orig"]}</div>\n{body}' if embed
                 else f'{body}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
     return (f'<div class="mingli"{ident} markdown>\n'
-            f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{warn}\n\n'
+            f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{xp}{warn}\n\n'
             f'{body}\n\n{footer}\n</div>')
 
 
