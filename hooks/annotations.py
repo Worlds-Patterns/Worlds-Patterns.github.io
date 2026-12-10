@@ -30,7 +30,7 @@
     起运: 9
     格局: 伤官佩印        (可选，仅当书中明说)
     用神: 印              (可选，仅当书中明说)
-    原文: 摘录            (可选；受版权保护的书只录摘录)
+    原文: 摘录            (可选；受版权保护的书只录摘录；「仅盘面」= 只录盘面，正文留空)
     ---
     原文，逐字照录。
     :::
@@ -385,15 +385,15 @@ MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]          # 月令 order: 寅 …
 
 CL = {
     "zh": {"geju": "格局", "yong": "用神", "agree": "与书", "pos": ["年", "月", "日", "时"], "luck": "大运",
-           "day": "日主", "book": "书中", "mine": "批注", "none": "未批注", "male": "乾造", "female": "坤造",
-           "excerpt": "节选 · 全文见原书扫描", "scan": "原书扫描 ↗", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
+           "day": "日主", "book": "书中", "mine": "批注", "none": "未批注", "reviewed": "已复盘（未标格局）", "male": "乾造", "female": "坤造",
+           "excerpt": "节选 · 全文见原书扫描", "dataonly": "仅录盘面 · 原文见原书扫描", "scan": "原书扫描 ↗", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
            "who": "人物", "id": "编号", "where": "出处", "pillars": "四柱", "cell": "日干 · 月令",
            "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录",
            "pg": "底本页码", "sc": "文字", "simp": "简体", "trad": "繁体 · 底本原貌", "review": "作者复盘",
            "inbook": "在原书中的位置"},
     "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
-           "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "not yet annotated",
-           "male": "male", "female": "female", "excerpt": "Excerpt · full text in the scan", "scan": "Scan of the original ↗",
+           "luck": "Luck pillars", "day": "Day stem", "book": "book", "mine": "author", "none": "not yet annotated", "reviewed": "reviewed (no pattern label yet)",
+           "male": "male", "female": "female", "excerpt": "Excerpt · full text in the scan", "dataonly": "Chart data only · text in the scan", "scan": "Scan of the original ↗",
            "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
            "nodiff": "No disagreements with the books yet.", "warn": "as printed",
@@ -442,24 +442,37 @@ def pillar_checks(p: list, sex: str, luck: list) -> list[str]:
         if luck and sex in ("乾", "坤"):
             step = 1 if luck_forward(p[0][0], sex) else -1
             m = idx60(*p[1])
-            for k, (s, b) in enumerate(luck):
+            for k, x in enumerate(luck):
                 e = (m + step * (k + 1)) % 60
-                if idx60(s, b) != e or s % 2 != b % 2:
-                    out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（{'顺' if step > 0 else '逆'}行），书作{GAN[s]}{ZHI[b]}")
-                    break
+                if _code(x) != e:
+                    out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（{'顺' if step > 0 else '逆'}行），书作{_show(x)}")
         elif luck:
             # 乾坤未注：顺、逆两种排法都对不上才算不合，按差得少的一种报告
             m, best = idx60(*p[1]), None
             for step in (1, -1):
-                bad = [(k, (m + step * (k + 1)) % 60) for k, (s, b) in enumerate(luck)
-                       if s % 2 != b % 2 or idx60(s, b) != (m + step * (k + 1)) % 60]
+                bad = [(k, (m + step * (k + 1)) % 60) for k, x in enumerate(luck) if _code(x) != (m + step * (k + 1)) % 60]
                 if best is None or len(bad) < len(best[1]):
                     best = (step, bad)
-            if best[1]:
-                k, e = best[1][0]
-                s, b = luck[k]
-                out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（按{'顺' if best[0] > 0 else '逆'}行），书作{GAN[s]}{ZHI[b]}")
+            for k, e in best[1]:
+                out.append(f"大运第 {k + 1} 步应为{GAN[e % 10]}{ZHI[e % 12]}（按{'顺' if best[0] > 0 else '逆'}行），书作{_show(luck[k])}")
     return out
+
+
+def _code(x):
+    """60-cycle index of a luck entry, or None when the printed pair is not a valid pillar."""
+    return idx60(*x) if isinstance(x, tuple) and x[0] % 2 == x[1] % 2 else None
+
+
+def _show(x) -> str:
+    return x if isinstance(x, str) else GAN[x[0]] + ZHI[x[1]]
+
+
+def _luck(text: str) -> list:
+    """大运 as printed: valid pillars as (stem, branch); a misprinted pair (e.g. 丁己) is kept as its two characters."""
+    toks = (text or "").split()
+    if not toks or any(len(k) != 2 for k in toks):
+        return _pillars(text)
+    return [(GAN.index(k[0]), ZHI.index(k[1])) if k[0] in GAN and k[1] in ZHI else k for k in toks]
 
 
 def _pillars(text: str) -> list:
@@ -507,7 +520,7 @@ def _parse_charts(text: str, src: str, title: str) -> list[Chart]:
                 k, v = re.split(r"[:：]", line, maxsplit=1)
                 if CKEYS.get(k.strip()):
                     meta[CKEYS[k.strip()]] = v.strip()
-        p, luck = _pillars(meta.get("pillars")), _pillars(meta.get("luck"))
+        p, luck = _pillars(meta.get("pillars")), _luck(meta.get("luck"))
         ch = Chart(m.group(1), meta, m.group(3).strip(), src, title, p, luck)
         ch.warnings = pillar_checks(p, meta.get("sex", ""), luck)
         out.append(ch)
@@ -539,6 +552,8 @@ def _effective(ch: Chart, lang: str, key: str = "geju"):
     j = _judgement(ch, lang)
     if j.get(key):
         return j[key], "mine"
+    if j.get("note") is not None:          # reviewed by the author, no pattern label given yet
+        return CL[lang]["reviewed"], "reviewed"
     return CL[lang]["none"], "none"
 
 
@@ -577,7 +592,7 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
             a0 = int(re.sub(r"\D", "", ch.meta.get("start", "")) or 0)
         except ValueError:
             a0 = 0
-        cells = "".join(f'<span><small>{a0 + 10 * k if a0 else ""}</small>{GAN[s]}{ZHI[b]}</span>' for k, (s, b) in enumerate(ch.luck))
+        cells = "".join(f'<span><small>{a0 + 10 * k if a0 else ""}</small>{_show(x)}</span>' for k, x in enumerate(ch.luck))
         luck = f'<div class="ml-luck"><b>{L["luck"]}</b>{cells}</div>'
     warn = "".join(f'<div class="ml-warn">⚠ {html.escape(w)}（{L["warn"]}）</div>' for w in ch.warnings)
     foot = []
@@ -587,6 +602,8 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
                         else f'{L[k]} ({L["book"]}): {html.escape(ch.meta[k])}')
     if ch.meta.get("textkind") in ("摘录", "excerpt"):
         foot.append(L["excerpt"])
+    elif ch.meta.get("textkind") in ("仅盘面", "data"):
+        foot.append(L["dataonly"])
     if ch.meta.get("scan"):
         foot.append(f'<a href="{html.escape(ch.meta["scan"])}">{L["scan"]}</a>')
     note = _judgement(ch, lang).get("note")
@@ -649,7 +666,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
         for c in charts:
             groups.setdefault(_effective(c, lang)[0], []).append(c)
         out = []
-        for label in sorted(groups, key=lambda k: (k == L["none"], k)):
+        for label in sorted(groups, key=lambda k: (k == L["none"], k == L["reviewed"], k)):
             items = "".join(f'<li><a href="{_chart_link(c, page)}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
                             f' · {_gz_line(c)} · {_label_html(c, lang)}</li>' for c in groups[label])
             out.append(f'<div class="ml-group"><b>{html.escape(label)}</b> <small>{len(groups[label])}</small><ul>{items}</ul></div>')
