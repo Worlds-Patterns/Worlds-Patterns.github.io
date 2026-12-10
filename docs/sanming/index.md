@@ -8,7 +8,7 @@
 |---|---|
 | 书名 | 三命通会（十二卷） |
 | 编者 | 万民英，号育吾，嘉靖二十九年（1550）进士；原本卷首只题「育吾山人」，四库馆臣据此考定为万民英 |
-| 底本 | 《四库全书》本，乾隆四十四年（1779）校上。文字据维基文库录入稿；卷一扫描见 [Wikimedia Commons（CADAL）](https://commons.wikimedia.org/wiki/File:CADAL06066037_%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%C2%B7%E5%8D%B7%E4%B8%80.djvu) |
+| 底本 | 《四库全书》本，乾隆四十四年（1779）校上。文字据维基文库录入稿；四库本扫描（CADAL，每卷一册）见 archive.org：[卷一](https://archive.org/details/06066037.cn) 至 [卷十二](https://archive.org/details/06066048.cn)（编号 06066037–06066048 依次对应），卷一另见 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CADAL06066037_%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%C2%B7%E5%8D%B7%E4%B8%80.djvu)；每卷页首也有本卷扫描链接 |
 
 ## 篇目
 

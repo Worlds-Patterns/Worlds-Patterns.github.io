@@ -11,7 +11,7 @@
 |---|---|
 | 书名 | 渊海子平（各刊本名目不一，如《渊海子平大全》《刻京台增补渊海子平大全》） |
 | 题署 | 宋徐升（字大升）编；明代刊本多有增校者署名 |
-| 扫描 | 台北「国家图书馆」藏《刻京台增补渊海子平大全》，见 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NCL-06593_%E5%88%BB%E4%BA%AC%E8%87%BA%E5%A2%9E%E8%A3%9C%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8.pdf) |
+| 扫描 | 台北「国家图书馆」藏《刻京台增补渊海子平大全》，见 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NCL-06593_%E5%88%BB%E4%BA%AC%E8%87%BA%E5%A2%9E%E8%A3%9C%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8.pdf)；另有明万历二十八年（1600）闽书林刘龙田乔山堂刊本，六卷，元李钦增补，图上有 Palace Museum 水印，见 [archive.org](https://archive.org/details/20260506_20260506_1149) |
 | 本站文本 | [论述（工作本）](gongzuoben.md)：十神、藏干、日主、月令、各格、六亲、女命、小儿，以及喜忌篇等多篇赋诀 |
 
 ## 篇目
