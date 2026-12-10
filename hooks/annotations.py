@@ -109,6 +109,8 @@ def _review_body(body: str, lang: str) -> str:
     out = [parts[0].strip()] if parts[0].strip() else []
     for i in range(1, len(parts), 3):
         name, text = parts[i + 1], textwrap.dedent(parts[i + 2].strip("\n")).strip()
+        # the author indents nested bullets and continuation lines by one space; Markdown needs four
+        text = re.sub(r"(?m)^ (?=\S)", "    ", text)
         k = REVIEW_SECTIONS.index(name)
         head = name if lang == "zh" else f"{REVIEW_EN[k]} ({name})"
         cls = "rv-sec rv-flag" if name == "特别标出" else "rv-sec"
