@@ -4,7 +4,7 @@ import os
 import re
 
 ASSETS = ["assets/extra.css", "assets/katex.js", "assets/js/figures.js", "assets/js/play.js",
-          "assets/js/script-toggle.js", "assets/js/journey.js", "assets/js/bazi.js"]
+          "assets/js/script-toggle.js", "assets/js/journey.js", "assets/js/bazi.js", "assets/js/jiangyi.js"]
 _versions = {}
 
 

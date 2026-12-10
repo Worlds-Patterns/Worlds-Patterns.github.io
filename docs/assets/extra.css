@@ -579,3 +579,85 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
   .wp-bz-steps > div { grid-template-columns: 2.2rem minmax(0, 1fr); }
   .wp-bz-steps p { grid-column: 1 / -1; }
 }
+
+/* ================= 讲义图鉴（hooks/jiangyi.py + assets/js/jiangyi.js） ================= */
+:root { --jy-wood: #22a06b; --jy-fire: #e5484d; --jy-earth: #d97706; --jy-metal: #71717a; --jy-water: #3b82f6; }
+[data-md-color-scheme="slate"] { --jy-wood: #34d399; --jy-fire: #f87171; --jy-earth: #fbbf24; --jy-metal: #a1a1aa; --jy-water: #60a5fa; }
+.md-typeset .jy-intro { font-size: .86rem; color: var(--md-default-fg-color--light); margin: 0 0 1.2rem; }
+.md-typeset .jy { --k: var(--md-accent-fg-color); margin: 0 0 1.6rem; }
+.md-typeset .jy-roster { display: grid; gap: .4rem; margin: 0 0 .8rem; }
+.md-typeset .jy-r10 { grid-template-columns: repeat(10, 1fr); }
+.md-typeset .jy-r5 { grid-template-columns: repeat(5, 1fr); }
+.md-typeset .jy-av { border: 2px solid transparent; background: var(--md-default-bg-color); border-radius: 16px; padding: .5rem .1rem .4rem; display: flex; flex-direction: column; align-items: center; gap: .1rem;
+  box-shadow: 0 0 0 1px var(--wp-line); cursor: pointer; font: inherit; color: inherit; transition: transform .18s, box-shadow .18s; min-width: 0; }
+.md-typeset .jy-av b { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; color: var(--k); background: color-mix(in srgb, var(--k) 14%, var(--md-default-bg-color)); transition: background .18s, color .18s, transform .18s; }
+.md-typeset .jy-r5 .jy-av b { width: auto; height: 2.4rem; border-radius: 999px; padding: 0 .9rem; font-size: 1.05rem; white-space: nowrap; }
+.md-typeset .jy-av small { font-size: .58rem; color: var(--md-default-fg-color--lighter); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.md-typeset .jy-av:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,42,74,.12), 0 0 0 1px var(--wp-line); }
+.md-typeset .jy-av.on { border-color: var(--k); box-shadow: 0 10px 24px color-mix(in srgb, var(--k) 26%, transparent); }
+.md-typeset .jy-av.on b { background: var(--k); color: #fff; transform: scale(1.06); }
+.md-typeset .jy-av:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.md-typeset .jy-sheet { background: var(--md-default-bg-color); border: 1px solid var(--wp-line); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: 15rem minmax(0, 1fr); box-shadow: var(--wp-shadow); margin: 0 0 1rem; }
+.md-typeset .jy-sheet[hidden] { display: none; }
+.md-typeset .jy-face { background: linear-gradient(160deg, color-mix(in srgb, var(--k) 17%, var(--md-default-bg-color)), color-mix(in srgb, var(--k) 5%, var(--md-default-bg-color))); padding: 1.3rem 1.1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .4rem; }
+.md-typeset .jy-yy { align-self: flex-start; font-size: .6rem; font-weight: 700; color: var(--k); background: var(--md-default-bg-color); border-radius: 999px; padding: .1rem .55rem; }
+.md-typeset .jy-glyph { width: 7.4rem; height: 7.4rem; border-radius: 2rem; background: var(--k); color: #fff; font-size: 4.7rem; line-height: 7.4rem; font-weight: 700; box-shadow: 0 16px 34px color-mix(in srgb, var(--k) 38%, transparent); }
+.md-typeset .jy-glyph.jy-g2 { font-size: 2.7rem; letter-spacing: .04em; }
+.md-typeset .jy.live .jy-glyph { animation: jy-pop .45s cubic-bezier(.2,1.4,.4,1); }
+.md-typeset .jy-emo { font-size: 2rem; letter-spacing: .12em; line-height: 1.3; }
+.md-typeset .jy-face h3 { margin: .2rem 0 0; font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.md-typeset .jy-face h3 span { display: block; font-size: .75rem; font-weight: 500; color: var(--k); }
+.md-typeset .jy-kw { font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .jy-def { font-size: .72rem; line-height: 1.65; color: var(--md-default-fg-color--light); text-align: left; }
+.md-typeset .jy-curs { align-self: stretch; text-align: left; background: var(--md-default-bg-color); border-radius: 12px; padding: .5rem .6rem; display: grid; gap: .25rem; }
+.md-typeset .jy-curs small { font-size: .6rem; color: var(--md-default-fg-color--lighter); } .md-typeset .jy-curs i { font-style: normal; font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset .jy-cur { display: flex; gap: .5rem; align-items: baseline; font-size: .78rem; } .md-typeset .jy-cur b { color: var(--k); min-width: 2.4em; } .md-typeset .jy-cur span { font-weight: 600; letter-spacing: .06em; }
+.md-typeset .jy-nav { margin-top: auto; display: flex; gap: .4rem; padding-top: .6rem; }
+.md-typeset .jy-nav button, .md-typeset .jy-day button { border: 1px solid var(--wp-line); background: var(--md-default-bg-color); border-radius: 999px; padding: .15rem .7rem; font: inherit; font-size: .68rem; color: inherit; cursor: pointer; }
+.md-typeset .jy-body { padding: 1.1rem 1.3rem 1.2rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.md-typeset .jy-it h4 { margin: 0 0 .1rem; font-size: .68rem; letter-spacing: .06em; color: var(--k); font-weight: 700; text-transform: none; }
+.md-typeset .jy-it p { margin: 0; font-size: .78rem; line-height: 1.75; }
+.md-typeset .jy-it b, .md-typeset .jy-prose b { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--k) 24%, transparent) 62%); font-weight: 650; }
+.md-typeset .jy-subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem; margin-top: .4rem; }
+.md-typeset .jy-subs div { background: var(--wp-panel); border-radius: 12px; padding: .5rem .65rem; font-size: .73rem; line-height: 1.7; border-top: 3px solid var(--k); }
+.md-typeset .jy-prose { font-size: .78rem; line-height: 1.75; }
+.md-typeset .jy-prose p { margin: 0 0 .4rem; } .md-typeset .jy-prose ul, .md-typeset .jy-prose ol { margin: .1rem 0 .4rem; padding-left: 1.1em; }
+.md-typeset .jy-prose li { margin: 0 0 .3rem; } .md-typeset .jy-prose li ul, .md-typeset .jy-prose li ol { margin-top: .25rem; }
+.md-typeset .jy-prose blockquote { margin: .4rem 0; padding: .45rem .7rem; border-left: 3px solid var(--k); background: var(--wp-panel); border-radius: 0 10px 10px 0; color: inherit; }
+.md-typeset .jy-prose blockquote p:last-child, .md-typeset .jy-prose blockquote ul:last-child, .md-typeset .jy-prose blockquote ol:last-child { margin-bottom: 0; }
+.md-typeset .jy-prose em { font-style: normal; font-weight: 650; color: var(--k); }
+.md-typeset .jy-day { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: 0 0 .7rem; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.md-typeset .jy-day button { width: 1.9rem; height: 1.9rem; padding: 0; font-size: .85rem; font-weight: 700; color: var(--k); border-color: color-mix(in srgb, var(--k) 35%, var(--wp-line)); }
+.md-typeset .jy-day button.on { background: var(--k); color: #fff; border-color: var(--k); }
+.md-typeset .jy-rows { display: grid; gap: .4rem; }
+.md-typeset .jy-rw { display: grid; grid-template-columns: 7.2rem 5.2rem 3.2rem 1.2fr 1.3fr 1.4fr; gap: .5rem; align-items: start; background: var(--md-default-bg-color); border: 1px solid var(--wp-line); border-left: 6px solid var(--k); border-radius: 12px; padding: .5rem .7rem; font-size: .72rem; line-height: 1.55; }
+.md-typeset .jy-ph { display: flex; align-items: baseline; gap: .4rem; font-weight: 700; color: var(--k); font-size: 1rem; }
+.md-typeset .jy-ph span { font-size: .7rem; color: var(--md-default-fg-color); font-weight: 600; } .md-typeset .jy-ph b { background: none; }
+.md-typeset .jy-rw small { display: block; font-size: .56rem; color: var(--md-default-fg-color--lighter); letter-spacing: .06em; }
+.md-typeset .jy-two { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.md-typeset .jy-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: .8rem; }
+.md-typeset .jy-box { background: var(--md-default-bg-color); border: 1px solid var(--wp-line); border-radius: 16px; padding: .8rem .9rem; font-size: .76rem; line-height: 1.75; }
+.md-typeset .jy-box h4 { margin: 0 0 .2rem; font-size: .85rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--md-default-fg-color); }
+.md-typeset .jy-box p { margin: 0; }
+.md-typeset .jy-rule { background: #0f2a4a; color: #fff; border-radius: 18px; padding: 1rem 1.2rem; font-size: .92rem; line-height: 1.7; margin: 0 0 .7rem; }
+.md-typeset .jy-rule b { color: #9db6ff; }
+.md-typeset .jy-camp-use { border-top: 4px solid var(--jy-earth); } .md-typeset .jy-camp-work { border-top: 4px solid var(--jy-water); }
+.md-typeset .jy-camp-both { border-top: 4px solid; border-image: linear-gradient(90deg, var(--jy-earth), var(--jy-water)) 1; border-radius: 0 0 16px 16px; }
+.md-typeset .jy-camps .jy-prose p:first-child { font-size: .82rem; }
+.md-typeset .jy-table { overflow-x: auto; } .md-typeset .jy-table table { font-size: .68rem; white-space: nowrap; display: table; }
+.md-typeset .jy-table td:first-child { position: sticky; left: 0; background: var(--md-default-bg-color); }
+.md-typeset .jy-video { width: 100%; border-radius: 16px; border: 1px solid var(--wp-line); background: #0d1726; display: block; aspect-ratio: 16 / 9; }
+.md-typeset .jy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: 1rem 0; }
+.md-typeset a.jy-card { display: block; border: 1px solid var(--wp-line); border-radius: 18px; padding: 1rem 1.1rem; color: inherit; background: var(--md-default-bg-color); box-shadow: var(--wp-shadow); transition: transform .18s; }
+.md-typeset a.jy-card:hover { transform: translateY(-3px); }
+.md-typeset a.jy-card small { font-size: .6rem; letter-spacing: .12em; color: var(--md-accent-fg-color); font-weight: 700; }
+.md-typeset a.jy-card b { display: block; font-size: 1.15rem; margin: .1rem 0 .2rem; } .md-typeset a.jy-card span { display: block; font-size: .74rem; color: var(--md-default-fg-color--light); line-height: 1.6; }
+.md-typeset a.jy-card i { display: block; font-style: normal; font-size: 1.5rem; letter-spacing: .18em; margin-top: .5rem; }
+@keyframes jy-pop { from { transform: scale(.6) rotate(-8deg); opacity: 0; } }
+@media (max-width: 52em) {
+  .md-typeset .jy-r10 { grid-template-columns: repeat(5, 1fr); } .md-typeset .jy-sheet { grid-template-columns: 1fr; }
+  .md-typeset .jy-r5 .jy-av b { padding: 0 .4rem; font-size: .85rem; } .md-typeset .jy-r5 .jy-av small:last-child { display: none; }
+  .md-typeset .jy-glyph { width: 5.4rem; height: 5.4rem; font-size: 3.4rem; line-height: 5.4rem; border-radius: 1.5rem; } .md-typeset .jy-glyph.jy-g2 { font-size: 2rem; }
+  .md-typeset .jy-rw { grid-template-columns: 1fr 1fr; } .md-typeset .jy-ph { grid-column: 1 / -1; } .md-typeset .jy-two, .md-typeset .jy-three { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .md-typeset .jy.live .jy-glyph { animation: none; } .md-typeset .jy-av { transition: none; } }

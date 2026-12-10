@@ -66,10 +66,12 @@ extra_javascript:
   - assets/js/script-toggle.js
   - assets/js/journey.js
   - assets/js/bazi.js
+  - assets/js/jiangyi.js
 
 hooks:
   - hooks/annotations.py
   - hooks/journey.py
+  - hooks/jiangyi.py
   - hooks/cachebust.py
 
 plugins:
@@ -99,6 +101,9 @@ plugins:
             八卦: Trigrams
             五行: Five Phases
             干支: Stems & Branches
+            讲义: Primers
+            十天干图鉴: The Ten Stems
+            十神图鉴: The Ten Gods
             互动: Interactive
             书架: Library
             滴天髓: Di Tian Sui
@@ -203,6 +208,10 @@ nav:
       - 八卦: concepts/bagua.md
       - 五行: concepts/wuxing.md
       - 干支: concepts/ganzhi.md
+  - 讲义:
+      - jiangyi/index.md
+      - 十天干图鉴: jiangyi/tiangan.md
+      - 十神图鉴: jiangyi/shishen.md
   - 互动: play.md
   - 书架:
       - library.md
