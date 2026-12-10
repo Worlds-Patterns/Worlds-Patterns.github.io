@@ -134,7 +134,7 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 
 ## Ten stems, ten relations
 
-After the structure, the pictures tradition attached to it: a character card for each stem and a card for each group of the Ten Gods, each with a short video. These images are conventional associations, recorded so the old texts can be read; we do not claim they predict anything about a person.
+After the structure, the pictures tradition attached to it: a character card for each stem and a card for each group of the Ten Gods, each with a short video.
 
 <div class="wp-books">
 <div class="wp-book"><h3><a href="jiangyi/tiangan/">📇 The Ten Stems</a></h3><div class="meta">Jia to Gui · five materials, each yin and yang</div><div class="stat">ten character cards · one video</div></div>
