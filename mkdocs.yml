@@ -26,14 +26,14 @@ theme:
       primary: custom
       accent: custom
       toggle:
-        icon: material/brightness-7
+        icon: octicons/moon-24
         name: 切换到夜间模式
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: custom
       accent: custom
       toggle:
-        icon: material/brightness-4
+        icon: octicons/sun-24
         name: 切换到日间模式
   font: false
 
@@ -110,6 +110,7 @@ plugins:
             十神图鉴: The Ten Gods
             互动: Interactive
             书架: Library
+            书: Books
             滴天髓: Di Tian Sui
             导读: Introduction
             通神论: Tongshen Lun (Principles)
@@ -206,7 +207,13 @@ markdown_extensions:
       alternate_style: true
 
 nav:
-  - 首页: index.md
+  - 首页:
+      - index.md
+      - 关于: about.md
+      - 方法与边界: method.md
+      - 结构化知识（试做）: kb.md
+      - 写作指南: guide/index.md
+      - 篇目模板: guide/template.md
   - 概念:
       - 概览: concepts/index.md
       - 八字简史: concepts/bazi.md
@@ -214,13 +221,13 @@ nav:
       - 八卦: concepts/bagua.md
       - 五行: concepts/wuxing.md
       - 干支: concepts/ganzhi.md
-  - 讲义:
-      - jiangyi/index.md
-      - 十天干图鉴: jiangyi/tiangan.md
-      - 十神图鉴: jiangyi/shishen.md
+      - 讲义:
+          - jiangyi/index.md
+          - 十天干图鉴: jiangyi/tiangan.md
+          - 十神图鉴: jiangyi/shishen.md
   - 互动: play.md
-  - 书架:
-      - library.md
+  - 书:
+      - 书架: library.md
       - 滴天髓:
           - 导读: ditiansui/index.md
           - 通神论:
@@ -295,12 +302,5 @@ nav:
       - 千里命稿:
           - qianli/index.md
           - 第一集: qianli/01-diyiji.md
-  - 命例索引: charts.md
-  - 注释索引: notes.md
-  - 方法与边界:
-      - method.md
-      - 结构化知识（试做）: kb.md
-  - 关于:
-      - about.md
-      - 写作指南: guide/index.md
-      - 篇目模板: guide/template.md
+      - 命例索引: charts.md
+      - 注释索引: notes.md
