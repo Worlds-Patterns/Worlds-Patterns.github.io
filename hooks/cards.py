@@ -227,7 +227,32 @@ def _duizhao(markdown: str) -> str:
     return markdown.replace(MARK2, "\n\n".join(out))
 
 
+def _crosslink(markdown, slug) -> str:
+    """复盘页末尾：这一例若在「对照命例」里出现，列出对照的那几例。只加链接，不动复盘正文。"""
+    by = {c["id"]: c for c in _cards}
+    cid = "DTS·" + slug.replace("-", "·")
+    if cid not in by:
+        return markdown
+    items = []
+    for p in _pairs:
+        if cid in (p["a"], p["b"]):
+            o = p["b"] if p["a"] == cid else p["a"]
+            items.append((o, f"书中对照（{p['said']}）" if p.get("said") else "盘面只差一两个字，书中未并举"))
+    for p in _opposite(by):
+        if cid in (p["a"], p["b"]):
+            o = p["b"] if p["a"] == cid else p["a"]
+            if o not in [x[0] for x in items]:
+                items.append((o, "原局相近、大运相反"))
+    if not items:
+        return markdown
+    lis = "".join(f'<li><a href="../{by[o]["slug"]}/"><code>{o}</code> {html.escape(by[o]["who"])}</a><span>{why}</span></li>' for o, why in items)
+    return markdown.rstrip() + f'\n\n<div class="dz-see"><b>📎 对照</b><ul>{lis}</ul><a class="dz-all" href="../../duizhao/">看全部对照命例 →</a></div>\n'
+
+
 def on_page_markdown(markdown, page, config, files, **kw):
+    src = page.file.src_uri
+    if src.startswith("ditiansui/fupan/") and re.match(r"\d\d-\d\d\.md$", src.rsplit("/", 1)[-1]):
+        return _crosslink(markdown, src.rsplit("/", 1)[-1][:-3])
     if MARK2 in markdown:
         return _duizhao(markdown)
     if MARK not in markdown:
