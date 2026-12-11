@@ -61,13 +61,18 @@
   const EN = () => (document.documentElement.lang || "").startsWith("en");
   const T = (zh, en) => (EN() ? en : zh);
   const ZH_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];   // branch -> phase (子水 丑土 寅木 卯木 辰土 巳火 午火 未土 申金 酉金 戌土 亥水)
+  const STEM_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"];
+  const BRANCH_PY = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"];
+  const stemEn = (i) => `${STEM_PY[i]} ${STEMS[i]}`;
+  const branchEn = (i) => `${BRANCH_PY[i]} ${BRANCHES[i]}`;
+  const pillarEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${STEMS[p[0]]}${BRANCHES[p[1]]}`;
   const GODS_ZH = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]];
-  const GODS_EN = [["Peer", "Rob Wealth"], ["Eating God", "Hurting Officer"], ["Indirect Wealth", "Direct Wealth"], ["Seven Killings", "Direct Officer"], ["Indirect Seal", "Direct Seal"]];
-  const PH = () => (EN() ? ["wood", "fire", "earth", "metal", "water"] : "木火土金水".split(""));
+  const GODS_EN = [["Bijian 比肩", "Jiecai 劫财"], ["Shishen 食神", "Shangguan 伤官"], ["Piancai 偏财", "Zhengcai 正财"], ["Qisha 七杀", "Zhengguan 正官"], ["Pianyin 偏印", "Zhengyin 正印"]];
+  const PH = () => (EN() ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : "木火土金水".split(""));
   const PH_EMOJI = ["🌿", "🔥", "⛰️", "⚙️", "💧"];
   const MONTH_START = ["立春", "惊蛰", "清明", "立夏", "芒种", "小暑", "立秋", "白露", "寒露", "立冬", "大雪", "小寒"];
-  const MONTH_START_EN = ["Start of Spring", "Awakening of Insects", "Clear and Bright", "Start of Summer", "Grain in Ear", "Minor Heat",
-    "Start of Autumn", "White Dew", "Cold Dew", "Start of Winter", "Major Snow", "Minor Cold"];
+  const MONTH_START_EN = ["Start of Spring (Lichun)", "Awakening of Insects (Jingzhe)", "Clear and Bright (Qingming)", "Start of Summer (Lixia)", "Grain in Ear (Mangzhong)", "Minor Heat (Xiaoshu)",
+    "Start of Autumn (Liqiu)", "White Dew (Bailu)", "Cold Dew (Hanlu)", "Start of Winter (Lidong)", "Major Snow (Daxue)", "Minor Cold (Xiaohan)"];
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const god = (ds, s) => (EN() ? GODS_EN : GODS_ZH)[mod(Math.floor(s / 2) - Math.floor(ds / 2), 5)][s % 2 !== ds % 2 ? 1 : 0];
 
@@ -124,22 +129,25 @@
       eight.forEach((p) => { tally[Math.floor(p[0] / 2)]++; tally[ZH_WX[p[1]]]++; });
       const bars = tally.map((n, k) => `<span class="wx${k}"><i>${PH_EMOJI[k]}</i>${PH()[k]} <b>${n}</b></span>`).join("");
       const yStem = STEMS[r.year[0]], term = (EN() ? MONTH_START_EN : MONTH_START)[r.mIdx], termDeg = mod(315 + 30 * r.mIdx, 360);
-      const firstMonth = STEMS[mod((r.year[0] % 5) * 2 + 2, 10)] + "寅";
+      const firstMonthIdx = mod((r.year[0] % 5) * 2 + 2, 10);
+      const firstMonth = STEMS[firstMonthIdx] + "寅";
+      const firstMonthEn = `${STEM_PY[firstMonthIdx]}-Yin ${firstMonth}`;
       const steps = [
-        [T("年柱", "Year"), name(r.year), T(
+        [T("年柱", "Year"), EN() ? pillarEn(r.year) : name(r.year), T(
           `年在立春换，不在元旦。这一天算 ${r.solarYear} 年：(${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${yStem}，mod 12 = ${r.year[1]} → ${BRANCHES[r.year[1]]}。`,
-          `The year turns at the Start of Spring (about 4 February), not on 1 January. This date counts as ${r.solarYear}: (${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${yStem}; mod 12 = ${r.year[1]} → ${BRANCHES[r.year[1]]}.`)],
-        [T("月柱", "Month"), name(r.month), T(
+          `The year turns at Start of Spring (about 4 February), not on 1 January. This date counts as ${r.solarYear}: (${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${stemEn(r.year[0])}; mod 12 = ${r.year[1]} → ${branchEn(r.year[1])}.`)],
+        [T("月柱", "Month"), EN() ? pillarEn(r.month) : name(r.month), T(
           `月按节气换。此刻太阳黄经约 ${r.lon.toFixed(2)}°，已过${term}（${termDeg}°），是${BRANCHES[r.month[1]]}月。${yStem}年的正月是${firstMonth}，往后数 ${r.mIdx} 个月 → ${name(r.month)}。`,
-          `Months turn at twelve fixed points of the sun's path. The sun's longitude was about ${r.lon.toFixed(2)}°, past ${term} (${termDeg}°), which makes it the ${BRANCHES[r.month[1]]} month. In a ${yStem} year the first month is ${firstMonth}; counting forward ${r.mIdx} month(s) gives ${name(r.month)}.`)],
-        [T("日柱", "Day"), name(r.day), T(
+          `Months turn at twelve fixed points of the sun's path. The sun's longitude was about ${r.lon.toFixed(2)}°, past ${term} (${termDeg}°), which makes it the ${branchEn(r.month[1])} month. In a ${stemEn(r.year[0])} year the first month is ${firstMonthEn}; counting forward ${r.mIdx} month(s) gives ${pillarEn(r.month)}.`)],
+        [T("日柱", "Day"), EN() ? pillarEn(r.day) : name(r.day), T(
           `日子只是六十一轮往下数，和年月无关。儒略日数 ${r.dayJdn}，(${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${name(r.day)}。${r.late ? "23 点以后按次日算。" : ""}`,
-          `Days are counted straight through the cycle of sixty, independently of year and month. Julian day number ${r.dayJdn}; (${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${name(r.day)}.${r.late ? " From 23:00 onward the date counts as the next day." : ""}`)],
+          `Days are counted straight through the cycle of sixty, independently of year and month. Julian day number ${r.dayJdn}; (${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${pillarEn(r.day)}.${r.late ? " From 23:00 onward the date counts as the next day." : ""}`)],
       ];
       if (r.hour) {
-        steps.push([T("时柱", "Hour"), name(r.hour), T(
-          `每两小时一个时辰，${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} 属${BRANCHES[r.hour[1]]}时。${STEMS[ds]}日的子时是${STEMS[mod((ds % 5) * 2, 10)]}子，数到${BRANCHES[r.hour[1]]} → ${name(r.hour)}。`,
-          `The day has twelve two-hour periods; ${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} falls in the ${BRANCHES[r.hour[1]]} hour. On a ${STEMS[ds]} day the first (子) hour is ${STEMS[mod((ds % 5) * 2, 10)]}子; counting forward to ${BRANCHES[r.hour[1]]} gives ${name(r.hour)}.`)]);
+        const firstHourIdx = mod((ds % 5) * 2, 10);
+        steps.push([T("时柱", "Hour"), EN() ? pillarEn(r.hour) : name(r.hour), T(
+          `每两小时一个时辰，${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} 属${BRANCHES[r.hour[1]]}时。${STEMS[ds]}日的子时是${STEMS[firstHourIdx]}子，数到${BRANCHES[r.hour[1]]} → ${name(r.hour)}。`,
+          `The day has twelve two-hour periods; ${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} falls in the ${branchEn(r.hour[1])} hour. On a ${stemEn(ds)} day the first (Zi 子) hour is ${STEM_PY[firstHourIdx]}-Zi ${STEMS[firstHourIdx]}子; counting forward to ${branchEn(r.hour[1])} gives ${pillarEn(r.hour)}.`)]);
       }
       const warn = r.toTerm < 0.03 ? `<p class="wp-bz-warn">⚠ ${T(
         "这个时刻离交节不到半小时。本页的太阳位置公式误差约 15 分钟，月柱（立春前后还包括年柱）可能差一位，请以专业历表为准。",
@@ -160,7 +168,7 @@
         const item = (c) => `<li><a href="${pre}${c.u}"><code>${c.id}</code></a> <span>${c.p}</span>` + (c.r ? ` <a class="rv" href="${pre}${c.r}">${T("复盘", "review")} →</a>` : "") + `</li>`;
         const head = T(
           `书里按「日干 × 月支」把命例分成 120 格。你在 <b>${STEMS[ds]}日 · ${BRANCHES[r.month[1]]}月</b> 这一格，本站收录的命例里有 <b>${same.length}</b> 个同格：`,
-          `Charts can be sorted into 120 cells by day stem × month branch. Yours is the <b>${STEMS[ds]} day · ${BRANCHES[r.month[1]]} month</b> cell; <b>${same.length}</b> of the charts transcribed on this site fall in the same cell:`);
+          `Charts can be sorted into 120 cells by day stem × month branch. Yours is the <b>${stemEn(ds)} day · ${branchEn(r.month[1])} month</b> cell; <b>${same.length}</b> of the charts transcribed on this site fall in the same cell:`);
         cell.innerHTML = `<h3>${T("📚 书里和你同一格的命例", "📚 Charts in the books that fall in the same cell")}</h3><p>${head}</p>` +
           (exact.length ? `<p class="wp-bz-exact">${T("其中四柱完全相同的：", "With exactly the same four pillars: ")}${exact.map((c) => `<a href="${pre}${c.u}"><code>${c.id}</code></a>`).join(" ")}</p>` : "") +
           (same.length ? `<ul class="wp-bz-list">${same.slice(0, 12).map(item).join("")}</ul>` : "") +

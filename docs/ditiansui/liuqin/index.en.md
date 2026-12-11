@@ -14,7 +14,7 @@ The *Liuqin Lun* (六亲论) applies the principles to human affairs: spouse, ch
 | 8 | [才德 Talent and Virtue](42-caide.md) | 卷三·七三 – 卷三·七六 | 3 |
 | 9 | [奋郁 Rising and Stifled](43-fenyu.md) | 卷三·七七 – 卷三·八〇 | 4 |
 | 10 | [恩怨 Gratitude and Grudge](44-enyuan.md) | 卷三·八一 – 卷三·八三 | 3 |
-| 11 | [闲神 Idle Gods](45-xianshen.md) | 卷三·八四 – 卷三·九一 | 6 |
+| 11 | [闲神 Xianshen](45-xianshen.md) | 卷三·八四 – 卷三·九一 | 6 |
 | 12 | [从象 Following Forms](46-congxiang.md) | 卷三·九一 – 卷三·九八 | 10 |
 | 13 | [化象 Transforming Forms](47-huaxiang.md) | 卷三·九八 – 卷三·一〇三 | 5 |
 | 14 | [假从 False Following](48-jiacong.md) | 卷三·一〇四 – 卷三·一〇七 | 5 |
@@ -31,5 +31,5 @@ The *Liuqin Lun* (六亲论) applies the principles to human affairs: spouse, ch
 | 25 | [疾病 Illness](59-jibing.md) | 卷四·六三 – 卷四·八五 | 24 |
 | 26 | [出身 Origins](60-chushen.md) | 卷四·八五 – 卷四·一〇二 | 28 |
 | 27 | [地位 Rank](61-diwei.md) | 卷四·一〇三 – 卷四·一一三 | 19 |
-| 28 | [岁运 Years and Luck Periods](62-suiyun.md) | 卷四·一一四 – 卷四·一二三 | 6 |
+| 28 | [岁运 Years and Dayun](62-suiyun.md) | 卷四·一一四 – 卷四·一二三 | 6 |
 | 29 | [贞元 Zhen and Yuan (End and Beginning)](63-zhenyuan.md) | 卷四·一二三 – 卷四·一二五 | — |

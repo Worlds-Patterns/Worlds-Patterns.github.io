@@ -1,0 +1,361 @@
+"""Formal checks for four-layer annotation separation, permanent anchors,
+optional sidecar metadata, lossless base-text protection, and bilingual sync.
+
+Run standalone:
+    python formal/annotations_check.py
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import sys
+import tempfile
+from html.parser import HTMLParser
+from types import SimpleNamespace
+
+import markdown
+import yaml
+from mkdocs.config import load_config
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, "hooks"))
+import annotations as A  # noqa: E402
+
+
+def _make_page(src_uri: str, title: str = "Test", canonical_url: str = "https://sundekun.com/test/", meta: dict | None = None):
+    return SimpleNamespace(
+        file=SimpleNamespace(src_uri=src_uri),
+        title=title,
+        canonical_url=canonical_url,
+        meta=meta or {},
+    )
+
+
+def _strip_mine_annos(html_text: str) -> str:
+    """Remove all `<div class="anno anno-mine"...>...</div>` subtrees from compiled HTML."""
+
+    class _Stripper(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.out: list[str] = []
+            self.skip_depth = 0
+
+        def handle_starttag(self, tag, attrs):
+            if self.skip_depth > 0:
+                if tag not in A.VOID:
+                    self.skip_depth += 1
+                return
+            cls = (dict(attrs).get("class") or "").split()
+            if tag == "div" and "anno" in cls and "anno-mine" in cls:
+                self.skip_depth = 1
+                return
+            self.out.append(self.get_starttag_text())
+
+        def handle_startendtag(self, tag, attrs):
+            if self.skip_depth == 0:
+                self.out.append(self.get_starttag_text())
+
+        def handle_endtag(self, tag):
+            if self.skip_depth > 0:
+                self.skip_depth -= 1
+                return
+            self.out.append(f"</{tag}>")
+
+        def handle_data(self, data):
+            if self.skip_depth == 0:
+                self.out.append(data)
+
+        def handle_entityref(self, name):
+            if self.skip_depth == 0:
+                self.out.append(f"&{name};")
+
+        def handle_charref(self, name):
+            if self.skip_depth == 0:
+                self.out.append(f"&#{name};")
+
+        def handle_comment(self, data):
+            if self.skip_depth == 0:
+                self.out.append(f"<!--{data}-->")
+
+    p = _Stripper()
+    p.feed(html_text)
+    p.close()
+    return "".join(p.out)
+
+
+def _norm_html(s: str) -> str:
+    return re.sub(r">\s+<", "><", s).strip()
+
+
+def _base_text_hashes() -> dict[str, str]:
+    hashes: dict[str, str] = {}
+    for sub in ("ditiansui/tongshen", "ditiansui/liuqin", "qianli"):
+        d = os.path.join(REPO, "docs", sub)
+        for root, dirs, names in os.walk(d):
+            dirs.sort()
+            for n in sorted(names):
+                if n.endswith(".md"):
+                    p = os.path.join(root, n)
+                    hashes[os.path.relpath(p, REPO)] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return hashes
+
+
+def _temp_repo_cfg(tmp: str, lang: str = "zh") -> tuple[dict, str, str]:
+    docs = os.path.join(tmp, "docs")
+    os.symlink(os.path.join(REPO, "docs"), docs)
+    os.symlink(os.path.join(REPO, "data"), os.path.join(tmp, "data"))
+    ann = os.path.join(tmp, "annotations")
+    os.makedirs(ann)
+    with open(os.path.join(REPO, "annotations", "verified_reviews.yml"), encoding="utf-8") as src_f:
+        with open(os.path.join(ann, "verified_reviews.yml"), "w", encoding="utf-8") as dst_f:
+            dst_f.write(src_f.read())
+    cfg = {
+        "docs_dir": docs,
+        "repo_url": "https://github.com/Worlds-Patterns/Worlds-Patterns.github.io",
+        "theme": {"language": lang},
+        "extra": {
+            "annotator": "dekunsun",
+            "repo_branch": "main",
+            "concept_pages": {
+                "十神": "concepts/ganzhi.md",
+                "通根": "concepts/kanpan.md",
+                "透干": "concepts/kanpan.md",
+            },
+        },
+    }
+    return cfg, docs, ann
+
+
+def check() -> list[str]:
+    ok: list[str] = []
+    before_hashes = _base_text_hashes()
+    assert len(before_hashes) >= 65
+
+    # 1. Path consistency & positive provenance whitelist audit on live repo
+    assert not os.path.exists(os.path.join(REPO, "ditiansui.md")), "Unexpected root ditiansui.md"
+    assert not os.path.exists(os.path.join(REPO, "qianli.md")), "Unexpected root qianli.md"
+    assert os.path.isfile(os.path.join(REPO, "annotations", "ditiansui.md"))
+    assert os.path.isfile(os.path.join(REPO, "annotations", "qianli.md"))
+    manifest = yaml.safe_load(open(os.path.join(REPO, "annotations", "verified_reviews.yml"), encoding="utf-8"))
+    verified_ids = set(manifest["verified_author_reviews"])
+    assert len(verified_ids) == 144
+
+    live_cfg = {
+        "docs_dir": os.path.join(REPO, "docs"),
+        "repo_url": "https://github.com/Worlds-Patterns/Worlds-Patterns.github.io",
+        "theme": {"language": "zh"},
+        "extra": {"annotator": "dekunsun", "repo_branch": "main", "concept_pages": {}},
+    }
+    A.on_pre_build(live_cfg)
+    assert A.VERIFIED_REVIEWS == verified_ids
+    mine_zh = {n.id for n in A._all_mine("zh") if n.meta.get("kind") == "复盘"}
+    assert mine_zh == verified_ids, f"Mismatch with whitelist: {len(mine_zh)}"
+    assert all(n.meta.get("source") != "补编" for n in A._all_mine("zh"))
+    assert "补编" not in A._notes_index(_make_page("notes.md", "我的批注"), "zh")
+    ok.append("四层隔离与白名单：144 篇亲笔复盘均与 annotations/verified_reviews.yml 一致，未混入 152 篇补编")
+
+    # 2. Layer boundary enforcement & missing provenance guards
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg, _, ann = _temp_repo_cfg(tmp)
+        with open(os.path.join(ann, "ditiansui.md"), "w", encoding="utf-8") as f:
+            f.write("## DTS·04·01·a\n来源: 补编\n\n草稿不应放在 annotations 目录。\n")
+        try:
+            A.on_pre_build(cfg)
+            raise AssertionError("来源: 补编 inside annotations/ should fail")
+        except SystemExit as exc:
+            assert "[annotations: layer-violation]" in str(exc)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        real_docs = os.path.join(REPO, "docs")
+        t_docs = os.path.join(tmp, "docs")
+        os.makedirs(os.path.join(t_docs, "ditiansui", "tongshen"))
+        os.symlink(os.path.join(real_docs, "ditiansui", "tongshen", "04-zhiming.md"),
+                   os.path.join(t_docs, "ditiansui", "tongshen", "04-zhiming.md"))
+        with open(os.path.join(t_docs, "ditiansui", "tongshen", "01-extra.md"), "w", encoding="utf-8") as f:
+            f.write("# Extra\n\n::: 注 DTS·01·9·a\n类型: 批评\n---\n未标来源的内嵌批注应报错。\n:::\n")
+        cfg = {"docs_dir": t_docs, "repo_url": "https://github.com/Worlds-Patterns/Worlds-Patterns.github.io",
+               "theme": {"language": "zh"}, "extra": {"annotator": "dekunsun", "repo_branch": "main", "concept_pages": {}}}
+        try:
+            A.on_pre_build(cfg)
+            raise AssertionError("Unattributed inline note should fail missing-provenance")
+        except SystemExit as exc:
+            assert "[annotations: missing-provenance]" in str(exc)
+    ok.append("来源约束：annotations/ 拒收补编草稿（layer-violation），行内未署来源阻断构建（missing-provenance）")
+
+    # 3. Optional fields, natural blank-line syntax, and all 4 anchor-invariance tests
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg, _, ann = _temp_repo_cfg(tmp)
+        with open(os.path.join(ann, "ditiansui.md"), "w", encoding="utf-8") as f:
+            f.write(
+                "## DTS·04·1·a | 不用财星尽可劫\n\n"
+                "日期: 2026-12-11\n"
+                "概念: 通根, 透干\n"
+                "类型: 随文批注\n"
+                "相关命例: DTS-05-01\n"
+                "结构标签: 显隐关系, 位置依赖\n\n"
+                "这里写我对原文的理解……\n"
+            )
+        with open(os.path.join(ann, "qianli.md"), "w", encoding="utf-8") as f:
+            f.write(
+                "## QLMG·1·01·a\n\n"
+                "注意：完全不填任何元数据行时，正文里的冒号也应完整保留。\n"
+            )
+        A.on_pre_build(cfg)
+        n1 = A.NOTES["zh"]["DTS·04·1·a"]
+        n2 = A.NOTES["zh"]["QLMG·1·01·a"]
+        assert n1.meta["kind"] == "随文批注"
+        assert n1.concepts == ["通根", "透干"]
+        assert n1.related_charts == ["DTS·05·01"]
+        assert n1.structure_tags == ["显隐关系", "位置依赖"]
+        assert n1.body == "这里写我对原文的理解……"
+        assert n2.meta["kind"] == "批注"
+        assert n2.body.startswith("注意：")
+        rendered_1 = A._render(n1, _make_page(n1.src, n1.title), cfg, "zh")
+        assert '<span class="anno-tag">显隐关系</span>' in rendered_1
+        assert "[DTS·05·01]" in rendered_1
+        pos_orig = ((n1.src, n1.anchor), (n2.src, n2.anchor))
+
+        # (a) Insert new notes before existing ones
+        # (b) Edit body prose & optional metadata
+        with open(os.path.join(ann, "ditiansui.md"), "w", encoding="utf-8") as f:
+            f.write(
+                "## DTS·04·2·a | 如财可养命\n\n先插在前面的一条跨页标测试。\n\n"
+                "## DTS·04·1·a | 不用财星尽可劫\n\n"
+                "日期: 2026-12-12\n概念: 十神\n结构标签: 位置依赖\n\n修改后的批注正文。\n"
+            )
+        with open(os.path.join(ann, "qianli.md"), "w", encoding="utf-8") as f:
+            f.write(
+                "## QLMG·1·02·a\n\n前插的一条命例批注。\n\n"
+                "## QLMG·1·01·a\n格局: 伤官佩印\n\n修改后补充格局与新正文。\n"
+            )
+        A.on_pre_build(cfg)
+        assert ((A.NOTES["zh"]["DTS·04·1·a"].src, A.NOTES["zh"]["DTS·04·1·a"].anchor),
+                (A.NOTES["zh"]["QLMG·1·01·a"].src, A.NOTES["zh"]["QLMG·1·01·a"].anchor)) == pos_orig
+
+        # (c) Check missing-en log notice before adding EN, then (d) add EN translation and assert same anchor
+        assert "DTS·04·1·a" in A.SYNC_STATUS["missing_en"]
+        assert "[annotations: missing-en]" in A.check_sync_report("en")
+        with open(os.path.join(ann, "ditiansui.en.md"), "w", encoding="utf-8") as f:
+            f.write("## DTS·04·1·a\n\nEnglish note keeping identical anchor.\n")
+        with open(os.path.join(ann, "qianli.en.md"), "w", encoding="utf-8") as f:
+            f.write("## QLMG·1·01·a\n\nEnglish chart note keeping identical anchor.\n")
+        A.on_pre_build(cfg)
+        assert "DTS·04·1·a" not in A.SYNC_STATUS["missing_en"]
+        assert ((A.NOTES["en"]["DTS·04·1·a"].src, A.NOTES["en"]["DTS·04·1·a"].anchor),
+                (A.NOTES["en"]["QLMG·1·01·a"].src, A.NOTES["en"]["QLMG·1·01·a"].anchor)) == pos_orig
+    ok.append("可选元数据与永久锚点：空行分隔/零元数据/相关命例/结构标签均正常，插条/改文/加译文 URL 锚点 100% 不变")
+
+    # 3e. Reordering chapters does not alter explicit-ID target or anchor
+    with tempfile.TemporaryDirectory() as tmp:
+        t_docs = os.path.join(tmp, "docs")
+        os.makedirs(os.path.join(t_docs, "ditiansui", "tongshen"))
+        for name in ("04-zhiming.md", "05-liqi.md"):
+            os.symlink(os.path.join(REPO, "docs", "ditiansui", "tongshen", name),
+                       os.path.join(t_docs, "ditiansui", "tongshen", name))
+        os.symlink(os.path.join(REPO, "docs", "ditiansui", "tongshen", "01-tiandao.md"),
+                   os.path.join(t_docs, "ditiansui", "tongshen", "99-reordered.md"))
+        os.makedirs(os.path.join(tmp, "annotations"))
+        with open(os.path.join(tmp, "annotations", "ditiansui.md"), "w", encoding="utf-8") as f:
+            f.write("## DTS·04·1·a | 不用财星尽可劫\n\n章节增删调序后锚点仍应锁定在 04-zhiming。\n")
+        cfg = {"docs_dir": t_docs, "repo_url": "https://github.com/Worlds-Patterns/Worlds-Patterns.github.io",
+               "theme": {"language": "zh"}, "extra": {"annotator": "dekunsun", "repo_branch": "main", "concept_pages": {}}}
+        A.on_pre_build(cfg)
+        assert A.NOTES["zh"]["DTS·04·1·a"].src == "ditiansui/tongshen/04-zhiming.md"
+        assert A.NOTES["zh"]["DTS·04·1·a"].anchor == "dts-04-1-a"
+    ok.append("章节调序不变性：篇目增删或顺序调整不改变既有批注目标路径与 #dts-04-1-a 锚点")
+
+    # 4. Lossless base-text recovery after stripping mounted sidecar HTML (ZH + Traditional/Simplified + QLMG chart notes)
+    mk_cfg = load_config(os.path.join(REPO, "mkdocs.yml"))
+    exts, ext_cfgs = mk_cfg["markdown_extensions"], mk_cfg["mdx_configs"]
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg, docs, ann = _temp_repo_cfg(tmp)
+        A.on_pre_build(cfg)
+
+        p04_raw = open(os.path.join(REPO, "docs", "ditiansui", "tongshen", "04-zhiming.md"), encoding="utf-8").read()
+        p04_page = _make_page("ditiansui/tongshen/04-zhiming.md", "知命", meta={"底本": "繁体"})
+        base04_html = A.on_page_content(
+            markdown.markdown(A.on_page_markdown(p04_raw, p04_page, cfg, None), extensions=exts, extension_configs=ext_cfgs),
+            p04_page, cfg, None,
+        )
+
+        ql_raw = open(os.path.join(REPO, "docs", "qianli", "01-diyiji.md"), encoding="utf-8").read()
+        ql_page = _make_page("qianli/01-diyiji.md", "第一集", meta={"底本": "繁体"})
+        baseql_html = A.on_page_content(
+            markdown.markdown(A.on_page_markdown(ql_raw, ql_page, cfg, None), extensions=exts, extension_configs=ext_cfgs),
+            ql_page, cfg, None,
+        )
+
+        # Now mount passage + cross-marker + chart sidecar notes
+        with open(os.path.join(ann, "ditiansui.md"), "w", encoding="utf-8") as f:
+            f.write(
+                "## DTS·04·1·a | 不用财星尽可劫\n\n随文批注回归测试。\n\n"
+                "## DTS·04·2·a | 如财可养命\n\n跨 `<!-- p:卷一·五 -->` 标记挂载。\n\n"
+                "## DTS·04·01·a\n\n命例卡下挂载。\n"
+            )
+        with open(os.path.join(ann, "qianli.md"), "w", encoding="utf-8") as f:
+            f.write("## QLMG·1·01·a\n\n千里命稿命例下挂载。\n")
+        A.on_pre_build(cfg)
+
+        mnt04_html = A.on_page_content(
+            markdown.markdown(A.on_page_markdown(p04_raw, p04_page, cfg, None), extensions=exts, extension_configs=ext_cfgs),
+            p04_page, cfg, None,
+        )
+        mntql_html = A.on_page_content(
+            markdown.markdown(A.on_page_markdown(ql_raw, ql_page, cfg, None), extensions=exts, extension_configs=ext_cfgs),
+            ql_page, cfg, None,
+        )
+        assert 'class="anno anno-mine"' in mnt04_html and 'id="dts-04-01-a"' in mnt04_html
+        assert 'id="qlmg-1-01-a"' in mntql_html
+        assert _norm_html(_strip_mine_annos(mnt04_html)) == _norm_html(base04_html)
+        assert _norm_html(_strip_mine_annos(mntql_html)) == _norm_html(baseql_html)
+    ok.append("底本保护与无损还原：删去 HTML 中旁注后《知命》（简繁双份）与《千里命稿》还原结果与未挂批注底本完全一致")
+
+    # 5. Bilingual sync & error diagnostics (duplicate, invalid anchor, orphan EN ID)
+    with tempfile.TemporaryDirectory() as tmp:
+        cfg, _, ann = _temp_repo_cfg(tmp)
+
+        with open(os.path.join(ann, "qianli.md"), "w", encoding="utf-8") as f:
+            f.write("## QLMG·1·01·a\n\n第一条。\n\n## QLMG·1·01·a\n\n重复条。\n")
+        try:
+            A.on_pre_build(cfg)
+            raise AssertionError("Duplicate ID did not fail")
+        except SystemExit as exc:
+            assert "[annotations: duplicate-id]" in str(exc)
+
+        with open(os.path.join(ann, "qianli.md"), "w", encoding="utf-8") as f:
+            f.write("## QLMG·1·01·a\n\n正常。\n")
+        with open(os.path.join(ann, "qianli.en.md"), "w", encoding="utf-8") as f:
+            f.write("## QLMG·1·99·a\n\nOrphaned English note ID.\n")
+        try:
+            A.on_pre_build(cfg)
+            raise AssertionError("Orphaned EN ID did not fail")
+        except SystemExit as exc:
+            assert "[annotations: orphan-en-id]" in str(exc)
+
+        os.remove(os.path.join(ann, "qianli.en.md"))
+        for bad_hdr in (
+            "## DTS·04·9·a | 根本不存在的句子",
+            "## DTS·04·9·a | 命",
+            "## DTS·04·9·a | 高宗純皇帝御造",
+            "## DTS·99·99·a",
+        ):
+            with open(os.path.join(ann, "ditiansui.md"), "w", encoding="utf-8") as f:
+                f.write(f"{bad_hdr}\n\n应触发 invalid-anchor。\n")
+            try:
+                A.on_pre_build(cfg)
+                raise AssertionError(f"Invalid anchor {bad_hdr} did not fail")
+            except SystemExit as exc:
+                assert "[annotations: invalid-anchor]" in str(exc)
+    ok.append("中英同步与防错诊断：duplicate-id / orphan-en-id / invalid-anchor / missing-en 四类状态全部精确检出")
+
+    after_hashes = _base_text_hashes()
+    assert before_hashes == after_hashes, "Base text files on disk changed!"
+    ok.append(f"磁盘底本零改动校验：{len(after_hashes)} 个古籍底本文件 SHA-256 哈希前后完全一致")
+    return ok
+
+
+if __name__ == "__main__":
+    for line in check():
+        print("✓", line)

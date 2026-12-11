@@ -1,5 +1,5 @@
-# Annotations
+# My Notes
 
-Every annotation on the site, newest first. The list is generated when the site is built. Click an ID to see the annotation in context.
+This index gathers all of my own personal annotations and worked case reviews—both passage/chart notes mounted directly below the classical texts and my 144 *Di Tian Sui* case reviews (excluding unreviewed supplementary drafts)—sorted newest first. Click an ID to jump straight to its place in context.
 
 <!-- 注释索引 -->

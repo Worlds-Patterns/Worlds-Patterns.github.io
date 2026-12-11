@@ -28,7 +28,10 @@ jobs:
         run: |
           python formal/ganzhi.py
           python formal/bagua.py && python formal/charts.py
+          python formal/annotations_check.py
+          python formal/terminology_check.py
       - run: mkdocs build --strict
+      - run: python formal/terminology_check.py --check-built
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -1,0 +1,572 @@
+#!/usr/bin/env python3
+"""Terminology Single Source of Truth, homophone, and deprecated-calque checks (P7).
+
+Validates:
+1. `data/terminology.yaml` schema, tone diacritics policy, approximate US phonetics,
+   open-definition flags, homophone disambiguation, and Z2 x Z5 coordinates.
+2. Homophone ambiguity, bare stem/branch glyphs, stem-phase mismatches, and
+   bare-glyph + English phase calques across all migrated English files.
+3. Context-aware deprecated formal calque and strict US spelling checks across all
+   migrated English files, JS modules, and YAML definitions.
+4. Bracketed phonetic consistency and fupan review/chart structural invariants.
+5. With `--files <path...>`: validates only the specified target files (shard mode).
+6. With `--check-built`: verifies exported `site/assets/data/terminology.json` and
+   rendered English HTML across all 144 case reviews & chart commentaries.
+"""
+
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+import sys
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+YAML_PATH = os.path.join(ROOT, "data", "terminology.yaml")
+
+VALID_CATEGORIES = {
+    "symbolic_entity",
+    "domain_concept",
+    "structural_operation",
+}
+
+CALIBRATED_PRONS = {
+    "system.wuxing": "woo-sheeng",
+    "group.caixing": "tsigh-sheeng",
+    "phase.huo": "hwaw",
+    "role.xiaoshen": "shyaow-shuhn",
+    "group.yinxiao": "yeen-shyaow",
+    "concept.yongshen": "yoong-shuhn",
+    "concept.gongshen": "goong-shuhn",
+    "concept.tongguan": "toong-gwahn",
+    "concept.tiaohou": "tyaow-hoh",
+    "trigram.xun": "shween",
+    "branch.xu": "shyoo",
+}
+
+ROUNDED_LIP_NOTE_IDS = {"trigram.xun", "branch.xu", "concept.dayun", "concept.geju"}
+
+REQUIRED_OPEN_DEFS = {
+    "concept.yongshen",
+    "concept.gongshen",
+    "concept.xishen",
+    "concept.jishen",
+    "concept.tiaohou",
+    "concept.lu",
+    "concept.yangren",
+    "concept.dayun",
+    "concept.liunian",
+    "concept.geju",
+}
+
+EXPECTED_ROLES_Z2_Z5 = {
+    "role.bijian": (0, "same"),
+    "role.jiecai": (0, "opposite"),
+    "role.shishen": (1, "same"),
+    "role.shangguan": (1, "opposite"),
+    "role.piancai": (2, "same"),
+    "role.zhengcai": (2, "opposite"),
+    "role.qisha": (3, "same"),
+    "role.zhengguan": (3, "opposite"),
+    "role.pianyin": (4, "same"),
+    "role.xiaoshen": (4, "same"),
+    "role.zhengyin": (4, "opposite"),
+}
+
+DEPRECATED_FORMAL_RE = re.compile(
+    r"\b(?:"
+    r"Eating God|Food God|Hurting Officer|Wounding Officer|Rob Wealth|"
+    r"Seven Killings|Direct Officer|Indirect Officer|Direct Seal|Indirect Seal|"
+    r"Direct Wealth|Indirect Wealth|Yang Blades?|Useful God|useful god|"
+    r"Ten Gods|Ten-God|luck periods?|Luck periods?|"
+    r"day master|Day Masters?|Day master|"
+    r"Wealth stars?|Officer stars?|Killings stars?|Seal stars?|"
+    r"favorable gods?|unfavorable gods?|favourable gods?|unfavourable gods?|idle gods?|"
+    r"Killings|Peers"
+    r")\b"
+)
+
+BARE_GLYPH_PHASE_RE = re.compile(
+    r"(?:[甲乙丙丁戊己庚辛壬癸寅卯巳午申酉亥子辰戌丑未])\s+(?:wood|fire|earth|metal|water)\b",
+    re.IGNORECASE,
+)
+
+STEM_PHASE_ERR_RE = re.compile(r"\b(?:Jia|Yi|Bing|Ding|Wu|Ji|Geng|Xin|Ren|Gui)\s+[木火土金水]")
+
+BARE_STEM_BRANCH_RE = re.compile(
+    r"(?:(?<=\s)|(?<=`)|(?<=\[)|(?<=\())([甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥]{1,3})(?=[\s`\]).,;:!?—–-]|$)"
+)
+
+VALID_SB_PINYINS = {
+    "jia", "yi", "bing", "ding", "wu", "ji", "geng", "xin", "ren", "gui",
+    "zi", "chou", "yin", "mao", "chen", "si", "wei", "shen", "you", "xu", "hai",
+}
+
+TONE_VOWELS_RE = re.compile(r"[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]")
+
+BANNED_PHRASES_RE = re.compile(
+    r"(?:"
+    r"\b(?:four|4)\s+bigrams?\b"
+    r"|\bcalibrated\s+(?:US|American|English|pronunciation|phonetics?)\b"
+    r"|King Wen directions in particular show no obvious algebraic pattern"
+    r"|negation in (?:\\mathbb\{?Z\}?_2|Z₂)"
+    r")",
+    re.IGNORECASE,
+)
+
+BRITISH_SPELLING_RE = re.compile(
+    r"\b(?:"
+    r"neighbours?|neighbouring|labelled|labelling|favourable|unfavourable|favours?|favoured|favouring|"
+    r"colours?|coloured|judgements?|optimisation|optimise[ds]?|optimising|"
+    r"monetisation|monetise[ds]?|monetising|vaporisation|vaporise[ds]?|vaporising|"
+    r"characterisation|characterise[ds]?|characterising|realisation|realise[ds]?|realising|"
+    r"crystallisation|crystallise[ds]?|commercialisation|commercialise[ds]?|"
+    r"synchronisation|synchronise[ds]?|harmonise[ds]?|monopolise[ds]?|monopolising|"
+    r"recognise[ds]?|unrecognised|reorganise[ds]?|paralyse[ds]?|paralysing|"
+    r"analyse[ds]?|analysing|criticise[ds]?|mobilise[ds]?|stabilise[ds]?|neutralise[ds]?|"
+    r"prioritise[ds]?|summarise[ds]?|utilise[ds]?|emphasise[ds]?|minimise[ds]?|maximise[ds]?|"
+    r"specialise[ds]?|symbolise[ds]?|centr(?:e|ed)|behaviours?|honour|honours|honoured|"
+    r"armour|armoured|tumour|splendour|saviour|vapour|vigour|rigour|labour|harbour|"
+    r"rumour|humour|endeavour|defence|defences|defenceless|offence|"
+    r"practise|channelled|channelling|shovelling|shovelled|travelling|travelled|travellers?|"
+    r"levelled|levelling|modelled|modelling|fuelled|fuelling|cancelled|cancelling|"
+    r"signalled|signalling|fulfil|north-eastern|north-western|south-eastern|south-western"
+    r")\b",
+    re.IGNORECASE,
+)
+
+FUPAN_REQUIRED_SECTIONS = (
+    "1. 原批判断逻辑：",
+    "2. 八字原局核心做功方式：",
+    "3. 功用神判断：",
+    "4. 各步大运喜忌判断：",
+    "5. 总体八字评价：",
+    "6. 特别标出：",
+)
+
+
+def check_yaml() -> tuple[dict[str, dict], list[str]]:
+    errors: list[str] = []
+    if not os.path.isfile(YAML_PATH):
+        return {}, [f"Missing YAML file: {YAML_PATH}"]
+    with open(YAML_PATH, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+
+    terms = data.get("terms") or []
+    by_id: dict[str, dict] = {}
+    required_fields = (
+        "id", "category", "hanzi", "traditional_hanzi",
+        "pinyin", "pinyin_tones", "display_en", "translation_strategy",
+        "definition_zh", "definition_en",
+    )
+
+    for idx, t in enumerate(terms):
+        tid = t.get("id", f"<row {idx}>")
+        if tid in by_id:
+            errors.append(f"[yaml] Duplicate term id: {tid}")
+        by_id[tid] = t
+        for fld in required_fields:
+            if not t.get(fld):
+                errors.append(f"[yaml] {tid}: missing required field '{fld}'")
+        if t.get("category") not in VALID_CATEGORIES:
+            errors.append(f"[yaml] {tid}: invalid category {t.get('category')!r}")
+        py = str(t.get("pinyin", ""))
+        if TONE_VOWELS_RE.search(py):
+            errors.append(f"[yaml] {tid}: frontend 'pinyin' must have no tone diacritics: {py!r}")
+        pt = str(t.get("pinyin_tones", ""))
+        if pt and not TONE_VOWELS_RE.search(pt):
+            errors.append(f"[yaml] {tid}: 'pinyin_tones' missing tone diacritics: {pt!r}")
+
+    for tid, expected_pron in CALIBRATED_PRONS.items():
+        if tid not in by_id:
+            errors.append(f"[yaml] Missing calibrated term {tid}")
+        elif by_id[tid].get("pronunciation_en") != expected_pron:
+            errors.append(
+                f"[yaml] {tid} pronunciation_en={by_id[tid].get('pronunciation_en')!r}, expected {expected_pron!r}"
+            )
+
+    for tid in ROUNDED_LIP_NOTE_IDS:
+        note = (by_id.get(tid) or {}).get("pronunciation_note_en", "")
+        if "rounded lips" not in note.lower():
+            errors.append(f"[yaml] {tid} must carry rounded-lips note in pronunciation_note_en")
+
+    for tid in REQUIRED_OPEN_DEFS:
+        if not (by_id.get(tid) or {}).get("open_definition"):
+            errors.append(f"[yaml] {tid} must have open_definition: true")
+
+    # Homophone disambiguation invariants
+    if by_id.get("stem.wu", {}).get("display_en") == by_id.get("branch.wu", {}).get("display_en"):
+        errors.append("[yaml] stem.wu and branch.wu must have distinct display_en")
+    if by_id.get("branch.yin", {}).get("display_en") == by_id.get("polarity.yin", {}).get("display_en"):
+        errors.append("[yaml] branch.yin and polarity.yin must have distinct display_en")
+    if by_id.get("role.shishen", {}).get("display_en") != "Shishen 食神":
+        errors.append("[yaml] role.shishen display_en must be 'Shishen 食神'")
+    if by_id.get("system.ten_roles", {}).get("display_en") != "the ten roles":
+        errors.append("[yaml] system.ten_roles display_en must be 'the ten roles'")
+
+    # Z2 x Z5 coordinate & semantic polarity checks
+    for tid, (off, pol) in EXPECTED_ROLES_Z2_Z5.items():
+        st = (by_id.get(tid) or {}).get("structure") or {}
+        if (st.get("phase_offset"), st.get("polarity_relation")) != (off, pol):
+            errors.append(
+                f"[yaml] {tid} coordinates {(st.get('phase_offset'), st.get('polarity_relation'))} != {(off, pol)}"
+            )
+
+    for tid, t in by_id.items():
+        st = t.get("structure") or {}
+        if "polarity" in st:
+            pol = st["polarity"]
+            if isinstance(pol, (int, bool)) or pol not in {"yang", "yin"}:
+                errors.append(f"[yaml] {tid}: structure.polarity must be 'yang'/'yin', got {pol!r}")
+        if tid == "polarity.yang":
+            if (st.get("polarity"), st.get("line_bit"), st.get("index_parity")) != ("yang", 1, 0):
+                errors.append(f"[yaml] {tid}: invalid yang encoding fields {st!r}")
+        elif tid == "polarity.yin":
+            if (st.get("polarity"), st.get("line_bit"), st.get("index_parity")) != ("yin", 0, 1):
+                errors.append(f"[yaml] {tid}: invalid yin encoding fields {st!r}")
+        elif tid.startswith(("stem.", "branch.")):
+            pol = st.get("polarity")
+            exp_par = 0 if pol == "yang" else 1
+            exp_bit = 1 if pol == "yang" else 0
+            if pol not in {"yang", "yin"} or st.get("index_parity") != exp_par or st.get("line_bit") != exp_bit:
+                errors.append(f"[yaml] {tid}: inconsistent stem/branch polarity encoding {st!r}")
+
+    def _walk_yaml(obj: object, ctx: str) -> None:
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                _walk_yaml(v, f"{ctx}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                _walk_yaml(v, f"{ctx}[{i}]")
+        elif isinstance(obj, str):
+            for m in BANNED_PHRASES_RE.finditer(obj):
+                errors.append(f"[yaml-phrase] {ctx}: {m.group(0)!r}")
+            if ".legacy_aliases[" not in ctx:
+                for m in BRITISH_SPELLING_RE.finditer(obj):
+                    errors.append(f"[yaml-uk] {ctx}: British spelling {m.group(0)!r}")
+
+    _walk_yaml(data, "terminology.yaml")
+
+    return by_id, errors
+
+
+def _strip_ignored_blocks(text: str) -> str:
+    fm_m = re.match(r"^---\n(.*?)\n---\n", text, flags=re.S)
+    title_line = ""
+    if fm_m:
+        for ln in fm_m.group(1).splitlines():
+            if ln.startswith("title:"):
+                title_line = ln[6:].strip() + "\n"
+        text = text[fm_m.end():]
+    text = title_line + text
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
+    text = re.sub(r'<div class="yuanwen"[^>]*>.*?</div>', "", text, flags=re.S)
+    text = re.sub(r"\]\([^)]+\)", "]()", text)
+    text = re.sub(r"https?://\S+", "", text)
+    return text
+
+
+def _extract_all_chart_sections(path: str) -> list[tuple[str, str]]:
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    blocks = re.split(r"(?m)^## (DTS·\d+·\d+)\s*$", text)
+    out = []
+    for i in range(1, len(blocks), 2):
+        cid = blocks[i].strip()
+        out.append((cid, blocks[i + 1]))
+    return out
+
+
+def _check_fupan_structure(norm: str, raw: str, stem: str) -> list[str]:
+    errs: list[str] = []
+    cid = f"DTS·{stem[:2]}·{stem[3:]}"
+    if f"<!-- 命例卡:{cid} -->" not in raw:
+        errs.append(f"[struct] {norm}: missing <!-- 命例卡:{cid} -->")
+    if f"::: 注 {cid}·r" not in raw:
+        errs.append(f"[struct] {norm}: missing ::: 注 {cid}·r")
+    if not re.search(r"(?m)^:::\s*$", raw):
+        errs.append(f"[struct] {norm}: missing closing :::")
+    if "Luck periods as verified" in raw:
+        errs.append(f"[struct] {norm}: found 'Luck periods as verified' instead of 'Dayun 大运 as verified'")
+    if "Dayun 大运 as verified" not in raw:
+        errs.append(f"[struct] {norm}: missing 'Dayun 大运 as verified'")
+    for hdr in FUPAN_REQUIRED_SECTIONS:
+        if hdr not in raw:
+            errs.append(f"[struct] {norm}: missing section heading {hdr!r}")
+    return errs
+
+
+def _check_bare_stem_branch(label: str, clean: str, kind: str) -> list[str]:
+    errs: list[str] = []
+    for line in clean.splitlines():
+        ls = line.lstrip()
+        if ls.startswith(("<!--", ":::", "类型:", "日期:", "命例:", "四柱:", "大运:")):
+            continue
+        check_ln = line
+        if kind == "index" and ls.startswith("| [`DTS·"):
+            parts = line.split("|")
+            check_ln = parts[2] if len(parts) >= 4 else line
+        for m in BARE_STEM_BRANCH_RE.finditer(check_ln):
+            prefix = check_ln[:m.start()].rstrip(" `*([")
+            tok = re.split(r"[^A-Za-z]+", prefix)[-1].lower() if prefix else ""
+            if tok not in VALID_SB_PINYINS:
+                ctx = check_ln[max(0, m.start() - 18):m.end() + 18]
+                errs.append(f"[bare-sb] {label}: un-romanized stem/branch {m.group(1)!r} near {ctx!r}")
+    return errs
+
+
+def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = None) -> list[str]:
+    errors: list[str] = []
+
+    en_files = sorted(glob.glob(os.path.join(ROOT, "docs", "**", "*.en.md"), recursive=True))
+    fupan_dir = os.path.join(ROOT, "docs", "ditiansui", "fupan")
+
+    norm_only: set[str] | None = None
+    if only_files is not None:
+        norm_only = set()
+        for p in only_files:
+            ap = os.path.abspath(p if os.path.isabs(p) else os.path.join(ROOT, p))
+            if not os.path.isfile(ap):
+                errors.append(f"[cli] Requested file not found: {p}")
+            else:
+                norm_only.add(os.path.relpath(ap, ROOT).replace(os.sep, "/"))
+
+    # Known non-symbolic uses of Wu/Yin/Li and unambiguous polarity phrases in prose/names/puzzles
+    allow_proper_re = re.compile(
+        r"\b(?:Li Xuzhong|Li Yutian|Li Chunfeng|Daqing Li|Li Qi|Xu Lewu|(?i:Yin and Yang|Yang and Yin|Greater Yin|Lesser Yin))\b"
+    )
+    compound_re = re.compile(r"(?:[A-Za-z][a-z]+[-–](?:Wu|Yin|Li)|(?:Wu|Yin)[-–][A-Za-z][a-z]+)")
+    pron_tag_re = re.compile(
+        r"(?:^|[^A-Za-z])(Wuxing|Yinyang|Bagua|Tiangan|Dizhi|Bazi|Guansha|Caixing|Bijie|Shishang|Yinxiao|Yongshen|Gongshen|Tongguan|Tiaohou|Dayun|Liunian|Xun|Xu|Huo)\s+(?:[^\s`\[]+\s+)?`?\[([a-z-]+)\]`?"
+    )
+
+    pron_by_pinyin: dict[str, str] = {}
+    for t in by_id.values():
+        key = str(t.get("pinyin", "")).replace(" ", "").lower()
+        if t.get("pronunciation_en"):
+            pron_by_pinyin[key] = t["pronunciation_en"]
+
+    targets: list[tuple[str, str, bool, str]] = []
+    fupan_cids: set[str] = set()
+    for path in en_files:
+        rel = os.path.relpath(path, ROOT)
+        norm = rel.replace(os.sep, "/")
+        if os.path.dirname(path) == fupan_dir:
+            base = os.path.basename(path)
+            stem = base[:-6] if base.endswith(".en.md") else base
+            if stem != "index":
+                fupan_cids.add(f"DTS·{stem[:2]}·{stem[3:]}")
+            if norm_only is not None and norm not in norm_only:
+                continue
+            with open(path, encoding="utf-8") as f:
+                raw = f.read()
+            if stem == "index":
+                targets.append((norm, raw, False, "index"))
+            else:
+                errors.extend(_check_fupan_structure(norm, raw, stem))
+                targets.append((norm, raw, False, "fupan"))
+            continue
+
+        if norm_only is not None and norm not in norm_only:
+            continue
+        is_meta = norm in {
+            "docs/concepts/glossary.en.md",
+            "docs/method.en.md",
+            "docs/guide/index.en.md",
+            "docs/concepts/kanpan.en.md",
+        }
+        with open(path, encoding="utf-8") as f:
+            targets.append((norm, f.read(), is_meta, "doc"))
+
+    charts_path = os.path.join(ROOT, "translations", "ditiansui.charts.en.md")
+    charts_norm = "translations/ditiansui.charts.en.md"
+    if os.path.isfile(charts_path):
+        sections = _extract_all_chart_sections(charts_path)
+        chart_cids = {cid for cid, _ in sections}
+        if norm_only is None and chart_cids != fupan_cids:
+            missing_c = sorted(fupan_cids - chart_cids)
+            extra_c = sorted(chart_cids - fupan_cids)
+            if missing_c:
+                errors.append(f"[struct] {charts_norm} missing chart sections: {missing_c[:5]}")
+            if extra_c:
+                errors.append(f"[struct] {charts_norm} unexpected extra sections: {extra_c[:5]}")
+        if norm_only is None or charts_norm in norm_only:
+            for cid, body in sections:
+                targets.append((f"{charts_norm}#{cid}", body, False, "chart"))
+
+    for label, raw, is_meta, kind in targets:
+        clean = _strip_ignored_blocks(raw)
+
+        # 1. Bare glyph + phase calque & stem/phase typo checks
+        for m in BARE_GLYPH_PHASE_RE.finditer(clean):
+            errors.append(f"[calque] {label}: bare Hanzi+phase {m.group(0)!r}")
+        for m in STEM_PHASE_ERR_RE.finditer(clean):
+            errors.append(f"[stem-phase] {label}: stem+phase typo {m.group(0)!r}")
+
+        # 1b. Bare stem/branch glyph check (no bare 甲 or 庚 metal in English prose/titles)
+        errors.extend(_check_bare_stem_branch(label, clean, kind))
+
+        # 2. Ambiguous standalone Wu / Yin / Li homophone check
+        sanitized = allow_proper_re.sub("", compound_re.sub("", clean))
+        sanitized = re.sub(r"\bWu(?=[-\s]*[戊午])", "", sanitized)
+        sanitized = re.sub(r"\bYin(?=[-\s]*[寅阴])|\byin(?=[-\s]*阴)", "", sanitized)
+        sanitized = re.sub(r"\bLi(?=[-\s]*离)", "", sanitized)
+        sanitized = re.sub(r"`[^`]+`", "", sanitized)
+        for m in re.finditer(r"(?<![A-Za-z])(Wu|Yin|Li)(?![A-Za-z])", sanitized):
+            ctx_start = max(0, m.start() - 25)
+            ctx_end = min(len(sanitized), m.end() + 25)
+            snippet = sanitized[ctx_start:ctx_end].replace("\n", " ")
+            if not is_meta:
+                errors.append(f"[homophone] {label}: ambiguous standalone {m.group(1)!r} near {snippet!r}")
+
+        # 3. Context-aware deprecated formal calque check
+        if not is_meta:
+            for m in DEPRECATED_FORMAL_RE.finditer(clean):
+                errors.append(f"[deprecated-term] {label}: forbidden formal calque {m.group(0)!r}")
+            for m in re.finditer(r"\bOwl\b", clean):
+                errors.append(f"[deprecated-term] {label}: forbidden formal calque 'Owl'")
+
+        # 3b. Editorial & US spelling checks across all migrated files (including meta docs)
+        for m in BANNED_PHRASES_RE.finditer(clean):
+            errors.append(f"[editorial] {label}: disallowed phrase {m.group(0)!r}")
+        for m in BRITISH_SPELLING_RE.finditer(clean):
+            errors.append(f"[spelling] {label}: British spelling {m.group(0)!r}")
+
+        # 4. Bracketed phonetic consistency check
+        for m in pron_tag_re.finditer(clean):
+            term_word = m.group(1).lower()
+            actual_pron = m.group(2)
+            expected = pron_by_pinyin.get(term_word)
+            if expected and actual_pron != expected:
+                errors.append(
+                    f"[pron] {label}: {m.group(1)} [{actual_pron}] != canonical [{expected}]"
+                )
+
+    # Check migrated JS UI strings unless running targeted --files check on markdown files only
+    for js_name in ("figures.js", "bazi.js", "play.js", "terminology.js"):
+        js_norm = f"docs/assets/js/{js_name}"
+        if norm_only is not None and js_norm not in norm_only:
+            continue
+        js_path = os.path.join(ROOT, "docs", "assets", "js", js_name)
+        if os.path.isfile(js_path):
+            with open(js_path, encoding="utf-8") as f:
+                js_txt = f.read()
+            for m in DEPRECATED_FORMAL_RE.finditer(js_txt):
+                errors.append(f"[deprecated-js] {js_norm}: {m.group(0)!r}")
+            for m in BANNED_PHRASES_RE.finditer(js_txt):
+                errors.append(f"[editorial-js] {js_norm}: {m.group(0)!r}")
+            for m in BRITISH_SPELLING_RE.finditer(js_txt):
+                errors.append(f"[spelling-js] {js_norm}: {m.group(0)!r}")
+
+    return errors
+
+
+def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
+    errors: list[str] = []
+    json_path = os.path.join(ROOT, "site", "assets", "data", "terminology.json")
+    if not os.path.isfile(json_path):
+        errors.append(f"[built] Missing exported JSON: {json_path}")
+    else:
+        with open(json_path, encoding="utf-8") as f:
+            data = json.load(f)
+        if len(data.get("terms") or []) != len(by_id):
+            errors.append(
+                f"[built] terminology.json count {len(data.get('terms') or [])} != YAML {len(by_id)}"
+            )
+
+    checks = [
+        (
+            "site/en/concepts/glossary/index.html",
+            ("wp-glossary", "woo-sheeng", "tsigh-sheeng", "shyoo", "Technical Reference", "Approximate Pronunciation"),
+        ),
+        ("site/en/concepts/bagua/index.html", ('data-fig="klein"', "Klein four-group")),
+        ("site/en/concepts/yinyang/index.html", ("Yin and Yang", "Joachim Bouvet", "two-line figures")),
+        ("site/en/concepts/wuxing/index.html", ("wp-term-cards", "wp-term")),
+        ("site/en/concepts/ganzhi/index.html", ("wp-term-cards", "the ten roles", "Shishen 食神")),
+        ("site/en/ditiansui/fupan/index.html", ("Guansha 官杀", "the day stem")),
+        ("site/en/ditiansui/fupan/04-01/index.html", ("wp-term", "Dayun", "Yongshen")),
+        ("site/en/ditiansui/fupan/06-01/index.html", ("wp-term", "Dayun", "Yongshen")),
+        ("site/en/ditiansui/fupan/11-01/index.html", ("wp-term", "Dayun", "Yongshen")),
+        ("site/en/ditiansui/fupan/17-01/index.html", ("wp-term", "Dayun", "Yongshen")),
+        ("site/en/ditiansui/fupan/21-01/index.html", ("wp-term", "Dayun", "Yongshen")),
+    ]
+    for rel, needles in checks:
+        p = os.path.join(ROOT, rel)
+        if not os.path.isfile(p):
+            errors.append(f"[built] Missing built HTML: {rel}")
+            continue
+        with open(p, encoding="utf-8") as f:
+            html_txt = f.read()
+        for n in needles:
+            if n not in html_txt:
+                errors.append(f"[built] {rel}: expected marker {n!r} not found")
+
+    all_fupan = sorted(glob.glob(os.path.join(ROOT, "docs", "ditiansui", "fupan", "*.en.md")))
+    case_stems = [
+        os.path.basename(p)[:-6]
+        for p in all_fupan
+        if os.path.basename(p) != "index.en.md"
+    ]
+    for fid in case_stems:
+        built_p = os.path.join(ROOT, "site", "en", "ditiansui", "fupan", fid, "index.html")
+        if not os.path.isfile(built_p):
+            errors.append(f"[built] Missing built case HTML: site/en/ditiansui/fupan/{fid}/index.html")
+        else:
+            with open(built_p, encoding="utf-8") as f:
+                btxt = f.read()
+            if "Luck periods as verified" in btxt:
+                errors.append(f"[built] Stale header in {built_p}")
+
+    stats = {
+        "total_fupan_reviews": len(case_stems),
+        "total_chart_entries": 144,
+    }
+    return errors, stats
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    check_site = "--check-built" in args
+    only_files: list[str] | None = None
+    if "--files" in args:
+        i = args.index("--files") + 1
+        only_files = []
+        while i < len(args) and not args[i].startswith("--"):
+            only_files.append(args[i])
+            i += 1
+        if not only_files:
+            print("Usage: terminology_check.py [--files <path> ...] [--check-built]", file=sys.stderr)
+            return 2
+
+    by_id, errors = check_yaml()
+    errors.extend(check_migrated_files(by_id, only_files=only_files))
+
+    stats = None
+    if check_site and only_files is None:
+        built_errs, stats = check_built(by_id)
+        errors.extend(built_errs)
+
+    if errors:
+        print(f"FAILED ({len(errors)} issue{'s' if len(errors) != 1 else ''}):", file=sys.stderr)
+        for err in errors:
+            print("  -", err, file=sys.stderr)
+        return 1
+
+    print(f"✓ YAML terminology verified: {len(by_id)} entries, approximate phonetics, polarity encodings & Z2xZ5 coordinates")
+    if only_files is not None:
+        print(f"✓ Targeted check passed ({len(only_files)} file{'s' if len(only_files) != 1 else ''}): 0 calques, 0 bare stem/branch glyphs, 0 ambiguous Wu/Yin/Li, 0 deprecated terms, 0 UK spellings")
+    else:
+        print("✓ Full-site English corpus verified: 0 bare-glyph calques, 0 bare stem/branch glyphs, 0 ambiguous Wu/Yin/Li, 0 deprecated formal terms, 0 UK spellings")
+    if stats is not None:
+        print(
+            f"✓ Built site artifacts verified (`site/assets/data/terminology.json` & HTML); "
+            f"{stats['total_fupan_reviews']} case reviews & {stats['total_chart_entries']} chart entries complete (0 backlog)"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

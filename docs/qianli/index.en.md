@@ -1,7 +1,7 @@
 # Qianli Minggao
 
 !!! info "How this site presents the book"
-    Because the works of Wei Qianli 韦千里 (1911–1988) are still in copyright, this site does not reproduce the book (1935). For each chart it records only the factual chart data (the four pillars, the luck periods and the page number), and it quotes Wei's commentary only briefly, where one of **our own annotations** needs the sentences that carry his verdict. For the full text, see the [scan of the National Library of China copy on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NLC416-01jh000372-10197_%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF.pdf). The chart pages are in Chinese, and the site carries no English translation of the book.
+    Because the works of Wei Qianli 韦千里 (1911–1988) are still in copyright, this site does not reproduce the book (1935) and presents **my own original annotations** instead. For each chart it records only the factual chart data (the four pillars, Dayun 大运 ten-year cycles, and the page number), quoting Wei's commentary briefly only where one of my notes needs the sentences carrying his verdict. For the full text, see the [scan of the National Library of China copy on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NLC416-01jh000372-10197_%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF.pdf). The chart pages are in Chinese, and the site carries no English translation of the book.
 
 ## Bibliographic record
 
@@ -21,7 +21,7 @@ The book has a single preface, by the author, signed 「民國乙亥夏日浙江
 余不敢謂知命，不過謂推命。溯自行道以還，所見富貴之命固多，貧賤之命實亦不少。茲特先集百餘則，公諸同好，並加批註，藉助研究資料。
 </div>
 
-In English, roughly: "I would not claim to know fate, only to calculate it. In the years since I began to practise I have seen many charts of the rich and eminent, and a good many of the poor and obscure as well. I have gathered a first hundred or so here, with my comments, and offer them to others who share the interest as material for study."
+In English, roughly: "I would not claim to know fate, only to calculate it. In the years since I began to practice I have seen many charts of the rich and eminent, and a good many of the poor and obscure as well. I have gathered a first hundred or so here, with my comments, and offer them to others who share the interest as material for study."
 
 ## The text that circulates online
 
@@ -33,7 +33,7 @@ The "complete *Qianli Minggao*" that circulates online is largely a composite:
 | Wei Qianli's own preface | The preface of this book, with characters changed (see below) |
 | Part one: from the question-and-answer primer to the chapter on judging charts | 《命学讲义》 |
 | Part two, section 1, "Analysis of sample charts" | Marked by its compiler as taken from the later 《命学讲义新编》 |
-| Part two, section 2, "Sample charts and their luck periods" | The charts of this book; the pattern labels (such as 「七杀格」) were added by the compiler and are not in the original |
+| Part two, section 2, "Sample charts and their Dayun 大运" | The charts of this book; the Geju labels (such as 「七杀格」) were added by the compiler and are not in the original |
 
 This site follows the 1935 printing only.
 

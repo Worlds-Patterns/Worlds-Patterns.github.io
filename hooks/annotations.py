@@ -49,6 +49,7 @@
 from __future__ import annotations
 
 import html
+import logging
 import os
 import posixpath
 import re
@@ -60,6 +61,8 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from t2s import t2s
 import xipan  # noqa: E402
+
+logger = logging.getLogger("mkdocs")
 
 BLOCK = re.compile(r"^::: *注 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t]*$", re.M | re.S)
 H1 = re.compile(r"^# +(.+)$", re.M)
@@ -76,28 +79,39 @@ def _outside_code(text: str, fn):
     out.append(fn(text[pos:]))
     return "".join(out)
 
+
 KEYS = {"类型": "kind", "kind": "kind", "日期": "date", "date": "date",
         "概念": "concepts", "concepts": "concepts", "状态": "status", "status": "status",
         "命例": "chart", "chart": "chart", "格局": "geju", "pattern": "geju",
         "用神": "yong", "useful": "yong", "与书": "agree", "vs_book": "agree",
-        "题": "rtitle", "title": "rtitle", "来源": "source", "source": "source"}
+        "题": "rtitle", "title": "rtitle", "来源": "source", "source": "source",
+        "篇": "chapter", "chapter": "chapter",
+        "相关命例": "related_charts", "related_charts": "related_charts", "related": "related_charts",
+        "结构标签": "structure_tags", "structure_tags": "structure_tags", "tags": "structure_tags"}
 
 LABELS = {
     "zh": {"concepts": "概念", "cite": "引用本条", "copied": "已复制引用", "history": "修订历史",
            "id": "编号", "where": "所在", "kind": "类型", "date": "日期", "excerpt": "摘要",
-           "none": "暂无注释。", "example": "示例，待作者改写"},
+           "none": "暂无批注。", "example": "示例，待重写", "mine_badge": "✍️ 我的批注",
+           "sec_notes": "随文与命例批注", "sec_reviews": "命例复盘",
+           "featured_more": "读批注 →", "featured_review": "读复盘 →", "featured_book": "原批",
+           "related": "相关命例", "tags": "结构标签"},
     "en": {"concepts": "Concepts", "cite": "Cite", "copied": "Citation copied", "history": "History",
            "id": "ID", "where": "Location", "kind": "Kind", "date": "Date", "excerpt": "Excerpt",
-           "none": "No annotations yet.", "example": "Example; to be replaced"},
+           "none": "No annotations yet.", "example": "Example; to be replaced", "mine_badge": "✍️ My note",
+           "sec_notes": "Passage & chart notes", "sec_reviews": "Case reviews",
+           "featured_more": "Read note →", "featured_review": "Read review →", "featured_book": "Book",
+           "related": "Related", "tags": "Structure"},
 }
 
 KIND_EN = {"结构": "Structure", "考证": "Textual note", "释义": "Explanation", "批评": "Critique",
-           "比较": "Comparison", "疑问": "Open question", "复盘": "Case review"}
+           "比较": "Comparison", "疑问": "Open question", "复盘": "Case review", "批注": "Note",
+           "随文批注": "Passage note", "命例批注": "Chart note"}
 
-# 复盘：作者对一个命例的六段式分析
+# 复盘：我对一个命例的六段式分析
 REVIEW_SECTIONS = ["原批判断逻辑", "八字原局核心做功方式", "功用神判断", "各步大运喜忌判断", "总体八字评价", "特别标出"]
-REVIEW_EN = ["The reasoning of the book's commentary", "How the natal chart works", "Functional and useful gods",
-             "Each luck period: favourable or not", "Overall assessment", "Points to note"]
+REVIEW_EN = ["The reasoning of the book's commentary", "How the natal chart works", "Gongshen and Yongshen assessment",
+             "Ten-year cycles (Dayun): assessment", "Overall assessment", "Points to note"]
 REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?(?:\*\*)?([1-6])[.、．)）]?[ \t]*(" + "|".join(REVIEW_SECTIONS)
                           + r")[ \t]*[:：]?[ \t]*(?:\*\*)?[ \t]*[:：]?[ \t]*", re.M)
 
@@ -110,7 +124,7 @@ def _review_body(body: str, lang: str) -> str:
     out = [parts[0].strip()] if parts[0].strip() else []
     for i in range(1, len(parts), 3):
         name, text = parts[i + 1], textwrap.dedent(parts[i + 2].strip("\n")).strip()
-        # the author indents nested bullets and continuation lines by one space; Markdown needs four
+        # nested bullets and continuation lines indented by one space; Markdown needs four
         text = re.sub(r"(?m)^ (?=\S)", "    ", text)
         k = REVIEW_SECTIONS.index(name)
         head = name if lang == "zh" else f"{REVIEW_EN[k]} ({name})"
@@ -127,6 +141,12 @@ class Note:
     src: str            # docs-relative path of the default-language source, e.g. ditiansui/tongshen/01-tiandao.md
     title: str
     concepts: list = field(default_factory=list)
+    history_path: str = ""
+    snippet: str = ""
+    sidecar: bool = False
+    related_charts: list = field(default_factory=list)
+    structure_tags: list = field(default_factory=list)
+    own_snippet: bool = False
 
     @property
     def anchor(self) -> str:
@@ -134,9 +154,104 @@ class Note:
 
 
 NOTES: dict[str, dict[str, Note]] = {"zh": {}, "en": {}}
+NOTE_LOC: dict[str, dict[str, str]] = {"zh": {}, "en": {}}
+FUPAN_CARDS: dict[str, dict] = {}
+VERIFIED_REVIEWS: set[str] = set()
+SYNC_STATUS: dict[str, list[str]] = {"missing_en": [], "related_unmatched": []}
+
+FEATURED_CHARTS = ["DTS·04·01", "DTS·05·01", "DTS·08·09", "DTS·09·09"]
+FEATURED_EN = {
+    "DTS·04·01": {
+        "who": "The Qianlong Emperor",
+        "book": "All eight directions submit; Shui 水 and Huo 火 in balance",
+        "title": "Why do the same four clashes produce a great ruler here?",
+        "point": "In another four-clash chart, the clashes wreck what matters. Here, every clash intercepts a threatening force: Shui 水 checks Huo 火 (Zi 子–Wu 午), and Jin 金 cuts Mu 木 fuel (You 酉–Mao 卯).",
+    },
+    "DTS·05·01": {
+        "who": "A Hanlin official at the capital",
+        "book": "Exam degrees one after another; ample savings from office",
+        "title": "Besides open restraint, the branches transform secretly below",
+        "point": "The commentary stresses the stems—Huo 火 checking Jin 金, Shui 水 generating Mu 木. My review adds the hidden Shen 申–Chen 辰 arch: Chen 辰 turns Qisha into nourishing Shui 水.",
+    },
+    "DTS·08·09": {
+        "who": "Top palace-exam graduate",
+        "book": "First place in the realm in the Zi 子 Dayun and Chen 辰 Liunian",
+        "title": "Huo 火 does not save the chart from Jin 金—here, Huo 火 is the illness",
+        "point": "Using Huo 火 to fight Jin 金 drains weak Jia 甲 from below while Jin 金 strikes from above. When Zi 子 breaks the Huo 火 triad and Chen 辰 guides Jin 金 toward Shui 水, the spring releases.",
+    },
+    "DTS·09·09": {
+        "who": "A scholar passing two exams in one year",
+        "book": "Swapped one character to Shen 申; still warns of Ren-Xu 壬戌 Dayun",
+        "title": "What one changed branch fixes—and the limit of the whole chart",
+        "point": "Swapping Xu 戌 for Shen 申 gives four Wu 戊 stems a Shishen 食神 outlet into Jin 金 and feeds Zi 子 Shui 水—yet Ren still warns of Bijie seizing Caixing in Ren-Xu 壬戌.",
+    },
+}
 
 
-def _parse(text: str, src: str, title: str) -> list[Note]:
+def _split_list(val: str) -> list[str]:
+    out = []
+    for tok in re.split(r"[,，、;；]", val or ""):
+        t = tok.strip()
+        if t and t not in ("……", "...", "—", "-"):
+            out.append(t)
+    return out
+
+
+def _chart_norm_key(cid: str) -> tuple[str, ...]:
+    parts = re.split(r"[·\-_/]+", cid.strip())
+    return tuple(str(int(p)) if p.isdigit() else p.upper() for p in parts if p)
+
+
+def _normalize_chart_id(raw: str) -> str:
+    cand = raw.strip()
+    if not cand:
+        return ""
+    dotted = re.sub(r"[-_]+", "·", cand)
+    if dotted in CHARTS["zh"]:
+        return dotted
+    key = _chart_norm_key(cand)
+    for existing in CHARTS["zh"]:
+        if _chart_norm_key(existing) == key:
+            return existing
+    return dotted
+
+
+def _load_verified_reviews(docs: str):
+    VERIFIED_REVIEWS.clear()
+    p = os.path.join(os.path.dirname(os.path.abspath(docs)), "annotations", "verified_reviews.yml")
+    if not os.path.isfile(p):
+        return
+    import yaml
+    with open(p, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    VERIFIED_REVIEWS.update(str(x).strip() for x in (data.get("verified_author_reviews") or []) if str(x).strip())
+
+
+def _provenance_layer(note: Note) -> str:
+    if note.meta.get("status") in ("示例", "example"):
+        return "example"
+    src_tag = note.meta.get("source", "").strip().lower()
+    if src_tag in ("补编", "ai", "ai_supplement", "draft", "supplementary"):
+        if note.sidecar:
+            raise SystemExit(
+                f"[annotations: layer-violation] {note.history_path} ({note.id}): "
+                "'annotations/' only stores personal annotations; keep supplementary/AI content separate"
+            )
+        return "supplementary_draft"
+    if note.sidecar or src_tag in ("本人", "author", "mine", "user") or note.id in VERIFIED_REVIEWS:
+        return "my_annotation"
+    where = note.history_path or f"docs/{note.src}"
+    raise SystemExit(
+        f"[annotations: missing-provenance] {where} ({note.id}): "
+        "inline annotation must explicitly declare '来源: 本人' (or be in annotations/verified_reviews.yml) or '来源: 补编'"
+    )
+
+
+def _is_mine(note: Note) -> bool:
+    return _provenance_layer(note) == "my_annotation"
+
+
+def _parse(text: str, src: str, title: str, history_path: str = "") -> list[Note]:
     out = []
     text = FENCE.sub("", text)
     for m in BLOCK.finditer(text):
@@ -148,8 +263,17 @@ def _parse(text: str, src: str, title: str) -> list[Note]:
                 key = KEYS.get(k.strip())
                 if key:
                     meta[key] = v.strip()
-        concepts = [c.strip() for c in re.split(r"[,，、]", meta.get("concepts", "")) if c.strip()]
-        out.append(Note(nid, meta, body, src, title, concepts))
+        if meta.get("chart"):
+            meta["chart"] = _normalize_chart_id(meta["chart"])
+        concepts = _split_list(meta.get("concepts", ""))
+        related = [_normalize_chart_id(x) for x in _split_list(meta.get("related_charts", ""))]
+        tags = _split_list(meta.get("structure_tags", ""))
+        out.append(Note(
+            nid, meta, body, src, title, concepts,
+            history_path=history_path or f"docs/{src}",
+            related_charts=related,
+            structure_tags=tags,
+        ))
     return out
 
 
@@ -167,13 +291,285 @@ def _load_chart_en(docs: str):
                     CHART_EN[cid] = body.strip()
 
 
+def _load_fupan_cards(docs: str):
+    FUPAN_CARDS.clear()
+    p = os.path.join(os.path.dirname(os.path.abspath(docs)), "data", "fupan-cards.yml")
+    if not os.path.isfile(p):
+        return
+    import yaml
+    with open(p, encoding="utf-8") as f:
+        data = yaml.safe_load(f) or {}
+    FUPAN_CARDS.update(data)
+
+
+def _split_sidecar_sections(raw: str) -> list[tuple[str, str]]:
+    """Mask fenced code blocks, strip HTML comments, and split on `## ` headings."""
+    fences = []
+
+    def _save(m):
+        fences.append(m.group(0))
+        return f"\x00FENCE{len(fences) - 1}\x00"
+
+    masked = FENCE.sub(_save, raw)
+    cleaned = re.sub(r"<!--.*?-->", "", masked, flags=re.S)
+    parts = re.split(r"^## +(.+?)[ \t]*$", cleaned, flags=re.M)
+    out = []
+    for i in range(1, len(parts), 2):
+        hdr = parts[i].strip()
+        body = parts[i + 1]
+        for idx, fc in enumerate(fences):
+            body = body.replace(f"\x00FENCE{idx}\x00", fc)
+        out.append((hdr, body))
+    return out
+
+
+def _resolve_chapter(docs: str, book: str, nid: str, chapter_hint: str = "") -> tuple[str, str]:
+    """Resolve sidecar passage note target chapter under docs/<book>/."""
+    book_dir = os.path.join(docs, book)
+    if not os.path.isdir(book_dir):
+        raise SystemExit(f"[annotations: invalid-anchor] annotations/{book}.md: unknown book directory docs/{book}/")
+    candidates = []
+    for root, _, names in os.walk(book_dir):
+        for n in sorted(names):
+            if not n.endswith(".md") or n.endswith(".en.md"):
+                continue
+            rel = os.path.relpath(os.path.join(root, n), docs).replace(os.sep, "/")
+            if "/fupan/" in rel:
+                continue
+            candidates.append(rel)
+    if chapter_hint:
+        hint = chapter_hint.removesuffix(".md").strip("/")
+        hits = [r for r in candidates if r[:-3] == hint or r[:-3] == f"{book}/{hint}" or os.path.basename(r)[:-3] == hint]
+        if len(hits) != 1:
+            raise SystemExit(f"[annotations: invalid-anchor] annotations/{book}.md ({nid}): chapter hint {chapter_hint!r} matched {hits}")
+        target = hits[0]
+    else:
+        segs = nid.split("·")
+        if len(segs) < 2:
+            raise SystemExit(f"[annotations: invalid-anchor] annotations/{book}.md ({nid}): cannot infer chapter from ID; add '篇: ...'")
+        seg = segs[1].split(".")[0]
+        if seg in ("序", "导读", "index"):
+            target = f"{book}/index.md"
+            if target not in candidates:
+                raise SystemExit(f"[annotations: invalid-anchor] annotations/{book}.md ({nid}): {target} not found")
+        elif seg == "对照" and f"{book}/duizhao.md" in candidates:
+            target = f"{book}/duizhao.md"
+        elif book == "qianli" and seg in ("1", "01"):
+            target = "qianli/01-diyiji.md"
+        elif seg.isdigit():
+            prefix = f"{int(seg):02d}-"
+            hits = [r for r in candidates if os.path.basename(r).startswith(prefix)]
+            if len(hits) != 1:
+                raise SystemExit(f"[annotations: invalid-anchor] annotations/{book}.md ({nid}): segment {seg!r} matched {hits}; specify '篇:'")
+            target = hits[0]
+        else:
+            raise SystemExit(f"[annotations: invalid-anchor] annotations/{book}.md ({nid}): cannot infer chapter from {seg!r}; specify '篇:'")
+    text = open(os.path.join(docs, target), encoding="utf-8").read()
+    t = H1.search(text)
+    return target, (t.group(1).strip() if t else target)
+
+
+def _strip_comments_for_match(s: str) -> str:
+    return re.sub(r"<!--.*?-->", "", s, flags=re.S)
+
+
+def _para_matches(para: str, snippet: str) -> bool:
+    clean = _strip_comments_for_match(para)
+    if not clean.strip() or clean.strip().startswith("#"):
+        return False
+    sn = t2s(snippet)
+    return snippet in clean or (bool(sn) and sn in t2s(clean))
+
+
+def _mount_passage_notes(markdown: str, notes: list[Note], page=None, config=None, lang: str = "zh",
+                         verify_only: bool = False, src_hint: str = "", allow_en_fallback: bool = False) -> str:
+    if not notes:
+        return markdown
+    holds = []
+
+    def _hold(m):
+        holds.append(m.group(0))
+        return f"\x00HOLD{len(holds) - 1}\x00"
+
+    masked = FENCE.sub(_hold, markdown)
+    masked = BLOCK.sub(_hold, masked)
+    masked = CHART.sub(_hold, masked)
+    segs = re.split(r"(\n{2,})", masked)
+    attach: dict[int, list[Note]] = {}
+    tail_notes: list[Note] = []
+
+    for note in notes:
+        hits = [k for k in range(0, len(segs), 2) if _para_matches(segs[k], note.snippet)]
+        if len(hits) == 1:
+            attach.setdefault(hits[0], []).append(note)
+        elif len(hits) == 0 and allow_en_fallback and not note.own_snippet:
+            tail_notes.append(note)
+        else:
+            in_chart = []
+            for h in holds:
+                cm = CHART.match(h)
+                if cm and _para_matches(h, note.snippet):
+                    in_chart.append(cm.group(1))
+            extra = f" (found inside chart block {', '.join(in_chart)}; omit '| ...' and use chart note ID)" if in_chart else ""
+            where = src_hint or note.src
+            raise SystemExit(
+                f"[annotations: invalid-anchor] annotations ({note.id}): snippet {note.snippet!r} matched {len(hits)} paragraph(s) in {where}{extra}"
+            )
+
+    if verify_only:
+        return markdown
+
+    for k, nlist in attach.items():
+        rendered = "\n\n".join(_render(n, page, config, lang) for n in nlist)
+        segs[k] = segs[k] + "\n\n" + rendered
+    out = "".join(segs)
+    for idx, val in enumerate(holds):
+        out = out.replace(f"\x00HOLD{idx}\x00", val)
+    if tail_notes:
+        out = out.rstrip() + "\n\n" + "\n\n".join(_render(n, page, config, lang) for n in tail_notes) + "\n"
+    return out
+
+
+def _load_sidecar_annotations(docs: str):
+    """Load standalone personal annotations from <repo_root>/annotations/*.md (explicit permanent IDs)."""
+    adir = os.path.join(os.path.dirname(os.path.abspath(docs)), "annotations")
+    if not os.path.isdir(adir):
+        return
+    names = sorted(n for n in os.listdir(adir) if n.endswith(".md"))
+    ordered = [n for n in names if not n.endswith(".en.md")] + [n for n in names if n.endswith(".en.md")]
+    for fname in ordered:
+        lang = "en" if fname.endswith(".en.md") else "zh"
+        book = fname[:-6] if lang == "en" else fname[:-3]
+        raw = open(os.path.join(adir, fname), encoding="utf-8").read()
+        for hdr, raw_body in _split_sidecar_sections(raw):
+            parts = hdr.split("|", 1)
+            nid = parts[0].strip()
+            has_pipe = len(parts) > 1
+            snippet = parts[1].strip() if has_pipe else ""
+            if not nid or "·" not in nid or re.search(r"\s", nid):
+                raise SystemExit(f"[annotations: invalid-anchor] annotations/{fname}: invalid permanent ID {nid!r} (must use e.g. DTS·04·01·a or DTS·04·1·a)")
+            if has_pipe and not snippet:
+                raise SystemExit(f"[annotations: invalid-anchor] annotations/{fname} ({nid}): empty passage snippet after '|'")
+            if nid in NOTES[lang]:
+                prev = NOTE_LOC[lang].get(nid, "unknown")
+                raise SystemExit(f"[annotations: duplicate-id] Duplicate annotation ID '{nid}' ({lang}): already defined in {prev}, duplicated in annotations/{fname}")
+
+            lines = raw_body.splitlines()
+            meta = {}
+            idx = 0
+            while idx < len(lines) and not lines[idx].strip():
+                idx += 1
+            while idx < len(lines):
+                ln = lines[idx]
+                if not ln.strip():
+                    break
+                if ":" in ln or "：" in ln:
+                    k, v = re.split(r"[:：]", ln, maxsplit=1)
+                    key = KEYS.get(k.strip())
+                    if key:
+                        meta[key] = v.strip()
+                        idx += 1
+                        continue
+                break
+            body = "\n".join(lines[idx:]).strip()
+            if not body:
+                raise SystemExit(f"[annotations: invalid-anchor] annotations/{fname} ({nid}): empty annotation body")
+
+            if meta.get("chart"):
+                meta["chart"] = _normalize_chart_id(meta["chart"])
+            own_snippet = bool(has_pipe and snippet)
+
+            if lang == "en":
+                zh_base = NOTES["zh"].get(nid)
+                if not zh_base:
+                    raise SystemExit(
+                        f"[annotations: orphan-en-id] Orphaned English annotation ID '{nid}' in annotations/{fname}: "
+                        "no matching Chinese annotation with this ID"
+                    )
+                for k in ("chart", "date", "kind", "geju", "yong", "agree", "chapter", "status", "source"):
+                    if k not in meta and k in zh_base.meta:
+                        meta[k] = zh_base.meta[k]
+                src = zh_base.src
+                title = zh_base.title
+                if not snippet:
+                    snippet = zh_base.snippet
+                concepts = _split_list(meta.get("concepts", "")) or list(zh_base.concepts)
+                related = [_normalize_chart_id(x) for x in _split_list(meta.get("related_charts", ""))] or list(zh_base.related_charts)
+                tags = _split_list(meta.get("structure_tags", "")) or list(zh_base.structure_tags)
+            else:
+                concepts = _split_list(meta.get("concepts", ""))
+                related = [_normalize_chart_id(x) for x in _split_list(meta.get("related_charts", ""))]
+                tags = _split_list(meta.get("structure_tags", ""))
+                if snippet:
+                    src, title = _resolve_chapter(docs, book, nid, meta.get("chapter", ""))
+                else:
+                    cid = meta.get("chart") or _normalize_chart_id(nid.rsplit("·", 1)[0])
+                    ch = CHARTS["zh"].get(cid)
+                    if not ch:
+                        raise SystemExit(
+                            f"[annotations: invalid-anchor] annotations/{fname}: '{nid}' is not linked to a known chart '{cid}' and has no '| 原文短句'"
+                        )
+                    meta["chart"] = cid
+                    src, title = ch.src, ch.title
+
+            meta.setdefault("kind", "批注")
+            note = Note(
+                nid, meta, body, src, title, concepts,
+                history_path=f"annotations/{fname}", snippet=snippet, sidecar=True,
+                related_charts=related, structure_tags=tags, own_snippet=own_snippet,
+            )
+            _provenance_layer(note)
+            if snippet and lang == "zh":
+                doc_text = open(os.path.join(docs, src), encoding="utf-8").read()
+                _mount_passage_notes(doc_text, [note], verify_only=True, src_hint=src)
+            elif own_snippet and lang == "en":
+                en_path = os.path.join(docs, src[:-3] + ".en.md")
+                target_path = en_path if os.path.isfile(en_path) else os.path.join(docs, src)
+                doc_text = open(target_path, encoding="utf-8").read()
+                _mount_passage_notes(doc_text, [note], verify_only=True, src_hint=os.path.relpath(target_path, docs))
+            NOTES[lang][nid] = note
+            NOTE_LOC[lang][nid] = f"annotations/{fname}"
+
+
+def check_sync_report(lang: str = "zh") -> str:
+    miss = SYNC_STATUS["missing_en"]
+    unm = SYNC_STATUS["related_unmatched"]
+    parts = []
+    if miss:
+        parts.append(f"[annotations: missing-en] {len(miss)} personal annotation(s) lack English translation (using Chinese fallback): {', '.join(miss[:8])}{' ...' if len(miss) > 8 else ''}")
+    else:
+        parts.append("[annotations: sync-ok] all personal annotations have English translations")
+    if unm:
+        parts.append(f"[annotations: related-chart-unmatched] unmatched related_charts: {', '.join(unm)}")
+    return "\n".join(parts)
+
+
 def on_pre_build(config, **kw):
-    for d in (*NOTES.values(), *CHARTS.values()):
+    for d in (*NOTES.values(), *NOTE_LOC.values(), *CHARTS.values()):
         d.clear()
+    SYNC_STATUS["missing_en"] = []
+    SYNC_STATUS["related_unmatched"] = []
     docs = config["docs_dir"]
     _load_chart_en(docs)
-    for root, _, names in os.walk(docs):
-        for n in names:
+    _load_fupan_cards(docs)
+    p = os.path.join(os.path.dirname(os.path.abspath(docs)), "annotations", "verified_reviews.yml")
+    if not os.path.isfile(p):
+        real_docs = os.path.realpath(docs)
+        alt = os.path.join(os.path.dirname(real_docs), "annotations", "verified_reviews.yml")
+        if os.path.isfile(alt):
+            VERIFIED_REVIEWS.clear()
+            import yaml
+            with open(alt, encoding="utf-8") as f:
+                VERIFIED_REVIEWS.update(str(x).strip() for x in ((yaml.safe_load(f) or {}).get("verified_author_reviews") or []) if str(x).strip())
+        else:
+            VERIFIED_REVIEWS.clear()
+    else:
+        _load_verified_reviews(docs)
+
+    doc_texts: list[tuple[str, str, str, str]] = []
+    for root, dirs, names in os.walk(docs):
+        dirs.sort()
+        for n in sorted(names):
             if not n.endswith(".md"):
                 continue
             rel = os.path.relpath(os.path.join(root, n), docs).replace(os.sep, "/")
@@ -181,11 +577,52 @@ def on_pre_build(config, **kw):
             lang = "en" if rel.endswith(".en.md") else "zh"
             src = rel[:-6] + ".md" if lang == "en" else rel
             t = H1.search(text)
-            for note in _parse(text, src, t.group(1).strip() if t else src):
-                NOTES[lang][note.id] = note
-            for k, ch in enumerate(_parse_charts(text, src, t.group(1).strip() if t else src)):
+            title = t.group(1).strip() if t else src
+            doc_texts.append((rel, lang, src, text))
+            for k, ch in enumerate(_parse_charts(text, src, title)):
                 ch.order = k
                 CHARTS[lang][ch.id] = ch
+
+    for rel, lang, src, text in doc_texts:
+        t = H1.search(text)
+        title = t.group(1).strip() if t else src
+        for note in _parse(text, src, title, history_path=f"docs/{rel}"):
+            if note.id in NOTES[lang]:
+                prev = NOTE_LOC[lang].get(note.id, "unknown")
+                raise SystemExit(
+                    f"[annotations: duplicate-id] Duplicate annotation ID '{note.id}' ({lang}): "
+                    f"already defined in {prev}, duplicated in docs/{rel}"
+                )
+            NOTES[lang][note.id] = note
+            NOTE_LOC[lang][note.id] = f"docs/{rel}"
+
+    _load_sidecar_annotations(docs)
+
+    for nid, en_note in NOTES["en"].items():
+        zh_base = NOTES["zh"].get(nid)
+        if not zh_base:
+            loc = NOTE_LOC["en"].get(nid, f"docs/{en_note.src}")
+            raise SystemExit(
+                f"[annotations: orphan-en-id] Orphaned English annotation ID '{nid}' in {loc}: "
+                "no matching Chinese annotation with this ID"
+            )
+        for k in ("source", "status"):
+            if k not in en_note.meta and k in zh_base.meta:
+                en_note.meta[k] = zh_base.meta[k]
+
+    for lang_map in NOTES.values():
+        for note in lang_map.values():
+            _provenance_layer(note)
+            for rc in note.related_charts:
+                if rc not in CHARTS["zh"]:
+                    SYNC_STATUS["related_unmatched"].append(f"{note.id}:{rc}")
+
+    SYNC_STATUS["missing_en"] = [
+        n.id for n in sorted(NOTES["zh"].values(), key=lambda x: x.id)
+        if _is_mine(n) and n.id not in NOTES["en"]
+    ]
+    if _lang(config) == "en":
+        logger.info(check_sync_report("en"))
 
 
 def _lang(config) -> str:
@@ -198,6 +635,10 @@ def _all(lang: str) -> list[Note]:
     if lang == "en":
         merged.update(NOTES["en"])
     return sorted(merged.values(), key=lambda n: (n.meta.get("date", ""), n.id), reverse=True)
+
+
+def _all_mine(lang: str) -> list[Note]:
+    return [n for n in _all(lang) if _is_mine(n)]
 
 
 def _rel(from_src: str, to_src: str) -> str:
@@ -231,37 +672,58 @@ def _excerpt(body: str, n: int = 60) -> str:
     return t[:n] + ("…" if len(t) > n else "")
 
 
-def _render(note: Note, page, config, lang: str) -> str:
+def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
     L = LABELS[lang]
     repo = config["repo_url"].rstrip("/")
     branch = config["extra"].get("repo_branch", "main")
     page_src = _src_of(page)
-    url = (page.canonical_url or "") + "#" + note.anchor
+    home_url = (page.canonical_url or "") + "#" + note.anchor
     kind = note.meta.get("kind", "")
     kind_shown = KIND_EN.get(kind, kind) if lang == "en" else kind
-    if kind == "复盘" and note.meta.get("source") == "补编":
+    layer = _provenance_layer(note)
+    if kind == "复盘" and layer == "supplementary_draft":
         kind_shown = "补编复盘 · 先行审阅本" if lang == "zh" else "Supplementary review (draft)"
     author = config["extra"].get("annotator", "")
     date = note.meta.get("date", "")
-    cite = f"{author}. {note.title}, note {note.id}. Worlds & Patterns, {date}. {url}"
+    date_part = f", {date}" if date else ""
+    cite = f"{author}. {note.title}, note {note.id}. Worlds & Patterns{date_part}. {home_url}"
     status = ""
-    if note.meta.get("status") in ("示例", "example"):
+    if layer == "example":
         status = f'<span class="anno-status">{L["example"]}</span>'
     concepts = _concept_links(note, page_src, config, lang)
-    history = f"{repo}/commits/{branch}/docs/{note.src}"
-    foot = [date]
+    hist_target = note.history_path or f"docs/{note.src}"
+    history = f"{repo}/commits/{branch}/{hist_target}"
+    foot = [date] if date else []
     if note.meta.get("chart"):
         target = CHARTS["zh"].get(note.meta["chart"])
-        bits = [f"[{note.meta['chart']}]({_rel(page_src, target.src)}#{target.anchor})" if target else note.meta["chart"]]
+        if target:
+            clink = f"#{target.anchor}" if target.src == page_src else f"{_rel(page_src, target.src)}#{target.anchor}"
+            bits = [f"[{note.meta['chart']}]({clink})"]
+        else:
+            bits = [note.meta["chart"]]
         for k in ("geju", "yong", "agree"):
             if note.meta.get(k):
                 bits.append(f"{CL[lang][k]}：{note.meta[k]}" if lang == "zh" else f"{CL[lang][k]}: {note.meta[k]}")
         foot.append(" ".join(bits))
     if concepts:
         foot.append(f"{L['concepts']}：{concepts}" if lang == "zh" else f"{L['concepts']}: {concepts}")
+    if note.structure_tags:
+        tag_html = " ".join(f'<span class="anno-tag">{html.escape(t)}</span>' for t in note.structure_tags)
+        foot.append(f"{L['tags']}：{tag_html}" if lang == "zh" else f"{L['tags']}: {tag_html}")
+    if note.related_charts:
+        rel_bits = []
+        for rcid in note.related_charts:
+            rch = CHARTS["zh"].get(rcid)
+            if rch:
+                rlink = f"#{rch.anchor}" if rch.src == page_src else f"{_rel(page_src, rch.src)}#{rch.anchor}"
+                rel_bits.append(f"[{html.escape(rcid)}]({rlink})")
+            else:
+                rel_bits.append(f"`{html.escape(rcid)}`")
+        sep = "、" if lang == "zh" else ", "
+        foot.append(f"{L['related']}：{sep.join(rel_bits)}" if lang == "zh" else f"{L['related']}: {sep.join(rel_bits)}")
     foot.append(f'<a href="#" class="anno-cite" data-cite="{html.escape(cite)}" data-done="{L["copied"]}">{L["cite"]}</a>')
     foot.append(f"[{L['history']}]({history})")
-    body, title, cls = note.body, "", "anno"
+    body, title, cls, badge = note.body, "", "anno", ""
     if kind == "复盘":
         cls = "anno anno-review"
         body = _review_body(note.body, lang)
@@ -273,10 +735,15 @@ def _render(note: Note, page, config, lang: str) -> str:
             who = ch.meta.get("who") or _gz_line(ch)
             title = (f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>' if lang == "zh"
                      else f'<div class="rv-title">Case review · {html.escape(book)}: {html.escape(who)}</div>')
+    elif _is_mine(note):
+        cls = "anno anno-mine"
+        badge = f'<span class="anno-badge">{L["mine_badge"]}</span>'
+    ident = "" if (embed and page_src != note.src) else f' id="{note.anchor}"'
+    id_href = f"#{note.anchor}" if page_src == note.src else f"{_href(page_src, note.src)}#{note.anchor}"
     return (
-        f'<div class="{cls}" id="{note.anchor}" markdown>\n'
-        f'<div class="anno-head"><a class="anno-id" href="#{note.anchor}">{note.id}</a>'
-        f'{status}<span class="anno-kind">{kind_shown}</span></div>\n{title}\n\n'
+        f'<div class="{cls}"{ident} markdown>\n'
+        f'<div class="anno-head"><a class="anno-id" href="{id_href}">{note.id}</a>'
+        f'{status}{badge}<span class="anno-kind">{kind_shown}</span></div>\n{title}\n\n'
         f"{body}\n\n"
         f'<div class="anno-foot" markdown>\n{" · ".join(foot)}\n</div>\n'
         f"</div>"
@@ -302,33 +769,128 @@ def _table(notes: list[Note], page, lang: str) -> str:
     return "\n".join(rows)
 
 
+def _notes_index(page, lang: str) -> str:
+    L = LABELS[lang]
+    mine = _all_mine(lang)
+    short = [n for n in mine if n.meta.get("kind") != "复盘"]
+    revs = [n for n in mine if n.meta.get("kind") == "复盘"]
+    if short:
+        sec_r = f"{L['sec_reviews']}（{len(revs)}）" if lang == "zh" else f"{L['sec_reviews']} ({len(revs)})"
+        return f"## {L['sec_notes']}\n\n{_table(short, page, lang)}\n\n## {sec_r}\n\n{_table(revs, page, lang)}"
+    return _table(revs, page, lang)
+
+
+def _pillar_pills(pillars: list) -> str:
+    return '<div class="wp-nc-pl">' + "".join(
+        f'<span class="pl{" day" if i == 2 else ""}"><b class="wx{s // 2}">{GAN[s]}</b><b class="wx{ZHI_WX[b]}">{ZHI[b]}</b></span>'
+        for i, (s, b) in enumerate(pillars)
+    ) + "</div>"
+
+
+def _featured_notes(page, lang: str) -> str:
+    L = LABELS[lang]
+    here = _src_of(page)
+    e = html.escape
+    cards = []
+
+    shorts = [n for n in _all_mine(lang)
+              if n.meta.get("kind") != "复盘" and n.meta.get("status") not in ("示例", "example")]
+    for n in shorts[:2]:
+        cid = n.meta.get("chart", "")
+        ch = (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)) if cid else None
+        pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
+        head_title = (ch.meta.get("who") or _gz_line(ch)) if ch else n.title
+        quote = ""
+        if n.snippet:
+            quote = f'<div class="wp-nc-q">「{e(t2s(n.snippet))}」</div>'
+        elif ch and ch.body:
+            quote = f'<div class="wp-nc-q">「{e(_excerpt(t2s(ch.body), 48))}」</div>'
+        href = f"{_href(here, n.src)}#{n.anchor}"
+        cards.append(
+            f'<a class="wp-note-card" href="{href}">'
+            f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(n.id)}</code>{pl}</div>'
+            f'<div class="wp-nc-who">{e(head_title)}</div>'
+            f'{quote}'
+            f'<div class="wp-nc-body">{e(_excerpt(n.body, 110))}</div>'
+            f'<div class="wp-nc-foot"><span>{e(n.title)}</span><b>{L["featured_more"]}</b></div>'
+            f'</a>'
+        )
+
+    for cid in FEATURED_CHARTS:
+        if len(cards) >= 4:
+            break
+        ch = CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)
+        rev = NOTES[lang].get(f"{cid}·r") or NOTES["zh"].get(f"{cid}·r")
+        if not ch or not rev:
+            continue
+        fc = FUPAN_CARDS.get(cid, {})
+        pl = _pillar_pills(ch.pillars) if len(ch.pillars) == 4 else ""
+        if lang == "en":
+            en_info = FEATURED_EN[cid]
+            who = en_info["who"]
+            quote = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>{e(en_info["book"])}</div>'
+            pt_title = en_info["title"]
+            pt_body = en_info["point"]
+            foot_label = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}"
+        else:
+            who = fc.get("who") or ch.meta.get("who") or _gz_line(ch)
+            qs = list(dict.fromkeys(b["quote"] for b in (fc.get("book") or []) if b.get("quote")))
+            quote = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>「{e(t2s("……".join(qs[:2])))}」</div>' if qs else ""
+            pt_title = fc.get("point_title", "")
+            pt_body = fc.get("point", "") or _excerpt(rev.body, 110)
+            foot_label = f"{GAN[ch.day]}日 · {ZHI[ch.month]}月"
+        href = f"{_href(here, rev.src)}"
+        cards.append(
+            f'<a class="wp-note-card" href="{href}">'
+            f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(rev.id)}</code>{pl}</div>'
+            f'<div class="wp-nc-who">{e(who)}</div>'
+            f'{quote}'
+            + (f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else "")
+            + f'<div class="wp-nc-body">{e(pt_body)}</div>'
+            f'<div class="wp-nc-foot"><span>{e(foot_label)}</span><b>{L["featured_review"]}</b></div>'
+            f'</a>'
+        )
+
+    return '<div class="wp-notes-grid">' + "".join(cards) + "</div>"
+
+
 def on_page_markdown(markdown, page, config, files, **kw):
     lang = _lang(config)
+    page_src = _src_of(page)
+    pnotes = [n for n in _all_mine(lang) if n.sidecar and n.snippet and n.src == page_src]
+    if pnotes:
+        markdown = _mount_passage_notes(
+            markdown, pnotes, page=page, config=config, lang=lang,
+            allow_en_fallback=page.file.src_uri.endswith(".en.md"),
+        )
+
     pool = {n.id: n for n in _all(lang)}
 
     def repl(m):
         nid = m.group(1)
-        note = pool.get(nid) or _parse(m.group(0), _src_of(page), page.title or "")[0]
+        note = pool.get(nid) or _parse(m.group(0), page_src, page.title or "")[0]
         return _render(note, page, config, lang)
 
     markdown = _outside_code(markdown, lambda s: BLOCK.sub(repl, s))
     charts = {c.id: c for c in _charts(lang)}
 
     def crepl(m):
-        ch = charts.get(m.group(1)) or _parse_charts(m.group(0), _src_of(page), page.title or "")[0]
-        return _render_chart(ch, page, lang)
+        ch = charts.get(m.group(1)) or _parse_charts(m.group(0), page_src, page.title or "")[0]
+        return _render_chart(ch, page, lang, config=config)
 
     markdown = _outside_code(markdown, lambda s: CHART.sub(crepl, s))
     for kind in set(re.findall(r"<!-- 命例:(\S+?) -->", markdown)):
         markdown = markdown.replace(f"<!-- 命例:{kind} -->", _chart_index(kind, page, lang))
     if "<!-- 注释索引 -->" in markdown:
-        markdown = markdown.replace("<!-- 注释索引 -->", _table(_all(lang), page, lang))
+        markdown = markdown.replace("<!-- 注释索引 -->", _notes_index(page, lang))
+    if "<!-- 精选批注 -->" in markdown:
+        markdown = markdown.replace("<!-- 精选批注 -->", '<div data-featured-notes="1"></div>')
     for m in set(re.findall(r"<!-- 注释:(\S+?) -->", markdown)):
-        sel = [n for n in _all(lang) if m in n.concepts]
+        sel = [n for n in _all_mine(lang) if m in n.concepts]
         markdown = markdown.replace(f"<!-- 注释:{m} -->", _table(sel, page, lang))
     for cid in set(re.findall(r"<!-- 命例卡:(\S+?) -->", markdown)):
         ch = charts.get(cid)
-        card = _render_chart(ch, page, lang, embed=True) if ch else f"`{cid}`"
+        card = _render_chart(ch, page, lang, embed=True, config=config) if ch else f"`{cid}`"
         markdown = markdown.replace(f"<!-- 命例卡:{cid} -->", card)
     markdown = PAGE_MARK.sub(lambda m: f'<span class="pg" title="{CL[lang]["pg"]}">{html.escape(m.group(1))}</span>', markdown)
     return markdown
@@ -389,7 +951,9 @@ def _rewrite(html_text: str, conv, strip_ids=False) -> str:
 
 
 def on_page_content(html_text, page, config, files, **kw):
-    """Pages that record a traditional-character base text get a simplified reading copy."""
+    """Inject featured cards after markdown parsing, and build a simplified reading copy for traditional texts."""
+    if '<div data-featured-notes="1"></div>' in html_text:
+        html_text = html_text.replace('<div data-featured-notes="1"></div>', _featured_notes(page, _lang(config)))
     if str(page.meta.get("底本", "")) not in ("繁体", "繁"):
         return html_text
     L = CL[_lang(config)]
@@ -410,8 +974,11 @@ CHART = re.compile(r"^::: *命例 +(\S+)[ \t]*\n(.*?)\n---[ \t]*\n(.*?)\n:::[ \t
 CKEYS = {"书": "book", "页": "page", "人物": "who", "造": "sex", "四柱": "pillars", "大运": "luck",
          "起运": "start", "格局": "geju", "用神": "yong", "原文": "textkind", "扫描": "scan"}
 GAN, ZHI = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥"
+GAN_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"]
+ZHI_PY = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"]
 WX = "木火土金水"
 TEN = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]]
+TEN_EN = [["Bijian", "Jiecai"], ["Shishen 食神", "Shangguan"], ["Piancai", "Zhengcai"], ["Qisha", "Zhengguan"], ["Pianyin", "Zhengyin"]]
 MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]          # 月令 order: 寅 … 丑
 
 CL = {
@@ -420,16 +987,16 @@ CL = {
            "excerpt": "节选 · 全文见原书扫描", "dataonly": "仅录盘面 · 原文见原书扫描", "scan": "原书扫描 ↗", "month": "月", "total": "共 {n} 例 · 覆盖 {k} / 120 格",
            "who": "人物", "id": "编号", "where": "出处", "pillars": "四柱", "cell": "日干 · 月令",
            "nochart": "暂无命例。", "nodiff": "暂无与书不同的判断。", "warn": "书中如此，照录",
-           "pg": "底本页码", "sc": "文字", "simp": "简体", "trad": "繁体 · 底本原貌", "review": "作者复盘",
-           "inbook": "在原书中的位置"},
-    "en": {"geju": "Pattern", "yong": "Useful god", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
-           "luck": "Luck periods", "day": "Day stem", "book": "book", "mine": "ours", "none": "not yet annotated", "reviewed": "reviewed (no pattern label yet)",
+           "pg": "底本页码", "sc": "文字", "simp": "简体", "trad": "繁体 · 底本原貌", "review": "✍️ 我的复盘",
+           "draft_review": "补编草稿（待审）", "inbook": "在原书中的位置"},
+    "en": {"geju": "Configuration", "yong": "Yongshen", "agree": "vs. book", "pos": ["Year", "Month", "Day", "Hour"],
+           "luck": "Dayun", "day": "Day stem", "book": "book", "mine": "mine", "none": "not yet annotated", "reviewed": "reviewed (no configuration label yet)",
            "male": "male", "female": "female", "excerpt": "Excerpt · full text in the scan", "dataonly": "Chart data only · text in the scan", "scan": "Scan of the original ↗",
            "month": "", "total": "{n} charts · {k} / 120 cells covered", "who": "Person", "id": "ID",
            "where": "Source", "pillars": "Pillars", "cell": "Day stem · month", "nochart": "No charts yet.",
            "nodiff": "No disagreements with the books yet.", "warn": "as printed",
            "pg": "page in the base edition", "sc": "Script", "simp": "Simplified", "trad": "Traditional · as printed",
-           "review": "Our case review", "inbook": "In the book",
+           "review": "✍️ My case review", "draft_review": "Supplementary draft", "inbook": "In the book",
            "tr": "The book's commentary · English translation", "orig": "Original Chinese text"},
 }
 
@@ -569,10 +1136,10 @@ def _charts(lang: str) -> list[Chart]:
 
 
 def _judgement(ch: Chart, lang: str) -> dict:
-    """The author's latest note on this chart, if any (by date)."""
-    mine = [n for n in _all(lang) if n.meta.get("chart") == ch.id]
+    """My latest own note on this chart, if any (excluding unreviewed supplementary drafts)."""
+    mine = [n for n in _all_mine(lang) if n.meta.get("chart") == ch.id]
     out = {"note": None}
-    for n in sorted(mine, key=lambda n: n.meta.get("date", "")):
+    for n in sorted(mine, key=lambda n: (n.meta.get("date", ""), n.id)):
         out["note"] = n
         for k in ("geju", "yong", "agree"):
             if n.meta.get(k):
@@ -581,12 +1148,12 @@ def _judgement(ch: Chart, lang: str) -> dict:
 
 
 def _effective(ch: Chart, lang: str, key: str = "geju"):
-    """(label, source). Cross-book grouping uses only the author's labels: each book has its own
+    """(label, source). Cross-book grouping uses only my own labels: each book has its own
     system of pattern names, so a book's label is shown for reference but never used as a group."""
     j = _judgement(ch, lang)
     if j.get(key):
         return j[key], "mine"
-    if j.get("note") is not None and j["note"].meta.get("source") != "补编":   # reviewed by the author, no pattern label given yet
+    if j.get("note") is not None:   # reviewed by me, no pattern label given yet
         return CL[lang]["reviewed"], "reviewed"
     return CL[lang]["none"], "none"
 
@@ -594,7 +1161,7 @@ def _effective(ch: Chart, lang: str, key: str = "geju"):
 ZHI_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]   # 子水 丑土 寅卯木 辰土 巳午火 未土 申酉金 戌土 亥水
 
 
-def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
+def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) -> str:
     L = CL[lang]
     here = _src_of(page)
     home = f"{_href(here, ch.src)}#{ch.anchor}" if embed else f"#{ch.anchor}"
@@ -604,19 +1171,22 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
     if ch.meta.get("sex") in ("乾", "坤"):
         head.append(f'<span class="ml-tag">{L["male"] if ch.meta["sex"] == "乾" else L["female"]}</span>')
     if ch.day is not None:
-        head.append(f'<span class="ml-tag ml-cell">{GAN[ch.day]} · {ZHI[ch.month]}{L["month"]}</span>')
+        cell_txt = (f'{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}'
+                    if lang == "en" else f'{GAN[ch.day]} · {ZHI[ch.month]}{L["month"]}')
+        head.append(f'<span class="ml-tag ml-cell">{cell_txt}</span>')
     if ch.meta.get("page"):
         head.append(f'<span class="ml-page">{html.escape(ch.meta.get("book", ""))} {html.escape(ch.meta["page"])}</span>')
     grid = ""
     if len(ch.pillars) == 4:
         d = ch.day
+        ten_tbl = TEN_EN if lang == "en" else TEN
         cols = []
         for i, (s, b) in enumerate(ch.pillars):
             if i == 2:
                 god = L["day"]
             else:
                 df, dp = (s // 2 - d // 2) % 5, int(s % 2 != d % 2)
-                god = TEN[df][dp]
+                god = ten_tbl[df][dp]
             cols.append(f'<div class="ml-col{" ml-day" if i == 2 else ""}"><small>{L["pos"][i]}</small>'
                         f'<b class="wx{s // 2}">{GAN[s]}</b><b class="wx{ZHI_WX[b]}">{ZHI[b]}</b><em>{god}</em></div>')
         grid = f'<div class="ml-grid">{"".join(cols)}</div>'
@@ -641,10 +1211,14 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
         foot.append(L["dataonly"])
     if ch.meta.get("scan"):
         foot.append(f'<a href="{html.escape(ch.meta["scan"])}">{L["scan"]}</a>')
-    note = _judgement(ch, lang).get("note")
-    if note and note.src != here:
-        rl = L["review"] if note.meta.get("source") != "补编" else ("补编复盘" if lang == "zh" else "Supplementary review")
-        foot.append(f'<a class="ml-review" href="{_href(here, note.src)}#{note.anchor}">{rl} →</a>')
+    ext = [n for n in _all(lang) if n.meta.get("chart") == ch.id and n.src != here and (n.meta.get("kind") == "复盘" or not n.sidecar)]
+    own = sorted([n for n in ext if _is_mine(n)], key=lambda n: (n.meta.get("date", ""), n.id))
+    if own:
+        note = own[-1]
+        foot.append(f'<a class="ml-review" href="{_href(here, note.src)}#{note.anchor}">{L["review"]} →</a>')
+    elif ext:
+        note = sorted(ext, key=lambda n: (n.meta.get("date", ""), n.id))[-1]
+        foot.append(f'<a class="ml-review-draft" href="{_href(here, note.src)}#{note.anchor}">{L["draft_review"]} →</a>')
     if embed:
         foot.append(f'<a href="{home}">{L["inbook"]} →</a>')
     footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""
@@ -655,16 +1229,23 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False) -> str:
         tr = f'<div class="ml-tr" markdown>\n{tr}\n</div>'
         body = (f'<div class="ml-lab">{L["tr"]}</div>\n{tr}\n\n<div class="ml-lab">{L["orig"]}</div>\n{body}' if embed
                 else f'{body}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
-    return (f'<div class="mingli"{ident} markdown>\n'
+    card = (f'<div class="mingli"{ident} markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{xp}{warn}\n\n'
             f'{body}\n\n{footer}\n</div>')
+    cnotes = sorted(
+        [n for n in _all_mine(lang) if n.sidecar and not n.snippet and n.meta.get("chart") == ch.id],
+        key=lambda n: (n.meta.get("date", ""), n.id),
+    )
+    if cnotes and config is not None:
+        card += "".join("\n\n" + _render(n, page, config, lang, embed=embed) for n in cnotes)
+    return card
 
 
 def on_post_build(config, **kw):
-    """assets/charts.json: every chart's pillars and where it lives, for the birthday tool on the Play page."""
+    """Export assets/charts.json (for the Play tool) and read-only provenance-tagged assets/data/annotations.json."""
     import json
     by_chart = {}
-    for n in sorted(_all("zh"), key=lambda n: n.meta.get("date", "")):
+    for n in sorted(_all("zh"), key=lambda n: (_is_mine(n), n.meta.get("kind") == "复盘", n.meta.get("date", ""), n.id)):
         if n.meta.get("chart"):
             by_chart[n.meta["chart"]] = n
     rows = []
@@ -681,6 +1262,40 @@ def on_post_build(config, **kw):
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "charts.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+
+    data_out = os.path.join(out, "data")
+    os.makedirs(data_out, exist_ok=True)
+    anno_rows = []
+    for n in sorted(NOTES["zh"].values(), key=lambda x: (x.meta.get("date", ""), x.id)):
+        layer = _provenance_layer(n)
+        if layer == "example":
+            continue
+        prov = n.history_path or f"docs/{n.src}"
+        if n.id in VERIFIED_REVIEWS and not n.sidecar:
+            prov = f"{prov} (verified: annotations/verified_reviews.yml)"
+        sdir = _site_dir(n.src)
+        url = f"{sdir}/#{n.anchor}" if sdir != "/" else f"/#{n.anchor}"
+        anno_rows.append({
+            "id": n.id,
+            "layer": layer,
+            "provenance": prov,
+            "book": n.src.split("/", 1)[0] if "/" in n.src else "",
+            "src": n.src,
+            "anchor": n.anchor,
+            "url": url,
+            "has_en": n.id in NOTES["en"],
+            "kind": n.meta.get("kind", ""),
+            "date": n.meta.get("date", ""),
+            "chart": n.meta.get("chart", ""),
+            "geju": n.meta.get("geju", ""),
+            "yong": n.meta.get("yong", ""),
+            "agree": n.meta.get("agree", ""),
+            "concepts": n.concepts,
+            "structure_tags": n.structure_tags,
+            "related_charts": n.related_charts,
+        })
+    with open(os.path.join(data_out, "annotations.json"), "w", encoding="utf-8") as f:
+        json.dump(anno_rows, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def _chart_link(ch: Chart, page) -> str:
@@ -724,7 +1339,9 @@ def _chart_index(kind: str, page, lang: str) -> str:
                 if (s, b) in cell:
                     items = "".join(f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{c.id}</a> {html.escape(c.meta.get("who", ""))}'
                                     f' · {_gz_line(c)} · {_label_html(c, lang)}</li>' for c in cell[(s, b)])
-                    out.append(f'<div class="ml-group" id="g-{s}-{b}"><b>{GAN[s]} · {ZHI[b]}{L["month"]}</b><ul>{items}</ul></div>')
+                    grp_lbl = (f'{GAN_PY[s]} {GAN[s]} · {ZHI_PY[b]} {ZHI[b]}'
+                               if lang == "en" else f'{GAN[s]} · {ZHI[b]}{L["month"]}')
+                    out.append(f'<div class="ml-group" id="g-{s}-{b}"><b>{grp_lbl}</b><ul>{items}</ul></div>')
         return "\n".join(out)
     if kind == "格局":
         groups = {}
@@ -749,7 +1366,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
         if not rows:
             return L["nodiff"]
         hdr = ("| 编号 | 人物 | 书中 格局 / 用神 | 批注 格局 / 用神 | 注释 |" if lang == "zh"
-               else "| ID | Person | Book: pattern / useful | Author: pattern / useful | Note |")
+               else "| ID | Person | Book: Geju / Yongshen | Author: Geju / Yongshen | Note |")
         return "\n".join([hdr, "|---|---|---|---|---|", *rows])
     if kind == "全部":
         hdr = (f"| {L['id']} | {L['who']} | {L['pillars']} | {L['cell']} | {L['geju']} | {L['where']} |")

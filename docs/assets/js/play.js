@@ -13,24 +13,26 @@
 
   /* ---------------- 数据 data ---------------- */
   const STEMS = "甲乙丙丁戊己庚辛壬癸".split("");
-  const STEMS_PY = ["jia", "yi", "bing", "ding", "wu", "ji", "geng", "xin", "ren", "gui"];
+  const STEMS_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"];
+  const STEMS_PR = ["[jyah]", "[ee]", "[beeng]", "[deeng]", "[woo]", "[jee]", "[guhng]", "[sheen]", "[ruhn]", "[gway]"];
   const BRANCHES = "子丑寅卯辰巳午未申酉戌亥".split("");
-  const BRANCHES_PY = ["zi", "chou", "yin", "mao", "chen", "si", "wu", "wei", "shen", "you", "xu", "hai"];
-  const PH = () => (EN() ? ["Wood", "Fire", "Earth", "Metal", "Water"] : "木火土金水".split(""));
+  const BRANCHES_PY = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"];
+  const BRANCHES_PR = ["[dzuh]", "[choh]", "[yeen]", "[maow]", "[chuhn]", "[ssuh]", "[woo]", "[way]", "[shuhn]", "[yoh]", "[shyoo]", "[high]"];
+  const PH = () => (EN() ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : "木火土金水".split(""));
   const PH_COL = ["#22a06b", "#e5484d", "#d97706", "#8a8a92", "#3b82f6"];
   const PH_EMOJI = ["🌿", "🔥", "⛰️", "⚙️", "💧"];
   const REL = () => EN() ? ["same", "I generate", "I control", "controls me", "generates me"] : ["同类", "我生", "我克", "克我", "生我"];
   const GODS_ZH = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]];
-  const GODS_EN = [["Peer", "Rob Wealth"], ["Eating God", "Hurting Officer"], ["Indirect Wealth", "Direct Wealth"], ["Seven Killings", "Direct Officer"], ["Indirect Seal", "Direct Seal"]];
+  const GODS_EN = [["Bijian 比肩", "Jiecai 劫财"], ["Shishen 食神", "Shangguan 伤官"], ["Piancai 偏财", "Zhengcai 正财"], ["Qisha 七杀", "Zhengguan 正官"], ["Pianyin 偏印", "Zhengyin 正印"]];
   const GODS = () => (EN() ? GODS_EN : GODS_ZH);
-  const stemName = (i) => EN() ? `${STEMS[i]} ${STEMS_PY[i]}` : STEMS[i];
-  const branchName = (i) => EN() ? `${BRANCHES[i]} ${BRANCHES_PY[i]}` : BRANCHES[i];
+  const stemName = (i) => EN() ? `${STEMS_PY[i]} ${STEMS[i]}` : STEMS[i];
+  const branchName = (i) => EN() ? `${BRANCHES_PY[i]} ${BRANCHES[i]}` : BRANCHES[i];
   const pol = (i) => i % 2;            // 0 yang, 1 yin
   const phase = (i) => Math.floor(i / 2);
-  const polName = (p) => (p ? T("阴", "yin") : T("阳", "yang"));
+  const polName = (p) => (p ? T("阴", "yin 阴") : T("阳", "yang 阳"));
 
-  const TRI = { "111": ["乾", "☰", "Qian"], "110": ["兑", "☱", "Dui"], "101": ["离", "☲", "Li"], "100": ["震", "☳", "Zhen"],
-                "011": ["巽", "☴", "Xun"], "010": ["坎", "☵", "Kan"], "001": ["艮", "☶", "Gen"], "000": ["坤", "☷", "Kun"] };
+  const TRI = { "111": ["乾", "☰", "Qian 乾"], "110": ["兑", "☱", "Dui 兑"], "101": ["离", "☲", "Li 离"], "100": ["震", "☳", "Zhen 震"],
+                "011": ["巽", "☴", "Xun 巽"], "010": ["坎", "☵", "Kan 坎"], "001": ["艮", "☶", "Gen 艮"], "000": ["坤", "☷", "Kun 坤"] };
   const triName = (k) => `${TRI[k][1]} ${EN() ? TRI[k][2] : TRI[k][0]}`;
 
   /* ---------------- 进度 progress ---------------- */
@@ -194,8 +196,7 @@
              <p>所以五行的生克不是十条要死记的规则，而是一个五阶循环上的两种走法：生是 $+1$，克是 $+2$（mod 5）。古人说「隔一相克」，说的就是这件事。</p>
              <p>你答对了 ${score}/${N} 题。<a href="../concepts/wuxing/">→ 五行的形式结构</a></p>`,
             `<p>Count steps along the generating cycle: 1 step is "I generate", 2 is "I control", 3 is "controls me", 4 is "generates me", and 0 is the same phase.</p>
-             <p>So the relations are not ten separate rules to memorize. They are two step sizes on a cycle of five: generating is $+1$ and controlling is $+2$ (mod 5). The traditional formula 隔一相克, "each phase controls the next but one", says exactly this.</p>
-             <p>You scored ${score}/${N}. <a href="../concepts/wuxing/">→ The five phases, formally</a></p>`), st);
+             <p>So the relations are not ten separate rules to memorize. They are two step sizes on a cycle of five: generating is $+1$ and controlling is $+2$ (mod 5). The traditional formula 隔一相克 says exactly this. <a href="../concepts/wuxing/">→ Wuxing, formally</a></p>`), st);
       }
     }
     function draw(d) {
@@ -215,7 +216,7 @@
       for (let i = 0; i < 5; i++) {
         const [x, y] = pos(i), hi = i === a || i === b;
         el("circle", { cx: x, cy: y, r: 25, fill: i === a ? PH_COL[i] : c.bg, stroke: PH_COL[i], "stroke-width": hi ? 3 : 1.5 }, svg);
-        const t = el("text", { x, y: y + (EN() ? 4 : 7), "text-anchor": "middle", "font-size": EN() ? 11 : 16, "font-weight": 700, fill: i === a ? "#fff" : c.fg }, svg);
+        const t = el("text", { x, y: y + (EN() ? 4 : 7), "text-anchor": "middle", "font-size": EN() ? 10.5 : 16, "font-weight": 700, fill: i === a ? "#fff" : c.fg }, svg);
         t.textContent = PH_EMOJI[i] + (EN() ? " " : "") + PH()[i];
         if (d > 0 && i !== a && ((i - a + 5) % 5) <= d) {
           const s = el("text", { x: x + (x < cx ? -32 : 32), y: y - 20, "text-anchor": x < cx ? "end" : "start", "font-size": 13, fill: c.accent, "font-weight": 700 }, svg);
@@ -236,7 +237,7 @@
     function start() { q = 0; score = 0; ui.reveal.classList.remove("open"); next(); }
     function stemCard(i, label) {
       return `<div class="wp-stem"><div class="lab">${label}</div><div class="ch" style="color:${PH_COL[phase(i)]}">${STEMS[i]}</div>
-        <div class="py">${EN() ? STEMS_PY[i] : ""}</div>
+        <div class="py">${EN() ? `${STEMS_PY[i]} ${STEMS_PR[i]}` : ""}</div>
         <div class="lens ${lens ? "on" : ""}">${polName(pol(i))} · ${PH()[phase(i)]}</div></div>`;
     }
     function next() {
@@ -244,11 +245,11 @@
       ui.ctrl.innerHTML = "";
       renderTop(); renderTable();
       ui.status.innerHTML = T(`第 ${q}/${N} 题 · 得分 ${score} · 「${STEMS[x]}」是日主「${STEMS[d]}」的哪一个十神？`,
-                              `Question ${q}/${N} · score ${score} · Relative to the day stem ${stemName(d)}, which of the Ten Gods is ${stemName(x)}?`);
+                              `Question ${q}/${N} · score ${score} · Relative to the day stem ${stemName(d)}, which of the ten roles is ${stemName(x)}?`);
     }
     function renderTop() {
       top.innerHTML = stemCard(d, T("日主", "Day stem")) + `<div class="wp-vs">→</div>` + stemCard(x, T("另一干", "Other stem"));
-      const t = button(lens ? T("关闭透镜", "Hide hint") : T("打开透镜：显示阴阳与五行", "Show hint: polarity and phase"), "small", () => { lens = !lens; renderTop(); });
+      const t = button(lens ? T("关闭透镜", "Hide hint") : T("打开透镜：显示阴阳与五行", "Show hint: polarity and Wuxing"), "small", () => { lens = !lens; renderTop(); });
       top.appendChild(t);
     }
     function renderTable() {
@@ -256,7 +257,7 @@
       const head = h("div", "row head");
       head.append(h("div", "rh", T("五行关系", "Phase relation")), h("div", "", T("阴阳相同", "Same polarity")), h("div", "", T("阴阳不同", "Different polarity")));
       table.appendChild(head);
-      const rel = EN() ? ["same phase", "I generate", "I control", "controls me", "generates me"] : ["同我", "我生", "我克", "克我", "生我"];
+      const rel = EN() ? ["same phase (+0)", "I generate (+1)", "I control (+2)", "controls me (+3)", "generates me (+4)"] : ["同我", "我生", "我克", "克我", "生我"];
       for (let r = 0; r < 5; r++) {
         const row = h("div", "row");
         row.appendChild(h("div", "rh", `<span class="k">${r}</span> ${rel[r]}`));
@@ -282,9 +283,9 @@
           T(`<p>传统上，十神要按十个日干各背一张表，一共 100 格。可你刚才点的这张 5 × 2 的表就是全部：只需要看两件事，<b>五行差几步</b>、<b>阴阳同不同</b>。</p>
              <p>用数学说，把天干看成 $\\mathbb{Z}_2 \\times \\mathbb{Z}_5$（阴阳 × 五行），十神就是两干之差。</p>
              <p>你答对了 ${score}/${N} 题。<a href="../concepts/ganzhi/">→ 干支的形式结构</a></p>`,
-            `<p>Traditionally the Ten Gods are memorized as a separate table for each of the ten day stems: 100 cells. The 5 × 2 table you just used contains all of it. Only two things matter: <b>the phase difference</b> and <b>whether the polarities match</b>.</p>
-             <p>In mathematical terms: treat the stems as $\\mathbb{Z}_2 \\times \\mathbb{Z}_5$ (polarity × phase), and a stem's Ten-God role is just its difference from the day stem.</p>
-             <p>You scored ${score}/${N}. <a href="../concepts/ganzhi/">→ Stems and branches, formally</a></p>`), st);
+            `<p>Traditionally the ten roles are memorized as a separate table for each of the ten day stems: 100 cells. The 5 × 2 table you just used contains all of it. Only two things matter: <b>the phase difference</b> and <b>whether the polarities match</b>.</p>
+             <p>In mathematical terms: treat the stems as $\\mathbb{Z}_2 \\times \\mathbb{Z}_5$ (polarity × phase), and a stem's relational role is just its difference from the day stem.</p>
+             <p>You scored ${score}/${N}. <a href="../concepts/ganzhi/">→ Ganzhi 干支, formally</a></p>`), st);
       }
     }
     start();
@@ -304,12 +305,12 @@
       q++; answered = false;
       do { s = rnd(10); b = rnd(12); } while (seen.has(s + "," + b) || ((s % 2 === b % 2) !== (q % 2 === 1) && Math.random() < 0.8));
       seen.add(s + "," + b);
-      card.innerHTML = `<div class="ch"><span style="color:${PH_COL[phase(s)]}">${STEMS[s]}</span>${BRANCHES[b]}</div>${EN() ? `<div class="py">${STEMS_PY[s]}-${BRANCHES_PY[b]}</div>` : ""}`;
+      card.innerHTML = `<div class="ch"><span style="color:${PH_COL[phase(s)]}">${STEMS[s]}</span>${BRANCHES[b]}</div>${EN() ? `<div class="py">${STEMS_PY[s]} ${STEMS_PR[s]} – ${BRANCHES_PY[b]} ${BRANCHES_PR[b]}</div>` : ""}`;
       opts.innerHTML = "";
       opts.append(button(T("在六十甲子中", "In the 60-cycle"), "", () => answer(true)), button(T("不存在", "Never occurs"), "", () => answer(false)));
       ui.ctrl.innerHTML = "";
       ui.status.innerHTML = T(`第 ${q}/${N} 题 · 得分 ${score} · 干支纪年从甲子开始，天干、地支同时往前走一格。这个组合会出现吗？`,
-                              `Question ${q}/${N} · score ${score} · The cycle starts at 甲子 and advances stem and branch together, one step at a time. Does this pair ever occur?`);
+                              `Question ${q}/${N} · score ${score} · The cycle starts at Jia-Zi 甲子 and advances stem and branch together, one step at a time. Does this pair ever occur?`);
     }
     function answer(yes) {
       if (answered) return; answered = true;
@@ -328,9 +329,9 @@
           T(`<p>天干每 10 年一轮，地支每 12 年一轮，两者同时前进，所以干支的奇偶永远一致：阳干只配阳支，阴干只配阴支。有「甲子」，却永远没有「甲丑」。</p>
              <p>10 × 12 = 120 种组合里只有 60 种会出现，60 正是 10 和 12 的最小公倍数。用数学说，六十甲子是 $\\mathbb{Z}_{10} \\times \\mathbb{Z}_{12}$ 中「奇偶相同」的那个子群。</p>
              <p>你答对了 ${score}/${N} 题。<a href="../concepts/ganzhi/">→ 干支的形式结构</a></p>`,
-            `<p>The stems cycle every 10 years and the branches every 12, advancing together, so their parity always agrees: yang stems pair only with yang branches, yin with yin. 甲子 occurs; 甲丑 never does.</p>
+            `<p>The stems cycle every 10 years and the branches every 12, advancing together, so their parity always agrees: yang 阳 stems pair only with yang branches, yin 阴 with yin. Jia-Zi 甲子 occurs; Jia-Chou 甲丑 never does.</p>
              <p>Only 60 of the 10 × 12 = 120 pairs occur, and 60 is the least common multiple of 10 and 12. In group terms, the sexagenary cycle is the "same parity" subgroup of $\\mathbb{Z}_{10} \\times \\mathbb{Z}_{12}$.</p>
-             <p>You scored ${score}/${N}. <a href="../concepts/ganzhi/">→ Stems and branches, formally</a></p>`), st);
+             <p>You scored ${score}/${N}. <a href="../concepts/ganzhi/">→ Ganzhi 干支, formally</a></p>`), st);
       }
     }
     function drawGrid() {

@@ -9,19 +9,15 @@ hide:
 <div class="wp-hero-grid" markdown>
 <div class="wp-hero" markdown>
 
-# Formal structure in classical Chinese texts
+<div class="wp-kicker">STRUCTURE · READING · EXPLORATION</div>
 
-<p class="wp-lead">A yin or yang line carries one bit (Z₂). The eight trigrams are the vertices of the Boolean cube {0,1}³. The five phases form a cycle of five, and their two relations are translations on Z₅. Starting from these discrete structures, this site reads classical Chinese rule systems through collated source texts, case-by-case commentary, and an explicit statement of what the analysis does not show.</p>
+# Worlds & Patterns
 
-<div class="wp-path">
-<a href="#yinyang"><b>Yin–yang</b><code>Z₂</code></a><span class="arr">→</span>
-<a href="#bagua"><b>Trigrams</b><code>{0,1}³</code></a><span class="arr">→</span>
-<a href="#wuxing"><b>Five phases</b><code>Z₅</code></a><span class="arr">→</span>
-<a href="#ganzhi"><b>Stems & branches</b><code>Z₂×Z₅, Z₁₂</code></a><span class="arr">→</span>
-<a href="#library"><b>Library</b><code>Di Tian Sui …</code></a>
-</div>
+<p class="wp-lead">I enjoy studying structure and patterns in the world, and have a longstanding interest in classical Chinese symbol systems. In my spare time I read traditional fate-calculation (<em>Bazi 八字</em>) texts, read charts myself, and record notes on the source passages and historical cases.</p>
+<p class="wp-lead">Starting from discrete mathematics, this site re-examines the structure of Yin and Yang 阴阳, Bagua 八卦, Wuxing 五行, and Ganzhi 干支 (stems and branches), alongside my annotations on classical books, historical case reviews, and computational experiments.</p>
+<p class="wp-sub">Purely a personal interest—something to share with friends and friends of friends. I do not take orders for chart readings or offer paid consultations. · <a href="../">中文 →</a></p>
 
-<a class="wp-cta" href="play/">🎮 Try the interactive puzzles</a><a class="wp-cta ghost" href="#library">📚 Library</a>
+<div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 Structure</a><a class="wp-cta ghost" href="#annotations">📖 Reading</a><a class="wp-cta ghost" href="#exploration">🧪 Exploration</a></div>
 
 </div>
 <div class="wp-fig" data-fig="hero-play"></div>
@@ -30,27 +26,35 @@ hide:
 
 </div>
 
+<div class="wp-section" id="directions">
+<div class="wp-dirs">
+<div class="wp-dir-card"><div class="wp-dir-tag">📐 Structure · 结构</div><div class="wp-dir-q">How are these classical symbols organized?</div><div class="wp-dir-scope">Yin and Yang, Bagua, Wuxing, Ganzhi, Bazi</div><div class="wp-dir-links"><a href="#yinyang">Yin and Yang Z₂</a><a href="#bagua">Bagua {0,1}³</a><a href="#wuxing">Wuxing Z₅</a><a href="#ganzhi">Ganzhi 干支</a><a href="concepts/kanpan/">Reading a chart</a><a href="concepts/glossary/">Glossary →</a></div></div>
+<div class="wp-dir-card"><div class="wp-dir-tag">📖 Reading · 阅读</div><div class="wp-dir-q">How did classical writers understand and use this system?</div><div class="wp-dir-scope">Collated editions, margin annotations, historical case reviews</div><div class="wp-dir-links"><a href="#annotations">My notes</a><a href="ditiansui/">Di Tian Sui</a><a href="ditiansui/fupan/">Case reviews</a><a href="qianli/">Qianli Minggao</a></div></div>
+<div class="wp-dir-card"><div class="wp-dir-tag">🧪 Exploration · 探索</div><div class="wp-dir-q">How can this knowledge be re-represented, computed, and studied?</div><div class="wp-dir-scope">Interactive tools, finite combinatorial checks, AI structured-knowledge experiments</div><div class="wp-dir-links"><a href="play/">Interactive tools</a><a href="kb/">AI structured knowledge</a><a href="mingren/">Notable people</a><a href="#exploration">Experiments ↓</a></div></div>
+</div>
+</div>
+
 <div class="wp-section" id="yinyang" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">🔢 01 · YIN–YANG · Z₂</div>
+<div class="wp-kicker">🔢 01 · STRUCTURE · YIN AND YANG Z₂</div>
 
-## Yin–yang: a single bit
+## Yin and Yang 阴阳: a binary structure
 
-<div class="wp-quote">易有太极，是生两仪，两仪生四象，四象生八卦。<small>"In the <i>Changes</i> there is the Supreme Ultimate. It gives rise to the two polarities; the two polarities give rise to the four bigrams (the "four images"); the four bigrams give rise to the eight trigrams." — <i>Xici</i> I, <i>Book of Changes</i></small></div>
+<div class="wp-quote">易有太极，是生两仪，两仪生四象，四象生八卦。<small>"In the <i>Changes</i> there is Taiji 太极 (the Supreme Ultimate), which gives rise to Liangyi 两仪 (the two polarities); the two polarities give rise to Sixiang 四象 (the four two-line figures); the four two-line figures give rise to Bagua 八卦 (the eight trigrams)." — <i>Xici</i> I, <i>Book of Changes</i></small></div>
 
-Leave the cosmology aside, and the sentence describes a construction that adds one bit per step: one bit gives 2 states, two give 4, three give 8, and six give 64.
+In modern combinatorial terms, this construction can be represented by adding one binary digit at each step: one bit gives 2 polarities, two give 4 two-line figures, three give 8 trigrams, and six give 64 hexagrams.
 
-<div class="wp-formal">yang = 1, yin = 0
-2 polarities {0,1}¹ · 4 bigrams ("four images") {0,1}² · 8 trigrams {0,1}³ · 64 hexagrams {0,1}⁶</div>
+<div class="wp-formal">yang 阳 = 1, yin 阴 = 0
+2 polarities {0,1}¹ · 4 two-line figures (Sixiang 四象) {0,1}² · 8 Bagua trigrams {0,1}³ · 64 hexagrams {0,1}⁶</div>
 
-<p class="wp-limit"><b>Scope note</b>  The correspondence describes how the symbols are organized. It does not make yin and yang physical entities.</p>
+<p class="wp-limit"><b>Structure &amp; convention</b>  The correspondence captures how the symbols are encoded bit by bit; concrete pairings with phenomena and qualities are traditional classification conventions.</p>
 
-[Yin–yang →](concepts/yinyang.md)
+[Yin and Yang →](concepts/yinyang.md)
 
 </div>
-<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>The three levels are independent: click a line to flip just that line, and the name below updates. Trigrams and hexagrams are read from the bottom line up; a solid (yang) line is 1 and a broken (yin) line is 0.</figcaption></figure>
+<figure class="wp-fig"><div class="wp-bits" data-fig="bits"></div><figcaption>The three levels are independent: click a line to flip just that line, and the name below updates. Trigrams and hexagrams are read from the bottom line up; a solid (yang 阳) line is 1 and a broken (yin 阴) line is 0.</figcaption></figure>
 </div>
 </div>
 
@@ -58,25 +62,25 @@ Leave the cosmology aside, and the sentence describes a construction that adds o
 <div class="wp-grid" data-fig-group markdown>
 <div markdown>
 
-<div class="wp-kicker">🧊 02 · TRIGRAMS · {0,1}³</div>
+<div class="wp-kicker">🧊 02 · STRUCTURE · BAGUA {0,1}³</div>
 
-## The trigrams: vertices of a cube
+## Bagua 八卦: vertices of a cube
 
-Each of the three lines is either yin or yang, so the eight trigrams are exactly the 8 vertices of the cube Q₃. Changing one line moves along one edge.
+Each of the three lines is either yin or yang, so the eight trigrams (Qian 乾 through Kun 坤) form the 8 vertices of the cube Q₃. Changing one line moves along one edge.
 
 <div class="wp-formal">change one line = Hamming distance 1 = an edge of the cube
-complement 错 = bitwise NOT, x ↦ x ⊕ 111 (the antipode)
-reversal 综 = turn the figure upside down (reverse the bits)
-the four opposite pairs of the Fu Xi arrangement are all complements</div>
+complement (Cuogua 错卦) = bit complement x ↦ x ⊕ 111 (the antipode)
+reversal (Zonggua 综卦) = turn the figure upside down (reverse the lines)
+the four opposite pairs of the Xiantian arrangement are all complements</div>
 
 <div class="wp-tri"><div class="wp-tri-lines" data-fig="tri-lines"></div><div class="wp-tri-info" data-fig="tri-info"></div></div>
 
-<p class="wp-limit"><b>Scope note</b>  The links between trigrams and compass directions, phases or human affairs are conventions. None of them follows from the Boolean structure.</p>
+<p class="wp-limit"><b>Structure &amp; convention</b>  Adjacency, complement, reversal, Klein four-group orbits, and Xiantian opposite pairs follow from the Boolean cube; links to compass directions, Wuxing phases, or human affairs are conventions.</p>
 
-[Trigrams →](concepts/bagua.md)
+[Bagua →](concepts/bagua.md)
 
 </div>
-<figure class="wp-fig"><svg data-fig="cube" viewBox="0 0 440 380"></svg><figcaption>The selected trigram is blue and its complement orange, joined by a dashed line. Each vertex is labelled (bottom line, middle line, top line).</figcaption></figure>
+<figure class="wp-fig"><svg data-fig="cube" viewBox="0 0 440 380"></svg><figcaption>The selected trigram is blue and its complement orange, joined by a dashed line. Each vertex is labeled (bottom line, middle line, top line).</figcaption></figure>
 </div>
 </div>
 
@@ -84,21 +88,21 @@ the four opposite pairs of the Fu Xi arrangement are all complements</div>
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">🔄 03 · FIVE PHASES · Z₅</div>
+<div class="wp-kicker">🔄 03 · STRUCTURE · WUXING Z₅</div>
 
-## The five phases: two shifts on a cycle of five
+## Wuxing 五行: two shifts on a cycle of five
 
 <div class="wp-quote">五行：一曰水，二曰火，三曰木，四曰金，五曰土。<small>"The five phases: first water, second fire, third wood, fourth metal, fifth earth." — <i>Hong Fan</i>, <i>Book of Documents</i></small></div>
 
-The *Hong Fan* only lists the phases. The two cycles, in which each phase generates one phase and controls another, are first set out systematically in texts of the Warring States and Han periods. Number the phases in generating order (wood, fire, earth, metal, water = 0…4) and both relations become translations on Z₅:
+The *Hong Fan* only lists the phases. The two cycles, in which each phase generates (`+1`) one phase and controls (`+2`) another, are first set out systematically in texts of the Warring States and Han periods. Number the five phases in generating order (Mu 木, Huo 火, Tu 土, Jin 金, Shui 水 = 0…4) and both relations become translations on Z₅:
 
 <div class="wp-formal">generates: x ↦ x + 1 (mod 5)   outer pentagon
 controls:  x ↦ x + 2 (mod 5)   inner pentagram
-any two phases stand in exactly one of five relations: same / generates / controls / controlled by / generated by</div>
+any two phases stand in one of five relations: same / generates / controls / controlled by / generated by</div>
 
-<p class="wp-limit"><b>Scope note</b>  "Wood generates fire" is a convention of classification. We analyse the structure of that convention and do not claim that it describes any transformation of matter or energy.</p>
+<p class="wp-limit"><b>Structure &amp; convention</b>  The five relations come from differences on the cyclic group; "Mu 木 generates Huo 火" and seasonal correspondences are classification conventions.</p>
 
-[Five phases →](concepts/wuxing.md) · Pair each phase with a polarity and you get the ten stems: [Stems & branches ↓](#ganzhi)
+[Wuxing →](concepts/wuxing.md) · Pair each phase with yin or yang polarity and you get Heavenly Stems: [Ganzhi 干支 ↓](#ganzhi)
 
 </div>
 <figure class="wp-fig"><div data-fig="wx-table"></div><figcaption>The relation between two phases depends only on the difference of their numbers: same +0, generates +1, controls +2, controlled by +3, generated by +4. The diagram at the top of the page shows the same table as a graph.</figcaption></figure>
@@ -109,19 +113,19 @@ any two phases stand in exactly one of five relations: same / generates / contro
 <div class="wp-grid" markdown>
 <div markdown>
 
-<div class="wp-kicker">🧮 04 · STEMS & BRANCHES · Z₂ × Z₅</div>
+<div class="wp-kicker">🧮 04 · STRUCTURE · GANZHI Z₂ × Z₅</div>
 
-## The ten stems: polarity × phase
+## Ganzhi 干支: stems, branches, and the ten roles
 
-The ten stems are the ten combinations of a polarity and a phase: each phase has a yang form and a yin form. Treat them as $\mathbb{Z}_2 \times \mathbb{Z}_5$, and the "Ten Gods" of chart reading (十神 *shishen*: ten relational roles, not deities) are simply the differences between two stems.
+The ten Heavenly Stems (Jia 甲 through Gui 癸) pair yin/yang polarity with a Wuxing phase ($\mathbb{Z}_2 \times \mathbb{Z}_5$), and **the ten roles** of chart reading (`shishen 十神`, structural roles rather than deities) are simply the differences between two stems.
 
 <div class="wp-formal">stems = polarity × phase = Z₂ × Z₅
-Ten Gods = phase difference (5) × same/different polarity (2) = 10
+the ten roles = phase difference (5) × same/opposite polarity (2) = 10
 60-cycle: yang stems pair only with yang branches, so 60 of the 10 × 12 pairs occur</div>
 
-<p class="wp-limit"><b>Scope note</b>  Which polarity and phase a stem has is a convention, and the favourable or unfavourable meanings attached to the Ten Gods are not part of the structure.</p>
+<p class="wp-limit"><b>Structure &amp; convention</b>  The ten roles table and the 60-cycle subgroup come from the product structure; hidden stems (Canggan 藏干), relative strength, and Yongshen 用神 judgment belong to chart reading.</p>
 
-[🎮 Puzzle 3: One table](play.md#lv-gods) · [🎮 Puzzle 4: Sixty pairs](play.md#lv-jiazi) · [Stems & branches →](concepts/ganzhi.md)
+[🎮 Puzzle 3: One table](play.md#lv-gods) · [🎮 Puzzle 4: Sixty pairs](play.md#lv-jiazi) · [Ganzhi 干支 →](concepts/ganzhi.md) · [Reading a Bazi Chart →](concepts/kanpan.md)
 
 </div>
 <div class="wp-fig" data-fig="stems"></div>
@@ -130,13 +134,13 @@ Ten Gods = phase difference (5) × same/different polarity (2) = 10
 
 <div class="wp-section" id="tujian" markdown>
 
-<div class="wp-kicker">📇 05 · CARDS</div>
+<div class="wp-kicker">📇 05 · STRUCTURE · CARDS</div>
 
-## Ten stems, ten relations
+## Heavenly Stems &amp; the ten roles
 
-After the structure, the pictures tradition attached to it: a character card for each stem and a card for each group of the Ten Gods, each with a short video. The cards are in Chinese.
+After the structure, the imagery tradition attached to it: a character card for each stem (Jia 甲..Gui 癸) and a card for each group of the ten roles (Bijie, Shishang, Caixing, Guansha, Yinxiao), each with a short video. The full cards are in Chinese.
 
-[📇 The Ten Stems →](jiangyi/tiangan.md) · [🧭 The Ten Gods →](jiangyi/shishen.md)
+[📇 Heavenly Stems (Tiangan) →](jiangyi/tiangan.md) · [🧭 The Ten Roles →](jiangyi/shishen.md) · [🔤 Glossary →](concepts/glossary.md)
 
 <!-- 讲义预览:en -->
 
@@ -146,36 +150,69 @@ After the structure, the pictures tradition attached to it: a character card for
 
 <div class="wp-jr-head" markdown>
 <div markdown>
-<div class="wp-kicker">🕰️ 06 · HISTORY</div>
+<div class="wp-kicker">🕰️ 06 · STRUCTURE · HISTORY</div>
 
 ## From hexagram lines to birth charts
 
 </div>
-<p class="wp-jr-lead">Two independent traditions, the yin and yang lines of the <em>Zhouyi</em> and the sixty-day count, were later combined into four-pillar (<em>bazi</em>) chart reading, which then produced centuries of competing rulebooks. A European event of about the same date is noted at each stop, purely for chronological scale.</p>
+<p class="wp-jr-lead">Two independent traditions, the yin and yang lines of the <em>Zhouyi</em> and the sixty-day count, were later combined into four-pillar (<em>Bazi</em>) chart reading, which then produced centuries of competing rulebooks. A European event of about the same date is noted at each stop, purely for chronological scale.</p>
 </div>
 
 <!-- 来历 -->
 
-<p class="wp-limit"><b>Scope note</b>　Dates follow the commonly given accounts; not all have been checked against primary sources. Reliable information about the early figures, Xu Ziping in particular, is scarce, and the date of the original <em>Di Tian Sui</em> is disputed. The European events are there for chronological scale only and imply no historical contact or influence. This is a history of books, not evidence that the method works.</p>
+<p class="wp-limit"><b>Note</b>　Dates follow the commonly given accounts. Reliable details about early figures (Xu Ziping in particular) and the dating of the original <em>Di Tian Sui</em> are disputed; the European column gives chronological scale only and implies no historical contact.</p>
 
 [Bazi in brief →](concepts/bazi.md)
 
 </div>
 
+<div class="wp-section" id="annotations" markdown>
+
+<div class="wp-kicker">✍️ 07 · READING · MY NOTES</div>
+
+## My notes on the classical cases
+
+I also calculate and read bazi charts myself, so alongside the classical commentaries I record my own readings—where I agree with a book and where I see a chart differently—with permanent IDs and revision history.
+
+<!-- 精选批注 -->
+
+[All my notes →](notes.md) · [Case reviews in *Di Tian Sui* (144) →](ditiansui/fupan/index.md)
+
+</div>
+
 <div class="wp-section" id="library" markdown>
 
-<div class="wp-kicker">📚 07 · LIBRARY</div>
+<div class="wp-kicker">📚 08 · READING · LIBRARY</div>
 
 ## Collated texts and commentaries
 
-Each book is presented as a transcription of the original text, with collation notes and our line-by-line annotations. The annotations are the core of the site: each has a permanent ID, can be cited and searched, and keeps its revision history.
+Each book keeps three layers clearly separated: the base text as printed, earlier commentaries, and my own signed annotations beside them.
 
 <div class="wp-books">
-<div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:100%"></i></div><div class="stat"><em>Chanwei</em> commentary: all 63 chapters (in Chinese) · 512 charts · 144 case reviews by the author · 152 supplementary reviews (in Chinese)</div></div>
+<div class="wp-book"><h3><a href="ditiansui/">Di Tian Sui 滴天髓</a></h3><div class="meta">Ziping birth-chart theory · authorship and date disputed</div><div class="bar"><i style="width:100%"></i></div><div class="stat"><em>Chanwei</em> commentary: all 63 chapters (in Chinese) · 512 charts · 144 case reviews</div></div>
 <div class="wp-book"><h3><a href="qianli/">Qianli Minggao 千里命稿</a></h3><div class="meta">Casebook · Wei Qianli · 1935 · still in copyright</div><div class="stat">Chart data for 101 cases · brief quotations only</div></div>
-<div class="wp-book todo"><h3>…</h3><div class="meta">Every book uses the same concept pages and annotation format</div></div>
+<div class="wp-book todo"><h3>…</h3><div class="meta">Every book shares the same concept pages and annotation format</div></div>
 </div>
 
-[Annotations →](notes.md) · [Scope & Method →](method.md)
+[Library →](library.md) · [Chart Index →](charts.md)
 
 </div>
+
+<div class="wp-section" id="exploration" markdown>
+
+<div class="wp-kicker">🧪 09 · EXPLORATION</div>
+
+## Re-representation, computation, and experiments
+
+Turning discrete structures, calendar arithmetic, and classical arguments into interactive tools, finite combinatorial checks, and AI structured-knowledge experiments.
+
+<div class="wp-books">
+<div class="wp-book"><h3><a href="play/">Interactive Tools &amp; Chart Calculator</a></h3><div class="meta">Solar-term calendar arithmetic · four discrete puzzles</div><div class="stat">Convert a birth timestamp into four pillars and solve hands-on puzzles covering the Boolean cube, Wuxing cycle of five, the ten roles difference table, and 60-cycle.</div></div>
+<div class="wp-book"><h3><a href="kb/">AI Structured Knowledge (Draft)</a></h3><div class="meta">Reasoning graphs · automated chart-fact checks</div><div class="stat">Decomposes 144 <em>Di Tian Sui</em> commentaries and my reviews into observable chart statements, judgments, rules, and steps checked against code.</div></div>
+<div class="wp-book"><h3><a href="mingren/">Notable Charts &amp; Formal Checks</a></h3><div class="meta">Source-graded biographies · automated scripts in formal/</div><div class="stat">Historical charts graded by source reliability, paired with finite combinatorial and 613-chart verification in <a href="https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/tree/main/formal">formal/</a>.</div></div>
+</div>
+
+[About →](about.md) · [Scope &amp; Method →](method.md)
+
+</div>
+

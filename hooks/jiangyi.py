@@ -282,7 +282,7 @@ def _shishen(base: str) -> str:
 
 
 PEEK = re.compile(r"<!-- 讲义预览:(\w+) -->")
-PEEK_TXT = {"zh": ("十天干", "十神", "读完整张卡"), "en": ("Ten Stems", "Ten Gods", "Read the full card")}
+PEEK_TXT = {"zh": ("十天干", "十神", "读完整张卡"), "en": ("The Ten Stems (Tiangan)", "The Ten Roles", "Read the full card")}
 
 
 def _peek(lang: str) -> str:

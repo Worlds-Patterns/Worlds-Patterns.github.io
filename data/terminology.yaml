@@ -1,0 +1,2104 @@
+# Single Source of Truth for Worlds & Patterns terminology (zh / en / structural metadata)
+# Philosophy: Preserve the terminology. Translate the reasoning.
+# Keyed by semantic `id` (never by toneless pinyin alone) to prevent homophone collisions.
+
+version: 1
+policy:
+  philosophy: "Preserve the terminology. Translate the reasoning."
+  philosophy_zh: "保留术语，翻译推理"
+  pronunciation_style: "approximate American English"
+  pinyin_budget: "Tier 1 core concepts keep Pinyin; Tier 2 standard English equivalents lead in English with first-mention Pinyin; Tier 3 natural English + math."
+  categories:
+    symbolic_entity: "Pinyin + Hanzi (e.g., Mu 木, Wu 戊, Wu 午)"
+    domain_concept: "Pinyin + first-mention definition & hover popover (e.g., Guansha, Yongshen, Tiaohou)"
+    structural_operation: "English + mathematical expression (e.g., generates (+1), controls (+2))"
+  rules:
+    - "system.ten_roles renders as 'the ten roles' (plural system name); role.shishen renders as 'Shishen 食神' (single role Δ=+1, same polarity)."
+    - "Semantic polarity ('yang' / 'yin') is explicit; line_bit (1=yang, 0=yin) and 0-based index_parity (0=yang, 1=yin) are separated cleanly."
+    - "Open-definition domain concepts (Yongshen, Gongshen, Xishen, Jishen, Tiaohou, Lu, Yangren, Dayun, Liunian, Geju) retain doctrinal/lineage openness."
+    - "legacy_aliases are preserved strictly for search, archival mapping, and AI ingestion—never as active site terminology."
+
+terms:
+  # =========================================================================
+  # Systems & Polarities (Symbolic Entities / Foundational Systems)
+  # =========================================================================
+  - id: system.yinyang
+    category: symbolic_entity
+    hanzi: 阴阳
+    traditional_hanzi: 陰陽
+    pinyin: yinyang
+    pinyin_tones: yīnyáng
+    pronunciation_en: yeen-yahng
+    display_en: Yin and Yang 阴阳
+    short_en: Yin and Yang
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      group: Z2
+      elements: "{0, 1}"
+    open_definition: false
+    definition_zh: 二元极性划分：阳为 1，阴为 0；按位叠加可得两仪、四象、八卦与六十四卦。
+    definition_en: Binary polarity on {0,1} (yang = 1, yin = 0), stacked bit by bit to form two-line figures (Sixiang 四象), trigrams, and hexagrams; flipping a line is bit complement x ↦ 1 − x.
+    legacy_aliases:
+      - yin and yang
+      - Yin-Yang
+
+  - id: polarity.yang
+    category: symbolic_entity
+    hanzi: 阳
+    traditional_hanzi: 陽
+    pinyin: yang
+    pinyin_tones: yáng
+    pronunciation_en: yahng
+    display_en: yang 阳
+    short_en: yang
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      polarity: yang
+      line_bit: 1
+      index_parity: 0
+    open_definition: false
+    definition_zh: 二元极性中的阳位（卦爻记作实线 1；干支 0-based 序号偶索引 0 为阳）。
+    definition_en: Solid/active binary polarity (line bit 1 in Bagua trigrams; even 0-based index parity 0 in stems and branches).
+    legacy_aliases:
+      - positive
+      - light
+
+  - id: polarity.yin
+    category: symbolic_entity
+    hanzi: 阴
+    traditional_hanzi: 陰
+    pinyin: yin
+    pinyin_tones: yīn
+    pronunciation_en: yeen
+    display_en: yin 阴
+    short_en: yin
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      polarity: yin
+      line_bit: 0
+      index_parity: 1
+    open_definition: false
+    definition_zh: 二元极性中的阴位（卦爻记作断线 0；干支 0-based 序号奇索引 1 为阴）。注意与地支寅（branch.yin）区分。
+    definition_en: Broken/receptive binary polarity (line bit 0 in Bagua trigrams; odd 0-based index parity 1 in stems and branches). Distinct from the branch Yin 寅 (branch.yin).
+    legacy_aliases:
+      - negative
+      - dark
+
+  - id: system.bagua
+    category: symbolic_entity
+    hanzi: 八卦
+    traditional_hanzi: 八卦
+    pinyin: bagua
+    pinyin_tones: bāguà
+    pronunciation_en: bah-gwah
+    display_en: Bagua 八卦
+    short_en: Bagua
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      space: "{0,1}^3"
+      vertices: 8
+      edges: 12
+    open_definition: false
+    definition_zh: 三位二进制布尔立方体 Q3 = {0,1}^3 的 8 个顶点（自下而上三爻）。
+    definition_en: The eight three-line figures forming the vertices of the 3D Boolean cube {0,1}^3, read from the bottom line up.
+    legacy_aliases:
+      - Eight Trigrams
+      - Trigrams
+
+  - id: system.wuxing
+    category: symbolic_entity
+    hanzi: 五行
+    traditional_hanzi: 五行
+    pinyin: wuxing
+    pinyin_tones: wǔxíng
+    pronunciation_en: woo-sheeng
+    display_en: Wuxing 五行
+    short_en: Wuxing
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      group: Z5
+      phases: 5
+    open_definition: false
+    definition_zh: 由木、火、土、金、水五种状态及相生（+1）、相克（+2）构成的 5 阶循环网络。
+    definition_en: The five dynamic phases (Mu 木, Huo 火, Tu 土, Jin 金, Shui 水) governed by cyclic translations +1 (generates) and +2 (controls) on Z5.
+    legacy_aliases:
+      - Five Elements
+      - Five Phases
+      - Wu Xing
+
+  - id: system.tiangan
+    category: symbolic_entity
+    hanzi: 天干
+    traditional_hanzi: 天干
+    pinyin: tiangan
+    pinyin_tones: tiāngān
+    pronunciation_en: tyen-gahn
+    display_en: Tiangan 天干
+    short_en: Tiangan
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      space: "Z2 x Z5"
+      size: 10
+    open_definition: false
+    definition_zh: 十天干（甲至癸），集合结构上对应阴阳 × 五行（Z2 × Z5）。
+    definition_en: The ten Heavenly Stems (Jia 甲 through Gui 癸), forming the direct product Z2 × Z5 of polarity and Wuxing phase.
+    legacy_aliases:
+      - Heavenly Stems
+      - Ten Stems
+      - Stems
+
+  - id: system.dizhi
+    category: symbolic_entity
+    hanzi: 地支
+    traditional_hanzi: 地支
+    pinyin: dizhi
+    pinyin_tones: dìzhī
+    pronunciation_en: dee-jir
+    display_en: Dizhi 地支
+    short_en: Dizhi
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      group: "Z12 / D12"
+      size: 12
+    open_definition: false
+    definition_zh: 十二地支（子至亥），兼载时序周期、藏干（人元）与寒暖燥湿相态。
+    definition_en: The twelve Earthly Branches (Zi 子 through Hai 亥), encoding seasonal time on Z12 with dihedral symmetries D12 alongside conventional hidden stems.
+    legacy_aliases:
+      - Earthly Branches
+      - Twelve Branches
+      - Branches
+
+  - id: system.ganzhi
+    category: symbolic_entity
+    hanzi: 干支
+    traditional_hanzi: 干支
+    pinyin: ganzhi
+    pinyin_tones: gānzhī
+    pronunciation_en: gahn-jir
+    display_en: Ganzhi 干支
+    short_en: Ganzhi
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      subgroup: "H < Z10 x Z12"
+      order: 60
+    open_definition: false
+    definition_zh: 天干与地支同奇偶配对形成的六十甲子循环（Z10 × Z12 的指数 2 子群）。
+    definition_en: Stems and branches paired with matching parity to form the 60-pair sexagenary cycle (the index-2 subgroup of Z10 × Z12).
+    legacy_aliases:
+      - Sexagenary Cycle
+      - Stems and Branches
+
+  - id: system.bazi
+    category: symbolic_entity
+    hanzi: 八字
+    traditional_hanzi: 八字
+    pinyin: bazi
+    pinyin_tones: bāzì
+    pronunciation_en: bah-dzuh
+    display_en: Bazi 八字
+    short_en: bazi
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      pillars: 4
+      formal_space: 518400
+    open_definition: false
+    definition_zh: 由出生时间经节气与六十甲子排出的年、月、日、时四柱八个干支符号。
+    definition_en: Four-pillar birth-chart notation encoding year, month, day, and hour as eight stem-branch characters (518,400 formal combinations).
+    legacy_aliases:
+      - Eight Characters
+      - Four Pillars of Destiny
+      - Four Pillars
+
+  - id: system.ten_roles
+    category: domain_concept
+    hanzi: 十神
+    traditional_hanzi: 十神
+    pinyin: shishen
+    pinyin_tones: shíshén
+    pronunciation_en: shir-shuhn
+    display_en: the ten roles
+    short_en: the ten roles
+    translation_strategy: descriptive_english
+    structure:
+      epistemic_type: A
+      phase_relations: 5
+      polarity_relations: 2
+      formula: "x - d in Z2 x Z5"
+    open_definition: false
+    definition_zh: 其余干支相对日主（日干）的十种相对关系名目，由「五行关系（5）× 阴阳同异（2）」唯一确定。
+    definition_en: "Collectively, the traditional ten relational roles (shishen 十神 [shir-shuhn]) assigned relative to the day stem in Z2 × Z5—structural relations, not deities. Distinct from the individual role Shishen 食神 (role.shishen)."
+    legacy_aliases:
+      - Ten Gods
+      - Ten Deities
+      - Ten-God roles
+
+  # =========================================================================
+  # Five Phases (Symbolic Entities: Pinyin + Hanzi)
+  # =========================================================================
+  - id: phase.mu
+    category: symbolic_entity
+    hanzi: 木
+    traditional_hanzi: 木
+    pinyin: mu
+    pinyin_tones: mù
+    pronunciation_en: moo
+    display_en: Mu 木
+    short_en: Mu 木
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      phase_index: 0
+      generates: phase.huo
+      controls: phase.tu
+    open_definition: false
+    definition_zh: 五行第 0 态（传统取象为木、东方、春、升发）。生火（+1）、克土（+2）。
+    definition_en: Wuxing node 0 (traditionally emblematized by wood, east, spring, upward growth). Generates Huo 火 (+1) and controls Tu 土 (+2).
+    legacy_aliases:
+      - Wood
+
+  - id: phase.huo
+    category: symbolic_entity
+    hanzi: 火
+    traditional_hanzi: 火
+    pinyin: huo
+    pinyin_tones: huǒ
+    pronunciation_en: hwaw
+    display_en: Huo 火
+    short_en: Huo 火
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      phase_index: 1
+      generates: phase.tu
+      controls: phase.jin
+    open_definition: false
+    definition_zh: 五行第 1 态（传统取象为火、南方、夏、炎上）。生土（+1）、克金（+2）。
+    definition_en: Wuxing node 1 (traditionally emblematized by fire, south, summer, peak release). Generates Tu 土 (+1) and controls Jin 金 (+2).
+    legacy_aliases:
+      - Fire
+
+  - id: phase.tu
+    category: symbolic_entity
+    hanzi: 土
+    traditional_hanzi: 土
+    pinyin: tu
+    pinyin_tones: tǔ
+    pronunciation_en: too
+    display_en: Tu 土
+    short_en: Tu 土
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      phase_index: 2
+      generates: phase.jin
+      controls: phase.shui
+    open_definition: false
+    definition_zh: 五行第 2 态（传统取象为土、中央、承载）。看盘时严格区分湿土（辰、丑）与燥土（戌、未）。
+    definition_en: Wuxing node 2 (traditionally emblematized by earth/soil, center). Generates Jin 金 (+1) and controls Shui 水 (+2). Chart reading sharply separates damp Tu (Chen 辰, Chou 丑) from dry Tu (Xu 戌, Wei 未).
+    legacy_aliases:
+      - Earth
+
+  - id: phase.jin
+    category: symbolic_entity
+    hanzi: 金
+    traditional_hanzi: 金
+    pinyin: jin
+    pinyin_tones: jīn
+    pronunciation_en: jeen
+    display_en: Jin 金
+    short_en: Jin 金
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      phase_index: 3
+      generates: phase.shui
+      controls: phase.mu
+    open_definition: false
+    definition_zh: 五行第 3 态（传统取象为金、西方、秋、收敛）。生水（+1）、克木（+2）。
+    definition_en: Wuxing node 3 (traditionally emblematized by metal, west, autumn, contraction). Generates Shui 水 (+1) and controls Mu 木 (+2).
+    legacy_aliases:
+      - Metal
+
+  - id: phase.shui
+    category: symbolic_entity
+    hanzi: 水
+    traditional_hanzi: 水
+    pinyin: shui
+    pinyin_tones: shuǐ
+    pronunciation_en: shway
+    display_en: Shui 水
+    short_en: Shui 水
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      phase_index: 4
+      generates: phase.mu
+      controls: phase.huo
+    open_definition: false
+    definition_zh: 五行第 4 态（传统取象为水、北方、冬、润下）。生木（+1）、克火（+2）。
+    definition_en: Wuxing node 4 (traditionally emblematized by water, north, winter, downward flow). Generates Mu 木 (+1) and controls Huo 火 (+2).
+    legacy_aliases:
+      - Water
+
+  # =========================================================================
+  # Eight Trigrams (Symbolic Entities: Pinyin + Hanzi)
+  # =========================================================================
+  - id: trigram.qian
+    category: symbolic_entity
+    hanzi: 乾
+    traditional_hanzi: 乾
+    pinyin: qian
+    pinyin_tones: qián
+    pronunciation_en: chyen
+    display_en: Qian 乾
+    short_en: Qian 乾
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "111"
+      binary: 7
+      xiantian_order: 1
+    open_definition: false
+    definition_zh: 三阳爻卦 ☰（111），先天天位、八卦之首，错卦为坤 ☷（000）。
+    definition_en: Trigram ☰ (lines 111, Xiantian #1, traditionally heaven). Complement is Kun 坤 (000).
+    legacy_aliases:
+      - Heaven
+      - The Creative
+
+  - id: trigram.dui
+    category: symbolic_entity
+    hanzi: 兑
+    traditional_hanzi: 兌
+    pinyin: dui
+    pinyin_tones: duì
+    pronunciation_en: dway
+    display_en: Dui 兑
+    short_en: Dui 兑
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "110"
+      binary: 6
+      xiantian_order: 2
+    open_definition: false
+    definition_zh: 卦象 ☱（自下而上 110），错卦为艮 ☶（001），综卦为巽 ☴（011）。
+    definition_en: Trigram ☱ (lines 110, Xiantian #2, traditionally lake). Complement is Gen 艮 (001); reversal is Xun 巽 (011).
+    legacy_aliases:
+      - Lake
+      - Joyous
+
+  - id: trigram.li
+    category: symbolic_entity
+    hanzi: 离
+    traditional_hanzi: 離
+    pinyin: li
+    pinyin_tones: lí
+    pronunciation_en: lee
+    display_en: Li 离
+    short_en: Li 离
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "101"
+      binary: 5
+      xiantian_order: 3
+    open_definition: false
+    definition_zh: 卦象 ☲（101），错卦为坎 ☵（010），自身即综卦。传统配南、火。
+    definition_en: Trigram ☲ (lines 101, Xiantian #3, traditionally fire/south). Complement is Kan 坎 (010); self-symmetric under reversal.
+    legacy_aliases:
+      - Fire
+
+  - id: trigram.zhen
+    category: symbolic_entity
+    hanzi: 震
+    traditional_hanzi: 震
+    pinyin: zhen
+    pinyin_tones: zhèn
+    pronunciation_en: juhn
+    display_en: Zhen 震
+    short_en: Zhen 震
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "100"
+      binary: 4
+      xiantian_order: 4
+    open_definition: false
+    definition_zh: 卦象 ☳（100），错卦为巽 ☴（011），综卦为艮 ☶（001）。传统配东、雷。
+    definition_en: Trigram ☳ (lines 100, Xiantian #4, traditionally thunder/east). Complement is Xun 巽 (011); reversal is Gen 艮 (001).
+    legacy_aliases:
+      - Thunder
+
+  - id: trigram.xun
+    category: symbolic_entity
+    hanzi: 巽
+    traditional_hanzi: 巽
+    pinyin: xun
+    pinyin_tones: xùn
+    pronunciation_en: shween
+    pronunciation_note_en: approx., rounded lips
+    display_en: Xun 巽
+    short_en: Xun 巽
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "011"
+      binary: 3
+      xiantian_order: 5
+    open_definition: false
+    definition_zh: 卦象 ☴（011），错卦为震 ☳（100），综卦为兑 ☱（110）。传统配风、东南。
+    definition_en: Trigram ☴ (lines 011, Xiantian #5, traditionally wind). Complement is Zhen 震 (100); reversal is Dui 兑 (110). Pronounced with rounded lips like shween.
+    legacy_aliases:
+      - Wind
+
+  - id: trigram.kan
+    category: symbolic_entity
+    hanzi: 坎
+    traditional_hanzi: 坎
+    pinyin: kan
+    pinyin_tones: kǎn
+    pronunciation_en: kahn
+    display_en: Kan 坎
+    short_en: Kan 坎
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "010"
+      binary: 2
+      xiantian_order: 6
+    open_definition: false
+    definition_zh: 卦象 ☵（010），错卦为离 ☲（101），自身即综卦。传统配北、水。
+    definition_en: Trigram ☵ (lines 010, Xiantian #6, traditionally water/north). Complement is Li 离 (101); self-symmetric under reversal.
+    legacy_aliases:
+      - Water
+      - Abysmal
+
+  - id: trigram.gen
+    category: symbolic_entity
+    hanzi: 艮
+    traditional_hanzi: 艮
+    pinyin: gen
+    pinyin_tones: gèn
+    pronunciation_en: guhn
+    display_en: Gen 艮
+    short_en: Gen 艮
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "001"
+      binary: 1
+      xiantian_order: 7
+    open_definition: false
+    definition_zh: 卦象 ☶（001），错卦为兑 ☱（110），综卦为震 ☳（100）。传统配山、东北。
+    definition_en: Trigram ☶ (lines 001, Xiantian #7, traditionally mountain). Complement is Dui 兑 (110); reversal is Zhen 震 (100).
+    legacy_aliases:
+      - Mountain
+
+  - id: trigram.kun
+    category: symbolic_entity
+    hanzi: 坤
+    traditional_hanzi: 坤
+    pinyin: kun
+    pinyin_tones: kūn
+    pronunciation_en: kwun
+    display_en: Kun 坤
+    short_en: Kun 坤
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      bits: "000"
+      binary: 0
+      xiantian_order: 8
+    open_definition: false
+    definition_zh: 三阴爻卦 ☷（000），错卦为乾 ☰（111）。传统配地、西南。
+    definition_en: Trigram ☷ (lines 000, Xiantian #8, traditionally earth). Complement is Qian 乾 (111).
+    legacy_aliases:
+      - Earth
+      - The Receptive
+
+  # =========================================================================
+  # Ten Stems (Symbolic Entities: Pinyin + Hanzi)
+  # =========================================================================
+  - id: stem.jia
+    category: symbolic_entity
+    hanzi: 甲
+    traditional_hanzi: 甲
+    pinyin: jia
+    pinyin_tones: jiǎ
+    pronunciation_en: jyah
+    display_en: Jia 甲
+    short_en: Jia 甲
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 0
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_index: 0
+      phase_id: phase.mu
+      combines_with: stem.ji
+      clashes_with: stem.geng
+    open_definition: false
+    definition_zh: 阳木天干（序号 0，Z2×Z5 坐标 (0, 0)），甲己合、甲庚冲，禄在寅。
+    definition_en: Yang Mu 木 stem (#0, coordinate (0, 0) in Z2 × Z5). Combines with Ji 己 (+5); clashes with Geng 庚; Lu in Yin 寅.
+    legacy_aliases:
+      - Jia Wood
+
+  - id: stem.yi
+    category: symbolic_entity
+    hanzi: 乙
+    traditional_hanzi: 乙
+    pinyin: yi
+    pinyin_tones: yǐ
+    pronunciation_en: ee
+    display_en: Yi 乙
+    short_en: Yi 乙
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 1
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_index: 0
+      phase_id: phase.mu
+      combines_with: stem.geng
+      clashes_with: stem.xin
+    open_definition: false
+    definition_zh: 阴木天干（序号 1，Z2×Z5 坐标 (1, 0)），乙庚合、乙辛冲，禄在卯。
+    definition_en: Yin Mu 木 stem (#1, coordinate (1, 0) in Z2 × Z5). Combines with Geng 庚 (+5); clashes with Xin 辛; Lu in Mao 卯.
+    legacy_aliases:
+      - Yi Wood
+
+  - id: stem.bing
+    category: symbolic_entity
+    hanzi: 丙
+    traditional_hanzi: 丙
+    pinyin: bing
+    pinyin_tones: bǐng
+    pronunciation_en: beeng
+    display_en: Bing 丙
+    short_en: Bing 丙
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 2
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_index: 1
+      phase_id: phase.huo
+      combines_with: stem.xin
+      clashes_with: stem.ren
+    open_definition: false
+    definition_zh: 阳火天干（序号 2，Z2×Z5 坐标 (0, 1)），丙辛合、丙壬冲，禄在巳。
+    definition_en: Yang Huo 火 stem (#2, coordinate (0, 1) in Z2 × Z5). Combines with Xin 辛 (+5); clashes with Ren 壬; Lu in Si 巳.
+    legacy_aliases:
+      - Bing Fire
+
+  - id: stem.ding
+    category: symbolic_entity
+    hanzi: 丁
+    traditional_hanzi: 丁
+    pinyin: ding
+    pinyin_tones: dīng
+    pronunciation_en: deeng
+    display_en: Ding 丁
+    short_en: Ding 丁
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 3
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_index: 1
+      phase_id: phase.huo
+      combines_with: stem.ren
+      clashes_with: stem.gui
+    open_definition: false
+    definition_zh: 阴火天干（序号 3，Z2×Z5 坐标 (1, 1)），丁壬合、丁癸冲，禄在午。
+    definition_en: Yin Huo 火 stem (#3, coordinate (1, 1) in Z2 × Z5). Combines with Ren 壬 (+5); clashes with Gui 癸; Lu in Wu 午.
+    legacy_aliases:
+      - Ding Fire
+
+  - id: stem.wu
+    category: symbolic_entity
+    hanzi: 戊
+    traditional_hanzi: 戊
+    pinyin: wu
+    pinyin_tones: wù
+    pronunciation_en: woo
+    display_en: Wu 戊
+    short_en: Wu 戊
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 4
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_index: 2
+      phase_id: phase.tu
+      combines_with: stem.gui
+    open_definition: false
+    definition_zh: 阳土天干（序号 4，Z2×Z5 坐标 (0, 2)），戊癸合，禄随火在巳。注意与地支午（branch.wu）区分。
+    definition_en: Yang Tu 土 stem (#4, coordinate (0, 2) in Z2 × Z5). Combines with Gui 癸 (+5); Lu in Si 巳. Distinct from the branch Wu 午 (branch.wu).
+    legacy_aliases:
+      - Wu Earth
+
+  - id: stem.ji
+    category: symbolic_entity
+    hanzi: 己
+    traditional_hanzi: 己
+    pinyin: ji
+    pinyin_tones: jǐ
+    pronunciation_en: jee
+    display_en: Ji 己
+    short_en: Ji 己
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 5
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_index: 2
+      phase_id: phase.tu
+      combines_with: stem.jia
+    open_definition: false
+    definition_zh: 阴土天干（序号 5，Z2×Z5 坐标 (1, 2)），甲己合，禄随火在午。
+    definition_en: Yin Tu 土 stem (#5, coordinate (1, 2) in Z2 × Z5). Combines with Jia 甲 (+5); Lu in Wu 午.
+    legacy_aliases:
+      - Ji Earth
+
+  - id: stem.geng
+    category: symbolic_entity
+    hanzi: 庚
+    traditional_hanzi: 庚
+    pinyin: geng
+    pinyin_tones: gēng
+    pronunciation_en: guhng
+    display_en: Geng 庚
+    short_en: Geng 庚
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 6
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_index: 3
+      phase_id: phase.jin
+      combines_with: stem.yi
+      clashes_with: stem.jia
+    open_definition: false
+    definition_zh: 阳金天干（序号 6，Z2×Z5 坐标 (0, 3)），乙庚合、甲庚冲，禄在申。
+    definition_en: Yang Jin 金 stem (#6, coordinate (0, 3) in Z2 × Z5). Combines with Yi 乙 (+5); clashes with Jia 甲; Lu in Shen 申.
+    legacy_aliases:
+      - Geng Metal
+
+  - id: stem.xin
+    category: symbolic_entity
+    hanzi: 辛
+    traditional_hanzi: 辛
+    pinyin: xin
+    pinyin_tones: xīn
+    pronunciation_en: sheen
+    display_en: Xin 辛
+    short_en: Xin 辛
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 7
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_index: 3
+      phase_id: phase.jin
+      combines_with: stem.bing
+      clashes_with: stem.yi
+    open_definition: false
+    definition_zh: 阴金天干（序号 7，Z2×Z5 坐标 (1, 3)），丙辛合、乙辛冲，禄在酉。
+    definition_en: Yin Jin 金 stem (#7, coordinate (1, 3) in Z2 × Z5). Combines with Bing 丙 (+5); clashes with Yi 乙; Lu in You 酉.
+    legacy_aliases:
+      - Xin Metal
+
+  - id: stem.ren
+    category: symbolic_entity
+    hanzi: 壬
+    traditional_hanzi: 壬
+    pinyin: ren
+    pinyin_tones: rén
+    pronunciation_en: ruhn
+    display_en: Ren 壬
+    short_en: Ren 壬
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 8
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_index: 4
+      phase_id: phase.shui
+      combines_with: stem.ding
+      clashes_with: stem.bing
+    open_definition: false
+    definition_zh: 阳水天干（序号 8，Z2×Z5 坐标 (0, 4)），丁壬合、丙壬冲，禄在亥。
+    definition_en: Yang Shui 水 stem (#8, coordinate (0, 4) in Z2 × Z5). Combines with Ding 丁 (+5); clashes with Bing 丙; Lu in Hai 亥.
+    legacy_aliases:
+      - Ren Water
+
+  - id: stem.gui
+    category: symbolic_entity
+    hanzi: 癸
+    traditional_hanzi: 癸
+    pinyin: gui
+    pinyin_tones: guǐ
+    pronunciation_en: gway
+    display_en: Gui 癸
+    short_en: Gui 癸
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      stem_index: 9
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_index: 4
+      phase_id: phase.shui
+      combines_with: stem.wu
+      clashes_with: stem.ding
+    open_definition: false
+    definition_zh: 阴水天干（序号 9，Z2×Z5 坐标 (1, 4)），戊癸合、丁癸冲，禄在子。
+    definition_en: Yin Shui 水 stem (#9, coordinate (1, 4) in Z2 × Z5). Combines with Wu 戊 (+5); clashes with Ding 丁; Lu in Zi 子.
+    legacy_aliases:
+      - Gui Water
+
+  # =========================================================================
+  # Twelve Branches (Symbolic Entities: Pinyin + Hanzi)
+  # =========================================================================
+  - id: branch.zi
+    category: symbolic_entity
+    hanzi: 子
+    traditional_hanzi: 子
+    pinyin: zi
+    pinyin_tones: zǐ
+    pronunciation_en: dzuh
+    display_en: Zi 子
+    short_en: Zi 子
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 0
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_id: phase.shui
+      hidden_stems: ["Gui 癸"]
+    open_definition: false
+    definition_zh: 地支第 0 位（阳水，仲冬十一月），藏干 癸；与午冲、与丑合、申子辰三合水局。
+    definition_en: Branch #0 (yang Shui 水, M11 midwinter, hidden stem Gui 癸). Clashes Wu 午 (+6); combines with Chou 丑; part of Shen-Zi-Chen triad.
+    legacy_aliases:
+      - Zi Water
+
+  - id: branch.chou
+    category: symbolic_entity
+    hanzi: 丑
+    traditional_hanzi: 丑
+    pinyin: chou
+    pinyin_tones: chǒu
+    pronunciation_en: choh
+    display_en: Chou 丑
+    short_en: Chou 丑
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 1
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_id: phase.tu
+      hidden_stems: ["Ji 己", "Gui 癸", "Xin 辛"]
+      moisture: damp
+    open_definition: false
+    definition_zh: 地支第 1 位（阴土，季冬十二月，寒湿金库），藏干 己癸辛，能晦火蓄水生金。
+    definition_en: Branch #1 (yin cold damp Tu 土, Jin 金 storage, M12 late winter, hidden stems Ji 己, Gui 癸, Xin 辛). Cools Huo 火, holds Shui 水, and shelters Jin 金.
+    legacy_aliases:
+      - Chou Earth
+
+  - id: branch.yin
+    category: symbolic_entity
+    hanzi: 寅
+    traditional_hanzi: 寅
+    pinyin: yin
+    pinyin_tones: yín
+    pronunciation_en: yeen
+    display_en: Yin 寅
+    short_en: Yin 寅
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 2
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_id: phase.mu
+      hidden_stems: ["Jia 甲", "Bing 丙", "Wu 戊"]
+    open_definition: false
+    definition_zh: 地支第 2 位（阳木，立春孟春正月），藏干 甲丙戊；与申冲、与亥合。注意与极性「阴」（polarity.yin）区分。
+    definition_en: Branch #2 (yang Mu 木, M1 early spring starting at Lichun, hidden stems Jia 甲, Bing 丙, Wu 戊). Clashes Shen 申; combines with Hai 亥. Distinct from yin 阴 (polarity.yin).
+    legacy_aliases:
+      - Yin Wood
+
+  - id: branch.mao
+    category: symbolic_entity
+    hanzi: 卯
+    traditional_hanzi: 卯
+    pinyin: mao
+    pinyin_tones: mǎo
+    pronunciation_en: maow
+    display_en: Mao 卯
+    short_en: Mao 卯
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 3
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_id: phase.mu
+      hidden_stems: ["Yi 乙"]
+    open_definition: false
+    definition_zh: 地支第 3 位（阴木，仲春二月），藏干 乙；与酉冲、与戌合、亥卯未三合木局。
+    definition_en: Branch #3 (yin Mu 木, M2 mid-spring, hidden stem Yi 乙). Clashes You 酉; combines with Xu 戌; part of Hai-Mao-Wei triad.
+    legacy_aliases:
+      - Mao Wood
+
+  - id: branch.chen
+    category: symbolic_entity
+    hanzi: 辰
+    traditional_hanzi: 辰
+    pinyin: chen
+    pinyin_tones: chén
+    pronunciation_en: chuhn
+    display_en: Chen 辰
+    short_en: Chen 辰
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 4
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_id: phase.tu
+      hidden_stems: ["Wu 戊", "Yi 乙", "Gui 癸"]
+      moisture: damp
+    open_definition: false
+    definition_zh: 地支第 4 位（阳土，季春三月，湿土水库），藏干 戊乙癸，能培木根、晦烈火、润金生水。
+    definition_en: Branch #4 (yang damp Tu 土, Shui 水 storage, M3 late spring, hidden stems Wu 戊, Yi 乙, Gui 癸). Nurtures Mu 木 roots, cools intense Huo 火, and feeds Jin 金 / Shui 水.
+    legacy_aliases:
+      - Chen Earth
+
+  - id: branch.si
+    category: symbolic_entity
+    hanzi: 巳
+    traditional_hanzi: 巳
+    pinyin: si
+    pinyin_tones: sì
+    pronunciation_en: ssuh
+    display_en: Si 巳
+    short_en: Si 巳
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 5
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_id: phase.huo
+      hidden_stems: ["Bing 丙", "Geng 庚", "Wu 戊"]
+    open_definition: false
+    definition_zh: 地支第 5 位（阴火，孟夏四月，内藏庚金长生），藏干 丙庚戊；与亥冲、与申合、巳酉丑三合金局。
+    definition_en: Branch #5 (yin Huo 火, M4 early summer, hidden stems Bing 丙, Geng 庚, Wu 戊). Clashes Hai 亥; combines with Shen 申; part of Si-You-Chou triad.
+    legacy_aliases:
+      - Si Fire
+
+  - id: branch.wu
+    category: symbolic_entity
+    hanzi: 午
+    traditional_hanzi: 午
+    pinyin: wu
+    pinyin_tones: wǔ
+    pronunciation_en: woo
+    display_en: Wu 午
+    short_en: Wu 午
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 6
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_id: phase.huo
+      hidden_stems: ["Ding 丁", "Ji 己"]
+    open_definition: false
+    definition_zh: 地支第 6 位（阳火，仲夏五月），藏干 丁己；与子冲、与未合。注意与天干戊（stem.wu）区分。
+    definition_en: Branch #6 (yang Huo 火, M5 midsummer, hidden stems Ding 丁, Ji 己). Clashes Zi 子; combines with Wei 未. Distinct from the stem Wu 戊 (stem.wu).
+    legacy_aliases:
+      - Wu Fire
+
+  - id: branch.wei
+    category: symbolic_entity
+    hanzi: 未
+    traditional_hanzi: 未
+    pinyin: wei
+    pinyin_tones: wèi
+    pronunciation_en: way
+    display_en: Wei 未
+    short_en: Wei 未
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 7
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_id: phase.tu
+      hidden_stems: ["Ji 己", "Ding 丁", "Yi 乙"]
+      moisture: dry
+    open_definition: false
+    definition_zh: 地支第 7 位（阴土，季夏六月，燥土木库），藏干 己丁乙，带火而难润金。
+    definition_en: Branch #7 (yin dry Tu 土, Mu 木 storage, M6 late summer, hidden stems Ji 己, Ding 丁, Yi 乙). Holds residual Huo 火 and dries Jin 金/Shui 水.
+    legacy_aliases:
+      - Wei Earth
+
+  - id: branch.shen
+    category: symbolic_entity
+    hanzi: 申
+    traditional_hanzi: 申
+    pinyin: shen
+    pinyin_tones: shēn
+    pronunciation_en: shuhn
+    display_en: Shen 申
+    short_en: Shen 申
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 8
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_id: phase.jin
+      hidden_stems: ["Geng 庚", "Ren 壬", "Wu 戊"]
+    open_definition: false
+    definition_zh: 地支第 8 位（阳金，孟秋七月，内藏壬水长生），藏干 庚壬戊；与寅冲、与巳合、申子辰三合水局。
+    definition_en: Branch #8 (yang Jin 金, M7 early autumn, hidden stems Geng 庚, Ren 壬, Wu 戊). Clashes Yin 寅; combines with Si 巳; part of Shen-Zi-Chen triad.
+    legacy_aliases:
+      - Shen Metal
+
+  - id: branch.you
+    category: symbolic_entity
+    hanzi: 酉
+    traditional_hanzi: 酉
+    pinyin: you
+    pinyin_tones: yǒu
+    pronunciation_en: yoh
+    display_en: You 酉
+    short_en: You 酉
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 9
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_id: phase.jin
+      hidden_stems: ["Xin 辛"]
+    open_definition: false
+    definition_zh: 地支第 9 位（阴金，仲秋八月），藏干 辛；与卯冲、与辰合、巳酉丑三合金局。
+    definition_en: Branch #9 (yin Jin 金, M8 mid-autumn, hidden stem Xin 辛). Clashes Mao 卯; combines with Chen 辰; part of Si-You-Chou triad.
+    legacy_aliases:
+      - You Metal
+
+  - id: branch.xu
+    category: symbolic_entity
+    hanzi: 戌
+    traditional_hanzi: 戌
+    pinyin: xu
+    pinyin_tones: xū
+    pronunciation_en: shyoo
+    pronunciation_note_en: approx., rounded lips
+    display_en: Xu 戌
+    short_en: Xu 戌
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 10
+      polarity: yang
+      polarity_id: polarity.yang
+      index_parity: 0
+      line_bit: 1
+      phase_id: phase.tu
+      hidden_stems: ["Wu 戊", "Xin 辛", "Ding 丁"]
+      moisture: dry
+    open_definition: false
+    definition_zh: 地支第 10 位（阳土，季秋九月，燥土火库），藏干 戊辛丁，助火而不润木脆金。
+    definition_en: Branch #10 (yang dry Tu 土, Huo 火 storage, M9 late autumn, hidden stems Wu 戊, Xin 辛, Ding 丁). Anchors Huo 火 and resists dampness. Pronounced with rounded lips like shyoo.
+    legacy_aliases:
+      - Xu Earth
+
+  - id: branch.hai
+    category: symbolic_entity
+    hanzi: 亥
+    traditional_hanzi: 亥
+    pinyin: hai
+    pinyin_tones: hài
+    pronunciation_en: high
+    display_en: Hai 亥
+    short_en: Hai 亥
+    translation_strategy: symbol_plus_hanzi
+    structure:
+      epistemic_type: A
+      branch_index: 11
+      polarity: yin
+      polarity_id: polarity.yin
+      index_parity: 1
+      line_bit: 0
+      phase_id: phase.shui
+      hidden_stems: ["Ren 壬", "Jia 甲"]
+    open_definition: false
+    definition_zh: 地支第 11 位（阴水，孟冬十月，内藏甲木长生），藏干 壬甲；与巳冲、与寅合、亥卯未三合木局。
+    definition_en: Branch #11 (yin Shui 水, M10 early winter, hidden stems Ren 壬, Jia 甲). Clashes Si 巳; combines with Yin 寅; part of Hai-Mao-Wei triad.
+    legacy_aliases:
+      - Hai Water
+
+  # =========================================================================
+  # Five Role Groups (Domain Concepts: Pinyin + First-Mention Definition)
+  # =========================================================================
+  - id: group.bijie
+    category: domain_concept
+    hanzi: 比劫
+    traditional_hanzi: 比劫
+    pinyin: bijie
+    pinyin_tones: bǐjié
+    pronunciation_en: bee-jyeh
+    display_en: Bijie 比劫
+    short_en: Bijie
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      phase_offset: 0
+    sub_roles:
+      - role.bijian
+      - role.jiecai
+    open_definition: false
+    definition_zh: 同我者（Δ = 0），与日主同五行的比肩、劫财总称。
+    definition_en: The role group sharing the day stem's phase (Δ = 0 in Z5), comprising Bijian 比肩 and Jiecai 劫财.
+    legacy_aliases:
+      - Peers
+      - Companions
+
+  - id: group.shishang
+    category: domain_concept
+    hanzi: 食伤
+    traditional_hanzi: 食傷
+    pinyin: shishang
+    pinyin_tones: shíshāng
+    pronunciation_en: shir-shahng
+    display_en: Shishang 食伤
+    short_en: Shishang
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      phase_offset: 1
+    sub_roles:
+      - role.shishen
+      - role.shangguan
+    open_definition: false
+    definition_zh: 我生者（Δ = +1），日主所生五行的食神、伤官总称。
+    definition_en: The role group generated by the day stem (Δ = +1 in Z5), comprising Shishen 食神 and Shangguan 伤官.
+    legacy_aliases:
+      - Output
+      - Output Stars
+
+  - id: group.caixing
+    category: domain_concept
+    hanzi: 财星
+    traditional_hanzi: 財星
+    pinyin: caixing
+    pinyin_tones: cáixīng
+    pronunciation_en: tsigh-sheeng
+    display_en: Caixing 财星
+    short_en: Caixing
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      phase_offset: 2
+    sub_roles:
+      - role.piancai
+      - role.zhengcai
+    open_definition: false
+    definition_zh: 我克者（Δ = +2），日主所克五行的偏财、正财总称。
+    definition_en: The role group controlled by the day stem (Δ = +2 in Z5), comprising Piancai 偏财 and Zhengcai 正财.
+    legacy_aliases:
+      - Wealth
+      - Wealth Stars
+      - Cai
+
+  - id: group.guansha
+    category: domain_concept
+    hanzi: 官杀
+    traditional_hanzi: 官殺
+    pinyin: guansha
+    pinyin_tones: guānshā
+    pronunciation_en: gwahn-shah
+    display_en: Guansha 官杀
+    short_en: Guansha
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      phase_offset: 3
+    sub_roles:
+      - role.qisha
+      - role.zhengguan
+    open_definition: false
+    definition_zh: 克我者（Δ = +3），克制日主五行的七杀、正官总称。
+    definition_en: The role group that controls the reference phase (Δ = +3 in Z5), comprising Qisha 七杀 and Zhengguan 正官.
+    legacy_aliases:
+      - Officers
+      - Officer and Killings
+      - Authority
+
+  - id: group.yinxiao
+    category: domain_concept
+    hanzi: 印枭
+    traditional_hanzi: 印梟
+    pinyin: yinxiao
+    pinyin_tones: yìnxiāo
+    pronunciation_en: yeen-shyaow
+    display_en: Yinxiao 印枭
+    short_en: Yinxiao
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      phase_offset: 4
+    sub_roles:
+      - role.pianyin
+      - role.zhengyin
+    open_definition: false
+    definition_zh: 生我者（Δ = +4），生助日主五行的偏印（枭神）、正印总称。
+    definition_en: The role group that generates the reference phase (Δ = +4 in Z5), comprising Pianyin 偏印 (Xiaoshen 枭神) and Zhengyin 正印.
+    legacy_aliases:
+      - Seals
+      - Seal Stars
+      - Resources
+      - Yin
+
+  # =========================================================================
+  # Individual Ten Roles (Domain Concepts)
+  # =========================================================================
+  - id: role.bijian
+    category: domain_concept
+    hanzi: 比肩
+    traditional_hanzi: 比肩
+    pinyin: bijian
+    pinyin_tones: bǐjiān
+    pronunciation_en: bee-jyen
+    display_en: Bijian 比肩
+    short_en: Bijian
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.bijie
+      phase_offset: 0
+      polarity_relation: same
+    open_definition: false
+    definition_zh: 同五行且同阴阳（Δ = (0, 0) ∈ Z5 × Z2）。
+    definition_en: Same phase and same polarity as the day stem (Δ = +0, same polarity).
+    legacy_aliases:
+      - Peer
+      - Companion
+
+  - id: role.jiecai
+    category: domain_concept
+    hanzi: 劫财
+    traditional_hanzi: 劫財
+    pinyin: jiecai
+    pinyin_tones: jiécái
+    pronunciation_en: jyeh-tsigh
+    display_en: Jiecai 劫财
+    short_en: Jiecai
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.bijie
+      phase_offset: 0
+      polarity_relation: opposite
+    open_definition: false
+    definition_zh: 同五行但异阴阳（Δ = (0, 1) ∈ Z5 × Z2）。
+    definition_en: Same phase and opposite polarity relative to the day stem (Δ = +0, opposite polarity).
+    legacy_aliases:
+      - Rob Wealth
+
+  - id: role.shishen
+    category: domain_concept
+    hanzi: 食神
+    traditional_hanzi: 食神
+    pinyin: shishen
+    pinyin_tones: shíshén
+    pronunciation_en: shir-shuhn
+    display_en: Shishen 食神
+    short_en: Shishen 食神
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.shishang
+      phase_offset: 1
+      polarity_relation: same
+    open_definition: false
+    definition_zh: 我生且同阴阳（Δ = (1, 0) ∈ Z5 × Z2）。注意与十神总称 system.ten_roles（the ten roles）区分。
+    definition_en: "Generated by the day stem with same polarity (Δ = +1, same polarity). Keep Hanzi when needed to distinguish it from the system name (system.ten_roles: the ten roles)."
+    legacy_aliases:
+      - Eating God
+      - Food God
+
+  - id: role.shangguan
+    category: domain_concept
+    hanzi: 伤官
+    traditional_hanzi: 傷官
+    pinyin: shangguan
+    pinyin_tones: shāngguān
+    pronunciation_en: shahng-gwahn
+    display_en: Shangguan 伤官
+    short_en: Shangguan
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.shishang
+      phase_offset: 1
+      polarity_relation: opposite
+    open_definition: false
+    definition_zh: 我生且异阴阳（Δ = (1, 1) ∈ Z5 × Z2）。
+    definition_en: Generated by the day stem with opposite polarity (Δ = +1, opposite polarity).
+    legacy_aliases:
+      - Hurting Officer
+      - Wounded Officer
+
+  - id: role.piancai
+    category: domain_concept
+    hanzi: 偏财
+    traditional_hanzi: 偏財
+    pinyin: piancai
+    pinyin_tones: piāncái
+    pronunciation_en: pyen-tsigh
+    display_en: Piancai 偏财
+    short_en: Piancai
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.caixing
+      phase_offset: 2
+      polarity_relation: same
+    open_definition: false
+    definition_zh: 我克且同阴阳（Δ = (2, 0) ∈ Z5 × Z2）。
+    definition_en: Controlled by the day stem with same polarity (Δ = +2, same polarity).
+    legacy_aliases:
+      - Indirect Wealth
+
+  - id: role.zhengcai
+    category: domain_concept
+    hanzi: 正财
+    traditional_hanzi: 正財
+    pinyin: zhengcai
+    pinyin_tones: zhèngcái
+    pronunciation_en: juhng-tsigh
+    display_en: Zhengcai 正财
+    short_en: Zhengcai
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.caixing
+      phase_offset: 2
+      polarity_relation: opposite
+    open_definition: false
+    definition_zh: 我克且异阴阳（Δ = (2, 1) ∈ Z5 × Z2）。天干五合中，阴干必为阳干的正财。
+    definition_en: Controlled by the day stem with opposite polarity (Δ = +2, opposite polarity). In every stem combination (+5), the yin stem is the yang stem's Zhengcai.
+    legacy_aliases:
+      - Direct Wealth
+
+  - id: role.qisha
+    category: domain_concept
+    hanzi: 七杀
+    traditional_hanzi: 七殺
+    pinyin: qisha
+    pinyin_tones: qīshā
+    pronunciation_en: chee-shah
+    display_en: Qisha 七杀
+    short_en: Qisha
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.guansha
+      phase_offset: 3
+      polarity_relation: same
+    open_definition: false
+    definition_zh: 克我且同阴阳（Δ = (3, 0) ∈ Z5 × Z2），亦称偏官。
+    definition_en: Controls the day stem with same polarity (Δ = +3, same polarity).
+    legacy_aliases:
+      - Seven Killings
+      - 7 Killings
+      - Indirect Officer
+      - Killings
+
+  - id: role.zhengguan
+    category: domain_concept
+    hanzi: 正官
+    traditional_hanzi: 正官
+    pinyin: zhengguan
+    pinyin_tones: zhèngguān
+    pronunciation_en: juhng-gwahn
+    display_en: Zhengguan 正官
+    short_en: Zhengguan
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.guansha
+      phase_offset: 3
+      polarity_relation: opposite
+    open_definition: false
+    definition_zh: 克我且异阴阳（Δ = (3, 1) ∈ Z5 × Z2）。
+    definition_en: Controls the day stem with opposite polarity (Δ = +3, opposite polarity).
+    legacy_aliases:
+      - Direct Officer
+      - Officer
+
+  - id: role.pianyin
+    category: domain_concept
+    hanzi: 偏印
+    traditional_hanzi: 偏印
+    pinyin: pianyin
+    pinyin_tones: piānyìn
+    pronunciation_en: pyen-yeen
+    display_en: Pianyin 偏印
+    short_en: Pianyin
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.yinxiao
+      phase_offset: 4
+      polarity_relation: same
+    open_definition: false
+    definition_zh: 生我且同阴阳（Δ = (4, 0) ∈ Z5 × Z2），为忌或夺食时习称枭神（role.xiaoshen）。
+    definition_en: Generates the day stem with same polarity (Δ = +4, same polarity); often called Xiaoshen 枭神 when unfavorably seizing Shishen 食神.
+    legacy_aliases:
+      - Indirect Seal
+      - Indirect Resource
+
+  - id: role.xiaoshen
+    category: domain_concept
+    hanzi: 枭神
+    traditional_hanzi: 梟神
+    pinyin: xiaoshen
+    pinyin_tones: xiāoshén
+    pronunciation_en: shyaow-shuhn
+    display_en: Xiaoshen 枭神
+    short_en: Xiaoshen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.yinxiao
+      phase_offset: 4
+      polarity_relation: same
+    open_definition: false
+    definition_zh: 偏印的别名，尤用于「枭神夺食」语境。
+    definition_en: Traditional alternate name for Pianyin 偏印 (Δ = +4, same polarity), especially when restraining or displacing Shishen 食神.
+    legacy_aliases:
+      - Owl
+      - Owl God
+
+  - id: role.zhengyin
+    category: domain_concept
+    hanzi: 正印
+    traditional_hanzi: 正印
+    pinyin: zhengyin
+    pinyin_tones: zhèngyìn
+    pronunciation_en: juhng-yeen
+    display_en: Zhengyin 正印
+    short_en: Zhengyin
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      group_id: group.yinxiao
+      phase_offset: 4
+      polarity_relation: opposite
+    open_definition: false
+    definition_zh: 生我且异阴阳（Δ = (4, 1) ∈ Z5 × Z2）。
+    definition_en: Generates the day stem with opposite polarity (Δ = +4, opposite polarity).
+    legacy_aliases:
+      - Direct Seal
+      - Direct Resource
+
+  # =========================================================================
+  # Open-Definition & Chart-Reading Concepts (Domain Concepts)
+  # =========================================================================
+  - id: concept.yongshen
+    category: domain_concept
+    hanzi: 用神
+    traditional_hanzi: 用神
+    pinyin: yongshen
+    pinyin_tones: yòngshén
+    pronunciation_en: yoong-shuhn
+    display_en: Yongshen 用神
+    short_en: Yongshen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 看盘核心取用之字。各家定义并不统一：《子平真诠》常指月令格神，《滴天髓》与《穷通宝鉴》则偏重扶抑、调候或通关的关键字；复盘中称「枢纽」或「控盘核心」，属具体案例的个人结构化解读。
+    definition_en: The decisive focal factor in reading a chart—defined differently across classical texts (monthly pattern focal stem in Ziping Zhenquan; balancing, Tiaohou, or Tongguan factor in Di Tian Sui). Terms such as "key pivot" or "control node" in individual reviews reflect case-specific structural readings rather than a single universal definition.
+    legacy_aliases:
+      - Useful God
+      - useful god
+
+  - id: concept.gongshen
+    category: domain_concept
+    hanzi: 功神
+    traditional_hanzi: 功神
+    pinyin: gongshen
+    pinyin_tones: gōngshén
+    pronunciation_en: goong-shuhn
+    display_en: Gongshen 功神
+    short_en: Gongshen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 本站「功神与用神」做功分析框架中使用的概念，指发挥制、化、生、泄作用的能动方（印枭、比劫，或制官杀时的食伤）；非历代古籍统一术语。
+    definition_en: "An analytical term used in modern Zuogong-based reading and in this site's case reviews for active working forces (Yinxiao, Bijie, or Shishang when controlling Guansha) acting upon sought targets; lineage-specific rather than uniform across early texts."
+    legacy_aliases:
+      - Functional God
+      - Working God
+
+  - id: concept.xishen
+    category: domain_concept
+    hanzi: 喜神
+    traditional_hanzi: 喜神
+    pinyin: xishen
+    pinyin_tones: xǐshén
+    pronunciation_en: shee-shuhn
+    display_en: Xishen 喜神
+    short_en: Xishen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 依特定取用体系而定：生扶、护卫用神或疏通命局所喜之五行。不同流派若取用不同，喜神亦随之改变。
+    definition_en: Factors that support the chosen Yongshen or relieve the chart's bottleneck under a given reading framework; shifts whenever two commentators adopt different Yongshen.
+    legacy_aliases:
+      - Favorable God
+      - Favourable God
+
+  - id: concept.jishen
+    category: domain_concept
+    hanzi: 忌神
+    traditional_hanzi: 忌神
+    pinyin: jishen
+    pinyin_tones: jìshén
+    pronunciation_en: jee-shuhn
+    display_en: Jishen 忌神
+    short_en: Jishen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 依特定取用体系而定：克害用神、破局或加剧失衡之因素；从格与常格中往往发生喜忌反转。
+    definition_en: Factors that disrupt the chosen Yongshen, break the chart's working structure, or worsen imbalance under a given framework; inverts under following/extreme regimes.
+    legacy_aliases:
+      - Unfavorable God
+      - Unfavourable God
+      - Disruptive factor
+
+  - id: concept.xianshen
+    category: domain_concept
+    hanzi: 闲神
+    traditional_hanzi: 閒神
+    pinyin: xianshen
+    pinyin_tones: xiánshén
+    pronunciation_en: shyen-shuhn
+    display_en: Xianshen 闲神
+    short_en: Xianshen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 非喜非忌或随岁运位置转化的字；《滴天髓·闲神》专论「闲神一得，亦能为喜为忌」。
+    definition_en: Symbols that are neither primary Yongshen nor Jishen in the natal baseline, or whose effect flips depending on interactions and Dayun (Di Tian Sui ch. 45).
+    legacy_aliases:
+      - Idle God
+      - Idle Gods
+
+  - id: concept.tiaohou
+    category: domain_concept
+    hanzi: 调候
+    traditional_hanzi: 調候
+    pinyin: tiaohou
+    pinyin_tones: tiáohòu
+    pronunciation_en: tyaow-hoh
+    display_en: Tiaohou 调候
+    short_en: Tiaohou
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 按四季气候寒暖燥湿予以调节（《穷通宝鉴》以之为纲，《滴天髓》设《寒暖》《燥湿》两篇专论）。
+    definition_en: Seasonal adjustment of extreme cold, heat, dryness, or dampness relative to the birth season (central in Qiongtong Baojian; Di Tian Sui chs. 29–30).
+    legacy_aliases:
+      - Climate adjustment
+      - Climate balance
+
+  - id: concept.tongguan
+    category: domain_concept
+    hanzi: 通关
+    traditional_hanzi: 通關
+    pinyin: tongguan
+    pinyin_tones: tōngguān
+    pronunciation_en: toong-gwahn
+    display_en: Tongguan 通关
+    short_en: Tongguan
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 两行交战（A 克 C）时，引入中间五行 B 转为顺生链 A → B → C，化克为生。
+    definition_en: Mediation between two clashing phases (A controls C) by inserting the intermediate phase B to form a generating chain A → B → C (Di Tian Sui ch. 20).
+    legacy_aliases:
+      - Bridging
+      - Mediation
+
+  - id: concept.zuogong
+    category: domain_concept
+    hanzi: 做功
+    traditional_hanzi: 做功
+    pinyin: zuogong
+    pinyin_tones: zuògōng
+    pronunciation_en: dzwaw-goong
+    display_en: Zuogong 做功
+    short_en: Zuogong
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 原局内部通过生、泄、制、化、合、冲形成有效能量转化与结构产出。
+    definition_en: How interacting forces in a chart convert, restrain, channel, or transform one another into a coherent working mechanism.
+    legacy_aliases:
+      - chart work
+      - doing work
+
+  - id: concept.lu
+    category: domain_concept
+    hanzi: 禄
+    traditional_hanzi: 祿
+    pinyin: lu
+    pinyin_tones: lù
+    pronunciation_en: loo
+    display_en: Lu 禄
+    short_en: Lu 禄
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 十二长生中的「临官」所对应地支：甲寅、乙卯、丙戊巳、丁己午、庚申、辛酉、壬亥、癸子；表示天干在地支同五行的本气延伸（戊己寄火）。
+    definition_en: The Linguan (临官) branch assigned by traditional stem–branch correspondence (Jia 甲→Yin 寅, Yi 乙→Mao 卯, Bing 丙/Wu 戊→Si 巳, Ding 丁/Ji 己→Wu 午, Geng 庚→Shen 申, Xin 辛→You 酉, Ren 壬→Hai 亥, Gui 癸→Zi 子), serving as a stem's direct branch seat.
+    legacy_aliases:
+      - Prosperity
+      - Thriving Root
+
+  - id: concept.yangren
+    category: domain_concept
+    hanzi: 羊刃
+    traditional_hanzi: 羊刃
+    pinyin: yangren
+    pinyin_tones: yángrèn
+    pronunciation_en: yahng-ruhn
+    display_en: Yangren 羊刃
+    short_en: Yangren
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 传统查表规则中五阳干「帝旺」之支（甲卯、丙戊午、庚酉、壬子）；阴干是否论羊刃，各家文献说法不一。
+    definition_en: Branch assigned by traditional lookup to the five yang stems at their Diwang stage (Jia 甲→Mao 卯, Bing 丙/Wu 戊→Wu 午, Geng 庚→You 酉, Ren 壬→Zi 子); classical texts disagree on whether yin stems also carry Yangren.
+    legacy_aliases:
+      - Yang Blade
+      - Goat Blade
+      - Blade
+
+  - id: concept.dayun
+    category: domain_concept
+    hanzi: 大运
+    traditional_hanzi: 大運
+    pinyin: dayun
+    pinyin_tones: dàyùn
+    pronunciation_en: dah-ywin
+    pronunciation_note_en: approx., rounded lips
+    display_en: Ten-year cycle / Dayun
+    short_en: Dayun
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+      step_rule: "(M + k * sigma) mod 60"
+    open_definition: true
+    definition_zh: 从月柱出发，依年干阴阳与性别顺排（+1）或逆排（-1）的十年干支周期。不同流派对交运折算与重天干或地支各有侧重。
+    definition_en: Successive ten-year stem–branch cycles stepped forward or backward (±1 mod 60) from the month pillar by year-stem polarity and sex; texts differ on how stem vs. branch weights are balanced.
+    legacy_aliases:
+      - Luck Period
+      - Luck Periods
+      - Luck Pillar
+
+  - id: concept.liunian
+    category: domain_concept
+    hanzi: 流年
+    traditional_hanzi: 流年
+    pinyin: liunian
+    pinyin_tones: liúnián
+    pronunciation_en: lyoh-nyen
+    display_en: Annual cycle / Liunian
+    short_en: Liunian
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+    open_definition: true
+    definition_zh: 逐年轮转的太岁干支，每年介入原局与大运触发合、冲、生、克。
+    definition_en: The sexagenary pair of a given calendar year entering sequentially to interact with the natal chart and active Dayun.
+    legacy_aliases:
+      - Annual Pillar
+      - Annual Pillars
+      - Fleeting Year
+
+  - id: concept.rizhu
+    category: domain_concept
+    hanzi: 日主
+    traditional_hanzi: 日主
+    pinyin: rizhu
+    pinyin_tones: rìzhǔ
+    pronunciation_en: rr-joo
+    display_en: Rizhu 日主
+    short_en: day master
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: A
+    open_definition: false
+    definition_zh: 日柱天干，作为全盘十神与强弱关系的参考原点（即「我」）。
+    definition_en: The day stem (day master), serving as the coordinate origin for the ten roles and chart evaluation.
+    legacy_aliases:
+      - Day Master
+      - Day Stem
+
+  - id: concept.canggan
+    category: domain_concept
+    hanzi: 藏干
+    traditional_hanzi: 藏干
+    pinyin: canggan
+    pinyin_tones: cánggān
+    pronunciation_en: tsahng-gahn
+    display_en: Canggan 藏干
+    short_en: Canggan
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 每个地支依传统约定内藏的 1 至 3 个天干（人元本气、中气、余气）；各家表录略有出入。
+    definition_en: Hidden stems conventionally stored inside each branch (1 to 3 stems by school convention; exact tables vary slightly across editions).
+    legacy_aliases:
+      - Hidden Stems
+
+  - id: concept.tonggen
+    category: domain_concept
+    hanzi: 通根
+    traditional_hanzi: 通根
+    pinyin: tonggen
+    pinyin_tones: tōnggēn
+    pronunciation_en: toong-guhn
+    display_en: Tonggen 通根
+    short_en: Tonggen
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 天干在地支本气或藏干中有同类五行支撑（相对无根则为「虚浮」）。
+    definition_en: A stem's grounding in matching-phase hidden stems below (opposed to floating rootless on the stems).
+    legacy_aliases:
+      - rooted
+      - rooting
+
+  - id: concept.tougan
+    category: domain_concept
+    hanzi: 透干
+    traditional_hanzi: 透干
+    pinyin: tougan
+    pinyin_tones: tòugān
+    pronunciation_en: toh-gahn
+    display_en: Tougan 透干
+    short_en: Tougan
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 地支所藏之五行在四柱天干显露。
+    definition_en: A phase hidden in a branch appearing visibly on the upper stems.
+    legacy_aliases:
+      - revealed on stems
+      - manifest
+
+  - id: concept.yueling
+    category: domain_concept
+    hanzi: 月令
+    traditional_hanzi: 月令
+    pinyin: yueling
+    pinyin_tones: yuèlìng
+    pronunciation_en: yweh-leeng
+    display_en: Yueling 月令
+    short_en: Yueling
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 出生节气所在月支（提纲），决定全盘季节气势、旺相休囚死基准及传统定格依据。
+    definition_en: The solar-term month branch setting seasonal phase dominance, temperature/moisture baseline, and classical pattern reference.
+    legacy_aliases:
+      - Month Command
+      - Month in Command
+      - Seasonal Command
+
+  - id: concept.geju
+    category: domain_concept
+    hanzi: 格局
+    traditional_hanzi: 格局
+    pinyin: geju
+    pinyin_tones: géjú
+    pronunciation_en: guh-jyoo
+    pronunciation_note_en: approx., rounded lips
+    display_en: Geju 格局
+    short_en: Geju
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 对命局整体结构类型的概括。各书格局名称与分类准则差异甚大，本站仅按作者本人批注分类。
+    definition_en: Overall structural classification of a chart; naming schemes vary widely across books, so cross-book grouping on this site follows only the author's annotations.
+    legacy_aliases:
+      - Pattern
+      - Structure
+      - Frame
+
+  - id: concept.congge
+    category: domain_concept
+    hanzi: 从格
+    traditional_hanzi: 從格
+    pinyin: congge
+    pinyin_tones: cónggé
+    pronunciation_en: tsoong-guh
+    display_en: Congge 从格
+    short_en: Congge
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 日主极弱无依、舍身顺从全盘主势之结构；真从与假从阈值历来分歧最深。
+    definition_en: Extreme-weakness regime where the day master abandons balance and follows the dominant force; thresholds between true and false following are heavily contested.
+    legacy_aliases:
+      - Following Pattern
+      - Follow pattern
+
+  - id: concept.huage
+    category: domain_concept
+    hanzi: 化格
+    traditional_hanzi: 化格
+    pinyin: huage
+    pinyin_tones: huàgé
+    pronunciation_en: hwah-guh
+    display_en: Huage 化格
+    short_en: Huage
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 天干五合受月令引化而改从化出之五行立局；何为真化与假化依上下文决定。
+    definition_en: Transformation regime where a stem combination (+5) assimilates into its resultant phase under seasonal conditions.
+    legacy_aliases:
+      - Transforming Form
+      - Transformation Pattern
+
+  - id: concept.zhuanwang
+    category: domain_concept
+    hanzi: 专旺
+    traditional_hanzi: 專旺
+    pinyin: zhuanwang
+    pinyin_tones: zhuānwàng
+    pronunciation_en: jwahn-wahng
+    display_en: Zhuanwang 专旺
+    short_en: Zhuanwang
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 气势专归一行（曲直、炎上、稼穑、从革、润下），宜顺泄而不宜逆克。
+    definition_en: Single-phase dominant configuration (Quzhi, Yanshang, Jiase, Congge, Runxia) where momentum favors smooth outlet over forced restraint.
+    legacy_aliases:
+      - Single-phase dominance
+      - Dominant formation
+
+  - id: concept.ku
+    category: domain_concept
+    hanzi: 库
+    traditional_hanzi: 庫
+    pinyin: ku
+    pinyin_tones: kù
+    pronunciation_en: koo
+    display_en: Ku 库
+    short_en: Ku
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 辰、戌、丑、未四墓库：水库辰、火库戌、金库丑、木库未；墓还是库视旺衰与冲合而定。
+    definition_en: The four seasonal storage/grave branches (Chen 辰 for Shui 水, Xu 戌 for Huo 火, Chou 丑 for Jin 金, Wei 未 for Mu 木), acting as reservoir or tomb depending on strength and clashes.
+    legacy_aliases:
+      - Store
+      - Vault
+      - Treasury
+
+  - id: concept.qi
+    category: domain_concept
+    hanzi: 气
+    traditional_hanzi: 气
+    pinyin: qi
+    pinyin_tones: qì
+    pronunciation_en: chee
+    display_en: qi
+    short_en: qi
+    translation_strategy: transliteration
+    structure:
+      epistemic_type: C
+    open_definition: true
+    definition_zh: 古典文献中表示节气消长与符号势能的术语，不译作现代物理学中的 energy。
+    definition_en: Classical term for seasonal tendency, phase momentum, or vital flow; kept untranslated to avoid implying a physical quantity like "energy."
+    legacy_aliases:
+      - energy
+      - breath
+
+  # =========================================================================
+  # Structural Operations (English + Mathematical Expression)
+  # =========================================================================
+  - id: op.generates
+    category: structural_operation
+    hanzi: 相生
+    traditional_hanzi: 相生
+    pinyin: xiangsheng
+    pinyin_tones: xiāngshēng
+    pronunciation_en: shyahng-shuhng
+    display_en: generates (+1)
+    short_en: generates (+1)
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "x -> x + 1 (mod 5)"
+      offset: 1
+    open_definition: false
+    definition_zh: 五行顺位 +1 平移（木→火→土→金→水→木）。
+    definition_en: Translation x -> x + 1 (mod 5) along the outer cycle (Mu -> Huo -> Tu -> Jin -> Shui -> Mu).
+    legacy_aliases:
+      - mutual generation
+      - produces
+
+  - id: op.controls
+    category: structural_operation
+    hanzi: 相克
+    traditional_hanzi: 相剋
+    pinyin: xiangke
+    pinyin_tones: xiāngkè
+    pronunciation_en: shyahng-kuh
+    display_en: controls (+2)
+    short_en: controls (+2)
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "x -> x + 2 (mod 5)"
+      offset: 2
+    open_definition: false
+    definition_zh: 五行隔位 +2 平移（木→土→水→火→金→木）。
+    definition_en: Translation x -> x + 2 (mod 5) forming the inner pentagram (Mu -> Tu -> Shui -> Huo -> Jin -> Mu).
+    legacy_aliases:
+      - overcomes
+      - conquers
+      - restrains
+
+  - id: op.stem_combination
+    category: structural_operation
+    hanzi: 天干五合
+    traditional_hanzi: 天干五合
+    pinyin: tiangan wuhe
+    pinyin_tones: tiāngān wǔhé
+    pronunciation_en: tyen-gahn woo-huh
+    display_en: stem combination (+5)
+    short_en: combines (+5)
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "y = x + 5 (mod 10)"
+    open_definition: false
+    definition_zh: 甲己、乙庚、丙辛、丁壬、戊癸五对，满足 y = x + 5 (mod 10)；阴干为阳干的正财。是否合化须看上下文（Type C）。
+    definition_en: Pairing y = x + 5 (mod 10) on Z10 (Jia-Ji, Yi-Geng, Bing-Xin, Ding-Ren, Wu-Gui). Whether it binds or transforms depends on chart context (Type C).
+    legacy_aliases:
+      - stem combo
+
+  - id: op.six_clashes
+    category: structural_operation
+    hanzi: 六冲
+    traditional_hanzi: 六沖
+    pinyin: liuchong
+    pinyin_tones: liùchōng
+    pronunciation_en: lyoh-choong
+    display_en: clash (+6)
+    short_en: clashes (+6)
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "x -> x + 6 (mod 12)"
+    open_definition: false
+    definition_zh: Z12 中唯一的 2 阶旋转 x -> x + 6：子午、丑未、寅申、卯酉、辰戌、巳亥。
+    definition_en: "Unique order-2 rotation x -> x + 6 (mod 12) on Z12: Zi-Wu, Chou-Wei, Yin-Shen, Mao-You, Chen-Xu, Si-Hai."
+    legacy_aliases:
+      - clashes
+      - Six Clashes
+
+  - id: op.six_combinations
+    category: structural_operation
+    hanzi: 六合
+    traditional_hanzi: 六合
+    pinyin: liuhe
+    pinyin_tones: liùhé
+    pronunciation_en: lyoh-huh
+    display_en: six combinations (1 − x)
+    short_en: six combinations
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "x -> 1 - x (mod 12)"
+    open_definition: false
+    definition_zh: 正十二边形 D12 反射 x -> 1 - x (mod 12)：子丑、寅亥、卯戌、辰酉、巳申、午未。
+    definition_en: "Reflection x -> 1 - x (mod 12) in the dihedral group D12: Zi-Chou, Yin-Hai, Mao-Xu, Chen-You, Si-Shen, Wu-Wei."
+    legacy_aliases:
+      - Six Combinations
+      - Six Harmonies
+
+  - id: op.six_harms
+    category: structural_operation
+    hanzi: 六害
+    traditional_hanzi: 六害
+    pinyin: liuhai
+    pinyin_tones: liùhài
+    pronunciation_en: lyoh-high
+    display_en: six harms (7 − x)
+    short_en: harms
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "x -> 7 - x (mod 12)"
+    open_definition: false
+    definition_zh: 六合反射与六冲旋转复合而成的 D12 反射 x -> 7 - x (mod 12)：子未、丑午、寅巳、卯辰、申亥、酉戌。
+    definition_en: 'Orthogonal D12 reflection x -> 7 - x (mod 12) ("clashing the partner"): Zi-Wei, Chou-Wu, Yin-Si, Mao-Chen, Shen-Hai, You-Xu.'
+    legacy_aliases:
+      - Six Harms
+      - piercings
+
+  - id: op.triads
+    category: structural_operation
+    hanzi: 三合
+    traditional_hanzi: 三合
+    pinyin: sanhe
+    pinyin_tones: sānhé
+    pronunciation_en: sahn-huh
+    display_en: triad (coset of ⟨4⟩)
+    short_en: triad
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: A
+      formula: "cosets of {0, 4, 8} in Z12"
+    open_definition: false
+    definition_zh: 子群 ⟨4⟩ = {0, 4, 8} 在 Z12 中的 4 个陪集：申子辰、亥卯未、寅午戌、巳酉丑。
+    definition_en: "The four cosets of subgroup ⟨4⟩ = {0, 4, 8} in Z12: Shen-Zi-Chen, Hai-Mao-Wei, Yin-Wu-Xu, Si-You-Chou (forming seasonal phase frames)."
+    legacy_aliases:
+      - Three Harmonies
+      - frame
+
+  - id: op.directional_sets
+    category: structural_operation
+    hanzi: 三会
+    traditional_hanzi: 三會
+    pinyin: sanhui
+    pinyin_tones: sānhuì
+    pronunciation_en: sahn-hway
+    display_en: directional set
+    short_en: directional set
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: B
+      note: "Consecutive seasonal triples; not a subgroup or coset"
+    open_definition: false
+    definition_zh: 按四季方位连续三支划分的组合（寅卯辰、巳午未、申酉戌、亥子丑），属传统约定而非群论对象。
+    definition_en: Seasonal runs of three consecutive branches (Yin-Mao-Chen, Si-Wu-Wei, Shen-You-Xu, Hai-Zi-Chou)—a traditional compass convention rather than an algebraic subgroup.
+    legacy_aliases:
+      - Directional Frame
+      - Three Meetings
+
+  - id: op.punishments
+    category: structural_operation
+    hanzi: 刑
+    traditional_hanzi: 刑
+    pinyin: xing
+    pinyin_tones: xíng
+    pronunciation_en: sheeng
+    display_en: punishment
+    short_en: punishment
+    translation_strategy: structural_operation
+    structure:
+      epistemic_type: B
+    open_definition: true
+    definition_zh: 传统查表约定的地支关系（子卯、寅巳申、丑戌未、辰午酉亥自刑）。
+    definition_en: Traditional tabular branch interaction sets (Zi-Mao, Yin-Si-Shen, Chou-Xu-Wei, and self-punishing Chen, Wu, You, Hai).
+    legacy_aliases:
+      - Punishments
+      - Three Punishments

@@ -40,7 +40,7 @@
   function bits(box) {
     box.innerHTML = "";
     const levels = [[1], [1, 0], [1, 0, 1]];
-    const names = isEn() ? ["2 polarities", "4 bigrams", "8 trigrams"] : ["两仪", "四象", "八卦"];
+    const names = isEn() ? ["2 polarities", "4 two-line figures", "8 trigrams"] : ["两仪", "四象", "八卦"];
     levels.forEach((b, li) => {
       const d = document.createElement("div");
       d.className = "wp-lvl";
@@ -74,10 +74,10 @@
   /* ---------- 八卦：立方体 ---------- */
   // lines bottom → top, 1 = yang
   const TRI = {
-    "111": ["乾", "☰", "天", "Qian", "heaven"], "110": ["兑", "☱", "泽", "Dui", "lake"],
-    "101": ["离", "☲", "火", "Li", "fire"], "100": ["震", "☳", "雷", "Zhen", "thunder"],
-    "011": ["巽", "☴", "风", "Xun", "wind"], "010": ["坎", "☵", "水", "Kan", "water"],
-    "001": ["艮", "☶", "山", "Gen", "mountain"], "000": ["坤", "☷", "地", "Kun", "earth"],
+    "111": ["乾", "☰", "天", "Qian", "heaven", "chyen"], "110": ["兑", "☱", "泽", "Dui", "lake", "dway"],
+    "101": ["离", "☲", "火", "Li", "fire", "lee"], "100": ["震", "☳", "雷", "Zhen", "thunder", "juhn"],
+    "011": ["巽", "☴", "风", "Xun", "wind", "shween"], "010": ["坎", "☵", "水", "Kan", "water", "kahn"],
+    "001": ["艮", "☶", "山", "Gen", "mountain", "guhn"], "000": ["坤", "☷", "地", "Kun", "earth", "kwun"],
   };
   const IMG_EMOJI = { 天: "🌤️", 泽: "💦", 火: "🔥", 雷: "⚡", 风: "🌬️", 水: "💧", 山: "⛰️", 地: "🌍" };
   const key = (b) => b.join("");
@@ -111,7 +111,7 @@
         g.onclick = () => { tri = v.split("").map(Number); render(); };
         el("circle", { cx: x, cy: y, r: on ? 9 : 6, fill: on ? c.accent : op ? c.warm : c.bg, stroke: col, "stroke-width": 1.5 }, g);
         const t = el("text", { x: x + 12, y: y - 8, "font-size": 15, fill: on || op ? col : c.fg, "font-weight": on || op ? 700 : 400 }, g);
-        t.textContent = TRI[v][1] + " " + (isEn() ? TRI[v][3] : TRI[v][0]);
+        t.textContent = TRI[v][1] + " " + (isEn() ? `${TRI[v][3]} ${TRI[v][0]}` : TRI[v][0]);
         const s = el("text", { x: x + 12, y: y + 10, "font-size": 11, fill: c.faint, "font-family": "ui-monospace,Menlo,monospace" }, g);
         s.textContent = v;
       });
@@ -125,12 +125,12 @@
       const val = tri[0] * 4 + tri[1] * 2 + tri[2];
       const bin = val.toString(2).padStart(3, "0");
       info.innerHTML = isEn()
-        ? `<div class="wp-big">${t[1]} ${t[3]} ${t[0]} · ${IMG_EMOJI[t[2]]} ${t[4]}</div>
-           <div>lines <code>${k}</code> · Fu Xi order no. ${8 - val} (binary <code>${bin}</code> = ${val})</div>
-           <div>complement 错: ${cuo[1]} ${cuo[3]} · reversal 综: ${zong[1]} ${zong[3]}</div>
+        ? `<div class="wp-big">${t[1]} ${t[3]} ${t[0]} [${t[5]}] · ${IMG_EMOJI[t[2]]} ${t[4]}</div>
+           <div>lines <code>${k}</code> · Xiantian order no. ${8 - val} (v = ${val}, binary <code>${bin}</code>)</div>
+           <div>complement (Cuogua 错卦): ${cuo[1]} ${cuo[3]} ${cuo[0]} · reversal (Zonggua 综卦): ${zong[1]} ${zong[3]} ${zong[0]}</div>
            <div class="wp-hint">Click a line to toggle it (bottom to top), or click a vertex.</div>`
         : `<div class="wp-big">${t[1]} ${t[0]} · ${IMG_EMOJI[t[2]]} ${t[2]}</div>
-           <div>爻位 <code>${k}</code> · 先天序第 ${8 - val}（二进制 <code>${bin}</code> = ${val}）</div>
+           <div>爻位 <code>${k}</code> · 先天序第 ${8 - val}（v = ${val}，二进制 <code>${bin}</code>）</div>
            <div>错卦 ${cuo[1]} ${cuo[0]} · 综卦 ${zong[1]} ${zong[0]}</div>
            <div class="wp-hint">点爻线切换阴阳（自下而上：初、二、三爻），也可以直接点立方体的顶点。</div>`;
     }
@@ -143,13 +143,13 @@
   const WX_COL = ["#22a06b", "#e5484d", "#d97706", "#a1a1aa", "#3b82f6"];
   const SHENG = "#22a06b", KE = "#e5484d";
   function wuxing(svg) {
-    const P = isEn() ? ["Wood", "Fire", "Earth", "Metal", "Water"] : ["木", "火", "土", "金", "水"];
+    const P = isEn() ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : ["木", "火", "土", "金", "水"];
     const REL = isEn()
-      ? ["Self · Peers", "I generate · Output", "I control · Wealth", "Controls me · Officers", "Generates me · Seals"]
+      ? ["Self (+0) · Bijie 比劫", "I generate (+1) · Shishang 食伤", "I control (+2) · Caixing 财星", "Controls me (+3) · Guansha 官杀", "Generates me (+4) · Yinxiao 印枭"]
       : ["日主 · 比劫", "我生 · 食伤", "我克 · 财星", "克我 · 官杀", "生我 · 印枭"];
     let sel = 0;
-    const R = 150, cx = 220, cy = 205, r = 44;
-    svg.setAttribute("viewBox", "0 0 440 420");
+    const R = isEn() ? 154 : 150, cx = isEn() ? 230 : 220, cy = isEn() ? 215 : 205, r = isEn() ? 49 : 44;
+    svg.setAttribute("viewBox", isEn() ? "0 0 460 440" : "0 0 440 420");
     const pos = (i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
     function draw() {
       const c = C();
@@ -164,13 +164,13 @@
         const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), u = [dx / L, dy / L];
         return { x1: x1 + u[0] * gap, y1: y1 + u[1] * gap, x2: x2 - u[0] * gap, y2: y2 - u[1] * gap };
       };
-      // 克：内接五角星 overcoming: inner star (+2)
+      // 克：内接五角星 controls (+2)
       for (let i = 0; i < 5; i++) {
         const j = (i + 2) % 5, hot = i === sel || j === sel;
         el("line", { ...seg(i, j, r + 6), stroke: hot ? KE : c.line, "stroke-width": hot ? 3 : 1.4,
           "marker-end": `url(#wx${hot ? "r" : "f"})`, opacity: hot ? 1 : 0.9 }, svg);
       }
-      // 生：外圈流动虚线 generating: flowing outer ring (+1)
+      // 生：外圈流动虚线 generates (+1)
       for (let i = 0; i < 5; i++) {
         const j = (i + 1) % 5, hot = i === sel || j === sel;
         el("line", { ...seg(i, j, r + 6), stroke: SHENG, "stroke-width": hot ? 3.2 : 1.8, "stroke-dasharray": "7 6",
@@ -181,12 +181,11 @@
         const g = el("g", { class: "wp-node" + (on ? " on" : ""), style: "cursor:pointer" }, svg);
         g.onclick = () => { sel = i; draw(); };
         el("circle", { cx: x, cy: y, r, fill: on ? "#eff6ff" : c.bg, stroke: WX_COL[i], "stroke-width": on ? 4 : 2.5 }, g);
-        // English labels are too long for one line inside the circle: name, relation, group on three lines
         const en = isEn(), parts = REL[d].split(" · ");
-        const t1 = el("text", { x, y: y - (en ? 11 : 4), "text-anchor": "middle", "font-size": en ? 14 : 19, "font-weight": 700, fill: c.fg }, g);
+        const t1 = el("text", { x, y: y - (en ? 13 : 4), "text-anchor": "middle", "font-size": en ? 13.5 : 19, "font-weight": 700, fill: c.fg }, g);
         t1.textContent = WX_EMOJI[i] + " " + P[i];
         (en ? parts : [REL[d]]).forEach((txt, k) => {
-          const t = el("text", { x, y: y + (en ? 6 + k * 13 : 18), "text-anchor": "middle", "font-size": en ? (k ? 9.5 : 8.5) : 12,
+          const t = el("text", { x, y: y + (en ? 5 + k * 14 : 18), "text-anchor": "middle", "font-size": en ? (k ? 9.8 : 8.6) : 12,
             "font-weight": on || (en && k) ? 700 : 500, fill: on ? c.accent : c.muted }, g);
           t.textContent = txt;
         });
@@ -199,25 +198,25 @@
   function stems(box) {
     const en = isEn();
     const S = "甲乙丙丁戊己庚辛壬癸".split("");
-    const PY = ["jia", "yi", "bing", "ding", "wu", "ji", "geng", "xin", "ren", "gui"];
-    const PN = en ? ["Wood", "Fire", "Earth", "Metal", "Water"] : ["木", "火", "土", "金", "水"];
+    const PY = ["Jia [jyah]", "Yi [ee]", "Bing [beeng]", "Ding [deeng]", "Wu [woo]", "Ji [jee]", "Geng [guhng]", "Xin [sheen]", "Ren [ruhn]", "Gui [gway]"];
+    const PN = en ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : ["木", "火", "土", "金", "水"];
     const G = en
-      ? [["Companion", "Rob Wealth"], ["Eating God", "Hurting Officer"], ["Indirect Wealth", "Direct Wealth"], ["Seven Killings", "Direct Officer"], ["Indirect Resource", "Direct Resource"]]
+      ? [["Bijian 比肩", "Jiecai 劫财"], ["Shishen 食神", "Shangguan 伤官"], ["Piancai 偏财", "Zhengcai 正财"], ["Qisha 七杀", "Zhengguan 正官"], ["Pianyin 偏印", "Zhengyin 正印"]]
       : [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]];
-    const REL = en ? ["same", "I gen.", "I overc.", "overc. me", "gen. me"] : ["同我", "我生", "我克", "克我", "生我"];
+    const REL = en ? ["same (+0)", "I gen. (+1)", "I ctrl. (+2)", "ctrls. me (+3)", "gen. me (+4)"] : ["同我", "我生", "我克", "克我", "生我"];
     let d = 0;
     function draw() {
-      let html = `<div class="wp-tabbar"><span>${en ? "⚡ Click a stem to make it the day stem" : "⚡ 点任意一干，设为日主"}</span></div><div class="wp-stems">`;
+      let html = `<div class="wp-tabbar"><span>${en ? "⚡ Click a stem to set it as day stem (Rizhu 日主)" : "⚡ 点任意一干，设为日主"}</span></div><div class="wp-stems">`;
       html += `<div></div>` + PN.map((n, f) => `<div class="hd">${WX_EMOJI[f]} ${n}</div>`).join("");
       for (const p of [0, 1]) {
-        html += `<div class="hd">${p ? (en ? "yin" : "阴") : (en ? "yang" : "阳")}</div>`;
+        html += `<div class="hd">${p ? (en ? "yin 阴" : "阴") : (en ? "yang 阳" : "阳")}</div>`;
         for (let f = 0; f < 5; f++) {
           const i = 2 * f + p, on = i === d;
           const df = (f - Math.floor(d / 2) + 5) % 5, dp = (p - (d % 2) + 2) % 2;
           html += `<button class="st${on ? " on" : ""}" data-i="${i}" style="--c:${WX_COL[f]}"><b>${S[i]}</b>${en ? `<small>${PY[i]}</small>` : ""}<span>${on ? (en ? "Day stem" : "日主") : G[df][dp]}</span></button>`;
         }
       }
-      html += `</div><div class="wp-legend">${en ? "Ten-God role = phase difference × polarity match: " : "十神 = 五行差 × 阴阳同异："}<b>${REL[0]}…${REL[4]}</b> × <b>${en ? "same / diff." : "同 / 异"}</b></div>`;
+      html += `</div><div class="wp-legend">${en ? "Role (the ten roles) = phase offset × polarity match: " : "十神 = 五行差 × 阴阳同异："}<b>${REL[0]}…${REL[4]}</b> × <b>${en ? "same / diff." : "同 / 异"}</b></div>`;
       box.innerHTML = html;
       box.querySelectorAll("button.st").forEach((b) => (b.onclick = () => { d = +b.dataset.i; draw(); }));
     }
@@ -227,7 +226,7 @@
   /* ---------- 五行关系表：(他 − 我) mod 5 ---------- */
   function wxTable(box) {
     const en = isEn();
-    const N = en ? ["Wood", "Fire", "Earth", "Metal", "Water"] : ["木", "火", "土", "金", "水"];
+    const N = en ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : ["木", "火", "土", "金", "水"];
     const R = en ? ["same", "generates", "controls", "controlled by", "generated by"] : ["同", "生", "克", "被克", "被生"];
     const RC = ["#a1a1aa", "#22a06b", "#e5484d", "#e5484d", "#22a06b"];
     let sel = 0;
@@ -254,8 +253,110 @@
     const en = isEn();
     box.innerHTML = `<div class="wp-tabbar"><span>${en ? "⚡ Click a phase to see the other four from its point of view" : "⚡ 点任意一行，设为日主"}</span></div>
       <svg data-fig="wuxing"></svg><div class="wp-legend">${en
-        ? "Green outer ring: generating, +1 ｜ red inner star: controlling, +2"
-        : "绿色流动虚线 = 顺位 +1 相生 ｜ 红色内接五角星 = 隔位 +2 相克"}</div>`;
+        ? "Green outer ring: generates (+1) ｜ red inner star: controls (+2)"
+        : "绿色流动虚线 = 顺位 +1 相生 ｜ 红色内接五角星 = 隔位 +2 相克"}</div>` +
+      (en ? `<div class="wp-wx-legend"><b>Phases:</b> Mu [moo] · Huo [hwaw] · Tu [too] · Jin [jeen] · Shui [shway]<br><b>Role groups:</b> Bijie [bee-jyeh] · Shishang [shir-shahng] · Caixing [tsigh-sheeng] · Guansha [gwahn-shah] · Yinxiao [yeen-shyaow]</div>` : "");
+  }
+
+  /* ---------- 八卦：克莱因四元群（错 × 综） ---------- */
+  function klein(box) {
+    const ORDER = ["111", "110", "101", "100", "011", "010", "001", "000"];
+    const compK = (k) => k.split("").map((b) => (b === "1" ? "0" : "1")).join("");
+    const revK = (k) => k.split("").reverse().join("");
+    const bothK = (k) => compK(revK(k));
+    let base = "100"; // Zhen 震 by default (asymmetric orbit of size 4)
+
+    function draw() {
+      const en = isEn();
+      const labelOf = (k) => (en ? `${TRI[k][3]} ${TRI[k][0]}` : TRI[k][0]);
+      const pillOf = (k) => `${TRI[k][1]} ${labelOf(k)}`;
+      const kId = base;
+      const kC = compK(base);
+      const kR = revK(base);
+      const kCR = bothK(base);
+      const palin = kR === kId;
+      const distinct = [];
+      for (const k of [kId, kC, kR, kCR]) {
+        if (!distinct.includes(k)) distinct.push(k);
+      }
+
+      const barsHtml = (k) =>
+        `<div class="wp-kl-bars" aria-hidden="true">${k
+          .split("")
+          .map((b) => `<span class="wp-yao ${b === "1" ? "y" : "n"}"></span>`)
+          .join("")}</div>`;
+
+      const cardHtml = (role, k, isId, sameNote) => `
+        <button type="button" class="wp-kl-card${isId ? " is-id" : ""}${sameNote ? " is-dup" : ""}" data-k="${k}" aria-pressed="${isId ? "true" : "false"}">
+          <div class="wp-kl-role">${role}</div>
+          ${barsHtml(k)}
+          <div class="wp-kl-name">${labelOf(k)}</div>
+          <div class="wp-kl-bits">${k}</div>
+          ${sameNote ? `<div class="wp-kl-same">${sameNote}</div>` : ""}
+        </button>`;
+
+      const arrowH = () => `
+        <div class="wp-kl-arrow-h">
+          <span class="wp-kl-lbl is-c">${en ? "Complement" : "错 C"}</span>
+          <svg viewBox="0 0 110 16" aria-hidden="true">
+            <line x1="9" y1="8" x2="101" y2="8" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="1,8 10,3 10,13" fill="currentColor" />
+            <polygon points="109,8 100,3 100,13" fill="currentColor" />
+          </svg>
+        </div>`;
+
+      const arrowV = () => `
+        <div class="wp-kl-arrow-v">
+          <svg viewBox="0 0 16 56" aria-hidden="true">
+            <line x1="8" y1="9" x2="8" y2="47" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="8,1 3,10 13,10" fill="currentColor" />
+            <polygon points="8,55 3,46 13,46" fill="currentColor" />
+          </svg>
+          <span class="wp-kl-lbl is-r">${en ? "Reversal" : "综 R"}</span>
+        </div>`;
+
+      const orbitText = palin
+        ? en
+          ? `${labelOf(kId)} is unchanged by reversal (<i>R</i>(${labelOf(kId)}) = ${labelOf(kId)}), so the four operations yield only <b>2 distinct trigrams</b> (${distinct.map(labelOf).join(" and ")}).`
+          : `${labelOf(kId)} 上下对称（综卦仍为${labelOf(kId)}），四个变换在它身上只产生 <b>2 个不同的卦</b>（${distinct.map(labelOf).join("、")}）。`
+        : en
+          ? `Orbit of ${labelOf(kId)}: <b>4 distinct trigrams</b> (${distinct.map(labelOf).join(", ")}).`
+          : `当前轨道包含 <b>4 个不同的卦</b>：${distinct.map(labelOf).join("、")}。`;
+
+      box.innerHTML = `
+        <div class="wp-kl-head">
+          <div class="wp-kl-title">${en ? "Two operations on a trigram" : "八卦上的两个变换"}</div>
+          <div class="wp-kl-sub">${en ? "Choose a trigram and explore complement and reversal." : "任选一卦，观察错卦（按位取反）与综卦（上下颠倒）的复合关系。"}</div>
+        </div>
+        <div class="wp-kl-pills" role="group" aria-label="${en ? "Choose starting trigram" : "选择起始卦"}">
+          ${ORDER.map((k) => `<button type="button" class="wp-kl-pill${k === base ? " is-on" : ""}" data-k="${k}" aria-pressed="${k === base ? "true" : "false"}">${pillOf(k)}</button>`).join("")}
+        </div>
+        <div class="wp-kl-board">
+          ${cardHtml(en ? "Identity" : "原卦 I", kId, true, "")}
+          ${arrowH()}
+          ${cardHtml(en ? "Complement" : "错卦 C", kC, false, "")}
+          ${arrowV()}
+          <div class="wp-kl-spacer" aria-hidden="true"></div>
+          ${arrowV()}
+          ${cardHtml(en ? "Reversal" : "综卦 R", kR, false, palin ? (en ? "= Identity" : "= 原卦") : "")}
+          ${arrowH()}
+          ${cardHtml(en ? "Both" : "错综 CR", kCR, false, palin ? (en ? "= Complement" : "= 错卦") : "")}
+        </div>
+        <div class="wp-kl-foot">
+          <div class="wp-kl-eq"><i>C</i><sup>2</sup> = <i>R</i><sup>2</sup> = <i>I</i>,&emsp;<i>CR</i> = <i>RC</i></div>
+          <div class="wp-kl-cap">${en ? "Complement and reversal commute. Together, they generate the Klein four-group." : "错与综可交换，二者共同生成克莱因四元群。"}</div>
+          <div class="wp-kl-orbit">${orbitText}</div>
+        </div>`;
+
+      box.querySelectorAll("[data-k]").forEach((btn) => {
+        btn.onclick = () => {
+          base = btn.dataset.k;
+          draw();
+        };
+      });
+    }
+
+    draw();
   }
 
   function init(root) {
@@ -263,6 +364,7 @@
     root.querySelectorAll("[data-fig=stems]").forEach(stems);
     root.querySelectorAll("[data-fig=wx-table]").forEach(wxTable);
     root.querySelectorAll("[data-fig=bits]").forEach(bits);
+    root.querySelectorAll("[data-fig=klein]").forEach(klein);
     root.querySelectorAll("[data-fig=cube]").forEach((svg) => {
       const box = svg.closest("[data-fig-group]") || root;
       cube(svg, box.querySelector("[data-fig=tri-lines]"), box.querySelector("[data-fig=tri-info]"));

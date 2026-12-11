@@ -1,5 +1,5 @@
 site_name: "Worlds & Patterns"
-site_description: 古籍里的形式结构：阴阳、八卦、五行，以及一部部古籍的原文与注释
+site_description: 从离散数学出发理解阴阳、八卦、五行与干支结构，收录古书批注、命例复盘与计算实验
 site_author: dekunsun
 site_url: https://sundekun.com/
 repo_url: https://github.com/Worlds-Patterns/Worlds-Patterns.github.io
@@ -53,6 +53,14 @@ extra:
     天干: concepts/ganzhi.md
     地支: concepts/ganzhi.md
     十神: concepts/ganzhi.md
+    通根: concepts/kanpan.md
+    透干: concepts/kanpan.md
+    藏干: concepts/kanpan.md
+    月令: concepts/kanpan.md
+    通关: concepts/kanpan.md
+    用神: concepts/kanpan.md
+    格局: concepts/kanpan.md
+    大运: concepts/kanpan.md
 
 extra_css:
   - assets/extra.css
@@ -70,6 +78,7 @@ extra_javascript:
   - assets/js/jiangyi.js
   - assets/js/cards.js
   - assets/js/kb.js
+  - assets/js/terminology.js
 
 hooks:
   - hooks/annotations.py
@@ -78,6 +87,7 @@ hooks:
   - hooks/cards.py
   - hooks/kb.py
   - hooks/mingren.py
+  - hooks/terminology.py
   - hooks/cachebust.py
 
 plugins:
@@ -97,23 +107,31 @@ plugins:
         - locale: en
           name: English
           build: true
-          site_description: "Formal structure in classical Chinese texts: yin–yang, the trigrams, the five phases, and annotated readings of the texts themselves"
+          site_description: "Discrete mathematical structure in yin–yang, trigrams, five phases and stems–branches, alongside classical bazi annotations, case reviews and computational experiments"
           nav_translations:
             首页: Home
+            结构: Structure
+            阅读: Reading
+            探索: Exploration
             概念: Concepts
             概览: Overview
             八字简史: Bazi in Brief
-            阴阳: Yin–Yang
-            八卦: Trigrams
-            五行: Five Phases
-            干支: Stems & Branches
+            阴阳: Yin and Yang
+            八卦: Bagua
+            五行: Wuxing
+            干支: Ganzhi
+            看盘导览: Reading a Bazi Chart
+            术语与注音: Glossary
             讲义: Primers
-            十天干图鉴: The Ten Stems
-            十神图鉴: The Ten Gods
+            十天干图鉴: Heavenly Stems (Tiangan)
+            十神图鉴: The Ten Roles
+            互动工具: Interactive Tools
             互动: Interactive
+            名人命盘: Notable People
             名人: Notable People
+            书与批注: Books & Notes
             书架: Library
-            书: Books
+            我的批注: My Notes
             滴天髓: Di Tian Sui
             导读: Introduction
             通神论: Tongshen Lun (Principles)
@@ -136,9 +154,9 @@ plugins:
             衰旺: Weak and Strong
             中和: Balance
             源流: Source and Flow
-            通关: Bridging
-            官杀: Officer and Killings
-            伤官: Hurting Officer
+            通关: Tongguan
+            官杀: Guansha
+            伤官: Shangguan
             清气: Clear Qi
             浊气: Turbid Qi
             真神: True Spirit
@@ -161,7 +179,7 @@ plugins:
             才德: Talent and Virtue
             奋郁: Rising and Stifled
             恩怨: Gratitude and Grudge
-            闲神: Idle Gods
+            闲神: Xianshen
             从象: Following Forms
             化象: Transforming Forms
             假从: False Following
@@ -178,7 +196,7 @@ plugins:
             疾病: Illness
             出身: Origins
             地位: Rank
-            岁运: Years and Luck Periods
+            岁运: Years and Dayun
             贞元: Zhen and Yuan (End and Beginning)
             命例复盘: Case Reviews
             对照命例: Paired Cases
@@ -186,7 +204,6 @@ plugins:
             千里命稿: Qianli Minggao
             第一集: Volume 1
             命例索引: Chart Index
-            注释索引: Annotations
             方法与边界: Scope & Method
             结构化知识（试做）: Structured Knowledge (Draft)
             关于: About
@@ -214,22 +231,22 @@ nav:
       - index.md
       - 关于: about.md
       - 方法与边界: method.md
-      - 结构化知识（试做）: kb.md
       - 写作指南: guide/index.md
       - 篇目模板: guide/template.md
-  - 概念:
+  - 结构:
       - 概览: concepts/index.md
-      - 八字简史: concepts/bazi.md
       - 阴阳: concepts/yinyang.md
       - 八卦: concepts/bagua.md
       - 五行: concepts/wuxing.md
       - 干支: concepts/ganzhi.md
+      - 八字简史: concepts/bazi.md
+      - 看盘导览: concepts/kanpan.md
+      - 术语与注音: concepts/glossary.md
       - 十天干图鉴: jiangyi/tiangan.md
       - 十神图鉴: jiangyi/shishen.md
-  - 互动: play.md
-  - 名人: mingren.md
-  - 书:
+  - 阅读:
       - 书架: library.md
+      - 我的批注: notes.md
       - 滴天髓:
           - 导读: ditiansui/index.md
           - 通神论:
@@ -305,4 +322,7 @@ nav:
           - qianli/index.md
           - 第一集: qianli/01-diyiji.md
       - 命例索引: charts.md
-      - 注释索引: notes.md
+  - 探索:
+      - 互动工具: play.md
+      - 结构化知识（试做）: kb.md
+      - 名人命盘: mingren.md

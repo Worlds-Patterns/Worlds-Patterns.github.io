@@ -1,30 +1,32 @@
-# Stems & Branches
+# Ganzhi 干支 · Heavenly Stems and Earthly Branches
 
-This page describes the system of stems and branches in terms of discrete mathematics. Every claim is checked by [`formal/ganzhi.py`](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/blob/main/formal/ganzhi.py), which runs on every site build.
+This page describes **Ganzhi 干支** `[gahn-jir]`—the pairing of the ten **Heavenly Stems** (`Tiangan 天干` `[tyen-gahn]`) and twelve **Earthly Branches** (`Dizhi 地支` `[dee-jir]`)—in terms of discrete mathematics. Its finite combinatorial claims are verified by [`formal/ganzhi.py`](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/blob/main/formal/ganzhi.py), which runs on every site build. For pronunciation and term boundaries, see the [Glossary](glossary.md).
 
 !!! info "Scope"
-    The mathematics here is elementary: finite cyclic groups, direct products and cosets. It describes the internal structure of a **symbolic convention** and makes no claim about the external world.
+    The mathematics here is elementary: finite cyclic groups, direct products, and cosets describing the internal structure of the stem-and-branch symbols—not historical origins or interpretive chart rules.
 
-## 1. Stems: $\mathbb{Z}_2 \times \mathbb{Z}_5$
+## 1. Heavenly Stems (`Tiangan 天干`): $\mathbb{Z}_2 \times \mathbb{Z}_5$
 
-Number the ten stems $i = 0,\dots,9$ (甲 $=0$ … 癸 $=9$). The map
+Number the ten stems $i = 0,\dots,9$ (Jia 甲 $=0$ … Gui 癸 $=9$). The map
 
 $$
 i \;\mapsto\; (\,i \bmod 2,\; \lfloor i/2 \rfloor\,) \in \mathbb{Z}_2 \times \mathbb{Z}_5
 $$
 
-is a bijection. The first coordinate is polarity ($0$ yang, $1$ yin); the second is phase ($0$ wood, $1$ fire, $2$ earth, $3$ metal, $4$ water).
+is a bijection. The first coordinate is **zero-based index parity** ($0$ for even-indexed yang stems Jia 甲, Bing 丙, …, and $1$ for odd-indexed yin stems Yi 乙, Ding 丁, …); the second is the five phases ($0$ Mu 木, $1$ Huo 火, $2$ Tu 土, $3$ Jin 金, $4$ Shui 水).
 
-| | Wood 0 | Fire 1 | Earth 2 | Metal 3 | Water 4 |
+> **Note on polarity encoding.** On the [Yin and Yang](yinyang.md) and [Bagua](bagua.md) pages, solid yang lines take bit $1$ and broken yin lines take bit $0$. Here $p = i \bmod 2$ simply records zero-based sequence parity ($p = 1 - b$), matching the traditional pairing of stems ($0..9$) and branches ($0..11$) where `0 + 0` yields Jia-Zi 甲子. Because shifting both bits flips no differences, $(p_2 - p_1) \bmod 2 = (b_2 - b_1) \bmod 2$ holds identically for every pair of stems; both encodings are kept explicit in the site's terminology registry.
+
+| | Mu 木 0 `[moo]` | Huo 火 1 `[hwaw]` | Tu 土 2 `[too]` | Jin 金 3 `[jeen]` | Shui 水 4 `[shway]` |
 |---|---|---|---|---|---|
-| **Yang 0** | 甲 jia | 丙 bing | 戊 wu | 庚 geng | 壬 ren |
-| **Yin 1** | 乙 yi | 丁 ding | 己 ji | 辛 xin | 癸 gui |
+| **Yang 阳 (parity 0)** | Jia 甲 `[jyah]` | Bing 丙 `[beeng]` | Wu 戊 `[woo]` | Geng 庚 `[guhng]` | Ren 壬 `[ruhn]` |
+| **Yin 阴 (parity 1)** | Yi 乙 `[yee]` | Ding 丁 `[deeng]` | Ji 己 `[jee]` | Xin 辛 `[sheen]` | Gui 癸 `[gway]` |
 
-Note that this is **not** the Chinese remainder isomorphism $\mathbb{Z}_{10} \cong \mathbb{Z}_2 \times \mathbb{Z}_5$. That map, $i \mapsto (i \bmod 2,\, i \bmod 5)$, would put 乙 under fire. The map used here is a bijection but not a group homomorphism from $\mathbb{Z}_{10}$: moving to the next stem does not add a fixed element of $\mathbb{Z}_2\times\mathbb{Z}_5$. What matters below is the product structure, not the stems' serial order.
+Note that this is **not** the Chinese remainder isomorphism $\mathbb{Z}_{10} \cong \mathbb{Z}_2 \times \mathbb{Z}_5$. That map, $i \mapsto (i \bmod 2,\, i \bmod 5)$, would place Yi 乙 under Huo 火. The map used here is a bijection but not a group homomorphism from $\mathbb{Z}_{10}$: moving to the next stem does not add a fixed element of $\mathbb{Z}_2\times\mathbb{Z}_5$. What matters below is the product structure, not the stems' linear index order.
 
 ## 2. Phase relations: translations on $\mathbb{Z}_5$
 
-Number the phases in generating order (wood, fire, earth, metal, water $=0..4$). Then
+Number the phases in generating order (Mu 木, Huo 火, Tu 土, Jin 金, Shui 水 $=0..4$). Then
 
 $$
 \text{generates}: x \mapsto x+1, \qquad \text{controls}: x \mapsto x+2 \pmod 5 .
@@ -34,29 +36,31 @@ For any ordered pair $(a,b)$, the difference $b-a \in \mathbb{Z}_5$ falls into e
 
 | $b-a$ | 0 | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|---|
-| Relation | same | $a$ generates $b$ | $a$ controls $b$ | $b$ controls $a$ | $b$ generates $a$ |
+| Relation | same phase | $a$ generates $b$ | $a$ controls $b$ | $b$ controls $a$ | $b$ generates $a$ |
 
-So generating and controlling are not two lists of five arbitrary pairs. They are two translations on a cyclic group of order 5, and together they form a circulant tournament on five vertices.
+So generating (`+1`) and controlling (`+2`) are not two lists of five arbitrary pairs. They are two translations on a cyclic group of order 5, and together they form a circulant tournament on five vertices.
 
-## 3. The Ten Gods: differences of stems
+## 3. The ten roles (`shishen 十神`): differences of stems
 
-The "Ten Gods" (十神 *shishen*) are not deities. They are the ten roles another stem can play relative to the day stem, which stands for the person. For a day stem $d$, the role of another stem $x$ depends only on
+In English we refer to `shishen 十神` `[shir-shuhn]` collectively as **the ten roles**—not deities—reserving capitalized `Shishen 食神` strictly for the specific `+1` same-polarity role below. Each role names how another stem relates to the **day stem** (`Rizhu 日主`). For a day stem $d$, the role of another stem $x$ depends only on the difference
 
 $$
 x - d \;\in\; \mathbb{Z}_2 \times \mathbb{Z}_5 ,
 $$
 
-that is, on the pair (same or different polarity, phase relation):
+that is, on the pair `(polarity match, phase difference)`:
 
-| Phase difference | Same polarity | Different polarity |
+<!-- 术语卡:group.bijie,group.shishang,group.caixing,group.guansha,group.yinxiao -->
+
+| Phase difference ($b - a$) | Same polarity ($\Delta_0 = 0$) | Opposite polarity ($\Delta_0 = 1$) |
 |---|---|---|
-| 0 same phase as the day stem | Peer 比肩 | Rob Wealth 劫财 |
-| 1 generated by the day stem | Eating God 食神 | Hurting Officer 伤官 |
-| 2 controlled by the day stem | Indirect Wealth 偏财 | Direct Wealth 正财 |
-| 3 controls the day stem | Seven Killings 七杀 | Direct Officer 正官 |
-| 4 generates the day stem | Indirect Seal 偏印 | Direct Seal 正印 |
+| 0 · same phase as the day stem | Bijian 比肩 `[bee-jyen]` | Jiecai 劫财 `[jyeh-tsigh]` |
+| 1 · generated by the day stem | Shishen 食神 `[shir-shuhn]` | Shangguan 伤官 `[shahng-gwahn]` |
+| 2 · controlled by the day stem | Piancai 偏财 `[pyen-tsigh]` | Zhengcai 正财 `[juhng-tsigh]` |
+| 3 · controls the day stem | Qisha 七杀 `[chee-shah]` | Zhengguan 正官 `[juhng-gwahn]` |
+| 4 · generates the day stem | Pianyin 偏印 `[pyen-yeen]` (Xiaoshen 枭神 `[shyaow-shuhn]`) | Zhengyin 正印 `[juhng-yeen]` |
 
-Traditionally the Ten Gods are memorized as a separate table for each of the ten day stems, 100 cells in all. Here they reduce to a single $5 \times 2$ table. The check script compares it, cell by cell, with traditional tables for the day stems 甲 and 乙 that were transcribed independently.
+Traditionally these roles are memorized as ten separate lookup tables—100 cells in all. Here they reduce to a single $5 \times 2$ table. The check script compares this table cell by cell against independently transcribed traditional tables for Jia 甲 and Yi 乙 day stems and verifies invariance under both polarity encodings.
 
 ## 4. The sexagenary cycle: a subgroup of $\mathbb{Z}_{10} \times \mathbb{Z}_{12}$
 
@@ -66,47 +70,57 @@ $$
 H = \{(x,y) \in \mathbb{Z}_{10}\times\mathbb{Z}_{12} \;:\; x \equiv y \pmod 2\}, \qquad |H| = \operatorname{lcm}(10,12) = 60 .
 $$
 
-$H$ has index 2. This is why 甲子 occurs and 甲丑 never does: yang stems pair only with yang branches, and yin stems only with yin branches.
+$H$ has index 2. This is why Jia-Zi 甲子 occurs and Jia-Chou 甲丑 never does: yang stems pair only with yang branches, and yin stems only with yin branches.
 
-## 5. Branches: $\mathbb{Z}_{12}$ and the dihedral group
+## 5. Earthly Branches (`Dizhi 地支`): $\mathbb{Z}_{12}$ and the dihedral group
 
-Number the branches 子 $=0$ … 亥 $=11$.
+Number the twelve branches Zi 子 $=0$ … Hai 亥 $=11$:
+
+| Index | Branch | Pronunciation | Index | Branch | Pronunciation |
+|---|---|---|---|---|---|
+| 0 | Zi 子 | `[dzuh]` | 6 | Wu 午 | `[woo]` |
+| 1 | Chou 丑 | `[choh]` | 7 | Wei 未 | `[way]` |
+| 2 | Yin 寅 | `[yeen]` | 8 | Shen 申 | `[shuhn]` |
+| 3 | Mao 卯 | `[maow]` | 9 | You 酉 | `[yoh]` |
+| 4 | Chen 辰 | `[chuhn]` | 10 | Xu 戌 | `[shyoo]` *(approx., rounded lips)* |
+| 5 | Si 巳 | `[ssuh]` | 11 | Hai 亥 | `[high]` |
 
 | Relation | Traditional examples | Structure |
 |---|---|---|
-| Six Clashes 六冲 | 子午, 卯酉 | Rotation $x \mapsto x+6$ (the unique element of order 2 in $\mathbb{Z}_{12}$) |
-| Six Combinations 六合 | 子丑, 寅亥, 午未 | Reflection $x \mapsto 1-x$ (an element of $D_{12}$, the symmetry group of the 12-gon) |
-| Triads 三合 | 申子辰, 亥卯未 | The 4 cosets of the subgroup $\langle 4\rangle = \{0,4,8\}$; quotient $\cong \mathbb{Z}_4$ |
-| Directional sets 三会 | 寅卯辰, 巳午未 | Runs of three consecutive branches: **not** a group-theoretic object |
+| Six clashes (`liuchong 六冲`) | Zi-Wu 子午, Mao-You 卯酉 | Rotation $x \mapsto x+6$ (the unique element of order 2 in $\mathbb{Z}_{12}$) |
+| Six combinations (`liuhe 六合`) | Zi-Chou 子丑, Yin-Hai 寅亥, Wu-Wei 午未 | Reflection $x \mapsto 1-x$ (in the dihedral group $D_{12}$) |
+| Six harms (`liuhai 六害`) | Zi-Wei 子未, Chou-Wu 丑午 | Reflection $x \mapsto 7-x \pmod{12}$ (composition of clash and combination) |
+| Triads (`sanhe 三合`) | Shen-Zi-Chen 申子辰, Hai-Mao-Wei 亥卯未 | The 4 cosets of the subgroup $\langle 4\rangle = \{0,4,8\}$; quotient $\cong \mathbb{Z}_4$ |
+| Directional sets (`sanhui 三会`) | Yin-Mao-Chen 寅卯辰, Si-Wu-Wei 巳午未 | Runs of three consecutive branches: **not** a group-theoretic object |
 
-The directional sets are a counterexample. They are grouped by compass direction and follow none of the algebra above. We list them partly to show that not every rule has an algebraic form.
+The directional sets serve as a clear counterexample: grouped by compass direction, they do not arise from the dihedral symmetry above, showing that only part of the system has an algebraic form.
 
 ## 6. Stem combinations: $+5$ on $\mathbb{Z}_{10}$
 
-甲己, 乙庚, 丙辛, 丁壬 and 戊癸 all satisfy $y = x + 5 \pmod{10}$. In the terms of §3, **the yin stem of each pair is the yang stem's Direct Wealth**.
+Jia-Ji 甲己, Yi-Geng 乙庚, Bing-Xin 丙辛, Ding-Ren 丁壬, and Wu-Gui 戊癸 all satisfy $y = x + 5 \pmod{10}$. In the terms of §3, **the yin stem of each pair is the yang stem's Zhengcai 正财**.
 
-## 7. State space
+## 7. Formal combinatorial space
 
-The month stem is determined by the year stem and month branch, and the hour stem by the day stem and hour branch. A four-pillar chart therefore has at most
+Because the month stem is fixed by the year stem and month branch, and the hour stem by the day stem and hour branch, the discrete symbol rules define a formal combinatorial space of
 
 $$
 60 \times 12 \times 60 \times 12 = 518{,}400
 $$
 
-states.
+four-pillar configurations. This figure counts combinations allowed by the stem–branch constraints; it does not mean every configuration is physically realized by astronomical birth timestamps within a given historical calendar span (where solar-term timing and the continuous 60-day count further restrict what can occur).
 
 ## 8. What resists formalization
 
-Most of what the *Di Tian Sui* actually discusses lies **outside** the algebra above:
+Most of what *Di Tian Sui* and actual chart reading discuss lies **outside** the algebra above:
 
-- **Hidden stems (藏干).** Which stems each branch is said to contain, and in what proportions, varies from school to school. There is no single definition.
-- **Strength (旺衰).** Judging how strong the day stem is means weighing the season, its roots in the branches, and the other stems. The text gives no numerical rule.
-- **Transformation and "following" (从化, 假从, 假化).** Whether these apply depends on threshold judgements, and this is where the commentators disagree most.
-- **Climate adjustment, bridging, clear versus turbid (调候, 通关, 清浊).** These are assessments of the chart as a whole and cannot be reduced to local rules.
+- **Hidden stems (`Canggan 藏干`).** Which stems each branch contains, and with what weights, varies from school to school with no single numerical definition.
+- **Relative strength (`wangshuai 旺衰`).** Assessing how strong the day stem is means weighing the season, how deeply it is **rooted** (`Tonggen 通根`) in the branches, and what appears in the other stems.
+- **Following and transformation configurations (`Congge 从格`, `Huage 化格`).** Whether a chart enters an extreme configuration depends on threshold judgments where commentators disagree most.
+- **Seasonal adjustment (`Tiaohou 调候`), bridging (`Tongguan 通关`), clear versus turbid.** These evaluate balance across the entire chart rather than local symbol pairs.
 
-These are what the chapter-by-chapter reading concentrates on: state each rule as precisely as possible, then record where it cannot be made precise and where the commentators part ways.
+That is where [Reading a Bazi Chart](kanpan.md) picks up, and where my chapter notes and case reviews compare different readings in practice.
 
-## Related annotations
+## My notes and related readings
 
 <!-- 注释:干支 -->
 
@@ -115,3 +129,4 @@ These are what the chapter-by-chapter reading concentrates on: state each rule a
 ```bash
 python formal/ganzhi.py
 ```
+
