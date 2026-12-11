@@ -662,12 +662,17 @@ button.wp-bk-real:focus-visible { outline: 2px solid var(--wp-accent, #315efb); 
 .md-typeset a.jy-card small { font-size: .6rem; letter-spacing: .12em; color: var(--md-accent-fg-color); font-weight: 700; }
 .md-typeset a.jy-card b { display: block; font-size: 1.15rem; margin: .1rem 0 .2rem; } .md-typeset a.jy-card span { display: block; font-size: .74rem; color: var(--md-default-fg-color--light); line-height: 1.6; }
 .md-typeset a.jy-card i { display: block; font-style: normal; font-size: 1.5rem; letter-spacing: .18em; margin-top: .5rem; }
+html[lang="en"] .md-typeset .jy-rw { grid-template-columns: minmax(8.4rem, .95fr) minmax(6.2rem, .8fr) minmax(6.4rem, .85fr) 1.2fr 1.2fr 1.2fr; }
+html[lang="en"] .md-typeset .jy-ph { flex-wrap: wrap; row-gap: .15rem; }
+html[lang="en"] .md-typeset .jy-r5 .jy-av b { font-size: .92rem; padding: 0 .75rem; }
+html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-events: none; }
 @keyframes jy-pop { from { transform: scale(.6) rotate(-8deg); opacity: 0; } }
 @media (max-width: 52em) {
   .md-typeset .jy-r10 { grid-template-columns: repeat(5, 1fr); } .md-typeset .jy-sheet { grid-template-columns: 1fr; }
+  html[lang="en"] .md-typeset .jy-r5 { grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr)); }
   .md-typeset .jy-r5 .jy-av b { padding: 0 .4rem; font-size: .85rem; } .md-typeset .jy-r5 .jy-av small:last-child { display: none; }
   .md-typeset .jy-glyph { width: 5.4rem; height: 5.4rem; font-size: 3.4rem; line-height: 5.4rem; border-radius: 1.5rem; } .md-typeset .jy-glyph.jy-g2 { font-size: 2rem; }
-  .md-typeset .jy-rw { grid-template-columns: 1fr 1fr; } .md-typeset .jy-ph { grid-column: 1 / -1; } .md-typeset .jy-two, .md-typeset .jy-three { grid-template-columns: 1fr; }
+  .md-typeset .jy-rw, html[lang="en"] .md-typeset .jy-rw { grid-template-columns: 1fr 1fr; } .md-typeset .jy-ph { grid-column: 1 / -1; } .md-typeset .jy-two, .md-typeset .jy-three { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .md-typeset .jy.live .jy-glyph { animation: none; } .md-typeset .jy-av { transition: none; } }
 

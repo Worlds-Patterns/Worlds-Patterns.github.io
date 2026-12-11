@@ -397,6 +397,15 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
             for cid, body in sections:
                 targets.append((f"{charts_norm}#{cid}", body, False, "chart"))
 
+    for jy_name in ("01-tiangan.en.md", "02-shishen.en.md"):
+        jy_norm = f"data/jiangyi/{jy_name}"
+        jy_path = os.path.join(ROOT, "data", "jiangyi", jy_name)
+        if os.path.isfile(jy_path) and (norm_only is None or jy_norm in norm_only):
+            with open(jy_path, encoding="utf-8") as f:
+                jy_raw = f.read()
+            jy_raw = re.sub(r"(?m)^### \d+\. [甲-癸][木-水] —— ", "### ", jy_raw)
+            targets.append((jy_norm, jy_raw, False, "primer"))
+
     for label, raw, is_meta, kind in targets:
         clean = _strip_ignored_blocks(raw)
 
@@ -492,6 +501,13 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         ("site/en/ditiansui/fupan/11-01/index.html", ("wp-term", "Dayun", "Yongshen")),
         ("site/en/ditiansui/fupan/17-01/index.html", ("wp-term", "Dayun", "Yongshen")),
         ("site/en/ditiansui/fupan/21-01/index.html", ("wp-term", "Dayun", "Yongshen")),
+        ("site/en/index.html", ("Towering Timber", "Rational Conservatives", "Read the full card")),
+        ("site/en/jiangyi/index.html", ("Heavenly Stems (Tiangan)", "The Ten Roles")),
+        ("site/en/jiangyi/tiangan/index.html", ("Towering Timber", "Living vs. Dead", "Heavenly Stems (Tiangan)", "Core Principle:", "../../../assets/video/tiangan-dizhi.mp4")),
+        ("site/en/jiangyi/shishen/index.html", ("Rational Conservatives", "Yongshen", "Gongshen", "../../../assets/video/shishen.mp4")),
+        ("site/en/ditiansui/tongshen/index.html", ("Tongshen Lun", "The Way of Heaven")),
+        ("site/index.html", ("参天栋梁", "读完整张卡", "阳干 · 第")),
+        ("site/jiangyi/tiangan/index.html", ("参天栋梁", "阳干 · 第", "物象与人体")),
     ]
     for rel, needles in checks:
         p = os.path.join(ROOT, rel)
@@ -503,6 +519,20 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         for n in needles:
             if n not in html_txt:
                 errors.append(f"[built] {rel}: expected marker {n!r} not found")
+
+    for en_rel in (
+        "site/en/index.html",
+        "site/en/jiangyi/index.html",
+        "site/en/jiangyi/tiangan/index.html",
+        "site/en/jiangyi/shishen/index.html",
+    ):
+        ep = os.path.join(ROOT, en_rel)
+        if os.path.isfile(ep):
+            with open(ep, encoding="utf-8") as f:
+                etxt = f.read()
+            for leaked in ("参天栋梁", "物象与人体", "生克制化", "读完整张卡", "阳干 · 第", "第 1 组"):
+                if leaked in etxt:
+                    errors.append(f"[built] {en_rel}: untranslated Chinese primer string {leaked!r} leaked into English HTML")
 
     all_fupan = sorted(glob.glob(os.path.join(ROOT, "docs", "ditiansui", "fupan", "*.en.md")))
     case_stems = [

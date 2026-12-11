@@ -138,7 +138,7 @@ the ten roles = phase difference (5) × same/opposite polarity (2) = 10
 
 ## Heavenly Stems &amp; the ten roles
 
-After the structure, the imagery tradition attached to it: a character card for each stem (Jia 甲..Gui 癸) and a card for each group of the ten roles (Bijie, Shishang, Caixing, Guansha, Yinxiao), each with a short video. The full cards are in Chinese.
+After the structure, the imagery tradition attached to it: an interactive card for each stem (Jia 甲..Gui 癸) and a card for each group of the ten roles (Yinxiao, Bijie, Shishang, Caixing, Guansha), complete with reference tables and short videos.
 
 [📇 Heavenly Stems (Tiangan) →](jiangyi/tiangan.md) · [🧭 The Ten Roles →](jiangyi/shishen.md) · [🔤 Glossary →](concepts/glossary.md)
 
