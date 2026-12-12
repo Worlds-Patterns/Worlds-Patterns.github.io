@@ -158,9 +158,38 @@ def check() -> list[str]:
     assert "补编" not in idx_zh
     assert 'class="wp-notes-grid"' in idx_zh and idx_zh.count('class="wp-note-card"') == 144
     assert 'class="wp-notes-grid"' in idx_en and idx_en.count('class="wp-note-card"') == 144
+    assert "2026-12-10" in idx_zh and "《滴天髓》" in idx_zh
+    assert "2026-12-10" in idx_en and "Di Tian Sui" in idx_en
     assert idx_zh.index("乾隆皇帝") < idx_zh.index("某京官")
     assert idx_en.index("The Qianlong Emperor") < idx_en.index("A Hanlin official at the capital")
-    ok.append("四层隔离与白名单：144 篇亲笔复盘均与 annotations/verified_reviews.yml 一致，未混入 152 篇补编")
+
+    rec_zh = A._recent_notes(_make_page("notes.md", "我的批注"), "zh", limit=6)
+    rec_en = A._recent_notes(_make_page("notes.en.md", "My Notes"), "en", limit=6)
+    assert rec_zh.count('class="wp-recent-item"') == 6 and "补编" not in rec_zh
+    assert rec_en.count('class="wp-recent-item"') == 6 and "Di Tian Sui" in rec_en and "2026-12-10" in rec_en
+    assert 'href="feed.xml"' in rec_zh and 'href="feed.xml"' in rec_en
+
+    feat_zh = A._featured_notes(_make_page("notes.md", "我的批注"), "zh", limit=6, reviews_only=True)
+    feat_en = A._featured_notes(_make_page("notes.en.md", "My Notes"), "en", limit=6, reviews_only=True)
+    assert feat_zh.count('class="wp-note-card"') == 6 and feat_en.count('class="wp-note-card"') == 6
+
+    pairs_zh = A._featured_pairs(_make_page("notes.md", "我的批注"), "zh", limit=4)
+    pairs_en = A._featured_pairs(_make_page("notes.en.md", "My Notes"), "en", limit=4)
+    assert pairs_zh.count('class="wp-pair-card"') == 4 and 'df"' in pairs_zh
+    assert pairs_en.count('class="wp-pair-card"') == 4 and 'df"' in pairs_en
+
+    badge_zh = A._author_badge(_make_page("index.md", "首页"), "zh")
+    badge_en = A._author_badge(_make_page("index.en.md", "Home"), "en")
+    bio_zh = A._author_bio_card(_make_page("about.md", "关于"), "zh")
+    bio_en = A._author_bio_card(_make_page("about.en.md", "About"), "en")
+    for frag, expected_img in (
+        (badge_zh, "assets/sun-dekun.jpg"),
+        (badge_en, "../assets/sun-dekun.jpg"),
+        (bio_zh, "../assets/sun-dekun.jpg"),
+        (bio_en, "../../assets/sun-dekun.jpg"),
+    ):
+        assert expected_img in frag and "https://ai4s.fyi" in frag and "gloriasun" in frag and "dekunsun" in frag
+    ok.append("四层隔离与白名单：144 篇亲笔复盘均与 annotations/verified_reviews.yml 一致，未混入 152 篇补编；近期动态、精选与对照卡、作者徽章渲染正确")
 
     # 2. Layer boundary enforcement & missing provenance guards
     with tempfile.TemporaryDirectory() as tmp:
@@ -224,6 +253,10 @@ def check() -> list[str]:
         side_idx = A._notes_index(_make_page("notes.md", "我的批注"), "zh")
         assert "#dts-04-1-a" in side_idx and "#qlmg-1-01-a" in side_idx
         assert side_idx.index("#dts-04-1-a") < side_idx.index("乾隆皇帝")
+        side_rec = A._recent_notes(_make_page("notes.md", "我的批注"), "zh", limit=6)
+        assert side_rec.index("#dts-04-1-a") < side_rec.index("#qlmg-1-01-a")
+        assert side_rec.index("#dts-04-1-a") < side_rec.index("2026-12-10")
+        assert "2026-12-11" in side_rec and "《滴天髓》· 知命" in side_rec
         pos_orig = ((n1.src, n1.anchor), (n2.src, n2.anchor))
 
         # (a) Insert new notes before existing ones

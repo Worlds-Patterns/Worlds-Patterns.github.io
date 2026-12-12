@@ -20,7 +20,14 @@ hide:
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 结构</a><a class="wp-cta ghost" href="#annotations">📖 阅读</a><a class="wp-cta ghost" href="#exploration">🧪 探索</a></div>
 
 </div>
+<div class="wp-hero-side" markdown>
 <div class="wp-fig" data-fig="hero-play"></div>
+<div class="wp-hero-byline" markdown>
+
+<!-- 作者徽章 -->
+
+</div>
+</div>
 </div>
 
 
@@ -166,9 +173,19 @@ hide:
 
 我平时自己也会算一些八字，所以把读古书与复盘命例时对原批的推敲、认同与不同看法直接记在书边，每条批注都保留固定编号与修订记录。
 
+<div class="wp-subhead">🕒 最近批注 · 持续更新</div>
+
+<!-- 首页最近批注 -->
+
+<div class="wp-subhead">⭐ 精选复盘</div>
+
 <!-- 精选批注 -->
 
-[全部我的批注 →](notes.md) · [滴天髓命例复盘（144 篇） →](ditiansui/fupan/index.md)
+<div class="wp-subhead">⚖️ 毫厘千里 · 对照命例</div>
+
+<!-- 首页对照预览 -->
+
+[进入「我的批注」专栏 →](notes.md) · [滴天髓命例复盘（144 篇） →](ditiansui/fupan/index.md) · [全部对照命例 →](ditiansui/duizhao.md)
 
 </div>
 

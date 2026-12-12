@@ -1,5 +1,7 @@
 # 关于
 
+<!-- 作者简介卡 -->
+
 我喜欢研究世界中的结构与规律，也对中国古代的符号体系感兴趣。平时会读一些命理古籍，自己看盘，记录对原文和命例的理解。
 
 **Worlds & Patterns** 从离散数学出发，重新理解阴阳（$\mathbb{Z}_2$）、八卦（$\{0,1\}^3$）、五行（$\mathbb{Z}_5$）与干支（$\mathbb{Z}_2\times\mathbb{Z}_5$、$\mathbb{Z}_{12}$）的结构，同时收录我的古书批注、命例复盘和一些计算实验。
@@ -16,6 +18,7 @@
 
 - GitHub：[Worlds-Patterns](https://github.com/Worlds-Patterns)
 - 主页：[sundekun.com](https://sundekun.com)
+- AI for Science：[AI4S.fyi](https://ai4s.fyi)
 
 ## 非商业说明
 

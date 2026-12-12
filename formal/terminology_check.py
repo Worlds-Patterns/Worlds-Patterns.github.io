@@ -568,9 +568,75 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
     if os.path.isfile(en_notes_p):
         with open(en_notes_p, encoding="utf-8") as f:
             entxt = f.read()
-        for leaked in ("我的批注", "原批 ·", "读复盘", "读批注", "全部篇目", "共 144"):
+        for leaked in ("我的批注", "最近批注", "精选复盘", "对照命例", "原批 ·", "读复盘", "读批注", "全部篇目", "共 144", "作者"):
             if leaked in entxt:
                 errors.append(f"[built] site/en/notes/index.html: Chinese UI label {leaked!r} leaked into English notes page")
+
+    en_duizhao_p = os.path.join(ROOT, "site", "en", "ditiansui", "duizhao", "index.html")
+    if not os.path.isfile(en_duizhao_p):
+        errors.append("[built] Missing built HTML: site/en/ditiansui/duizhao/index.html")
+    else:
+        with open(en_duizhao_p, encoding="utf-8") as f:
+            dztxt = f.read()
+        for leaked in ("原批未载结局", "书中的说法", "大运顺行", "大运逆行", "看全部对照命例", "两人大运相同", "差一个时辰"):
+            if leaked in dztxt:
+                errors.append(f"[built] site/en/ditiansui/duizhao/index.html: Chinese UI label {leaked!r} leaked")
+        if "Paired &amp; Contrastive Cases" not in dztxt and "Paired & Contrastive Cases" not in dztxt:
+            errors.append("[built] site/en/ditiansui/duizhao/index.html: missing English heading")
+
+    portrait_p = os.path.join(ROOT, "site", "assets", "sun-dekun.jpg")
+    if not os.path.isfile(portrait_p) or os.path.getsize(portrait_p) < 1000:
+        errors.append("[built] Missing or empty built portrait: site/assets/sun-dekun.jpg")
+
+    import xml.etree.ElementTree as ET
+    for feed_rel in ("site/notes/feed.xml", "site/en/notes/feed.xml"):
+        fp = os.path.join(ROOT, feed_rel)
+        if not os.path.isfile(fp):
+            errors.append(f"[built] Missing Atom feed: {feed_rel}")
+        else:
+            try:
+                root_el = ET.fromstring(open(fp, encoding="utf-8").read())
+                entries = root_el.findall("{http://www.w3.org/2005/Atom}entry")
+                if len(entries) < 6:
+                    errors.append(f"[built] {feed_rel}: expected >= 6 entries, got {len(entries)}")
+            except ET.ParseError as exc:
+                errors.append(f"[built] {feed_rel}: invalid XML ({exc})")
+
+    for badge_rel in (
+        "site/index.html",
+        "site/en/index.html",
+        "site/notes/index.html",
+        "site/en/notes/index.html",
+        "site/about/index.html",
+        "site/en/about/index.html",
+    ):
+        bp = os.path.join(ROOT, badge_rel)
+        if os.path.isfile(bp):
+            with open(bp, encoding="utf-8") as f:
+                btxt = f.read()
+            for req in (
+                "sun-dekun.jpg",
+                "Dekun Sun",
+                "https://ai4s.fyi",
+                "https://www.linkedin.com/in/gloriasun",
+                "https://x.com/gloria_sun",
+                "https://github.com/dekunsun",
+            ):
+                if req not in btxt:
+                    errors.append(f"[built] {badge_rel}: missing author link/asset {req!r}")
+
+    for notes_rel in ("site/notes/index.html", "site/en/notes/index.html"):
+        np = os.path.join(ROOT, notes_rel)
+        if os.path.isfile(np):
+            with open(np, encoding="utf-8") as f:
+                ntxt = f.read()
+            nmarkers = ('id="recent"', 'id="featured"', 'id="contrasts"', 'id="archive"')
+            if not all(m in ntxt for m in nmarkers):
+                errors.append(f"[built] {notes_rel}: missing section anchors {nmarkers}")
+            else:
+                idxs = [ntxt.index(m) for m in nmarkers]
+                if idxs != sorted(idxs):
+                    errors.append(f"[built] {notes_rel}: expected section order recent < featured < contrasts < archive, got {idxs}")
 
     for home_rel in ("site/index.html", "site/en/index.html"):
         hp = os.path.join(ROOT, home_rel)

@@ -20,7 +20,14 @@ hide:
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 Structure</a><a class="wp-cta ghost" href="#annotations">📖 Reading</a><a class="wp-cta ghost" href="#exploration">🧪 Exploration</a></div>
 
 </div>
+<div class="wp-hero-side" markdown>
 <div class="wp-fig" data-fig="hero-play"></div>
+<div class="wp-hero-byline" markdown>
+
+<!-- 作者徽章 -->
+
+</div>
+</div>
 </div>
 
 
@@ -166,9 +173,19 @@ After the structure, the imagery tradition attached to it: an interactive card f
 
 I also calculate and read bazi charts myself, so alongside the classical commentaries I record my own readings—where I agree with a book and where I see a chart differently—with permanent IDs and revision history.
 
+<div class="wp-subhead">🕒 Recent annotations</div>
+
+<!-- 首页最近批注 -->
+
+<div class="wp-subhead">⭐ Featured case reviews</div>
+
 <!-- 精选批注 -->
 
-[All my notes →](notes.md) · [Case reviews in *Di Tian Sui* (144) →](ditiansui/fupan/index.md)
+<div class="wp-subhead">⚖️ Paired cases: a hair's breadth apart</div>
+
+<!-- 首页对照预览 -->
+
+[Visit My Notes hub →](notes.md) · [Case reviews in *Di Tian Sui* (144) →](ditiansui/fupan/index.md) · [All paired cases →](ditiansui/duizhao.md)
 
 </div>
 
