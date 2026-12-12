@@ -23,6 +23,7 @@ hide:
 <div class="wp-hero-side" markdown>
 <div class="wp-fig" data-fig="hero-play"></div>
 <div class="wp-hero-byline" markdown>
+<a class="wp-today-hero" data-wp-today="hero" href="play/?today=1#lv-me" hidden></a>
 
 <!-- 作者徽章 -->
 
@@ -173,7 +174,7 @@ hide:
 
 我平时自己也会算一些八字，所以把读古书与复盘命例时对原批的推敲、认同与不同看法直接记在书边，每条批注都保留固定编号与修订记录。
 
-<div class="wp-subhead">🕒 最近批注 · 持续更新</div>
+<div class="wp-subhead">📝 最近批注</div>
 
 <!-- 首页最近批注 -->
 

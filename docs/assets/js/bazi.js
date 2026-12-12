@@ -53,28 +53,80 @@
   }
 
   const name = (p) => STEMS[p[0]] + BRANCHES[p[1]];
-  const api = { STEMS, BRANCHES, jdn, sunLongitude, pillars, name };
+  const ZH_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];   // branch -> phase (子水 丑土 寅木 卯木 辰土 巳火 午火 未土 申金 酉金 戌土 亥水)
+  const STEM_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"];
+  const BRANCH_PY = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"];
+  const MONTHS_SHORT_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MONTH_START = ["立春", "惊蛰", "清明", "立夏", "芒种", "小暑", "立秋", "白露", "寒露", "立冬", "大雪", "小寒"];
+  const MONTH_START_EN = ["Start of Spring (Lichun)", "Awakening of Insects (Jingzhe)", "Clear and Bright (Qingming)", "Start of Summer (Lixia)", "Grain in Ear (Mangzhong)", "Minor Heat (Xiaoshu)",
+    "Start of Autumn (Liqiu)", "White Dew (Bailu)", "Cold Dew (Hanlu)", "Start of Winter (Lidong)", "Major Snow (Daxue)", "Minor Cold (Xiaohan)"];
+  const stemEn = (i) => `${STEM_PY[i]} ${STEMS[i]}`;
+  const branchEn = (i) => `${BRANCH_PY[i]} ${BRANCHES[i]}`;
+  const pillarEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${STEMS[p[0]]}${BRANCHES[p[1]]}`;
+
+  function todayInfo(y, m, d, hh, mi, tz) {
+    const r = pillars(y, m, d, hh, mi, tz);
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const dateIso = `${y}-${pad2(m)}-${pad2(d)}`;
+    const dateEn = `${MONTHS_SHORT_EN[m - 1]} ${d}, ${y}`;
+    const clock = hh != null ? `${pad2(hh)}:${pad2(mi || 0)}` : "12:00";
+    const ps = [r.year, r.month, r.day, r.hour].filter(Boolean);
+    return {
+      r,
+      dateIso,
+      dateEn,
+      clock,
+      zhFour: ps.map(name).join(" "),
+      enThree: [r.year, r.month, r.day].map(pillarEn).join(" · "),
+      enFour: ps.map(pillarEn).join(" · "),
+      termZh: MONTH_START[r.mIdx],
+      termEn: MONTH_START_EN[r.mIdx],
+    };
+  }
+
+  const api = { STEMS, BRANCHES, jdn, sunLongitude, pillars, name, todayInfo };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.WPBazi = api;
 
   /* ------------------------------------------------------------------ UI */
   const EN = () => (document.documentElement.lang || "").startsWith("en");
   const T = (zh, en) => (EN() ? en : zh);
-  const ZH_WX = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];   // branch -> phase (子水 丑土 寅木 卯木 辰土 巳火 午火 未土 申金 酉金 戌土 亥水)
-  const STEM_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"];
-  const BRANCH_PY = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"];
-  const stemEn = (i) => `${STEM_PY[i]} ${STEMS[i]}`;
-  const branchEn = (i) => `${BRANCH_PY[i]} ${BRANCHES[i]}`;
-  const pillarEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${STEMS[p[0]]}${BRANCHES[p[1]]}`;
   const GODS_ZH = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]];
   const GODS_EN = [["Bijian 比肩", "Jiecai 劫财"], ["Shishen 食神", "Shangguan 伤官"], ["Piancai 偏财", "Zhengcai 正财"], ["Qisha 七杀", "Zhengguan 正官"], ["Pianyin 偏印", "Zhengyin 正印"]];
   const PH = () => (EN() ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : "木火土金水".split(""));
   const PH_EMOJI = ["🌿", "🔥", "⛰️", "⚙️", "💧"];
-  const MONTH_START = ["立春", "惊蛰", "清明", "立夏", "芒种", "小暑", "立秋", "白露", "寒露", "立冬", "大雪", "小寒"];
-  const MONTH_START_EN = ["Start of Spring (Lichun)", "Awakening of Insects (Jingzhe)", "Clear and Bright (Qingming)", "Start of Summer (Lixia)", "Grain in Ear (Mangzhong)", "Minor Heat (Xiaoshu)",
-    "Start of Autumn (Liqiu)", "White Dew (Bailu)", "Cold Dew (Hanlu)", "Start of Winter (Lidong)", "Major Snow (Daxue)", "Minor Cold (Xiaohan)"];
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const god = (ds, s) => (EN() ? GODS_EN : GODS_ZH)[mod(Math.floor(s / 2) - Math.floor(ds / 2), 5)][s % 2 !== ds % 2 ? 1 : 0];
+  const colPair = (p) => `<b class="wx${Math.floor(p[0] / 2)}">${STEMS[p[0]]}</b><b class="wx${ZH_WX[p[1]]}">${BRANCHES[p[1]]}</b>`;
+  const colPairEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${colPair(p)}`;
+
+  function renderTodayWidgets(base) {
+    const els = document.querySelectorAll("[data-wp-today]");
+    if (!els.length) return;
+    const now = new Date();
+    const info = todayInfo(now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), -now.getTimezoneOffset() / 60);
+    const r = info.r;
+    const en = EN();
+    const href = (en ? base + "en/" : base) + "play/?today=1#lv-me";
+    const title = en
+      ? `Local time ${info.dateEn} ${info.clock} (past ${info.termEn}) · Four pillars: ${info.enFour} · Click to see derivation`
+      : `当前本地时间 ${info.dateIso} ${info.clock}（已过${info.termZh}）· 四柱：${info.zhFour} · 点击查看推导`;
+    const heroHtml = en
+      ? `<span class="wp-th-top"><i class="wp-pulse-dot" aria-hidden="true"></i><span>TODAY · ${info.dateEn.toUpperCase()}</span> <span class="wp-th-clock">${info.clock}</span></span>` +
+        `<span class="wp-th-gz">${colPairEn(r.year)} · ${colPairEn(r.day)} day</span>`
+      : `<span class="wp-th-top"><i class="wp-pulse-dot" aria-hidden="true"></i><span>今日 ${info.dateIso}</span> <span class="wp-th-clock">${info.clock}</span></span>` +
+        `<span class="wp-th-gz">${colPair(r.year)}年 ${colPair(r.month)}月 ${colPair(r.day)}日 ${colPair(r.hour)}时</span>`;
+    const headHtml = en
+      ? `<i class="wp-pulse-dot" aria-hidden="true"></i><span class="wp-td-date">${info.dateEn}</span> <span class="wp-td-sep">·</span> <span class="wp-td-gz">${colPairEn(r.day)} day</span>`
+      : `<i class="wp-pulse-dot" aria-hidden="true"></i><span class="wp-td-date">${info.dateIso}</span> <span class="wp-td-sep">·</span> <span class="wp-td-gz">${colPair(r.year)} ${colPair(r.month)} ${colPair(r.day)} ${colPair(r.hour)}</span>`;
+    els.forEach((el) => {
+      const mode = el.getAttribute("data-wp-today");
+      el.href = href;
+      el.title = title;
+      el.innerHTML = mode === "hero" ? heroHtml : headHtml;
+      el.hidden = false;
+    });
+  }
 
   let chartsP = null;
   function charts(base) {
@@ -97,13 +149,25 @@
       `<label>${T("出生地时区", "Time zone at birth")}<select name="z">${tzs.map((t) => `<option value="${t}"${t === off ? " selected" : ""}>${tzLabel(t)}</option>`).join("")}</select></label>` +
       `<button type="submit" class="wp-cta">${T("换算成八个字", "Convert to eight characters")}</button>` +
       `<span class="wp-bz-demos">${T("或者试试：", "Or try: ")}` +
+      `<button type="button" class="wp-bz-demo" data-today="1">${T("此刻（今日干支）", "Right now (today's pillars)")}</button>` +
       `<button type="button" class="wp-bz-demo" data-d="1773-06-07" data-t="08:00" data-z="8">${T("任铁樵（他把自己的八字写进了书里）", "Ren Tieqiao, who put his own chart in his book")}</button>` +
       `<button type="button" class="wp-bz-demo" data-d="1912-06-23" data-t="" data-z="0">${T("图灵（1912-06-23，伦敦）", "Alan Turing (23 June 1912, London)")}</button></span>`);
     const out = h("div", "wp-bz-out");
     el.append(form, h("p", "wp-bz-priv", T("🔒 只在你的浏览器里计算，不会上传，也不保存。时间不填就只算前三柱。",
       "🔒 Computed in your browser only. Nothing is uploaded or stored. Leave the time empty to get the first three pillars.")), out);
+    function fillToday() {
+      const now = new Date();
+      const pad2 = (n) => String(n).padStart(2, "0");
+      form.d.value = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      form.t.value = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      form.z.value = String(-now.getTimezoneOffset() / 60);
+      run();
+    }
     form.querySelectorAll(".wp-bz-demo").forEach((btn) => {
-      btn.onclick = () => { form.d.value = btn.dataset.d; form.t.value = btn.dataset.t; form.z.value = btn.dataset.z; run(); };
+      btn.onclick = () => {
+        if (btn.dataset.today) { fillToday(); return; }
+        form.d.value = btn.dataset.d; form.t.value = btn.dataset.t; form.z.value = btn.dataset.z; run();
+      };
     });
     form.onsubmit = (e) => { e.preventDefault(); run(); };
 
@@ -114,6 +178,10 @@
       const tz = parseFloat(form.z.value);
       const r = pillars(y, m, d, tm ? tm[0] : null, tm ? tm[1] : 0, tz);
       render(r, { y, m, d, tm, tz });
+    }
+
+    if (typeof URLSearchParams !== "undefined" && new URLSearchParams(root.location ? root.location.search : "").get("today") === "1") {
+      fillToday();
     }
 
     function render(r, inp) {
@@ -181,7 +249,14 @@
 
   const SRC = (document.currentScript && document.currentScript.src) || "";
   const BASE = SRC.replace(/assets\/js\/bazi\.js.*$/, "");
-  function init(body) { body.querySelectorAll("[data-bazi]").forEach((el) => mount(el, BASE)); }
+  let ticker = null;
+  function init(body) {
+    renderTodayWidgets(BASE);
+    if (!ticker && typeof setInterval === "function") {
+      ticker = setInterval(() => renderTodayWidgets(BASE), 30000);
+    }
+    body.querySelectorAll("[data-bazi]").forEach((el) => mount(el, BASE));
+  }
   if (root.document$) root.document$.subscribe(({ body }) => init(body));
   else document.addEventListener("DOMContentLoaded", () => init(document.body));
 })(typeof window !== "undefined" ? window : globalThis);

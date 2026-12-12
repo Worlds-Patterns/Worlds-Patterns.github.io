@@ -1627,8 +1627,103 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
 }
 .wp-hero-byline {
   display: flex;
-  justify-content: flex-end;
-  padding-right: .25rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  padding: 0 .15rem;
+}
+.md-typeset .wp-hero-byline > p {
+  margin: 0;
+  display: contents;
+}
+.wp-hero-byline .wp-author-badge {
+  margin-left: auto;
+}
+.md-typeset a.wp-today-hero {
+  display: inline-flex;
+  flex-direction: column;
+  gap: .08rem;
+  text-decoration: none;
+  color: var(--md-default-fg-color--light);
+  opacity: .9;
+  transition: opacity .15s, color .15s;
+}
+.md-typeset a.wp-today-hero[hidden],
+.wp-today-pill[hidden] {
+  display: none !important;
+}
+.md-typeset a.wp-today-hero:hover,
+.md-typeset a.wp-today-hero:focus-visible {
+  opacity: 1;
+  color: var(--md-accent-fg-color);
+  text-decoration: none;
+}
+.wp-th-top {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
+  font-family: var(--md-code-font-family);
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--md-default-fg-color--lighter);
+  line-height: 1.2;
+}
+.wp-th-clock {
+  font-variant-numeric: tabular-nums;
+  padding: .01rem .34rem;
+  border-radius: 999px;
+  border: 1px solid var(--wp-line);
+  color: var(--md-default-fg-color--light);
+}
+.wp-th-gz {
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.3;
+  letter-spacing: .01em;
+}
+.wp-th-gz b,
+.wp-td-gz b {
+  color: var(--c);
+  font-weight: 650;
+}
+.wp-today-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  padding: .18rem .62rem;
+  border-radius: 999px;
+  border: 1px solid var(--wp-line);
+  background: var(--wp-panel);
+  font-size: .62rem;
+  font-weight: 500;
+  color: var(--md-default-fg-color--light) !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: border-color .15s, color .15s;
+}
+.wp-today-pill:hover,
+.wp-today-pill:focus-visible {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color) !important;
+  text-decoration: none !important;
+}
+.wp-td-date {
+  font-family: var(--md-code-font-family);
+  font-variant-numeric: tabular-nums;
+}
+.wp-td-sep {
+  color: var(--wp-faint);
+}
+@media screen and (max-width: 71.984em) {
+  .wp-today-pill {
+    display: none !important;
+  }
+}
+[data-md-toggle="search"]:checked ~ .md-header .wp-today-pill {
+  display: none !important;
 }
 .wp-notes-head {
   display: flex;
@@ -1902,7 +1997,8 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
   font-variant-numeric: tabular-nums;
 }
 .wp-ri-src {
-  font-size: .62rem;
+  font-size: .66rem;
+  font-weight: 500;
   color: var(--md-default-fg-color--light);
   white-space: nowrap;
   overflow: hidden;

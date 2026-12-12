@@ -23,6 +23,7 @@ hide:
 <div class="wp-hero-side" markdown>
 <div class="wp-fig" data-fig="hero-play"></div>
 <div class="wp-hero-byline" markdown>
+<a class="wp-today-hero" data-wp-today="hero" href="play/?today=1#lv-me" hidden></a>
 
 <!-- 作者徽章 -->
 
@@ -173,7 +174,7 @@ After the structure, the imagery tradition attached to it: an interactive card f
 
 I also calculate and read bazi charts myself, so alongside the classical commentaries I record my own readings—where I agree with a book and where I see a chart differently—with permanent IDs and revision history.
 
-<div class="wp-subhead">🕒 Recent annotations</div>
+<div class="wp-subhead">📝 Recent annotations</div>
 
 <!-- 首页最近批注 -->
 

@@ -753,16 +753,14 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
     if kind == "复盘" and layer == "supplementary_draft":
         kind_shown = "补编复盘 · 先行审阅本" if lang == "zh" else "Supplementary review (draft)"
     author = config["extra"].get("annotator", "")
-    date = note.meta.get("date", "")
-    date_part = f", {date}" if date else ""
-    cite = f"{author}. {note.title}, note {note.id}. Worlds & Patterns{date_part}. {home_url}"
+    cite = f"{author}. {note.title}, note {note.id}. Worlds & Patterns. {home_url}"
     status = ""
     if layer == "example":
         status = f'<span class="anno-status">{L["example"]}</span>'
     concepts = _concept_links(note, page_src, config, lang)
     hist_target = note.history_path or f"docs/{note.src}"
     history = f"{repo}/commits/{branch}/{hist_target}"
-    foot = [date] if date else []
+    foot = []
     if note.meta.get("chart"):
         target = CHARTS["zh"].get(note.meta["chart"])
         if target:
@@ -829,12 +827,12 @@ def _table(notes: list[Note], page, lang: str) -> str:
     if not notes:
         return L["none"]
     page_src = _src_of(page)
-    rows = [f"| {L['id']} | {L['where']} | {L['kind']} | {L['excerpt']} | {L['date']} |",
-            "|---|---|---|---|---|"]
+    rows = [f"| {L['id']} | {L['where']} | {L['kind']} | {L['excerpt']} |",
+            "|---|---|---|---|"]
     for n in notes:
         kind = KIND_EN.get(n.meta.get("kind", ""), n.meta.get("kind", "")) if lang == "en" else n.meta.get("kind", "")
         link = f"{_rel(page_src, n.src)}#{n.anchor}"
-        rows.append(f"| [`{n.id}`]({link}) | {n.title} | {kind} | {_excerpt(n.body)} | {n.meta.get('date', '')} |")
+        rows.append(f"| [`{n.id}`]({link}) | {n.title} | {kind} | {_excerpt(n.body)} |")
     return "\n".join(rows)
 
 
@@ -959,8 +957,6 @@ def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple
     chap_zh = t2s(title_ref or src_ref)
     chap_en = NAV_EN.get(chap_zh, chap_zh)
     wx_idx = str(ch.day // 2) if ch and ch.day is not None else ""
-    date_str = note.meta.get("date", "")
-    date_html = f'<time class="wp-nc-date" datetime="{e(date_str)}">{e(date_str)}</time>' if date_str else ""
 
     qs_zh = list(dict.fromkeys(b["quote"] for b in (fc.get("book") or []) if b.get("quote")))
     quote_plain = ""
@@ -1027,11 +1023,11 @@ def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple
 
     gz = "".join(GAN[s] + ZHI[b] for s, b in ch.pillars) if ch and len(ch.pillars) == 4 else ""
     q_parts = [note.id, cid, who, quote_plain, pt_title, pt_body, chap_zh, chap_en, src_lbl,
-               foot_label, date_str, gz, " ".join(note.concepts), " ".join(note.structure_tags)]
+               foot_label, gz, " ".join(note.concepts), " ".join(note.structure_tags)]
     q_str = " ".join(" ".join(x for x in q_parts if x).split()).lower()
     card_html = (
         f'<a class="wp-note-card" href="{href}" data-kind="{card_kind}" data-wx="{wx_idx}" data-ch="{e(chap_key)}" data-q="{e(q_str)}">'
-        f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(note.id)}</code>{date_html}{pl}</div>'
+        f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(note.id)}</code>{pl}</div>'
         f'<div class="wp-nc-who">{e(who)}</div>'
         f'{quote_html}'
         + (f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else "")
@@ -1146,22 +1142,21 @@ def _recent_notes(page, lang: str, limit: int = 6, compact: bool = False) -> str
     mine_all = [n for n in _all_mine(lang) if n.meta.get("status") not in ("示例", "example")]
     if not mine_all:
         return f'<p class="wp-notes-empty">{e(LABELS[lang]["none"])}</p>'
-    latest_date = max((n.meta.get("date", "") for n in mine_all), default="")
     sel = _select_recent_mine(lang, limit)
     feed_href = "feed.xml" if here == "notes.md" else f"{_href(here, 'notes.md')}feed.xml"
     stat = (
-        f'最近更新 <b>{e(latest_date)}</b> · 累计 {len(mine_all)} 条亲笔批注与复盘'
+        f'已收录 <b>{len(mine_all)}</b> 条亲笔批注与复盘'
         if lang == "zh" else
-        f'Last updated <b>{e(latest_date)}</b> · {len(mine_all)} signed notes &amp; reviews'
+        f'<b>{len(mine_all)}</b> signed notes &amp; reviews'
     )
     rss_lbl = "RSS 订阅" if lang == "zh" else "RSS Feed"
     more_link = ""
     if compact:
-        more_lbl = "全部最近更新 →" if lang == "zh" else "All recent →"
+        more_lbl = "进入批注专栏 →" if lang == "zh" else "All notes →"
         more_link = f'<a class="wp-recent-more" href="{_href(here, "notes.md")}#recent">{more_lbl}</a>'
     head = (
         f'<div class="wp-recent-head">'
-        f'<span class="wp-recent-stat"><i class="wp-pulse-dot" aria-hidden="true"></i>{stat}</span>'
+        f'<span class="wp-recent-stat">{stat}</span>'
         f'<div class="wp-recent-actions">{more_link}<a class="wp-rss-link" href="{feed_href}">{rss_lbl}</a></div>'
         f'</div>'
     )
@@ -1176,7 +1171,6 @@ def _recent_notes(page, lang: str, limit: int = 6, compact: bool = False) -> str
         src_ref = ch.src if ch else n.src
         title_ref = ch.title if ch else n.title
         src_lbl = _book_chap_label(src_ref, title_ref, lang)
-        dt = n.meta.get("date", "") or "—"
         if is_rev:
             who = (fc_en.get("who") if lang == "en" else fc.get("who")) or (ch.meta.get("who") if ch else "") or n.id
             pt = (fc_en.get("point_title") or fc_en.get("title", "")) if lang == "en" else fc.get("point_title", "")
@@ -1191,8 +1185,7 @@ def _recent_notes(page, lang: str, limit: int = 6, compact: bool = False) -> str
         pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
         rows.append(
             f'<a class="wp-recent-item" href="{href}">'
-            f'<div class="wp-ri-meta"><time class="wp-ri-date" datetime="{e(dt)}">{e(dt)}</time>'
-            f'<span class="wp-ri-src">{e(src_lbl)}</span></div>'
+            f'<div class="wp-ri-meta"><span class="wp-ri-src">{e(src_lbl)}</span></div>'
             f'<div class="wp-ri-main"><div class="wp-ri-top"><span class="wp-ri-kind">{e(kind_lbl)}</span>'
             f'<code>{e(n.id)}</code><b>{e(who)}</b></div><div class="wp-ri-sum">{e(summary)}</div></div>'
             f'<div class="wp-ri-right">{pl}<span class="wp-ri-arr">→</span></div>'

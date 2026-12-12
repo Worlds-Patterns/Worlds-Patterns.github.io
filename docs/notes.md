@@ -12,13 +12,13 @@ hide:
 
 </div>
 
-这里汇总我自己在研读古书与算盘复盘时写下的全部个人批注与命例复盘（尚未审定的补编草稿不列在这里）。新增随文与命例旁注写在独立批注库，按日期持续更新。
+这里汇总我自己在研读古书与算盘复盘时写下的全部个人批注与命例复盘（尚未审定的补编草稿不列在这里）。新增随文与命例旁注写在独立批注库，随读随记。
 
-<div class="wp-notes-jump"><a class="wp-chip" href="#recent">🕒 最近批注</a><a class="wp-chip" href="#featured">⭐ 精选复盘</a><a class="wp-chip" href="#contrasts">⚖️ 毫厘千里对照</a><a class="wp-chip" href="#archive">🗂️ 全部批注与复盘</a></div>
+<div class="wp-notes-jump"><a class="wp-chip" href="#recent">📝 最近批注</a><a class="wp-chip" href="#featured">⭐ 精选复盘</a><a class="wp-chip" href="#contrasts">⚖️ 毫厘千里对照</a><a class="wp-chip" href="#archive">🗂️ 全部批注与复盘</a></div>
 
 ## 最近批注 { #recent }
 
-最近写下或修订的亲笔批注与命例复盘，每条标明日期与原书篇章出处；每次在 `annotations/` 增补新随文旁注或新复盘，这里自动置顶更新。
+最近写下或修订的亲笔批注与命例复盘，标明原书篇章出处；在 `annotations/` 增补的新旁注会自动排在前面。
 
 <!-- 最近批注 -->
 
@@ -38,6 +38,6 @@ hide:
 
 ## 全部亲笔批注与复盘 { #archive }
 
-已收录的随文批注与全部 144 篇亲笔《滴天髓》命例复盘（补编草稿不列入），每张卡片均标出批注日期与原书出处；可按类型、日主五行、篇目或关键词检索。
+已收录的随文批注与全部 144 篇亲笔《滴天髓》命例复盘（补编草稿不列入），每张卡片均标出原书篇章出处；可按类型、日主五行、篇目或关键词检索。
 
 <!-- 注释索引 -->

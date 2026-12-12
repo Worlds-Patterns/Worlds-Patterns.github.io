@@ -12,13 +12,13 @@ hide:
 
 </div>
 
-Here I collect my personal annotations and worked case reviews written while reading classical *Bazi* texts and working through charts (unreviewed supplementary drafts are excluded). New passage and chart notes live in the standalone annotation store and update chronologically as I read.
+Here I collect my personal annotations and worked case reviews written while reading classical *Bazi* texts and working through charts (unreviewed supplementary drafts are excluded). New passage and chart notes live in the standalone annotation store as I read.
 
-<div class="wp-notes-jump"><a class="wp-chip" href="#recent">🕒 Recent</a><a class="wp-chip" href="#featured">⭐ Featured</a><a class="wp-chip" href="#contrasts">⚖️ Paired Cases</a><a class="wp-chip" href="#archive">🗂️ Full Archive</a></div>
+<div class="wp-notes-jump"><a class="wp-chip" href="#recent">📝 Recent</a><a class="wp-chip" href="#featured">⭐ Featured</a><a class="wp-chip" href="#contrasts">⚖️ Paired Cases</a><a class="wp-chip" href="#archive">🗂️ Full Archive</a></div>
 
 ## Recent Annotations { #recent }
 
-My latest signed passage notes and worked case reviews, each showing the date written and the source book and chapter. Any new entry added under `annotations/` surfaces at the top automatically.
+My latest signed passage notes and worked case reviews, each showing its source book and chapter. New entries added under `annotations/` surface at the top automatically.
 
 <!-- 最近批注 -->
 
@@ -38,6 +38,6 @@ Charts separated by a single birth hour, a single branch swap, or opposite mecha
 
 ## All Notes & Reviews { #archive }
 
-Every personal passage note and all 144 signed *Di Tian Sui* case reviews (excluding supplementary drafts), each card showing its date and source location. Filter below by kind, day-stem phase, chapter, or keyword.
+Every personal passage note and all 144 signed *Di Tian Sui* case reviews (excluding supplementary drafts), each card showing its source book and chapter. Filter below by kind, day-stem phase, chapter, or keyword.
 
 <!-- 注释索引 -->

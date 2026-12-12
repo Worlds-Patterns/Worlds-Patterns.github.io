@@ -158,15 +158,17 @@ def check() -> list[str]:
     assert "补编" not in idx_zh
     assert 'class="wp-notes-grid"' in idx_zh and idx_zh.count('class="wp-note-card"') == 144
     assert 'class="wp-notes-grid"' in idx_en and idx_en.count('class="wp-note-card"') == 144
-    assert "2026-12-10" in idx_zh and "《滴天髓》" in idx_zh
-    assert "2026-12-10" in idx_en and "Di Tian Sui" in idx_en
+    assert "《滴天髓》" in idx_zh and "wp-nc-date" not in idx_zh and "2026-12-10" not in idx_zh
+    assert "Di Tian Sui" in idx_en and "wp-nc-date" not in idx_en and "2026-12-10" not in idx_en
     assert idx_zh.index("乾隆皇帝") < idx_zh.index("某京官")
     assert idx_en.index("The Qianlong Emperor") < idx_en.index("A Hanlin official at the capital")
 
     rec_zh = A._recent_notes(_make_page("notes.md", "我的批注"), "zh", limit=6)
     rec_en = A._recent_notes(_make_page("notes.en.md", "My Notes"), "en", limit=6)
     assert rec_zh.count('class="wp-recent-item"') == 6 and "补编" not in rec_zh
-    assert rec_en.count('class="wp-recent-item"') == 6 and "Di Tian Sui" in rec_en and "2026-12-10" in rec_en
+    assert "wp-ri-date" not in rec_zh and "最近更新" not in rec_zh and "2026-12-10" not in rec_zh
+    assert rec_en.count('class="wp-recent-item"') == 6 and "Di Tian Sui" in rec_en
+    assert "wp-ri-date" not in rec_en and "Last updated" not in rec_en and "2026-12-10" not in rec_en
     assert 'href="feed.xml"' in rec_zh and 'href="feed.xml"' in rec_en
 
     feat_zh = A._featured_notes(_make_page("notes.md", "我的批注"), "zh", limit=6, reviews_only=True)
@@ -250,13 +252,14 @@ def check() -> list[str]:
         rendered_1 = A._render(n1, _make_page(n1.src, n1.title), cfg, "zh")
         assert '<span class="anno-tag">显隐关系</span>' in rendered_1
         assert "[DTS·05·01]" in rendered_1
+        assert "2026-12-11" not in rendered_1
         side_idx = A._notes_index(_make_page("notes.md", "我的批注"), "zh")
         assert "#dts-04-1-a" in side_idx and "#qlmg-1-01-a" in side_idx
         assert side_idx.index("#dts-04-1-a") < side_idx.index("乾隆皇帝")
         side_rec = A._recent_notes(_make_page("notes.md", "我的批注"), "zh", limit=6)
         assert side_rec.index("#dts-04-1-a") < side_rec.index("#qlmg-1-01-a")
-        assert side_rec.index("#dts-04-1-a") < side_rec.index("2026-12-10")
-        assert "2026-12-11" in side_rec and "《滴天髓》· 知命" in side_rec
+        assert side_rec.index("#qlmg-1-01-a") < side_rec.index("ditiansui/fupan/")
+        assert "《滴天髓》· 知命" in side_rec and "2026-12-11" not in side_rec
         pos_orig = ((n1.src, n1.anchor), (n2.src, n2.anchor))
 
         # (a) Insert new notes before existing ones

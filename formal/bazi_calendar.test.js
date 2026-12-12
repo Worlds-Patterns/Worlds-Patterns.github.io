@@ -29,5 +29,12 @@ function crossing(y) { let lo = B.jdn(y, 2, 2), hi = B.jdn(y, 2, 6); for (let k 
 const known = { 2024: [2, 4, 8, 27], 2021: [2, 3, 14, 59], 2000: [2, 4, 12, 40] };   // UTC
 for (const y in known) { const [mo, d, h, mi] = known[y]; const want = B.jdn(+y, mo, d) - 0.5 + (h + mi / 60) / 24; const diff = Math.abs(crossing(+y) - want) * 1440;
   eq(`${y} 立春时刻误差 ${diff.toFixed(1)} 分钟 (< 20)`, String(diff < 20), "true"); }
+// todayInfo 输出格式与干支
+const td = B.todayInfo(2026, 12, 12, 10, 7, -8);
+eq("todayInfo ISO date", td.dateIso, "2026-12-12");
+eq("todayInfo EN date", td.dateEn, "Dec 12, 2026");
+eq("todayInfo clock", td.clock, "10:07");
+eq("todayInfo zhFour", td.zhFour, "丙午 庚子 庚申 辛巳");
+eq("todayInfo enThree", td.enThree, "Bing-Wu 丙午 · Geng-Zi 庚子 · Geng-Shen 庚申");
 console.log(bad ? `${bad} FAILED` : "all passed");
 process.exit(bad ? 1 : 0);
