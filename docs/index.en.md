@@ -26,14 +26,6 @@ hide:
 
 </div>
 
-<div class="wp-section" id="directions">
-<div class="wp-dirs">
-<div class="wp-dir-card"><div class="wp-dir-tag">📐 Structure · 结构</div><div class="wp-dir-q">How are these classical symbols organized?</div><div class="wp-dir-scope">Yin and Yang, Bagua, Wuxing, Ganzhi, Bazi</div><div class="wp-dir-links"><a href="#yinyang">Yin and Yang Z₂</a><a href="#bagua">Bagua {0,1}³</a><a href="#wuxing">Wuxing Z₅</a><a href="#ganzhi">Ganzhi 干支</a><a href="concepts/kanpan/">Reading a chart</a><a href="concepts/glossary/">Glossary →</a></div></div>
-<div class="wp-dir-card"><div class="wp-dir-tag">📖 Reading · 阅读</div><div class="wp-dir-q">How did classical writers understand and use this system?</div><div class="wp-dir-scope">Collated editions, margin annotations, historical case reviews</div><div class="wp-dir-links"><a href="#annotations">My notes</a><a href="ditiansui/">Di Tian Sui</a><a href="ditiansui/fupan/">Case reviews</a><a href="qianli/">Qianli Minggao</a></div></div>
-<div class="wp-dir-card"><div class="wp-dir-tag">🧪 Exploration · 探索</div><div class="wp-dir-q">How can this knowledge be re-represented, computed, and studied?</div><div class="wp-dir-scope">Interactive tools, finite combinatorial checks, AI structured-knowledge experiments</div><div class="wp-dir-links"><a href="play/">Interactive tools</a><a href="kb/">AI structured knowledge</a><a href="mingren/">Notable people</a><a href="#exploration">Experiments ↓</a></div></div>
-</div>
-</div>
-
 <div class="wp-section" id="yinyang" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
@@ -210,6 +202,18 @@ Turning discrete structures, calendar arithmetic, and classical arguments into i
 <div class="wp-book"><h3><a href="play/">Interactive Tools &amp; Chart Calculator</a></h3><div class="meta">Solar-term calendar arithmetic · four discrete puzzles</div><div class="stat">Convert a birth timestamp into four pillars and solve hands-on puzzles covering the Boolean cube, Wuxing cycle of five, the ten roles difference table, and 60-cycle.</div></div>
 <div class="wp-book"><h3><a href="kb/">AI Structured Knowledge (Draft)</a></h3><div class="meta">Reasoning graphs · automated chart-fact checks</div><div class="stat">Decomposes 144 <em>Di Tian Sui</em> commentaries and my reviews into observable chart statements, judgments, rules, and steps checked against code.</div></div>
 <div class="wp-book"><h3><a href="mingren/">Notable Charts &amp; Formal Checks</a></h3><div class="meta">Source-graded biographies · automated scripts in formal/</div><div class="stat">Historical charts graded by source reliability, paired with finite combinatorial and 613-chart verification in <a href="https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/tree/main/formal">formal/</a>.</div></div>
+</div>
+
+</div>
+
+<div class="wp-section" id="directions" markdown>
+
+<div class="wp-kicker">🧭 SITE MAP · THREE DIRECTIONS</div>
+
+<div class="wp-dirs">
+<div class="wp-dir-card"><div class="wp-dir-tag">📐 Structure · 结构</div><div class="wp-dir-q">How are these traditional symbols organized?</div><div class="wp-dir-scope">Yin and Yang, Bagua, Wuxing, Ganzhi, and Bazi</div><div class="wp-dir-links"><a href="concepts/yinyang/">Yin and Yang Z₂</a> <a href="concepts/bagua/">Bagua {0,1}³</a> <a href="concepts/wuxing/">Wuxing Z₅</a> <a href="concepts/ganzhi/">Ganzhi Z₂×Z₅</a> <a href="jiangyi/">Primers</a> <a href="concepts/kanpan/">Reading a Chart</a> <a href="concepts/glossary/">Glossary</a></div></div>
+<div class="wp-dir-card"><div class="wp-dir-tag">📖 Reading · 阅读</div><div class="wp-dir-q">How did classical authors read and apply the system?</div><div class="wp-dir-scope">Classical editions, marginalia, and case reviews</div><div class="wp-dir-links"><a href="notes/">My Notes</a> <a href="ditiansui/">Di Tian Sui</a> <a href="ditiansui/fupan/">Case Reviews</a> <a href="qianli/">Qianli Minggao</a> <a href="charts/">613 Charts</a></div></div>
+<div class="wp-dir-card"><div class="wp-dir-tag">🧪 Exploration · 探索</div><div class="wp-dir-q">How can this knowledge be computed and studied anew?</div><div class="wp-dir-scope">Interactive tools, mathematical formalization, and AI knowledge</div><div class="wp-dir-links"><a href="play/">Interactive Lab</a> <a href="kb/">AI Knowledge</a> <a href="mingren/">Notable Charts</a> <a href="https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/tree/main/formal">formal/</a></div></div>
 </div>
 
 [About →](about.md) · [Scope &amp; Method →](method.md)

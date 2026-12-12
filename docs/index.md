@@ -26,14 +26,6 @@ hide:
 
 </div>
 
-<div class="wp-section" id="directions">
-<div class="wp-dirs">
-<div class="wp-dir-card"><div class="wp-dir-tag">📐 Structure · 结构</div><div class="wp-dir-q">这些传统符号如何组织？</div><div class="wp-dir-scope">阴阳、八卦、五行、干支、八字</div><div class="wp-dir-links"><a href="#yinyang">阴阳 Z₂</a><a href="#bagua">八卦 {0,1}³</a><a href="#wuxing">五行 Z₅</a><a href="#ganzhi">干支 Z₂×Z₅</a><a href="concepts/kanpan/">看盘导览 →</a></div></div>
-<div class="wp-dir-card"><div class="wp-dir-tag">📖 Reading · 阅读</div><div class="wp-dir-q">古人如何理解和使用这套系统？</div><div class="wp-dir-scope">古籍整理、原文旁注、历史命例复盘</div><div class="wp-dir-links"><a href="#annotations">我的批注</a><a href="ditiansui/">滴天髓</a><a href="ditiansui/fupan/">命例复盘</a><a href="qianli/">千里命稿</a></div></div>
-<div class="wp-dir-card"><div class="wp-dir-tag">🧪 Exploration · 探索</div><div class="wp-dir-q">这些知识可以怎样被重新表示、计算和研究？</div><div class="wp-dir-scope">互动工具、数学形式化、AI 结构化知识实验</div><div class="wp-dir-links"><a href="play/">互动工具</a><a href="kb/">AI 结构化知识</a><a href="mingren/">名人命盘</a><a href="#exploration">形式化实验 ↓</a></div></div>
-</div>
-</div>
-
 <div class="wp-section" id="yinyang" markdown>
 <div class="wp-grid" markdown>
 <div markdown>
@@ -210,6 +202,18 @@ hide:
 <div class="wp-book"><h3><a href="play/">互动工具与排盘</a></h3><div class="meta">节气历法换算 · 四个离散结构关卡</div><div class="stat">输入出生时刻换算四柱，并通过四个小关卡动手推演布尔立方体、五阶循环群、十神差表与六十甲子。</div></div>
 <div class="wp-book"><h3><a href="kb/">AI 结构化知识（试做）</a></h3><div class="meta">推理图拆解 · 程序逐条复核盘面事实</div><div class="stat">把《滴天髓》144 例原批与我的复盘拆成盘面陈述、判断、规则与补步，能计算的断言由程序自动核对。</div></div>
 <div class="wp-book"><h3><a href="mingren/">名人命盘与形式化脚本</a></h3><div class="meta">史料分级盘库 · formal/ 自动校验</div><div class="stat">收集生辰出处可考的历史人物命盘；全站代数同构、节气历法与 613 造盘面均由 <a href="https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/tree/main/formal">formal/</a> 脚本核验。</div></div>
+</div>
+
+</div>
+
+<div class="wp-section" id="directions" markdown>
+
+<div class="wp-kicker">🧭 全站导览 · SITE MAP</div>
+
+<div class="wp-dirs">
+<div class="wp-dir-card"><div class="wp-dir-tag">📐 Structure · 结构</div><div class="wp-dir-q">这些传统符号如何组织？</div><div class="wp-dir-scope">阴阳、八卦、五行、干支、八字</div><div class="wp-dir-links"><a href="concepts/yinyang/">阴阳 Z₂</a> <a href="concepts/bagua/">八卦 {0,1}³</a> <a href="concepts/wuxing/">五行 Z₅</a> <a href="concepts/ganzhi/">干支 Z₂×Z₅</a> <a href="jiangyi/">基础讲义</a> <a href="concepts/kanpan/">看盘导览</a></div></div>
+<div class="wp-dir-card"><div class="wp-dir-tag">📖 Reading · 阅读</div><div class="wp-dir-q">古人如何理解和使用这套系统？</div><div class="wp-dir-scope">古籍整理、原文旁注、历史命例复盘</div><div class="wp-dir-links"><a href="notes/">我的批注</a> <a href="ditiansui/">滴天髓</a> <a href="ditiansui/fupan/">命例复盘</a> <a href="qianli/">千里命稿</a> <a href="charts/">613 造总汇</a></div></div>
+<div class="wp-dir-card"><div class="wp-dir-tag">🧪 Exploration · 探索</div><div class="wp-dir-q">这些知识可以怎样被重新表示、计算和研究？</div><div class="wp-dir-scope">互动工具、数学形式化、AI 结构化知识实验</div><div class="wp-dir-links"><a href="play/">互动工具</a> <a href="kb/">AI 结构化知识</a> <a href="mingren/">名人命盘</a> <a href="https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/tree/main/formal">formal/</a></div></div>
 </div>
 
 [关于 →](about.md) · [方法与边界 →](method.md)

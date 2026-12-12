@@ -1103,6 +1103,9 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .95rem;
 }
+.wp-section#directions .wp-dirs {
+  margin: .65rem 0 1rem;
+}
 @media (max-width: 860px) {
   .wp-dirs { grid-template-columns: minmax(0, 1fr); }
 }

@@ -572,6 +572,19 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             if leaked in entxt:
                 errors.append(f"[built] site/en/notes/index.html: Chinese UI label {leaked!r} leaked into English notes page")
 
+    for home_rel in ("site/index.html", "site/en/index.html"):
+        hp = os.path.join(ROOT, home_rel)
+        if os.path.isfile(hp):
+            with open(hp, encoding="utf-8") as f:
+                htxt = f.read()
+            markers = ('id="yinyang"', 'id="exploration"', 'id="directions"')
+            if not all(m in htxt for m in markers):
+                errors.append(f"[built] {home_rel}: missing section anchors {markers}")
+            else:
+                i_y, i_e, i_d = (htxt.index(m) for m in markers)
+                if not (i_y < i_e < i_d):
+                    errors.append(f"[built] {home_rel}: expected section order yinyang < exploration < directions, got {(i_y, i_e, i_d)}")
+
     all_fupan = sorted(glob.glob(os.path.join(ROOT, "docs", "ditiansui", "fupan", "*.en.md")))
     case_stems = [
         os.path.basename(p)[:-6]
