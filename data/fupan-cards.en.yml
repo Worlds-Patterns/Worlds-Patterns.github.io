@@ -1,0 +1,723 @@
+# English card summaries for the 144 verified case reviews in data/fupan-cards.yml.
+# Consumed by hooks/annotations.py for /en/#annotations and /en/notes/.
+
+DTS·04·01:
+  who: "The Qianlong Emperor"
+  book: "All eight directions submit; Shui 水 and Huo 火 in balance"
+  point_title: "Why do the same four clashes produce a great ruler here?"
+  point: "In another four-clash chart, the clashes wreck what matters. Here, every clash intercepts a threatening force: Shui 水 checks Huo 火 (Zi 子–Wu 午), and Jin 金 cuts Mu 木 fuel (You 酉–Mao 卯)."
+DTS·05·01:
+  who: "A Hanlin official at the capital"
+  book: "Exam degrees one after another; ample savings from office"
+  point_title: "Besides open restraint, the branches transform secretly below"
+  point: "The commentary stresses the stems—Huo 火 checking Jin 金, Shui 水 generating Mu 木. My review adds the hidden Shen 申–Chen 辰 arch: Chen 辰 turns Qisha into nourishing Shui 水."
+DTS·05·02:
+  who: "A poor licentiate"
+  book: "A scholar living in hardship"
+  point_title: "Without real leverage, appeasement only strengthens the threat"
+  point: "Facing a strong adversary without deterrence (no Huo 火 to check Qisha), the chart tries a marriage-style compromise (the Yi–Geng 乙庚 combination) and ends up empowering its rival. Unable to push back outside while its own base feeds Jin 金 within, the whole system buckles under pressure."
+DTS·06·01:
+  who: "A man who ruined his family estate"
+  book: "Ordinary ability; lost his entire inheritance, wife, and sons in lonely hardship"
+  point_title: "Flashy labels can still hide a deadlocked architecture"
+  point: "It reads like a pitch-deck unicorn: plastered with prestige tags like the Three Wonders and branch triads, complete with backing, staff, and family capital. Yet once running, management chokes R&D, R&D wrecks operations, outside capital (Jia 甲 Mu 木) is too weak to shift entrenched Tu 土, and internal deadlock burns the whole estate down."
+DTS·06·02:
+  who: "A Hanlin Academy official"
+  book: "Passed the jinshi exam, entered the Hanlin Academy, and rose swiftly"
+  point_title: "Amid a raging flood, one firewall preserves the spark"
+  point: "The brilliance lies in modular risk isolation: Shui 水 and Huo 火 should destroy each other, yet each holds its own domain without conflict while Ji 己 Tu 土 acts like tight risk control, holding back the flood and guarding the core Huo 火. Like a founder protecting the seed through a market winter, the moment the cycle warms, the enterprise takes off."
+DTS·08·01:
+  who: "A childless man who lost three wives"
+  book: "Lost three wives, had no sons, suffered heavy losses, barely scraped by, and died"
+  point_title: "An isolated lifeline gets swallowed by its environment"
+  point: "Like a founder trapped in a cutthroat market: core tech is blocked by incumbents (the Yin–Shen 寅申 clash), scarce cash flow is raided (the Si–Hai 巳亥 clash), and midlife brings three decades of recession. With neither a barrier to stop Shui 水 nor a channel to transform it, a lone lifeline is easily swallowed."
+DTS·08·02:
+  who: "A late-blooming wealthy merchant"
+  book: "Toiled decades without a break, then made tens of thousands, took a concubine, and had four sons"
+  point_title: "Turning from empty credentials to the open market flipped his fortune"
+  point: "Yinxiao stands for degrees, institutions, and linear tracks; Caixing stands for the market and commercial returns. For him, the first was dead weight and the second was the exit: forty years on the conventional path went nowhere, until midlife pivoted to commerce, giving his stored capital an outlet and yielding tens of thousands."
+DTS·08·03:
+  who: "A scholar skilled in calligraphy"
+  book: "Unsuccessful in study and middling in trade, yet cultured, skilled in calligraphy, and unfulfilled"
+  point_title: "When the whole foundation breaks, why does artistic talent survive?"
+  point: "All four branch clashes wreck the roots below, yet Shui 水 never surfaces on the stems to douse Ding 丁 Huo 火 (Yinxiao, representing culture). That keeps his outward refinement intact—so even with failed exams and modest business, he kept his scholarly grace and calligraphy. Same four clashes as Qianlong: one clears away threats, the other wipes out its base."
+DTS·08·04:
+  who: "A provincial graduate never selected for office"
+  book: "Passed the provincial exam and sought higher advancement, yet was never selected for office"
+  point_title: "Piling up resources means nothing without an outlet"
+  point: "Ren Tieqiao opens by rejecting the rule that having all four storage branches guarantees high rank. Stacking raw assets (all Tu 土 in the branches) settles nothing; what matters is whether there is a clean conversion outlet (Xin 辛 Jin 金) and whether that outlet survives hostile cycles (southern Huo 火 Dayun)."
+DTS·08·05:
+  who: "A widower with no sons"
+  book: "Harm to his wife and no children"
+  point_title: "Collecting and clashing all four storage branches does not bring wealth"
+  point: "Ren Tieqiao uses this chart to refute the cliché that the four storage branches must be clashed open. A chart's strength does not come from collecting storage branches or four clashes, but from an internal Yongshen outlet that keeps forces circulating and Dayun cycles that back it—without an exit, vast reserves (heavy Tu 土) simply bury the day stem."
+DTS·08·06:
+  who: "A prefect"
+  book: "Courteous and measured; passed the exams in succession and rose smoothly to prefect"
+  point_title: "Harsh-sounding labels, yet a modest and courteous character"
+  point: "Street formulas label Zi 子 meeting Mao 卯 the 'punishment of discourtesy,' and adding Shangguan and Yangren 羊刃 seems to guarantee arrogance and cruelty. In reality, Shui 水 generates Mu 木—like spring rain nourishing a great tree, generation rather than punishment. Read momentum and flow, not scary labels."
+DTS·08·07:
+  who: "A sub-prefect"
+  book: "No danger all his life; passed the provincial exam, promoted to sub-prefect, lived to the Chou 丑 cycle"
+  point_title: "A one-pillar patch closes the loop—and leaves a single point of failure"
+  point: "Hour pillar Ding-Hai 丁亥 is the decisive patch: Ding 丁 Huo 火 blocks Jin 金 from seizing Caixing, while Hai 亥 Shui 水 moistens Tu 土, feeds Jin 金, and nourishes Mu 木, resolving every flaw in the first three pillars. Yet precision hardware still has a limit: Caixing and Zhengguan share Wei 未 Tu 土 as one underlying database, and when late-life Chou 丑 Dayun clashes it apart, protection and lifeline go dark together."
+DTS·08·08:
+  who: "A ruined man who became a monk"
+  book: "Ample patrimony, yet suffered bereavements and losses, lost wife, children, and estate, and became a monk"
+  point_title: "The 'clash opens the vault' cliché turns a tragedy into promised riches"
+  point: "By rote formulas, the Chou–Wei 丑未 clash 'opens the Caixing and Guansha storage branches,' supposedly guaranteeing rank and wealth. In truth, strong Chou 丑 smashes the faint Mu 木 and Huo 火 roots inside Wei 未, turning a family ruin into a false success forecast. Drop stock labels and go back to Wuxing generation and control."
+DTS·08·09:
+  who: "Top palace-exam graduate"
+  book: "First place in the realm in the Zi 子 Dayun and Chen 辰 Liunian"
+  point_title: "Huo 火 does not save the chart from Jin 金—here, Huo 火 is the illness"
+  point: "Using Huo 火 to fight Jin 金 drains weak Jia 甲 from below while Jin 金 strikes from above. When Zi 子 breaks the Huo 火 triad and Chen 辰 guides Jin 金 toward Shui 水, the spring releases."
+DTS·08·10:
+  who: "A wealthy man who prospered after early losses"
+  book: "Family shelter, yet early loss of wife, children, and wealth; later made over a hundred thousand"
+  point_title: "To judge a cycle, look at which side it strengthens under the hood"
+  point: "Never stop at the surface: an outwardly bright cycle (Geng-Xu 庚戌, exposing Caixing on the stem) secretly feeds the Huo 火 robbing Caixing—a hidden trap. A seemingly harsh clash (Ji-You 己酉 clashing the day branch) acts like surgery, excising the deepest tumor. Judge a Dayun by whether it reinforces the illness or the remedy."
+DTS·08·11:
+  who: "A merchant who prospered away from home"
+  book: "Rich patrimony eroded by early loss of wife, children, and means; rebuilt over a hundred thousand in trade, died of a stroke"
+  point_title: "Shui 水 does not always put out Huo 火—sometimes it becomes fuel"
+  point: "Never apply 'Shui 水 controls Huo 火' mechanically. When Shui 水 is lone and weak and dense Mu 木 (two Yin 寅 and one Mao 卯) stands between Shui 水 and Huo 火, Shui 水 favors generation over control, feeding Mu 木 which fans Huo 火—turning a seeming cure into a fatal accelerant. This dynamic view of phase flow is the core insight of the book."
+DTS·08·12:
+  who: "A scion of a wealthy family"
+  book: "Born into wealth, then lost the family estate and his life"
+  point_title: "Without a moat, inherited assets turn into a flood against the owner"
+  point: "Like a silver-spoon heir: he inherits vast wealth, yet has zero risk controls or strategic moat (Wuxing lacks Mu 木, no Yinxiao). Once an external storm hits (the Zi 子 Shui 水 Dayun), the very assets and outer allies he relied on defect together into a torrent aimed at him, bringing instant collapse."
+DTS·08·13:
+  who: "A self-made tycoon"
+  book: "Built his own enterprise, lived long, and suddenly made a vast fortune"
+  point_title: "A good chart is no match for good Dayun: a twenty-year turnaround"
+  point: "In the natal chart, Yinxiao (entrenched baggage and bottlenecks) chokes the throat—a grim deadlock. Yet twenty midlife years of Shen 申 and You 酉 Jin 金 Dayun root the floating Caixing and clash away the clogging Mu 木, carving a huge fortune out of ruin: a textbook comeback where the chart kept an open port and Dayun supplied the foundation."
+DTS·09·01:
+  who: "A high-minded scholar without office"
+  book: "Studied without winning a post, scarce savings, unfulfilled ambitions, yet followed a lofty calling"
+  point_title: "Manuals say reinforce the day stem—yet reinforcing it brings hardship"
+  point: "Standard manuals claim Yi 乙 Mu 木 dies at Hai 亥, so this chart ought to crave Shui 水 and Mu 木 support. Yet midlife Shui 水 and Mu 木 Dayun over-support it, injuring Huo 火 and Tu 土 and leaving him stalled and poor—proving Hai 亥 and Zi 子 Shui 水 genuinely generate Yi 乙 Mu 木. With no Jin 金 anywhere, cold Mu 木 faces the sun in pure clarity: poor, yet engaged in an honorable calling."
+DTS·09·02:
+  who: "A man who died young"
+  book: "Cut short upon entering the Wu-Wu 戊午 Dayun"
+  point_title: "The manuals promise sons and long life—yet he died young"
+  point: "Conventional texts claim Gui 癸 Shui 水 has its birth ground at Mao 卯 and that strong Shishen 食神 guarantees many sons and longevity. In reality, he died early in the Wu-Wu 戊午 Dayun: seasonal spring Mu 木 simply drains sourceless Shui 水 dry. Ren Tieqiao dismisses the yin 阴 and yang 阳 twelve-stage dogma; look past flattering labels straight at the underlying balance of forces."
+DTS·09·03:
+  who: "A provincial governor"
+  book: "Passed exams in youth, walked through every danger unharmed, and rose to governor"
+  point_title: "True architecture proves itself in a thirty-year headwind"
+  point: "Great design is tested not in a tailwind, but by fault tolerance under headwinds. Thirty years of Shui 水 Dayun threaten Ding 丁 Huo 火 (his official post), yet Ji 己 Tu 土 blocks Shui 水 on the stems while Mao 卯 Mu 木 converts Shui 水 into fuel below. Splitting the load leaves the core unscathed—in stark contrast to the next chart, ruined by changing two characters."
+DTS·09·04:
+  who: "A ruined heir of an old family"
+  book: "From an old scholarly family, yet failed in learning; suffered losses, bereavement, and utter poverty"
+  point_title: "Why exposed Caixing on the stem can count for nothing"
+  point: "First, hour stem Jia 甲 Mu 木 looks ready to feed Ding 丁 Huo 火, yet sits atop Shen 申 Jin 金 that cuts it off—a frontend button with no backend database, present yet dead. Second, You 酉 Jin 金 clashes directly into Mao 卯 Mu 木, Ding 丁 Huo 火's sole root, with no Shui 水 to mediate. Worse than external pressure is internal sabotage drilling straight through Caixing and Zhengguan's main root, draining even an inherited fortune."
+DTS·09·05:
+  who: "A man who rose briefly, then perished ruined"
+  book: "Heavy early losses, a brief break in midlife, then ruined family and death"
+  point_title: "What happens when a seasonal pivot stands alone without backup"
+  point: "Wu 午 Huo 火 commands the season and tempts readers to predict high rank, yet sits completely isolated: Ren 壬 and Gui 癸 Shui 水 press down from above with nonstop Jin 金 backing, while neighboring Si 巳 Huo 火 defects toward Jin 金—an island besieged on all sides. Bing-Xu 丙戌 Dayun builds a brief levee, then Hai 亥 Dayun removes all buffer and destroys him. Born just one watch later, the next chart reaches circuit intendant."
+DTS·09·06:
+  who: "A circuit intendant"
+  book: "Passed the provincial exam and rose to circuit intendant"
+  point_title: "Two hours apart—which single character made the difference?"
+  point: "Born just two hours later, the outcome flips from ruin to high office. Success rarely hinges on raw compute, traffic, or core strength alone, but on placing a single routing hub at the chokepoint that turns enemies into allies—here, hour stem Jia 甲 Mu 木. With no Tu 土 Yinxiao exposed on the stems, his degrees stopped at the provincial level, yet execution carried him to circuit intendant."
+DTS·09·07:
+  who: "A prosperous man who later lost family and sons"
+  book: "Well provided for early on, then all four sons harmed, family ruined, and death"
+  point_title: "Four flashy storefronts cannot replace one real root"
+  point: "Stems are storefronts, branding, and optics; branches are cash flow and real equity. Four Jia 甲 Mu 木 stems look like a loudly expanding conglomerate riding a boom, yet its lone Yin 寅 Mu 木 root was already shattered by clash. When a settlement cycle like Geng-Chen 庚辰 hits, the storefronts, sons, and estate collapse together: many stems never outweigh heavy branches."
+DTS·09·08:
+  who: "A householder killed in a fire with his family"
+  book: "Miserable youth, married and prospered in midlife, then a fire killed all five in the household"
+  point_title: "A single drop of Shui 水 cannot quench a chart ablaze"
+  point: "Ren Tieqiao sighs that one Geng 庚 or Xin 辛 on the stems, or one Shen 申 or You 酉 below, would have prevented this end. When Huo 火 and Tu 土 rule the chart, a lone rootless drop of Shui 水 cannot fight them head-on; without Jin 金 to bridge, that drop sparks an explosion that consumes the whole household. Swap just one branch for Shen 申 in the next chart, and twin exam wins follow."
+DTS·09·09:
+  who: "A scholar passing two exams in one year"
+  book: "Swapped one character to Shen 申; still warns of Ren-Xu 壬戌 Dayun"
+  point_title: "What one changed branch fixes—and the limit of the whole chart"
+  point: "Swapping Xu 戌 for Shen 申 gives four Wu 戊 stems a Shishen 食神 outlet into Jin 金 and feeds Zi 子 Shui 水—yet Ren still warns of Bijie seizing Caixing in Ren-Xu 壬戌."
+DTS·09·10:
+  who: "An orphan apprenticed to a Daoist priest"
+  book: "Orphaned young, sheltered as a Daoist's disciple; after his master died, squandered everything and died"
+  point_title: "Why four Jin 金 stems cannot cut four Mu 木 branches"
+  point: "Four rootless Xin 辛 Jin 金 stems sit atop four seasonal Mao 卯 Mu 木 branches; on paper Jin 金 controls Mu 木, yet in practice it has zero strength to act—season and branches hold pricing power. His comfort came solely from Yinxiao Dayun (the shelter of his master and temple). Like an overleveraged shell venture with no equity of its own, once outside funding stops and pressure arrives, it zeros out overnight."
+DTS·09·11:
+  who: "A county magistrate"
+  book: "Early losses, entered a ministry, assigned to Guangdong, military merit, county magistrate, died in You 酉"
+  point_title: "When dominance is locked in, never force artificial balance"
+  point: "Once Mu 木 and Huo 火 hold overwhelming momentum and Geng 庚 and Xin 辛 Jin 金 are faint and rootless, forcing fake balance is a system bug. Tu 土 Dayun fed Jin 金 and brought heavy losses; Bing-Xu 丙戌 Huo 火 cleared Geng 庚 and Xin 辛 away, winning military merit and promotion to county magistrate; You 酉 Dayun backed weak Jin 金 against surging Mu 木 and killed him. Clearing the minority thrives; propping it up fails."
+DTS·09·12:
+  who: "A prefect"
+  book: "Passed exams in succession and rose to prefect; later demoted and retired home"
+  point_title: "Change only the birth month branch, and the whole strategy flips"
+  point: "Differing from the previous chart only in the month branch, every rule reverses. There, the month is Mu 木, so Jin 金 is an ungrounded zombie process to be purged by Huo 火 and hurt by Tu 土. Here, the month is Chen 辰 Tu 土, anchoring twin Geng 庚 Jin 金 into the chart's backbone—so Tu 土 generating Jin 金 works, while Huo 火 controlling Jin 金 causes demotion."
+DTS·09·13:
+  who: "A merchant who made a sudden fortune away from home"
+  book: "Unbearably wretched early on; traveled away, met rare fortune, and made over a hundred thousand"
+  point_title: "Equally intense heat—yet damp Tu 土 turns it into vast wealth"
+  point: "In the earlier fatal house-fire chart, dry Tu 土 held zero moisture and let heat run away. Here, month branch Chen 辰 is damp Tu 土—acting like a liquid-cooling radiator that vents Huo 火, stores Shui 水, and generates Jin 金. No matter how hot the system runs, once damp Shui 水 Dayun arrive, excess heat powers the engine: a flexible buffer must stand between raw intensity and fragile monetization."
+DTS·09·14:
+  who: "A wanderer who burned through his inheritance"
+  book: "Lost the entire estate, roamed provinces in vain, accomplished nothing, and died in Guangdong"
+  point_title: "When strong natal hardware lands in hostile Dayun, what can be done?"
+  point: "In Geng-Wu 庚午 Dayun, three layers of Huo 火 stacked at once: three natal Yin 寅 linked with Wu 午 in thermal overclocking, the cycle brought blazing southern Huo 火, and he traveled south to Guangdong, shattering his Caixing storage branch. When top-tier natal specs meet relentless macro headwinds, survival means counter-directional relocation, avoiding asset-heavy ventures, and downshifting into technical advisory work."
+DTS·09·15:
+  who: "A provincial governor"
+  book: "Passed top exam degrees early and rose to governor"
+  point_title: "Properly isolated, even risky nodes become system assets"
+  point: "Seemingly dangerous nodes—cold Ren 壬 Shui 水 and You 酉 Qisha—need not cause panic. With middleware interception (Ji 己 Tu 土 blocking Shui 水), spatial isolation (Bing 丙 Huo 火 and Ren 壬 Shui 水 kept apart), and close branch supervision (Wu 午 Huo 火 checking You 酉 Jin 金), mutually hostile components keep their own houses without deadlocking, turning into steady nourishment and authority."
+DTS·09·16:
+  who: "A destitute scholar"
+  book: "Thwarted in study, utterly destitute, lost his wife, had no sons, and died when Bing 丙 Huo 火 was extinguished"
+  point_title: "Whether a component is safe depends on where it sits"
+  point: "Compare the previous chart: risky You 酉 Qisha, tightly checked beside Wu 午 Huo 火, turns into authority. Mild-looking Chou 丑 Piancai and shifted Ji 己 Tu 土, placed in the wrong slots, act as damp Tu 土 that drains Huo 火 instead of blocking Shui 水—a low-level leak draining the chart's last warmth. Component safety is never absolute; topology decides."
+DTS·09·17:
+  who: "A self-made founder after wild early swings"
+  book: "Wild ups and downs early on; founded a business and raised his household"
+  point_title: "Caixing appeared early—why did prosperity take so long?"
+  point: "Even when Caixing surfaced in Geng-Wu 庚午 and Xin-Wei 辛未 Dayun, he swung wildly because strong Huo 火 below and Bing 丙 Bijian above melted the exposed Jin 金. He had to wait for Ren-Shen 壬申 and Gui-You 癸酉: Shui 水 on the stem clears the capping Bing 丙 (unlocking permissions), while Jin 金 below reinforces the clash against Yin 寅 Mu 木—clearing the lock before scaling up."
+DTS·09·18:
+  who: "A provincial graduate who died on the road"
+  book: "Licentiate, stipend student, and provincial graduate; failed the metropolitan exam thrice and died traveling"
+  point_title: "When Shui 水 is bound in combination, where does it go?"
+  point: "In the Ding–Ren 丁壬 combination, Ren 壬 Shui 水 does not vanish—it enters thread lock: Jin 金 below keeps feeding Shui 水, yet Ding 丁 occupies Ren 壬's port so none reaches downstream Jia 甲 Mu 木, causing stalls in Ding-Wei 丁未 and three failed metropolitan exams. Then Wu-Shen 戊申 wipes out Ren 壬 outright, leaving three Shen 申 to crush lone Yin 寅 Mu 木 and kill him on the road."
+DTS·09·19:
+  who: "A wealthy merchant"
+  book: "Minor early troubles and losses; built a vast fortune in business"
+  point_title: "Controlling Xin 辛 Jin 金 completely does not mean losing one's parents"
+  point: "By textbook rules, Xin 辛 is Yinxiao (parents), so controlling Xin 辛 to extinction sounds like losing both parents. Once the chart enters a following configuration (Congge) aligned with Huo 火, however, counter-trend Xin 辛 is merely legacy drag: purging it means shedding conservative restraints to take full command of commerce, not family bereavement."
+DTS·09·20:
+  who: "A merchant who prospered after ruin, then suffered a fire"
+  book: "Early bereavement and ruin, gained fifty thousand, lost twenty thousand in a fire, died in late summer"
+  point_title: "Why does modest Geng 庚 Jin 金 act as the system's voltage regulator?"
+  point: "Hour stem Geng 庚 Jin 金 looks minor, yet stabilizes the entire following-Guansha configuration: it connects damp Tu 土 into surging Shui 水, channeling wealth into the dominant current. Because it is the supply line, when Bing 丙 Huo 火 flares back to strike Geng 庚 (Bijie seizing Caixing), it severs supply and provokes the flood—explaining the Bing-Zi 丙子 year house fire."
+DTS·09·21:
+  who: "A provincial governor"
+  book: "Top exam degrees; ministry post, circuit intendant, judicial commissioner, and governor"
+  point_title: "Ren 壬 Shui 水 sits right over Wu 午 Huo 火—how does it still form a closed loop?"
+  point: "Year stem Ren 壬 Shui 水 capping Wu 午 Huo 火 looks poised to quench the firewall restraining You 酉 Jin 金, yet surrounding links neutralize the threat: month stem Ji 己 Tu 土 sits directly beside Ren 壬 as a waterproof seal, while hidden Ding 丁 inside Wu 午 combines covertly with Ren 壬, routing flow straight to the day stem Jia 甲 Mu 木 in a tight closed loop."
+DTS·09·22:
+  who: "A scholar stalled in the examinations"
+  book: "Projected: stalled degrees, losses, at best a licentiate in Hai 亥, and lifespan threatened"
+  point_title: "Both enter Jia-Yin 甲寅 Dayun—why does one govern a province and the other risk death?"
+  point: "This chart differs from the previous one by a single branch. There, Jin 金 pressure is already checked and routed, so Jia-Yin 甲寅 adds clean capacity; here, no Huo 火 restrains Jin 金, Chen 辰 Tu 土 aids Jin 金 instead, and Gui-Chou 癸丑 Dayun just sealed the conversion channel. Jamming Yin 寅 Mu 木 into a pressurized boiler detonates the clash."
+DTS·09·23:
+  who: "A man blessed with both fame and fortune"
+  book: "Met no danger all his life; achieved both fame and wealth"
+  point_title: "The stems appear to clash—how do the branches rescue the deal?"
+  point: "On the stems, Ji 己 Tu 土 sits directly beside Gui 癸 Shui 水 (Zhengguan), tempting beginners to panic over Shangguan meeting Zhengguan. Yet Gui 癸 sits on seasonal You 酉 Jin 金, while Ji 己 sits on Si 巳 Huo 火 which arches with You 酉 into Jin 金: like two company reps sparring in public while both parent boards have already signed a merger, turning surface friction into shared upside."
+DTS·09·25:
+  who: "A man reduced to begging"
+  book: "Ruined completely as ashes, ending up a beggar"
+  point_title: "A deadlock missing Tu 土—which kind of Tu 土 patch could revive it?"
+  point: "The bottleneck is missing the Tu 土 (Caixing) middleware, yet not just any Tu 土 patch works: dry Wu-Xu 戊戌 or Ji-Wei 己未 can block Zi 子 Shui 水, protect Wu 午 Huo 火, and support Geng 庚 Jin 金, though strong Mu 木 still threatens to seize Caixing. Ideally Huo 火 and Tu 土 arrive together—strong Huo 火 draining Mu 木 into heavy Tu 土—to break the four-way deadlock."
+DTS·09·26:
+  who: "A ruined heir who became a monk and died destitute"
+  book: "Rich inheritance completely lost; sold wife and children, became a monk, died of cold and hunger"
+  point_title: "Why is internal infighting harder to save than external pressure?"
+  point: "Compare the earlier governor's chart: however fierce external Qisha pressure is, if stems and branches pull together, pressure converts to power. Here, the fortress implodes from within—every stem undercuts its own branch or neighbor, and even Wu 午 Huo 火 (its welfare and Caixing source) is strangled by its own Shui 水 and Mu 木, ruining his estate and ending in starvation."
+DTS·09·27:
+  who: "A governor or governor-general"
+  book: "Distinguished official career rising to governor or governor-general"
+  point_title: "Why is a lone Ren 壬 Shui 水 checking Qisha not enough?"
+  point: "A floating Ren 壬 Shui 水 alone checking Qisha (external pressure) is a single point of failure that snaps as soon as Tu 土 or Caixing arrives. Here, year pillar Ren-Shen 壬申 and hour pillar Geng-Chen 庚辰 flank the day stem in a distributed defense: direct restraint and damp-Tu 土 conversion stay online together as redundant backups, giving high career uptime."
+DTS·09·28:
+  who: "A man who never prospered"
+  book: "Never prospered in his life"
+  point_title: "Nearly identical parts—why does misplacing them ruin everything?"
+  point: "Using almost the same components as the governor's chart, this man never prospered: critical Ren 壬 Shui 水 is deployed straight onto Wu 午 Huo 火, its extinction host, boiling dry on startup, while Shen 申 Jin 金 sits separated by a wall of Huo 火—distant Shui 水 cannot quench a nearby blaze. Always audit a component's root branch and neighbors before counting parts."
+DTS·09·29:
+  who: "A second-rank official"
+  book: "Second-rank office, worth a million, accomplished descendants, lived to eighty"
+  point_title: "What does it look like when none of the four pillars sabotage one another?"
+  point: "Ren Tieqiao's line—'year and month do not turn against each other; day and hour show no jealousy'—is a master reading key. Year and month work in unison without backstabbing; day and hour each keep their post, as hour-pillar Shishen 食神 feeds Caixing instead of attacking Zhengguan, and Caixing nurtures day-branch Zhengguan and the day stem—yielding harmony and thriving descendants."
+DTS·09·30:
+  who: "A prefect"
+  book: "Provincial graduate, prefect, wife and two concubines, thirteen sons with unbroken exam honors, worth a million, past ninety"
+  point_title: "No visible Caixing on the surface—how did he amass a million?"
+  point: "Not a trace of Huo 火 (Caixing) appears openly, yet wealth is sealed inside year branch Xu 戌 Tu 土 (the Huo 火 storage branch) like encrypted equity: safe from harming Jin 金 Yinxiao or being drowned by Shui 水 while quietly backing Zhengguan. A covert data bus links hour branch Mao 卯 Mu 木 to Xu 戌, until Bing-Yin 丙寅 and Ding-Mao 丁卯 Dayun unlock the decades-old vault."
+DTS·09·31:
+  who: "An official of the highest rank"
+  book: "Top exam degrees, highest rank, happy marriage, many successful descendants, lived to ninety"
+  point_title: "Why does inner-outer alignment carry someone both high and far?"
+  point: "In conflicted charts, the stems (outer persona and career) and branches (inner drives and home base) pull apart or undercut each other, burning vitality in internal friction. Here, every pillar's branch nurtures or follows its stem along a single synchronized track—zero inner drag, unlocking both supreme rank and ninety years of life."
+DTS·10·01:
+  who: "Hanlin Academy scholar, later demoted to county magistrate"
+  book: "Passed the metropolitan examination, won high renown in the Hanlin Academy, and was later demoted to county magistrate."
+  point_title: "How a minor demotion predicts a major crash ahead"
+  point: "Ren Tieqiao uses an observed stress-test failure under mild load to extrapolate the system's ultimate breaking point: even the faint trace of Jin 金 restrained in the south during the Geng-Wu 庚午 Dayun caused this ultra-pure architecture to drop from the Hanlin Academy to a county magistracy. Scaling proportionally, once Ren-Shen 壬申 and Gui-You 癸酉 bring strong Jin 金 and thriving Shui 水 together, the assault on the Mu–Huo 木火 core becomes irreversible—hence the commentary's warning that future disaster will be hard to avoid."
+DTS·10·02:
+  who: "Governor of Zhejiang"
+  book: "Served as Governor of Zhejiang, yet could not escape eventual calamity."
+  point_title: "Both half Mu 木 and half Huo 火—why one Hanlin scholar and one governor?"
+  point: "Both charts split evenly between Mu 木 and Huo 火, yet their force vectors run in opposite directions. In the previous chart, Jia 甲 generates Ding 丁, radiating outward (output-oriented) into literary clarity and a Hanlin post, where mild disruption brings only demotion to county magistrate. Here the entire Mu–Huo 木火 array funnels power inward into the day stem Ding 丁, concentrating authority enough to govern a province—but once compressed to the limit, breaking it triggers far fiercer backlash."
+DTS·10·03:
+  who: "Provincial-exam graduate (juren)"
+  book: "Passed the provincial examination, traveled to the capital for the metropolitan examination, and died there."
+  point_title: "Swapping Xu 戌 for Chen 辰: why one character separates life from death"
+  point: "Ren Tieqiao tests replacing both Xu 戌 branches with Chen 辰. Xu 戌 is dry Tu 土 and the Huo 火 storage branch: the hotter it burns, the drier it gets, leaving zero internal humidity so incoming Ren 壬 Shui 水 detonates on impact. Chen 辰 is damp Tu 土 and the Shui 水 storage branch, acting like twin built-in cooling radiators absorbing heat continuously so incoming Ren 壬 drains into storage rather than shattering the core. That single distinction—dry Tu 土 vs. damp Tu 土—separates survival from death."
+DTS·10·04:
+  who: "Prefect"
+  book: "Earned examination degrees in youth, rose to prefect, and later passed away."
+  point_title: "Why output-driven charts prosper while hoarding charts stall"
+  point: "When two phases divide a chart evenly, a Shishang configuration—where the day stem generates outward—is output-oriented, converting compute into prose, insight, and governance that society rewards. A Yinxiao configuration—where the other phase feeds the day stem—only takes in without exporting: external input keeps pouring in while the day stem lacks an output port, clogging the cache in stagnation, leaving no refinement to draw on and thus neither wealth nor rank."
+DTS·10·05:
+  who: "Prefect"
+  book: "Passed the examinations in succession, rose to prefect, and enjoyed a smooth official career."
+  point_title: "Dry Tu 土 was the flaw in the last chart—why is it the savior here?"
+  point: "In the Huo–Tu 火土 chart two cases earlier, Ren Tieqiao faulted Xu 戌 for excessive dryness and wished for Chen 辰; here, born amid winter's flood of Shui 水, twin dry Xu 戌 branches form a life-saving levee, whereas damp Chen 辰 would turn into a mudslide on contact with high water. A second subtlety is Jia 甲 hidden inside Hai 亥: concealed in peacetime so it never breaks symmetry, it quietly goes to work once the Bing-Yin 丙寅 and Ding-Mao 丁卯 Huo 火 Dayun arrive."
+DTS·10·06:
+  who: "County magistrate"
+  book: "Long isolated with few who understood his worth, then met a stroke of rare fortune and rose straight to county magistrate."
+  point_title: "Both Shui–Tu 水土 mutual control—why one smooth ride and one bitter grind?"
+  point: "Both charts pair half Shui 水 and half Tu 土 in mutual control; the difference is who holds the initiative. In the preceding chart, Tu 土 is the day stem—what it controls is Caixing—so its core stays intact and a dose of Huo 火 warmth opens a level road. Here Shui 水 is the day stem, on the receiving end of control with minimal margin for error, relying entirely on the Yi-Mao 乙卯 Dayun to convert the controlling Tu 土 array into a Mu 木 triad that checks Tu 土 and turns the chart around."
+DTS·10·07:
+  who: "Wealthy merchant who gained rank outside the exams"
+  book: "Amassed tens of thousands and won official standing outside the regular examination route."
+  point_title: "Both are Tu 土—why can damp Tu 土 not hold back Shui 水?"
+  point: "Hour pillar Wu-Chen 戊辰 looks solid on the surface, yet Chen 辰 is damp Tu 土 that washes away when surging Shui 水 meets it. What actually anchors the levee is year branch Xu 戌, dry Tu 土 holding firm like a steel tieback from across the chart. Because the chart's center of gravity sits in commerce generating wealth, fortune came first and official standing followed via an irregular route rather than the civil examinations."
+DTS·10·08:
+  who: "Department magistrate who purchased office"
+  book: "Scholarship faltered, yet resources flowed freely in youth; purchased office outside the regular exams, rose to department magistrate, and later passed away."
+  point_title: "How a faint speck of Jin 金 buys official rank"
+  point: "Hour pillar Xin-Wei 辛未 hides a subtle class-mobility interface: Xin 辛 (Zhengguan) is faint, yet it sits atop Wei 未 (Caixing). Earnings from early Huo–Tu 火土 Dayun remained purely commercial balance-sheet gains until Geng-Shen 庚申 and Xin-You 辛酉 supplied real rooting, converting wealth into official authority through purchased rank. Without that trace of Jin 金 as a seed, he would at most have remained newly rich."
+DTS·10·09:
+  who: "Man who exhausted his family inheritance"
+  book: "Ancestral estate worn away; lost his wife and left no sons."
+  point_title: "Why neither his estate nor his marriage could hold"
+  point: "Day branch Xu 戌 is the last line of defense and takes the heaviest damage: Wei 未 defects into the Mu 木 triad, and surrounding thriving Mu 木 drives into Xu 戌 like steel spikes tearing it apart. Because Xu 戌 represents both the spouse palace and core assets, having it devoured by same-phase Jiecai forces is the structural reality behind losing wife, sons, and inheritance."
+DTS·10·10:
+  who: "Official who earned his jinshi degree in youth"
+  book: "Won high examination degrees in youth and entered office early; later demoted, retired to private life, and passed away."
+  point_title: "Similar charts—why one bought office while the other won degrees"
+  point: "Both this chart and the office-purchasing department magistrate share the Yin–Mao–Chen 寅卯辰 eastern Mu 木 directional set. The earlier chart had no natal Huo 火 and relied on Dayun add-ons, limiting him to purchased rank; this chart ships with twin Huo 火 output ports in Bing 丙 and Ding 丁—a self-contained full-stack loop capable of early exam success and even digesting Caixing and Jin 金 Dayun on its own, vulnerable only when Ren-Shen 壬申 extinguishes the flame."
+DTS·10·11:
+  who: "Grand Secretary Fei"
+  book: "The chart of Grand Secretary Fei, who attained the highest court rank yet had difficulty getting an heir."
+  point_title: "Grand Secretary at court—why was an heir so elusive?"
+  point: "Scale alone fails without an output port. With Tu 土 filling all four pillars, he reached Grand Secretary with rare power, yet lacked revealed Jin 金 to transmit that force onward—like a supercomputing cluster without an exhaust or heat vent. Thus Ren Tieqiao laments that if even one Geng 庚 or Xin 辛 Jin 金 had appeared on the stems, he would surely have had many sons."
+DTS·10·12:
+  who: "Regional vice-commander from the military exams"
+  book: "Civil scholarship failed, so he entered via the military examinations and rose to regional vice-commander; later demoted and killed in the army."
+  point_title: "Civil exams failed—why did momentum turn toward arms?"
+  point: "Overabundant Mu 木 presses down Tu 土, meaning input chokes output: massive capacity cannot exit smoothly through the standard civil-examination port, so energy turns toward kinetic military execution instead. That channel leaves minimal margin for error—explaining at root why he died on campaign."
+DTS·10·13:
+  who: "Assistant regional commander from the ranks"
+  book: "Scholarship stalled, so he enlisted in the ranks, rose to assistant regional commander, and was killed in action."
+  point_title: "Power without an outlet acts like a bomb"
+  point: "Shishang serves as the output interface. Without it, vast accumulated resources cannot convert into gentle, sustainable wealth or literary fame, defaulting instead to the highest-attrition mode of Zuogong: military combat. Compute without a valid outlet behaves like a ticking time bomb."
+DTS·10·14:
+  who: "Department magistrate holding a jinshi degree"
+  book: "Early scholarly success, passed the metropolitan exam, enjoyed a smooth career rising from county magistrate to department magistrate, and later passed away."
+  point_title: "At peak strength, why did meeting Caixing prove fatal?"
+  point: "Shishang acts as system middleware bridging resource conversion. Lacking it, a sealed, ultra-strong Shui 水 array cannot face unbuffered Caixing (Huo 火): the moment Caixing drops in, redundant internal processes fail to generate value and lock into destructive seizure that brings the whole system down. Unchanneled appetite hits the self-destruct switch."
+DTS·10·15:
+  who: "Merchant who built a major enterprise"
+  book: "Failed in scholarship, inherited a modest family enterprise, expanded it on a grand scale, and amassed over a hundred thousand."
+  point_title: "How to make competitors work for your platform"
+  point: "In the year pillar, Wu 戊 Tu 土 sits directly atop Shen 申 Jin 金—stationing a tollgate (an API gateway) right before the vault. For month-stem Bing 丙 Huo 火 (a rival) to touch wealth, its force must route through Wu 戊 first, which pours everything into Shen 申. Rather than rote scholarship, this profile succeeds by setting rules and building platforms where competitors transact across your gateway."
+DTS·10·16:
+  who: "Late-blooming fortune-builder past sixty"
+  book: "Orphaned early, endured childhood loneliness and midlife want with nothing achieved until sixty; then met his break, built a business and fortune, took a concubine and had two sons in his seventies, and lived to ninety."
+  point_title: "Why someone built for commerce stayed poor for sixty years"
+  point: "Some failures stem not from broken code, but from environment incompatibility: the first sixty years were like dropping a liquid-cooled server into an equatorial desert—no reinstall can make it run. He did not lack commercial skill; his Dayun simply withheld the cooling and conversion medium. Once the cycle shifted, even at sixty he launched an enterprise and amassed wealth rapidly."
+DTS·10·17:
+  who: "Householder who rebuilt the estate after early ruin"
+  book: "Suffered early bereavement and heavy losses, then completely renewed the family estate and enjoyed a serene old age."
+  point_title: "Why surplus power sometimes demands forceful restraint"
+  point: "When Jin 金 and same-phase Bijie crowd together like useless concurrent processes, a trickle of Zi 子 Shui 水 cannot drain them away. Strong Huo 火 (Guansha) is required to terminate redundant processes and smelt unyielding Jin 金 into useful form. Once Dayun supplies enough Huo 火, the overloaded machine turns into a productive engine—illustrating when wounding is fitting."
+DTS·10·18:
+  who: "Wealthy man ruined and hanged himself"
+  book: "Early finances prospered as wished, then collapsed to ashes; unable to afford food or clothing, he died by hanging."
+  point_title: "Both restrain Jin 金 with Huo 火—why one thrived and one perished?"
+  point: "The previous chart held strong Jin 金 yet had Guansha on the books and Zi 子 Shui 水 checking it—a noisy surplus system ready for restructuring by heavy Huo 火. Here the branches are pure Jin 金 with Guansha absent, forming an unalloyed monopoly that can only be vented downstream via Shui 水. Sending rootless Bing 丙 Huo 火 to restrain it provoked a total crash."
+DTS·10·19:
+  who: "Man who restored the family's standing after heavy losses"
+  book: "Suffered extraordinary financial losses mid-course, then restored the family's standing."
+  point_title: "When Caixing overload crushes the system, what rescues it?"
+  point: "Never blindly trust paper specs like Jianlu (born with Lu 禄 in the month branch): once external load (stacked, deeply rooted Caixing) exceeds capacity and Yinxiao backup is cut off, the host is fundamentally weak. The sole fix is scaling a homogeneous cluster—bringing in same-phase Bijie to share and absorb the load."
+DTS·10·20:
+  who: "Entry-level scholar (xiucai) who died in ruin"
+  book: "Passed the entry-level examination early with ample means; later lost his wife and sons, saw the estate vanish, and died."
+  point_title: "When weak, calling the wrong helper proves fatal"
+  point: "Four consecutive cases distill four debugging rules: restrain disordered surplus, drain unipolar monopolies, share crushing Caixing via Bijie, and convert Guansha siege via Yinxiao. Here early Mu 木 Dayun smoothly channeled Shui 水; switching to Huo 火 to resist head-on in midlife brought ruin and death. Accurate diagnostics matter more than blind patching—the wrong fix breaks the system."
+DTS·11·01:
+  who: "Top-three palace graduate who rose to the highest rank"
+  book: "Won top-three honors in the palace examination, rose to the highest official rank, and shone in both reputation and wealth."
+  point_title: "What separates Qisha from Zhengguan in sheer scale?"
+  point: "The commentary stresses that Jia 甲 Mu 木 here functions as Qisha rather than Zhengguan. Zhengguan governs routine, procedural administration; Qisha carries high-risk command, crisis leverage, and decisive authority. Taming Qisha and putting it to work—day stem and Qisha balanced, bridged by Yinxiao—raises the system's ceiling to top state rank, refuting the dogma that mixing a directional set with a triad breaks Geju."
+DTS·11·02:
+  who: "Renowned Hanlin Academy scholar"
+  book: "Cultured, unconstrained, and deeply learned; rose through every examination tier to high renown in the Hanlin Academy, served as an examiner selecting talent, and was later dismissed for an offense."
+  point_title: "What keeps a talent-driven Mu–Huo 木火 chart alive in a crash?"
+  point: "Output-driven Mu–Huo 木火 brilliance has two defining traits. First, it fears Jin 金: natally Bing 丙 checks rootless Geng 庚, yet once the You 酉 Dayun gives Jin 金 a solid root to shatter Mao 卯, operations halt immediately. Second, hour branch Hai 亥 acts as a disaster-recovery backup: unnoticed in smooth years, it converts Jin 金's strike into Mu 木 generation when disaster hits, limiting the fall to dismissal rather than death."
+DTS·11·03:
+  who: "Circuit intendant promoted rapidly after sixty"
+  book: "Won early examination degrees, endured midlife bereavement and career setbacks, and after sixty rose successively from county magistrate to sub-prefect and circuit intendant."
+  point_title: "What does a single-phase monopoly fear most?"
+  point: "Sound architecture cares about momentum purity, not component origin: mixing a Mu 木 directional set and a triad works fine as long as force aligns without internal friction. The operating rule favors eastern, southern, and northern Dayun while fearing only western Jin 金 cycles. Once momentum reaches monopoly scale, imposed control becomes destructive intrusion."
+DTS·11·04:
+  who: "Official holding a jinshi degree"
+  book: "Passed the metropolitan examination, enjoyed a smooth official career, and later died in the army."
+  point_title: "Identical branch layouts—why do they fear different Dayun?"
+  point: "Mixing a Mu 木 directional set with a triad is merely base-layer hardware arrangement and introduces no bug by itself. What dictates operating rules and fatal vulnerabilities is the upper-layer protocol revealed in the stems: the prior chart lacked Huo 火 and followed strength, whereas this chart reveals Ding 丁 Huo 火 venting refinement—making southern Huo 火 Dayun fuel and Ren-Shen 壬申 Shui–Jin 水金 lethal disruption."
+DTS·11·07:
+  who: "County magistrate holding a provincial degree (juren)"
+  book: "Passed the provincial examination, served as magistrate of a noted county, and later could not escape calamity."
+  point_title: "Why can an ultra-pure chart turn surprisingly fragile?"
+  point: "With not a trace of Jin 金 or Shui 水 in the four pillars, pure focus drove rapid success in early Huo–Tu 火土 Dayun. Yet that very purity omitted Shui 水 as a disaster-recovery buffer, so when strong Jin 金 Dayun arrived there was no soft-landing conversion path—only head-on collision. Even well-formed configurations have low fault tolerance without underlying failover."
+DTS·11·08:
+  who: "Wealthy heir who squandered his inheritance"
+  book: "Inherited an estate of over a hundred thousand, lost everything to ashes, and died of cold and hunger."
+  point_title: "When the flaw sits at the source with no remedy"
+  point: "Year-stem Gui 癸 sits right beside month-stem Bing 丙 to control it, like a leaking pipe hanging directly above the chart's cooling and monetization fan, while Wu 戊 Tu 土 stays buried inside Chen 辰. Calm weather hides the flaw until Dayun tilt toward Shui 水 and Mu 木, short-circuiting the system. Had Wu 戊 appeared in the stems or Dayun run south through Huo–Tu 火土, the estate would likely have endured."
+DTS·11·09:
+  who: "County magistrate promoted for military merit"
+  book: "Drifted unfulfilled early on, earned merit on military service to win an assistant county post, rose to county magistrate, and later passed away."
+  point_title: "Rising by purging a weak adversary—what happens if it revives?"
+  point: "Hour-stem Ding 丁 clears two rootless Xin 辛 stems—the watershed between success and lifelong idle spinning. Yet architectures built on removing the minority share an Achilles' heel: if the suppressed weak factor ever gains a solid root in a later Dayun, it flares back from ashes and shatters the system irreversibly."
+DTS·11·10:
+  who: "Stipend scholar stripped of his degree"
+  book: "Entered the academy rolls, drew a state stipend, and kept an ample estate; later lost his wife and sons, suffered heavy losses, was stripped of his degree for an offense, and died of grief."
+  point_title: "Six identical characters—yet fortune and ruin flip completely"
+  point: "The first six characters match the previous chart exactly, yet Xin 辛 Jin 金 there was a bug to purge while here it is an indispensable firewall. Equally rootless as a restraining Guansha force, Xin 辛 here has Caixing backing it while lower-layer Mu 木 runs fierce—turning Xin 辛 into a life-saving check whose damage brings immediate collapse."
+DTS·11·11:
+  who: "Monk who failed in every pursuit"
+  book: "Dissipated his family estate, failed in scholarship and then medicine, achieved nothing across countless studies, lost wealth and family, and shaved his head to become a monk."
+  point_title: "Weakness is survivable; suspended false instructions are fatal"
+  point: "Rootless Geng 庚 (Zhengguan) and Ji 己 (Caixing) in the stems keep firing false upper-layer commands—chase office, pursue status—while the lower hardware offers zero support. When ambition disconnects from execution, a life drifts into changing tracks endlessly with nothing achieved. Had those two stems stayed absent, the chart could have followed Mu 木 cleanly."
+DTS·12·01:
+  who: "Provincial administration or judicial commissioner"
+  book: "Entered office through the civil examinations, rose to provincial administration or judicial commissioner, and enjoyed a calm career."
+  point_title: "The best architectures look deceptively uneventful"
+  point: "Truly fortunate charts rarely feature dramatic clashes or last-second rescues. Top-tier system design is measured not by surviving the brink of collapse, but by wiring low-level data flow smoothly enough—here Gui 癸 Shui 水 moistening Tu 土 so Tu 土 generates Jin 金—that malignant crises never take root."
+DTS·12·02:
+  who: "Impoverished scholar"
+  book: "Lived in straitened poverty with examination hopes unfulfilled, wealth dissipated, and both wife and sons lost."
+  point_title: "Missing one conversion bridge traps a chart even with Caixing and Guansha"
+  point: "Compare the previous chart: there, twin Gui 癸 (Yinxiao) routed Guansha pressure smoothly to the day stem, whereas here Mu 木 is missing. Against heavy pressure, soft conversion beats bare-metal resistance or leaky containment. Moreover, Ji-Chou 己丑 is icy, wet mud that dims Huo 火 instead of blocking Shui 水—never blindly apply 'Tu 土 controls Shui 水.'"
+DTS·12·03:
+  who: "High-minded education official"
+  book: "Surpassing character and literary brilliance, though examination advancement stalled; served in a respected education post with both name and steady income."
+  point_title: "An over-thick buffer layer dulls competitive edge despite high talent"
+  point: "Zhengyin acts like scholarly norms and an institutional buffer layer. Here that buffer is built too thick: incoming authority and ambition (Zhengguan) get gently diffused layer by layer, reaching the core without cutting urgency. Like a venerable academy slow in cutthroat politics, it found its exact calling in education."
+DTS·12·04:
+  who: "Prefect"
+  book: "Won successive examination degrees, moved from a central ministry post out to serve as prefect, and enjoyed both reputation and wealth."
+  point_title: "Why a chart with both illness and remedy climbs higher than a mild one"
+  point: "Untested systems with no vulnerabilities often remain modest standalone tools. When a chart pairs a clear pain point (Bing 丙 as illness) with an explicit countermeasure (Ren 壬 as remedy), activating the remedy in Dayun delivers huge upward leverage. In the last two Dayun, Jin 金 caps Mu 木 on the stems so Mu 木 cannot feed Huo 火—turning perilous terrain into a level road."
+DTS·12·05:
+  who: "Unrecognized scholar of broad spirit"
+  book: "Broad-minded and gifted, yet left his literary talent unused; brothers divided the estate and wealth dissipated before easing to modest comfort."
+  point_title: "Illness with remedy brings rank; illness without remedy stalls"
+  point: "Differing from the previous chart by one branch, that chart paired illness with remedy for full success, while this has an illness without remedy and remains unrecognized. Ren Tieqiao uses this pair to warn that Geju cannot be judged by rigid rules—meaning dynamic load balancing: never memorize static slogans like 'a Yinxiao Geju guarantees rank,' but throttle surplus capacity and guard damaged nodes."
+DTS·12·06:
+  who: "Merchant who rebuilt his fortune after total ruin"
+  book: "Inherited a rich estate, then suffered three fires, lost two wives and four sons, and lost everything; later profited in trade, took a concubine, had a son, rebuilt the household, and made tens of thousands."
+  point_title: "Read under 'Flying Lu 禄 and Horse,' every verdict comes out backward"
+  point: "Conventional 'Flying Lu 禄 and Horse' lore claimed Shui 水 Dayun would ruin him while Mu–Huo 木火 cycles would bring great fortune. Reality ran the exact opposite: Mu–Huo 木火 cycles brought three fires and family deaths, whereas damp Tu 土 and Shui 水 cycles brought a son and tens of thousands. When an engine is overheating, adding Huo 火 ignites it while cooling it down restores profitable operation—the logic is that plain."
+DTS·12·07:
+  who: "Wealthy merchant whose scholarship faltered"
+  book: "Failed to continue scholarly pursuits, endured early losses and declining family means, then prospered in trade and amassed a vast fortune."
+  point_title: "Why a muddy, imperfect layout still catches lasting wealth"
+  point: "A thought experiment swaps year branch Chou 丑 for Mao 卯: four pure Mao 卯 look cleaner and stronger, yet push the chart toward single-phase dominance with razor-thin fault tolerance—boom or snap. Keeping Chou 丑 and Ji 己 Caixing made early life muddy, yet pre-installed a commercial monetization bus that caught vast wealth safely once Wu-Xu 戊戌 arrived."
+DTS·12·08:
+  who: "Ruined man who died without an heir"
+  book: "Supported early by family means, then lost both parents, his wife, and his children, saw the estate wiped out, and died without a son."
+  point_title: "Four storage branches of wealth—why did they become a catastrophe?"
+  point: "Caixing swells destructively while the day stem is uprooted and cut off from Shui 水 supply. It is like hot-mounting a 100TB enterprise disk array onto a legacy 286 single-core chip—unable to read a single byte of wealth, it overloads and burns out. Four Caixing storage branches do not equal riches, and a storage branch meeting a clash never guarantees prosperity."
+DTS·12·09:
+  who: "Education official holding a provincial degree (juren)"
+  book: "Passed the entry and provincial examinations early; though never attaining high court rank, taught for years as a local education official with both good name and modest income."
+  point_title: "Do clashed storage branches bring wealth? Placement decides"
+  point: "Ren Tieqiao cites this chart to pronounce 'a storage branch meeting a clash is bound to prosper' an error. Never trust slogans about isolated hardware modules: topological placement, spacing, and isolation decide between collapse and stability. Adjacent Chou 丑 and Wei 未 form an earthquake fault; spaced apart with Zi 子 Shui 水 buffering between them, conflict stays isolated and each branch does its job."
+DTS·13·01:
+  who: "Prosperous man who later lost everything and died"
+  book: "Enjoyed steady wealth and good fortune early on, later suffered bereavement and heavy losses, and died with the family estate exhausted."
+  point_title: "At peak strength, forcing a brake causes an explosion"
+  point: "When Huo 火 boils the lone drop of Shui 水 dry, the chart enters irreversible unipolar runaway and can no longer be curbed. Jamming an iron bar (Jin 金) or pouring ice water (Shui 水) into a red-hot, redlined turbine triggers violent backlash; mounting exhaust channels along its axis through Tu 土 Dayun to vent force safely is the only path."
+DTS·13·02:
+  who: "Man whose enterprise once grew vast"
+  book: "Built a towering enterprise for a time, then suffered family bereavement and heavy financial losses."
+  point_title: "Formula-reciting readers got both charts backward"
+  point: "Ren Tieqiao notes that conventional readers spot full Huo 火 in the prior chart and insist on cooling it with Jin 金 and Shui 水, then spot full Jin 金 here and insist on aiding the day stem with Mu 木 and Huo 火—inverting both verdicts before blaming chart reading itself. Read side by side, these two debugging logs teach one rule: never curb extreme strength or prop up extreme weakness."
+DTS·14·01:
+  who: "Man blessed with lifelong wealth, rank, and longevity"
+  book: "A lifetime of wealth, honor, good fortune, and long life."
+  point_title: "Steady circulation beats single-core overclocking"
+  point: "Beginners love chasing single-core overclocking—pure Huo 火 or pure Shui 水 extremes—mistaking explosive burst power for greatness. Yet smooth balance and end-to-end circulation mark the highest craft of industrial-grade design: the finest charts often look uneventful because every potential crisis is resolved quietly at the base layer."
+DTS·14·02:
+  who: "Man who drifted through life without achievement"
+  book: "Spent a lifetime in futile toil, achieving neither reputation nor fortune."
+  point_title: "All five phases present, yet every link is dead"
+  point: "All five phases sit on paper looking like a noble Geju, yet every internal link is blocked. In real life this resembles a perpetual dreamer—well read across every topic, yet paralyzed by internal friction, devoid of execution, and empty-handed at the end. Missing a part is survivable; having everything wired up as dead links is fatal."
+DTS·14·03:
+  who: "Woman who died of a wasting illness"
+  book: "Died of a wasting illness."
+  point_title: "Deadlier than external attack is unbounded internal drain"
+  point: "Practitioners fear external control like a virus attack, yet even deadlier is relentless internal drain. When output load expands without bound while power supply has snapped, no outside blow is needed—the system collapses from memory leak and power exhaustion on its own. Draining alone with zero generation defines a dead chart."
+DTS·15·01:
+  who: "Prefect holding a jinshi degree"
+  book: "Entered office via the metropolitan examination, rose from vice-prefect to prefect, and gained both fame and fortune."
+  point_title: "Facing a dominant adversary, why not meet force with force?"
+  point: "Seeing Qisha (an overwhelming adversary) hold command, beginners instinctively send Shishang to fight it head-on. Ren Tieqiao builds a converter instead: once Yinxiao is deployed to receive the pressure, the stronger the opponent, the more power you harvest—turning hostile attacks directly into your own power supply."
+DTS·15·02:
+  who: "Scholar whose career stalled"
+  book: "Failed to win examination rank, lived in constant upheaval without peace, and endured bereavement for half his life."
+  point_title: "Never suppress pressure you have already converted"
+  point: "When facing Qisha pressure, once you deploy conversion (transforming Qisha via Yinxiao), never bolt on forced suppression (restraining Qisha via Shishang)—letting restraint and transformation stand side by side is a fatal taboo. Putting a converter and an antivirus engine to fight over the same traffic bleeds the system dry; the prior case won on clean code while this failed from clever clutter."
+DTS·17·01:
+  who: "Stipend scholar (government-funded xiucai)"
+  book: "Entered the academy rolls and drew a state stipend, but failed the provincial examination; later lost his wife and sons, suffered heavy losses, and died in the Gui 癸 Dayun."
+  point_title: "A sprawling system hanging on one tiny output port"
+  point: "This case highlights the fragility and irreplaceability of Yongshen: the entire sprawling array relies on one slender Ding 丁 Huo 火 interface to realize value. While Ding 丁 stays lit, the cluster generates returns; once quenched by Shui 水, all that vast Mu 木 compute turns into inert scrap. Guarding the core output interface is always priority one."
+DTS·17·02:
+  who: "Merchant born into an ample estate"
+  book: "Born to a rich ancestral estate, met bereavement in the Chou 丑 Dayun, profited by tens of thousands over twenty years of trade, and later lost his fortune and died."
+  point_title: "At extreme strength, follow the momentum—never clamp it"
+  point: "An ultra-pure configuration following extreme strength runs like a high-performance computer at full clock speed: it never fears workload, only textbook reflexes like seeing strong Mu 木 and throwing Jin 金 against it. Moving with momentum (Shui 水 generating Mu 木) handles massive concurrency cleanly, while forced restraint crashes the cluster—demonstrating that extreme strength cannot be suppressed."
+DTS·17·03:
+  who: "Self-made wealthy merchant"
+  book: "Saw early bereavement with scant family backing, built tens of thousands from scratch, later lost over ten thousand to fire, and died upon entering the Yin 寅 Dayun."
+  point_title: "When recovery is impossible, compliance is the only way out"
+  point: "This exemplifies the sunk-cost rule in system operations: once the core component (the day stem) loses all rooting and stands surrounded by overwhelming external power, stop trying to patch it and let it comply like Shui 水 in a following configuration. Forcing power rails or memory onto it only triggers rapid destruction through futile resistance."
+DTS·17·04:
+  who: "Merchant who prospered, then lost his fortune"
+  book: "Generous family shelter; both parents died; earned ten thousand in gold in trade, then lost wife and fortune in a fire and died ruined"
+  point_title: "Look past the factory label to the phase-transition state"
+  point: "Do not cling to a component's factory label (which of Jin 金, Mu 木, Shui 水, Huo 火, or Tu 土 it nominally is); read its phase-transition state under extreme conditions. When strong to the extreme and resembling Huo 火, treat it as Huo 火 and do not control it; when weak to the extreme and resembling Tu 土, treat it as Tu 土 and do not rescue it. Aligning with the dominant momentum actually on display is the safest course."
+DTS·17·05:
+  who: "Wealthy merchant lacking kin support"
+  book: "No help from brothers and few true friends among kin; met his chance, made forty to fifty thousand, and died in the Zi 子 Dayun"
+  point_title: "When Huo 火 swells into magma, build a dike—do not splash water on it"
+  point: "Do not be misled by a component's base material (its default Wuxing nature); respect the restructuring imposed by environmental density (excess strength or extreme weakness). When Huo 火 surges into molten magma and flows like Shui 水, Tu 土 becomes its proper outlet—like a flood levee; splashing weak Shui 水 onto magma only provokes a violent eruption."
+DTS·17·07:
+  who: "Great merchant who made his fortune away from home"
+  book: "Kin were no help at all; traveled away for business, met great opportunity, and made over a hundred thousand"
+  point_title: "Why Si 巳, meant to help Huo 火, switched sides"
+  point: "By default, Si 巳 belongs to Huo 火 and ought to back the day stem Ding 丁 Huo 火 like a sibling. Yet here a chart saturated with Jin 金 has chilled the environment to freezing: the moment Si 巳 enters, it assimilates into the Jin 金 triad network—offering Ding 丁 not even 1 KB of compute support, and instead leading the syndicate draining it. A component's loyalty depends on runtime density."
+DTS·17·08:
+  who: "Man who grew rich in trade away from home"
+  book: "Lost both parents and the ancestral estate; went away to do business and rose to great wealth and splendor"
+  point_title: "Three operational rules for extreme-value charts"
+  point: "Closing a set of extreme-value cases, this chart yields three operational rules: when one force is overcrowded (too strong), carve it down or channel it with a dike; when it holds an unchallenged monopoly (strong to the extreme), never suppress it—only feed its momentum; and when the day stem is cut off and surrounded (too weak or weak to the extreme), a forced reboot rarely works—the way out is to reformat and merge into the surrounding environment."
+DTS·17·09:
+  who: "Scholar who passed the provincial and jinshi exams in succession"
+  book: "Passed the entry-level, provincial, and jinshi exams and rose swiftly in office; later met bereavement and setbacks and died in a Bing-Wu 丙午 year"
+  point_title: "However vast the cluster, its lifeline is the pressure-relief valve"
+  point: "In an extreme cluster where Huo 火, Mu 木, or Tu 土 grows too strong, survival often hinges on a tiny pressure-relief valve (Shishang, the outward output port). In cloud-architecture terms, when lower-layer capacity bloats, guarding the API gateway and cache tier is guarding the lifeline: while the port holds, the system prints value; the moment it breaks, everything goes down."
+DTS·17·10:
+  who: "Entry-level graduate whose family estate declined"
+  book: "Inherited an ample estate and passed the entry-level exam, but fell short in the provincial exam; his fortune and affairs dwindled until he died"
+  point_title: "Across a single threshold, the strategy flips completely"
+  point: "Pairing the two Tu 土 charts sharpens the threshold boundary: when too strong (say Level 85, with a natal outlet), the cluster is congested and pressure must be vented along that gap; when strong to the extreme (Level 99, with zero control or drain), it has crystallized into a self-consistent sealed lattice—punching a leak cannot be undone. One threshold separates rescue from ruin."
+DTS·17·11:
+  who: "Man who once won both fame and fortune"
+  book: "Won fame and profit, then lost wife and children amid steady losses and died of a wind illness"
+  point_title: "Against an unstoppable flood, deploy a buffer—never hard resistance"
+  point: "Descriptions like 'resembles Huo 火,' 'resembles Mu 木,' or 'resembles Jin 金' do not mean a component physically mutates; they mean its survival protocol shifts under extremes. Tu 土 weakened until it fears a direct surge of Shui 水 like a tiny flame needs Mu 木 to absorb the rush. Before an unstoppable data flood, never fight it with a feeble shield (adding Huo 火 and Tu 土); deploy a Mu 木 buffer layer."
+DTS·17·12:
+  who: "Self-made tycoon"
+  book: "Calm early years, then bereavement and loss wiped out the family estate; later rose from nothing to over a hundred thousand, lost tens of thousands, and died in Wei 未"
+  point_title: "Never pit ordinary textbook logic against cluster scale"
+  point: "This string of extreme cases yields one engineering law: never pit feeble textbook logic (such as Tu 土 controlling Shui 水 or Huo 火 controlling Jin 金) against a force that has reached cluster scale. Once system parameters cross the critical threshold, ordinary generating-and-controlling rules are forcibly overwritten, and survival lies in adapting to the new regime."
+DTS·17·13:
+  who: "Official with a provincial-exam degree"
+  book: "Passed the entry-level and provincial exams early; suffered financial loss and grief, yet held an honorable, clean official post"
+  point_title: "Mu 木 Dayun both monetize output and act as a firewall"
+  point: "Here Mu 木 not only completes the monetization pipeline (Jin 金 generates Shui 水, Shui 水 generates Mu 木), it also serves as high-privilege antivirus defense. What this machine fears most is Tu 土 choking off Shui 水, and Mu 木 controls Tu 土: entering Jia-Yin 甲寅 and Yi-Mao 乙卯 Mu 木 Dayun erects a perimeter firewall that pulverizes any Tu 土 approaching the pipe—the craft of controlling Tu 土 to guard Shui 水."
+DTS·17·14:
+  who: "Wealthy man who entered office by purchasing rank"
+  book: "Ancestral estate lost; earned huge profits, purchased office, and won fame and wealth, then was dismissed over an offense, lost a fortune, and died in Mao 卯"
+  point_title: "At peak extreme strength, ordinary generating and controlling fail"
+  point: "Beginners assume Jin 金 controls Mu 木, so Mu 木 Dayun should harvest wealth (Caixing). Yet when Jin 金 reaches monopoly scale with no Shui 水 to vent it, it has no patience for routine monetization by control: any opposing force that approaches triggers a severe crash instead of revenue. Respecting extreme thresholds is the baseline of operations."
+DTS·17·15:
+  who: "Wealthy man who rose abruptly"
+  book: "Stalled in seeking degrees and achieved little at first; then rose abruptly to an ample estate before his death"
+  point_title: "Know when to abandon the rescue—only alignment brings life"
+  point: "The key to extreme charts is knowing when to abandon the rescue. Once the core node (the day stem Xin 辛 Jin 金) has been burned to ash and cannot even keep its form, any attempt to support or patch it triggers severe system conflict. Only by zeroing out its resistance and surging full speed with the Mu–Huo 木火 momentum that overwrote it can high-throughput success rise from the ashes."
+DTS·17·16:
+  who: "Man who lost his family estate, then entered office"
+  book: "Ruined the family estate completely; later gained ample income, entered office in Gui-Hai 癸亥 with both fame and profit, and was eventually dismissed"
+  point_title: "Never fetishize a component's default factory specs"
+  point: "Cases of too strong, strong to the extreme, too weak, and weak to the extreme all point to one philosophy: never fetishize a component's default factory specs (routine Wuxing generating and controlling). Under overwhelming data floods and cluster density, components harden, liquefy, turn to ash, or assimilate. Spotting that state transition and wiring interfaces and defenses to the new rules is real mastery."
+DTS·17·17:
+  who: "Official who achieved early success in youth"
+  book: "Won early official success with brilliant literary talent and a smooth career, then died upon entering the Bing 丙 Dayun"
+  point_title: "A frozen cluster with only one pressure-relief valve left"
+  point: "Shui 水 packed to excess behaves like an overcrowded, frozen system that can only be drained along its flow through its sole outlet, Yin 寅 Mu 木. While venting at full speed, the fatal hazard is a head-on thermal shock from the opposite direction (Bing 丙 Huo 火 colliding with the mass of Shui 水). Guarding that slender port and avoiding head-on instructions is the core rule for maintaining such a system."
+DTS·17·18:
+  who: "Man who prospered, then lost everything"
+  book: "Early bereavement; twenty splendid years of prosperity; then lost wife, children, and the entire estate, dying in poverty and grief"
+  point_title: "Past a critical scale threshold, old rules stop applying"
+  point: "All four pillars are Shui 水, strong to the extreme. Just as a large model crossing a critical parameter scale exhibits emergent behavior where earlier fine-tuning and pruning rules break down, a system that is merely too strong and congested needs pressure relief, whereas one strong to the extreme can only be fed along its surge and never trimmed against the grain."
+DTS·17·19:
+  who: "Prosperous householder who later fell into ruin"
+  book: "Early wealth, happy events, and an ample estate; minor losses without serious harm, followed by total household ruin and death"
+  point_title: "Two defense layers: perimeter interception, then triad conversion"
+  point: "Against hazardous Jin–Shui 金水 Dayun, the chart runs a two-tier defense straight out of software engineering: Bing 丙 and Ding 丁 Huo 火 on the stems act like an outer WAF firewall, intercepting Shen 申 and You 酉 Jin 金 on contact so they cannot generate Shui 水; Mao 卯 and Wei 未 in the branches act like persistent listeners, capturing incoming Hai 亥 Shui 水 into a Mu 木 triad and converting hostile traffic into fuel."
+DTS·17·20:
+  who: "Man who won both fame and fortune, then died ruined"
+  book: "Ample food and clothing early on, followed by full fame and profit, then financial ruin and death"
+  point_title: "Never trim extreme strength; never prop up extreme weakness"
+  point: "This closes the extreme-strength and extreme-weakness series with a master rule: when one force reaches monopoly scale, stop trying to prune or control it—supply aligned compute and outlets; when the core is weak to the point of submersion, stop patching it to force a rescue and let circuit-breaking degrade it into alignment with the dominant surge. Before overwhelming scale, let go of the urge to force a fix."
+DTS·18·01:
+  who: "Mr. Mo Baozhai"
+  book: "Mr. Mo Baozhai: deep insight and outstanding caliber; rose to high court rank among senior ministers, though with difficulty having heirs"
+  point_title: "The finest balance lets the system heal itself"
+  point: "No brute-force stacking of compute, no excess locks or firewalls (the chart contains no Tu 土 to block the flow); resilience comes from spontaneous coordination between the two ends (the distant Si–Hai 巳亥 clash removes Huo 火 and preserves Jin 金). Like the Kubernetes ethos, smart optimization clears lower-layer paths instead of piling on heavier middleware, letting the system balance load and heal itself."
+DTS·18·02:
+  who: "Circuit Intendant Wang"
+  book: "Circuit Intendant Wang: humble origins and crooked intent; rose from assistant official to circuit intendant through opportunity, lived in extravagance and flattery, and met disaster in Wei 未"
+  point_title: "Greed behaves like an unstoppable infinite recursion"
+  point: "The original commentary closes with a warning: unchecked desire is like a moth flying into the lamp until it burns, or a wine-loving ape beaten until it bleeds—an infinite recursion that ordinary debugging cannot fix. Contrasted with the previous chart, what decides final survival is underlying clarity and character boundaries, not a temporary burst of capacity."
+DTS·19·01:
+  who: "Transmission Commissioner from the Hanlin Academy"
+  book: "Entered via the Hanlin Academy and rose to Transmission Commissioner; lived without peril and enjoyed both fame and profit"
+  point_title: "Traffic spikes are not the threat—broken routing is"
+  point: "In a chart packed with Caixing and Guansha (heavy wealth and authority pressure), beginners panic over overload and rush to add Huo 火 for brute-force resistance. Here Yin 寅 Mu 木 serves as the router: incoming pressure flows like water through a hydroelectric dam, all converted into power that feeds the day stem. Traffic spikes are not the threat—broken routing is."
+DTS·19·03:
+  who: "Man who gained wealth and fortune, then lost his household"
+  book: "Sheltered by elders early and blessed with wealth and good fortune; then racked by losses and bereavement until his household was ruined and members died"
+  point_title: "Resources and ambition on hand, missing only the bridge to ground them"
+  point: "The chart holds resources (Mu 木), ambition and drive (Huo 火), and lucrative targets right in sight (Jin 金), yet lacks Tu 土 as middleware. With no router, traffic never reaches the endpoint, forcing brute-force effort until extreme Dayun snap cash flow and break up the household. The remedy is a partner or platform that supplies that missing link."
+DTS·19·04:
+  who: "Man who lost his estate and became a monk"
+  book: "Flourishing estate and imperial favor at first; then extraordinary losses, the deaths of a wife, two concubines, and four sons, utter loneliness, and tonsure as a monk"
+  point_title: "Never mistake plugin-driven prosperity for native resilience"
+  point: "Early prosperity depended on the Jin 金 Dayun plugin, which cleared the chart's bottleneck from outside; the natal architecture itself had zero fault tolerance for the Huo 火 Dayun that followed. Dispersing wealth and cutting load into a low-power quiet mode as favorable cycles waned might have averted catastrophe, had greed not blinded him."
+DTS·20·01:
+  who: "A circuit intendant"
+  book: "Passed the provincial exam early and rose in office to circuit intendant"
+  point_title: "The exact same four branches—their wiring decides life or failure"
+  point: "All four mutually clashing cardinal branches—Zi 子, Wu 午, Mao 卯, and You 酉—are present; whether they bring fortune or ruin depends on adjacency. Ordered cleanly along Jin 金, Shui 水, Mu 木, and Huo 火 without blockage, clashes turn into a smooth generating chain; rearrange You–Mao 酉卯 and Zi–Wu 子午 side by side, and the machine crashes on boot. Look not just at volatile hardware specs, but at how the interfaces are wired."
+DTS·20·02:
+  who: "A prefect"
+  book: "Earned consecutive exam degrees and rose in office to prefect"
+  point_title: "Do not destroy rivals—absorb them into your own chain"
+  point: "Against Qisha (acute threat or intense pressure), controlling it with Tu 土 is hard resistance—even winning carries heavy attrition. This chart takes the route of transforming Qisha to generate Yinxiao: Yin 寅 Mu 木 and Wei 未 Tu 土 never fight Hai 亥 Shui 水, absorbing it instead as fuel to nourish the day stem. Like a skilled strategist, it aligns incentives so a rival's resources become part of its own pipeline."
+DTS·20·03:
+  who: "Official who rose through military merit"
+  book: "Drifted unrewarded through hardship; met a rare opportunity, was posted to Shaanxi, won repeated military merit, and rose to vice-prefect"
+  point_title: "A deadlocked system requires a decisive hard cut"
+  point: "Chasing immediate revenue (strong Mu 木 as Caixing), the system wrecked its own protective moat (Tu 土 as Yinxiao), leaving the core exposed and producing nothing for half a lifetime. Once deadlocked like this, gentle mediation fails and only hard cutting by same-phase Jin 金 works: Geng-Shen 庚申 chops down Mu 木, freeing Tu 土 and opening the blockage."
+DTS·20·04:
+  who: "Man who squandered his ancestral estate"
+  book: "Squandered the ancestral estate, accomplished nothing, and died as Qisha grew stronger"
+  point_title: "The same bug—but no patch arrived in time"
+  point: "The exact same bug as the previous chart: Mu 木 (Caixing) feeds Huo 火 (Qisha) against the day stem while destroying the Tu 土 shield. The previous chart received the hard Geng-Shen 庚申 Jin 金 patch that excised the tumor; here the Wei 未 Tu 土 firewall switches sides and Dayun run straight through Shui 水 and Mu 木, feeding the virus endlessly. Weak at the core while chasing illusory gains, the system collapses under risk."
+DTS·21·01:
+  who: "A provincial-exam graduate"
+  book: "Passed the entry-level exam, became a stipend student, and passed the provincial exam; then his career stalled amid losses and bereavement before his death"
+  point_title: "Even a sound architecture fails when deployed in the wrong environment"
+  point: "The natal architecture has real quality: Ji 己 Tu 土 blocks Gui 癸 Shui 水 while Bing 丙 Huo 火 guards Yin 寅 Mu 木—placed in a southeastern Mu–Huo 木火 runtime, it would run like a flagship machine. Instead, Dayun deploy it into a hostile northwestern Jin–Shui 金水 environment, turning clever design into internal friction. Even a self-consistent product fails if launched into cycle headwinds."
+DTS·21·02:
+  who: "Provincial administration or judicial commissioner"
+  book: "Passed the entry-level exam and earned consecutive higher degrees, rising to provincial administration or judicial commissioner"
+  point_title: "Good Dayun beat a good chart: a second-tier build catching a tailwind"
+  point: "As the commentary notes, wealth and rank are framed by Geju, yet rise and fall turn wholly on Dayun. The previous case was elegant code shipped into a capital winter; this chart is rougher code that caught a massive tailwind (southeastern Mu–Huo 木火 Dayun) and rode the wave to high office. A second-tier architecture riding a tailwind often beats a first-tier build fighting headwinds."
+DTS·21·03:
+  who: "Official who earned an early jinshi degree"
+  book: "Earned the jinshi degree early, entered office, and won wide renown"
+  point_title: "Do not clash head-on—convert pressure into backing"
+  point: "Facing Qisha (fierce rivals or heavy pressure), chopping Mu 木 with Jin 金 is brute-force resistance that bleeds both sides. This chart uses higher-order tai chi defense: Wu 午 Huo 火 directly beneath the day stem (Yinxiao, standing for learning and benevolence) turns the surrounding mass of Mu 木 into support—as the text says, when Qisha runs rampant, one stroke of benevolence transforms them all. Outside, a storm rages; inside, the core stays calm."
+DTS·21·04:
+  who: "A jinshi graduate"
+  book: "Passed the provincial exam in Wu-Wu 戊午 and the jinshi exam in Ji-Chou 己丑; later lost his father, suffered a fire, and faced looming disaster"
+  point_title: "Never wire the base to power the enemy"
+  point: "In the previous chart, Huo 火 under the day stem turned every strike into its own power; here Shui 水 (Caixing) sits beneath the day stem, handing its leverage to the enemy and fueling Qisha. Taking on high-risk ventures for quick gain wins no lasting profit and lights the fuse instead. A system can lack explosive upside, but its base must never bury a time bomb wired to power the enemy."
+DTS·21·05:
+  who: "A provincial governor"
+  book: "Earned consecutive exam degrees, entered office early, rose to provincial governor, and crossed every peril as if on level ground"
+  point_title: "Matrix defense beats single-point defense"
+  point: "Earlier charts relied on a single Wu 午 Huo 火 or Yin 寅 Mu 木 node—if a clash knocks out that lone point, the system fails. Here the chart builds a cluster array: Shen 申, Zi 子, and Chen 辰 form a Shui 水 triad welding enemy, middleware, and database together, so any shock is absorbed across the whole network and converted into its own strength."
+DTS·21·06:
+  who: "A prominent exam-degree official"
+  book: "Earned consecutive exam degrees, won fame across officialdom, and brought glory to ancestors and descendants"
+  point_title: "A force sent to wreck the shield turns into fuel"
+  point: "Yin 寅 Mu 木 ought to break the protective Tu 土 (Yinxiao), yet the Yin–Wu–Xu 寅午戌 Huo 火 triad pulls it in and burns it into Huo 火 to bank up Tu 土—what the commentary calls support cleverly borrowed. In security architecture terms, as long as the lower protocol is strong enough, even hostile intrusions become compute fuel for the system."
+DTS·21·07:
+  who: "A circuit intendant"
+  book: "Twenty years of stalled exams and steady losses; then rose step by step to circuit intendant with fame and profit"
+  point_title: "Before a massive crisis, greed is the deadliest flaw"
+  point: "A chart packed with Qisha (Shui 水) relies wholly on Yinxiao (Mu 木, deep learning and principle) to transform the pressure. Jin 金 stands for Caixing: bringing in Jin 金 both hacks Mu 木 and feeds Shui 水, like compromising core standards for short-term wealth and being swallowed by crisis. This architecture strips out greed at the root, surviving Jin 金 Dayun temptations to reach high office once Huo 火 and Tu 土 arrive."
+DTS·21·08:
+  who: "A county magistrate"
+  book: "Earned consecutive exam degrees, served as county magistrate, and died in office"
+  point_title: "Why brute-force containment stopped at county magistrate"
+  point: "Facing heavy pressure, transforming Qisha acts like tai chi push-hands, turning rivals into assets and reaching circuit intendant; here, restraining Qisha relies on one lone Jia 甲 Mu 木 pressing down an entire chart of Wu 戊 Tu 土. The overhead is huge, ceiling stops at county magistrate, and fault tolerance is paper-thin: when one node props up everything, never provoke the massive lower environment."
+DTS·21·09:
+  who: "County magistrate with a provincial degree"
+  book: "Passed the provincial exam, endured twenty years of losses and setbacks, and was finally appointed county magistrate"
+  point_title: "Pinned down for twenty years—how he still bounced back"
+  point: "Charts that subdue rivals through raw capability swing sharply: Dayun feeding Huo 火 bring exam success, while Dayun feeding Jin 金 deliver immediate blows. Enduring twenty years of Shen 申 and You 酉 came down to a solid base at the hour branch (Yin 寅) and unyielding resolve (Bing 丙). As long as the core code is not wiped, catching the right tailwind lets it rise again."
+DTS·21·10:
+  who: "A prefect"
+  book: "Passed the provincial and jinshi exams in succession and rose to prefect"
+  point_title: "Against a raging flood, build a levee of matching scale"
+  point: "Among three charts that hold Qisha down by force, the first died guarding alone and the second fought a lifelong duel; here the defensive Wu-Xu 戊戌 Tu 土 is the natural counter to surging Ren-Zi 壬子 Shui 水, matching it in scale. When external crises surge, do not patch around the edges with stray code—deploy heavy armor of equal mass at the perimeter to hold the shock back."
+DTS·21·11:
+  who: "A prefect"
+  book: "Passed the entry-level and jinshi exams early; served as acting board secretary before going out as prefect"
+  point_title: "In a hard-confrontation chart, keep no middlemen"
+  point: "Pressed by two blazing summer Huo 火 pillars, the chart relies on pumped liquid cooling—Ren 壬 Shui 水 seated on Shen 申 in the year pillar—and better yet, zero Mu 木 so Shui 水 is never diverted and Huo 火 gains no ally. In hostile environments requiring head-on defense, drop illusions of peaceful mediation and strip out turncoat middle-layer code for minimal, full-power single-point defense."
+DTS·21·12:
+  who: "A prefect"
+  book: "Rose smoothly from county magistrate to department magistrate, assistant prefect, and prefect, enjoying ample fame and wealth"
+  point_title: "Lock the bug and the redundancy into mutual deadlock"
+  point: "In scorching midsummer Huo 火, the sole rescue module is Ren 壬 Shui 水. Wu 戊 Tu 土 would clog Shui 水, yet Gui 癸 Shui 水 binds it in a combination that refuses to transform because year branch Chou 丑 stores Shui 水—keeping both locked against each other while leaving Ren 壬 unhindered. Like exploiting a native deadlock between code paths, the bug and the redundancy neutralize each other to clear a highway for core execution."
+DTS·21·13:
+  who: "Ren Tieqiao himself (author of the book)"
+  book: "Ren Tieqiao's own chart: failed to win official rank or keep the estate; ruined by family upheaval, studied chart reading to earn a living after his father died"
+  point_title: "One character breaks the build—and forges a master theorist"
+  point: "His chart differs by a single character from the prefect's before him, yet the outcome was worlds apart. Candidly describing himself as blunt, proud, and incapable of fawning, he could not write smooth social compatibility shims. Having lived through losing an estate and being misled by empty flattery, he devoted himself to mastering the craft and wrote Ditiansui Chanwei."
+DTS·21·14:
+  who: "Provincial-exam graduate serving as prefectural assistant"
+  book: "Provincial-exam graduate; received imperial favor and served as assistant to a prefect"
+  point_title: "A hidden insider in the chart lowers the ceiling"
+  point: "The review endorses the commentary: Wu 戊 Tu 土 binds Gui 癸 Shui 水 so Shui 水 stays clear instead of colliding with Huo 火. It adds that natal Shen 申 Jin 金 acts as a deeply buried insider steadily feeding Shui 水, capping attainment just below the next upgrade without Jin 金. External Dayun can compensate, yet an internal flaw still limits peak throughput."
+DTS·21·15:
+  who: "Exam-degree frontier governor"
+  book: "Entered through consecutive exams; ranked among high court ministers, directed provincial administration, and commanded a strategic frontier"
+  point_title: "Masters look for what is absent from the chart"
+  point: "The commentary notes that having no Jin 金 makes this chart slightly superior to the last. Leaving Shen 申 in place was like leaving a backdoor open in the server room; removing Jin 金 altogether unplugs the malware's network cable—cutting off Shui 水's source and ensuring forty years of Mu–Huo 木火 Dayun convert cleanly without Jin 金 attacking Mu 木. That absence is the hidden key surpassing the prior chart."
+DTS·21·16:
+  who: "Provincial-exam graduate promoted to sub-prefect"
+  book: "Provincial-exam graduate who climbed steadily through official posts, rising from county magistrate to sub-prefect"
+  point_title: "Position dictates behavior: bound, yet untransformed"
+  point: "On the stems, Ren 壬 Shui 水 and Ding 丁 Huo 火 combine and would ordinarily transform into Mu 木, yet Ren 壬 sits squarely on Shen 申 Jin 金 as its source and binds without transforming—position dictates behavior. With Shui 水 in short supply, Ren 壬 binding the neighboring Ding 丁 also blocks a rival from taking a share, showcasing delicate structural balance."
+DTS·21·17:
+  who: "Imperial archivist and drafter of edicts"
+  book: "Entered office early, kept the archives, drafted imperial edicts, and served beside the emperor"
+  point_title: "Strong by native architecture, not Dayun rescue"
+  point: "The review highlights clean positioning and division of labor: Ji 己 Tu 土 handles perimeter diplomacy on the stems, binding Qisha and intercepting direct threats; Chen 辰 Tu 土 manages lower-layer logistics in the branches, giving Zhengguan a moist bed to grow. Inside and out work seamlessly with zero waste, needing no Dayun rescue like charts of extreme frost or flame."
+DTS·21·18:
+  who: "Early jinshi graduate"
+  book: "Selected early among top candidates and passed the metropolitan exam as a jinshi"
+  point_title: "One combination clears two hazards at once"
+  point: "Bing 丙 Huo 火 (hostile pressure) and Xin 辛 Jin 金 (rival for Caixing) combine and lock each other out. The review endorses the commentary: this is no mere weakening, but killing two birds with one stone—neutralizing the sharpest conflicts on the perimeter and leaving the day stem a clean Zhengguan seat and solid backing."
+DTS·21·19:
+  who: "County magistrate with a provincial degree"
+  book: "Provincial-exam graduate; never reached high court rank, yet served contentedly as county magistrate"
+  point_title: "Branches grant real office; stems cap the ceiling"
+  point: "Each Dayun pairs an upper stem with a lower branch. In Bing-Shen 丙申 and Ding-You 丁酉, branch Jin 金 favors official standing while stem Huo 火 presses down on Jin 金. Because Dayun act as a layered system, stem-branch friction trims attainment: the Jin 金 branches secured a real county magistracy, while the Huo 火 stems capped further promotion, leaving quiet contentment despite a modest ceiling."
+DTS·21·20:
+  who: "Capital official beside the emperor"
+  book: "Fulfilled ambitions young, advanced smoothly at court, and served beside the emperor"
+  point_title: "Not a wrecking clash, but precision demolition"
+  point: "Many assume late Shui 水 Dayun clashing Wu 午 Huo 火 will trigger crisis. Following the commentary's point on removing Caixing to protect Yinxiao, excess Huo 火 (Caixing) had been roasting protective You 酉 Jin 金 (Yinxiao), so Dayun Shui 水 clashes away the overheating Huo 火 and rescues the long-suppressed Yinxiao—precision demolition, not rebellion. Had Wu–Gui 戊癸 truly transformed into Huo 火, disaster would have followed."
+DTS·21·21:
+  who: "County magistrate with a jinshi degree"
+  book: "Passed the metropolitan exam as a jinshi and went out to govern a noted county"
+  point_title: "A surgical cut in the decisive year clears the impurity"
+  point: "The natal chart carries mixed Guansha, relying on Yin 寅 Mu 木 to turn Shui 水 pressure into support with zero Jin 金 breaking the channel. When Bing 丙 Dayun reaches the Ji-Si 己巳 Liunian, Ji 己 knocks out Gui 癸 while Si 巳 reinforces the base—performing a purification cut. As long as the Tongguan hub (Yin 寅) holds intact, the right timing node triggers an immediate upgrade."
+DTS·21·22:
+  who: "Prefect with a jinshi degree"
+  book: "Passed consecutive exams up to jinshi and went out to govern a major prefecture, winning both fame and profit"
+  point_title: "Soft transformation in the first half; hard mastery in the second"
+  point: "While Si 巳 and Hai 亥 clash, Mao 卯 buffers the blow and the Yin 寅 Dayun unties the clash through combination. Even more striking is the tactical shift: weak at first, the chart could only convert pressure into backing to win exam degrees; once its base thickened later, Geng 庚 and Xin 辛 Jin 金 subdued Guansha directly into executive power—evolving from patient mediation to decisive command."
+DTS·21·23:
+  who: "County magistrate with a jinshi degree"
+  book: "Passed the provincial exam and the jinshi exam in quick succession, then governed a county with ease"
+  point_title: "This clash is not a calamity—it is a scalpel"
+  point: "Clashes are reflexively feared as disasters, yet the review backs the commentary's counterintuitive call: in mixed Guansha, Zi 子 Shui 水 clashing away Wu 午 Huo 火 shuts down the redundant branch and clarifies Geju. Like targeted demolition, progress comes from absorbing productive destruction—provided a resilient anchor like You 酉 Jin 金 stands underneath."

@@ -41,6 +41,46 @@
     search.addEventListener("input", () => { st.q = search.value; render(); });
     render();
   }
-  function init() { document.querySelectorAll("[data-cards]").forEach(setup); }
+  function setupNotes(el) {
+    if (el.dataset.ready) return; el.dataset.ready = "1";
+    const bar = el.querySelector(".wp-notes-bar"), grid = el.querySelector(".wp-notes-grid"), empty = el.querySelector(".wp-notes-empty");
+    if (!bar || !grid) return;
+    const cards = [...grid.querySelectorAll(".wp-note-card")];
+    const search = bar.querySelector("input"), sel = bar.querySelector(".wp-notes-sel"), count = bar.querySelector(".wp-notes-count");
+    const st = { wx: "", kind: "", ch: "", q: "" };
+    cards.forEach((c) => { c._q = (c.dataset.q || "").toLowerCase(); });
+    bar.hidden = false;
+    function render() {
+      const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok = (!st.wx || c.dataset.wx === st.wx)
+          && (!st.kind || c.dataset.kind === st.kind)
+          && (!st.ch || c.dataset.ch === st.ch)
+          && words.every((w) => c._q.includes(w));
+        c.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (count) {
+        const allTpl = count.dataset.tplAll || "{n}", hitTpl = count.dataset.tplHit || "{k} / {n}";
+        count.textContent = (shown === cards.length ? allTpl : hitTpl).replace("{k}", String(shown)).replace("{n}", String(cards.length));
+      }
+    }
+    bar.querySelectorAll(".fc-chip[data-nk]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.nk; st[k] = st[k] === b.dataset.v ? "" : b.dataset.v;
+      bar.querySelectorAll('.fc-chip[data-nk="' + k + '"]').forEach((x) => {
+        const on = x.dataset.v === st[k]; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on));
+      });
+      render();
+    }));
+    if (sel) sel.addEventListener("change", () => { st.ch = sel.value; render(); });
+    if (search) search.addEventListener("input", () => { st.q = search.value; render(); });
+    render();
+  }
+  function init() {
+    document.querySelectorAll("[data-cards]").forEach(setup);
+    document.querySelectorAll("[data-notes-wall]").forEach(setupNotes);
+  }
   if (window.document$) window.document$.subscribe(init); else document.addEventListener("DOMContentLoaded", init);
 })();

@@ -95,12 +95,18 @@ LABELS = {
            "none": "暂无批注。", "example": "示例，待重写", "mine_badge": "✍️ 我的批注",
            "sec_notes": "随文与命例批注", "sec_reviews": "命例复盘",
            "featured_more": "读批注 →", "featured_review": "读复盘 →", "featured_book": "原批",
+           "passage_src": "原文", "search_ph": "搜编号、人物、原批、关键词、四柱…",
+           "all_kinds": "全部", "all_chaps": "全部篇目",
+           "count_all": "共 {n} 条批注", "count_hit": "{k} / {n} 条", "empty_hit": "没有匹配的批注。",
            "related": "相关命例", "tags": "结构标签"},
     "en": {"concepts": "Concepts", "cite": "Cite", "copied": "Citation copied", "history": "History",
            "id": "ID", "where": "Location", "kind": "Kind", "date": "Date", "excerpt": "Excerpt",
            "none": "No annotations yet.", "example": "Example; to be replaced", "mine_badge": "✍️ My note",
            "sec_notes": "Passage & chart notes", "sec_reviews": "Case reviews",
            "featured_more": "Read note →", "featured_review": "Read review →", "featured_book": "Book",
+           "passage_src": "Passage", "search_ph": "Search ID, person, quote, takeaway, pillars…",
+           "all_kinds": "All", "all_chaps": "All chapters",
+           "count_all": "{n} notes", "count_hit": "{k} / {n} notes", "empty_hit": "No matching notes.",
            "related": "Related", "tags": "Structure"},
 }
 
@@ -156,6 +162,8 @@ class Note:
 NOTES: dict[str, dict[str, Note]] = {"zh": {}, "en": {}}
 NOTE_LOC: dict[str, dict[str, str]] = {"zh": {}, "en": {}}
 FUPAN_CARDS: dict[str, dict] = {}
+FUPAN_CARDS_EN: dict[str, dict] = {}
+NAV_EN: dict[str, str] = {}
 VERIFIED_REVIEWS: set[str] = set()
 SYNC_STATUS: dict[str, list[str]] = {"missing_en": [], "related_unmatched": []}
 
@@ -291,15 +299,38 @@ def _load_chart_en(docs: str):
                     CHART_EN[cid] = body.strip()
 
 
+_NAV_EN_OVERRIDES = {"震兑": "Zhen 震 and Dui 兑", "坎离": "Kan 坎 and Li 离"}
+
+
 def _load_fupan_cards(docs: str):
     FUPAN_CARDS.clear()
-    p = os.path.join(os.path.dirname(os.path.abspath(docs)), "data", "fupan-cards.yml")
-    if not os.path.isfile(p):
-        return
+    FUPAN_CARDS_EN.clear()
+    NAV_EN.clear()
+    root = os.path.dirname(os.path.abspath(docs))
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     import yaml
-    with open(p, encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
-    FUPAN_CARDS.update(data)
+    p = os.path.join(root, "data", "fupan-cards.yml")
+    if os.path.isfile(p):
+        with open(p, encoding="utf-8") as f:
+            FUPAN_CARDS.update(yaml.safe_load(f) or {})
+    pe = os.path.join(root, "data", "fupan-cards.en.yml")
+    if not os.path.isfile(pe):
+        pe = os.path.join(repo_root, "data", "fupan-cards.en.yml")
+    if os.path.isfile(pe):
+        with open(pe, encoding="utf-8") as f:
+            FUPAN_CARDS_EN.update(yaml.safe_load(f) or {})
+    mk = os.path.join(root, "mkdocs.yml")
+    if not os.path.isfile(mk):
+        mk = os.path.join(repo_root, "mkdocs.yml")
+    if os.path.isfile(mk):
+        with open(mk, encoding="utf-8") as f:
+            mk_data = yaml.load(f, Loader=yaml.BaseLoader) or {}
+        for plug in mk_data.get("plugins") or []:
+            if isinstance(plug, dict) and "i18n" in plug:
+                for lang_cfg in (plug["i18n"] or {}).get("languages") or []:
+                    if isinstance(lang_cfg, dict) and lang_cfg.get("locale") == "en":
+                        NAV_EN.update(lang_cfg.get("nav_translations") or {})
+    NAV_EN.update(_NAV_EN_OVERRIDES)
 
 
 def _split_sidecar_sections(raw: str) -> list[tuple[str, str]]:
@@ -634,7 +665,9 @@ def _all(lang: str) -> list[Note]:
     merged = dict(NOTES["zh"])
     if lang == "en":
         merged.update(NOTES["en"])
-    return sorted(merged.values(), key=lambda n: (n.meta.get("date", ""), n.id), reverse=True)
+    items = sorted(merged.values(), key=lambda n: (n.meta.get("kind") == "复盘", n.id))
+    items.sort(key=lambda n: n.meta.get("date", ""), reverse=True)
+    return items
 
 
 def _all_mine(lang: str) -> list[Note]:
@@ -769,15 +802,22 @@ def _table(notes: list[Note], page, lang: str) -> str:
     return "\n".join(rows)
 
 
-def _notes_index(page, lang: str) -> str:
-    L = LABELS[lang]
-    mine = _all_mine(lang)
-    short = [n for n in mine if n.meta.get("kind") != "复盘"]
-    revs = [n for n in mine if n.meta.get("kind") == "复盘"]
-    if short:
-        sec_r = f"{L['sec_reviews']}（{len(revs)}）" if lang == "zh" else f"{L['sec_reviews']} ({len(revs)})"
-        return f"## {L['sec_notes']}\n\n{_table(short, page, lang)}\n\n## {sec_r}\n\n{_table(revs, page, lang)}"
-    return _table(revs, page, lang)
+_BOOK_NAME = {"ditiansui": ("滴天髓", "Di Tian Sui"), "qianli": ("千里命稿", "Qianli Minggao")}
+_WX_LABELS = {"zh": ["木", "火", "土", "金", "水"], "en": ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"]}
+
+
+def _chap_info(src: str, raw_title: str, lang: str) -> tuple[str, str, str]:
+    chap_zh = t2s(raw_title or src)
+    chap_en = NAV_EN.get(chap_zh, chap_zh)
+    chap_disp = chap_en if lang == "en" else chap_zh
+    m_dts = re.match(r"ditiansui/[^/]+/(\d+)-", src)
+    if m_dts:
+        num = m_dts.group(1)
+        return f"DTS·{num}", chap_disp, f"{num} {chap_disp}"
+    if src.startswith("qianli/"):
+        bk = "Qianli Minggao" if lang == "en" else "千里命稿"
+        return f"QLMG·{src[:-3].rsplit('/', 1)[-1]}", chap_disp, f"{bk} · {chap_disp}"
+    return f"DOC·{src}", chap_disp, chap_disp
 
 
 def _pillar_pills(pillars: list) -> str:
@@ -787,70 +827,180 @@ def _pillar_pills(pillars: list) -> str:
     ) + "</div>"
 
 
-def _featured_notes(page, lang: str) -> str:
+def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple[str, dict]:
     L = LABELS[lang]
     here = _src_of(page)
     e = html.escape
-    cards = []
+    is_rev = note.meta.get("kind") == "复盘"
+    cid = note.meta.get("chart", "")
+    ch = (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)) if cid else None
+    fc = FUPAN_CARDS.get(cid, {}) if cid else {}
+    fc_en = (FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})) if cid else {}
+    pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
+    src_ref = ch.src if ch else note.src
+    title_ref = ch.title if ch else note.title
+    chap_key, chap_disp, chap_opt = _chap_info(src_ref, title_ref, lang)
+    chap_zh = t2s(title_ref or src_ref)
+    chap_en = NAV_EN.get(chap_zh, chap_zh)
+    wx_idx = str(ch.day // 2) if ch and ch.day is not None else ""
 
+    qs_zh = list(dict.fromkeys(b["quote"] for b in (fc.get("book") or []) if b.get("quote")))
+    quote_plain = ""
+    quote_html = ""
+    if is_rev:
+        if lang == "en":
+            who = fc_en.get("who") or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else note.title)
+            quote_plain = fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else "")
+            if quote_plain:
+                quote_html = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>{e(quote_plain)}</div>'
+            pt_title = fc_en.get("point_title") or fc_en.get("title", "")
+            pt_body = fc_en.get("point", "") or _excerpt(note.body, 200)
+            base_foot = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}" if ch and ch.day is not None else ""
+            foot_label = " · ".join(x for x in (base_foot, chap_disp if show_chapter else "") if x)
+        else:
+            who = fc.get("who") or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else t2s(note.title))
+            quote_plain = t2s("……".join(qs_zh[:2])) if qs_zh else (_excerpt(t2s(ch.body), 48) if ch and ch.body else "")
+            if quote_plain:
+                quote_html = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>「{e(quote_plain)}」</div>'
+            pt_title = fc.get("point_title", "")
+            pt_body = fc.get("point", "") or _excerpt(note.body, 110)
+            base_foot = f"{GAN[ch.day]}日 · {ZHI[ch.month]}月" if ch and ch.day is not None else ""
+            foot_label = " · ".join(x for x in (base_foot, chap_disp if show_chapter else "") if x)
+        href = _href(here, note.src)
+        more_lbl = L["featured_review"]
+        card_kind = "review"
+    else:
+        bkey = note.src.split("/", 1)[0] if "/" in note.src else ""
+        book_lbl = _BOOK_NAME.get(bkey, ("", ""))[1 if lang == "en" else 0]
+        if ch:
+            who = (fc_en.get("who") if lang == "en" else fc.get("who")) or ch.meta.get("who") or _gz_line(ch)
+        else:
+            who = f"{book_lbl} · {chap_disp}" if book_lbl and book_lbl not in chap_disp else chap_disp
+        if note.snippet:
+            quote_plain = t2s(note.snippet)
+            quote_html = f'<div class="wp-nc-q"><span>{L["passage_src"]} · </span>「{e(quote_plain)}」</div>'
+        elif ch:
+            if lang == "en":
+                quote_plain = fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else _excerpt(t2s(ch.body), 48))
+                if quote_plain:
+                    quote_html = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>{e(quote_plain)}</div>'
+            else:
+                quote_plain = t2s("……".join(qs_zh[:2])) if qs_zh else _excerpt(t2s(ch.body), 48)
+                if quote_plain:
+                    quote_html = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>「{e(quote_plain)}」</div>'
+        pt_title = note.meta.get("rtitle", "")
+        if not pt_title:
+            meta_bits = [
+                f"{CL[lang][k]}：{note.meta[k]}" if lang == "zh" else f"{CL[lang][k]}: {note.meta[k]}"
+                for k in ("geju", "yong", "agree") if note.meta.get(k)
+            ]
+            if meta_bits:
+                pt_title = " · ".join(meta_bits)
+            elif note.structure_tags:
+                pt_title = " · ".join(note.structure_tags)
+        pt_body = _excerpt(note.body, 140 if lang == "zh" else 220)
+        if ch and ch.day is not None:
+            base_foot = (f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}" if lang == "en"
+                         else f"{GAN[ch.day]}日 · {ZHI[ch.month]}月")
+            foot_label = " · ".join(x for x in (base_foot, chap_disp if show_chapter else "") if x)
+        else:
+            foot_label = " · ".join(x for x in (chap_disp if not ch else "", note.meta.get("date", "")) if x)
+        href = f"{_href(here, note.src)}#{note.anchor}"
+        more_lbl = L["featured_more"]
+        card_kind = "note"
+
+    gz = "".join(GAN[s] + ZHI[b] for s, b in ch.pillars) if ch and len(ch.pillars) == 4 else ""
+    q_parts = [note.id, cid, who, quote_plain, pt_title, pt_body, chap_zh, chap_en,
+               foot_label, note.meta.get("date", ""), gz, " ".join(note.concepts), " ".join(note.structure_tags)]
+    q_str = " ".join(" ".join(x for x in q_parts if x).split()).lower()
+    card_html = (
+        f'<a class="wp-note-card" href="{href}" data-kind="{card_kind}" data-wx="{wx_idx}" data-ch="{e(chap_key)}" data-q="{e(q_str)}">'
+        f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(note.id)}</code>{pl}</div>'
+        f'<div class="wp-nc-who">{e(who)}</div>'
+        f'{quote_html}'
+        + (f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else "")
+        + f'<div class="wp-nc-body">{e(pt_body)}</div>'
+        f'<div class="wp-nc-foot"><span>{e(foot_label)}</span><b>{more_lbl}</b></div>'
+        f'</a>'
+    )
+    meta = {"kind": card_kind, "wx": wx_idx, "ch": chap_key, "ch_opt": chap_opt}
+    return card_html, meta
+
+
+def _notes_index(page, lang: str) -> str:
+    L = LABELS[lang]
+    e = html.escape
+    mine = [n for n in _all_mine(lang) if n.meta.get("status") not in ("示例", "example")]
+    if not mine:
+        return f'<p class="wp-notes-empty">{e(L["none"])}</p>'
+    cards, metas = [], []
+    for n in mine:
+        chtml, m = _note_card(n, page, lang, show_chapter=True)
+        cards.append(chtml)
+        metas.append(m)
+
+    kind_counts = {}
+    wx_counts = {}
+    ch_map: dict[str, tuple[str, int]] = {}
+    for m in metas:
+        kind_counts[m["kind"]] = kind_counts.get(m["kind"], 0) + 1
+        if m["wx"]:
+            wx_counts[m["wx"]] = wx_counts.get(m["wx"], 0) + 1
+        prev_lbl, prev_n = ch_map.get(m["ch"], (m["ch_opt"], 0))
+        ch_map[m["ch"]] = (prev_lbl, prev_n + 1)
+
+    kind_html = ""
+    if len(kind_counts) > 1:
+        k_all = f'<button type="button" class="fc-chip on" data-nk="kind" data-v="" aria-pressed="true">{e(L["all_kinds"])}<em>{len(mine)}</em></button>'
+        k_note = f'<button type="button" class="fc-chip" data-nk="kind" data-v="note" aria-pressed="false">{e(L["sec_notes"])}<em>{kind_counts["note"]}</em></button>'
+        k_rev = f'<button type="button" class="fc-chip" data-nk="kind" data-v="review" aria-pressed="false">{e(L["sec_reviews"])}<em>{kind_counts["review"]}</em></button>'
+        kind_html = f'<div class="wp-notes-kinds">{k_all}{k_note}{k_rev}</div>'
+
+    wx_chips = "".join(
+        f'<button type="button" class="fc-chip" data-nk="wx" data-v="{i}" aria-pressed="false">'
+        f'<i class="wx{i}"></i>{e(_WX_LABELS[lang][i])}<em>{wx_counts[str(i)]}</em></button>'
+        for i in range(5) if wx_counts.get(str(i))
+    )
+    ch_opts = "".join(
+        f'<option value="{e(k)}">{e(lbl)} ({cnt})</option>'
+        for k, (lbl, cnt) in sorted(ch_map.items())
+    )
+    bar = (
+        f'<div class="wp-notes-bar" hidden>'
+        f'<input type="search" placeholder="{e(L["search_ph"])}" aria-label="{e(L["search_ph"])}">'
+        f'{kind_html}'
+        f'<div class="wp-notes-wx">{wx_chips}</div>'
+        f'<select class="wp-notes-sel" aria-label="{e(L["all_chaps"])}"><option value="">{e(L["all_chaps"])}</option>{ch_opts}</select>'
+        f'<span class="wp-notes-count" data-tpl-all="{e(L["count_all"])}" data-tpl-hit="{e(L["count_hit"])}">{e(L["count_all"].format(n=len(mine)))}</span>'
+        f'</div>'
+    )
+    return (
+        f'<div class="wp-notes-wall" data-notes-wall>{bar}'
+        f'<div class="wp-notes-grid">{"".join(cards)}</div>'
+        f'<p class="wp-notes-empty" hidden>{e(L["empty_hit"])}</p></div>'
+    )
+
+
+def _concept_notes_grid(concept: str, page, lang: str) -> str:
+    L = LABELS[lang]
+    sel = [n for n in _all_mine(lang) if concept in n.concepts and n.meta.get("status") not in ("示例", "example")]
+    if not sel:
+        return f'<p class="wp-notes-empty">{html.escape(L["none"])}</p>'
+    return '<div class="wp-notes-grid">' + "".join(_note_card(n, page, lang, show_chapter=True)[0] for n in sel) + "</div>"
+
+
+def _featured_notes(page, lang: str) -> str:
+    cards = []
     shorts = [n for n in _all_mine(lang)
               if n.meta.get("kind") != "复盘" and n.meta.get("status") not in ("示例", "example")]
     for n in shorts[:2]:
-        cid = n.meta.get("chart", "")
-        ch = (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)) if cid else None
-        pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
-        head_title = (ch.meta.get("who") or _gz_line(ch)) if ch else n.title
-        quote = ""
-        if n.snippet:
-            quote = f'<div class="wp-nc-q">「{e(t2s(n.snippet))}」</div>'
-        elif ch and ch.body:
-            quote = f'<div class="wp-nc-q">「{e(_excerpt(t2s(ch.body), 48))}」</div>'
-        href = f"{_href(here, n.src)}#{n.anchor}"
-        cards.append(
-            f'<a class="wp-note-card" href="{href}">'
-            f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(n.id)}</code>{pl}</div>'
-            f'<div class="wp-nc-who">{e(head_title)}</div>'
-            f'{quote}'
-            f'<div class="wp-nc-body">{e(_excerpt(n.body, 110))}</div>'
-            f'<div class="wp-nc-foot"><span>{e(n.title)}</span><b>{L["featured_more"]}</b></div>'
-            f'</a>'
-        )
-
+        cards.append(_note_card(n, page, lang, show_chapter=False)[0])
     for cid in FEATURED_CHARTS:
         if len(cards) >= 4:
             break
-        ch = CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)
         rev = NOTES[lang].get(f"{cid}·r") or NOTES["zh"].get(f"{cid}·r")
-        if not ch or not rev:
-            continue
-        fc = FUPAN_CARDS.get(cid, {})
-        pl = _pillar_pills(ch.pillars) if len(ch.pillars) == 4 else ""
-        if lang == "en":
-            en_info = FEATURED_EN[cid]
-            who = en_info["who"]
-            quote = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>{e(en_info["book"])}</div>'
-            pt_title = en_info["title"]
-            pt_body = en_info["point"]
-            foot_label = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}"
-        else:
-            who = fc.get("who") or ch.meta.get("who") or _gz_line(ch)
-            qs = list(dict.fromkeys(b["quote"] for b in (fc.get("book") or []) if b.get("quote")))
-            quote = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>「{e(t2s("……".join(qs[:2])))}」</div>' if qs else ""
-            pt_title = fc.get("point_title", "")
-            pt_body = fc.get("point", "") or _excerpt(rev.body, 110)
-            foot_label = f"{GAN[ch.day]}日 · {ZHI[ch.month]}月"
-        href = f"{_href(here, rev.src)}"
-        cards.append(
-            f'<a class="wp-note-card" href="{href}">'
-            f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(rev.id)}</code>{pl}</div>'
-            f'<div class="wp-nc-who">{e(who)}</div>'
-            f'{quote}'
-            + (f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else "")
-            + f'<div class="wp-nc-body">{e(pt_body)}</div>'
-            f'<div class="wp-nc-foot"><span>{e(foot_label)}</span><b>{L["featured_review"]}</b></div>'
-            f'</a>'
-        )
-
+        if rev and (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)):
+            cards.append(_note_card(rev, page, lang, show_chapter=False)[0])
     return '<div class="wp-notes-grid">' + "".join(cards) + "</div>"
 
 
@@ -882,12 +1032,11 @@ def on_page_markdown(markdown, page, config, files, **kw):
     for kind in set(re.findall(r"<!-- 命例:(\S+?) -->", markdown)):
         markdown = markdown.replace(f"<!-- 命例:{kind} -->", _chart_index(kind, page, lang))
     if "<!-- 注释索引 -->" in markdown:
-        markdown = markdown.replace("<!-- 注释索引 -->", _notes_index(page, lang))
+        markdown = markdown.replace("<!-- 注释索引 -->", '<div data-notes-index="1"></div>')
     if "<!-- 精选批注 -->" in markdown:
         markdown = markdown.replace("<!-- 精选批注 -->", '<div data-featured-notes="1"></div>')
     for m in set(re.findall(r"<!-- 注释:(\S+?) -->", markdown)):
-        sel = [n for n in _all_mine(lang) if m in n.concepts]
-        markdown = markdown.replace(f"<!-- 注释:{m} -->", _table(sel, page, lang))
+        markdown = markdown.replace(f"<!-- 注释:{m} -->", f'<div data-concept-notes="{html.escape(m)}"></div>')
     for cid in set(re.findall(r"<!-- 命例卡:(\S+?) -->", markdown)):
         ch = charts.get(cid)
         card = _render_chart(ch, page, lang, embed=True, config=config) if ch else f"`{cid}`"
@@ -951,9 +1100,14 @@ def _rewrite(html_text: str, conv, strip_ids=False) -> str:
 
 
 def on_page_content(html_text, page, config, files, **kw):
-    """Inject featured cards after markdown parsing, and build a simplified reading copy for traditional texts."""
+    """Inject featured/notes cards after markdown parsing, and build a simplified reading copy for traditional texts."""
+    lang = _lang(config)
     if '<div data-featured-notes="1"></div>' in html_text:
-        html_text = html_text.replace('<div data-featured-notes="1"></div>', _featured_notes(page, _lang(config)))
+        html_text = html_text.replace('<div data-featured-notes="1"></div>', _featured_notes(page, lang))
+    if '<div data-notes-index="1"></div>' in html_text:
+        html_text = html_text.replace('<div data-notes-index="1"></div>', _notes_index(page, lang))
+    for full_tag, concept_esc in re.findall(r'(<div data-concept-notes="([^"]+)"></div>)', html_text):
+        html_text = html_text.replace(full_tag, _concept_notes_grid(html.unescape(concept_esc), page, lang))
     if str(page.meta.get("底本", "")) not in ("繁体", "繁"):
         return html_text
     L = CL[_lang(config)]

@@ -153,7 +153,13 @@ def check() -> list[str]:
     mine_zh = {n.id for n in A._all_mine("zh") if n.meta.get("kind") == "复盘"}
     assert mine_zh == verified_ids, f"Mismatch with whitelist: {len(mine_zh)}"
     assert all(n.meta.get("source") != "补编" for n in A._all_mine("zh"))
-    assert "补编" not in A._notes_index(_make_page("notes.md", "我的批注"), "zh")
+    idx_zh = A._notes_index(_make_page("notes.md", "我的批注"), "zh")
+    idx_en = A._notes_index(_make_page("notes.en.md", "My Notes"), "en")
+    assert "补编" not in idx_zh
+    assert 'class="wp-notes-grid"' in idx_zh and idx_zh.count('class="wp-note-card"') == 144
+    assert 'class="wp-notes-grid"' in idx_en and idx_en.count('class="wp-note-card"') == 144
+    assert idx_zh.index("乾隆皇帝") < idx_zh.index("某京官")
+    assert idx_en.index("The Qianlong Emperor") < idx_en.index("A Hanlin official at the capital")
     ok.append("四层隔离与白名单：144 篇亲笔复盘均与 annotations/verified_reviews.yml 一致，未混入 152 篇补编")
 
     # 2. Layer boundary enforcement & missing provenance guards
@@ -215,6 +221,9 @@ def check() -> list[str]:
         rendered_1 = A._render(n1, _make_page(n1.src, n1.title), cfg, "zh")
         assert '<span class="anno-tag">显隐关系</span>' in rendered_1
         assert "[DTS·05·01]" in rendered_1
+        side_idx = A._notes_index(_make_page("notes.md", "我的批注"), "zh")
+        assert "#dts-04-1-a" in side_idx and "#qlmg-1-01-a" in side_idx
+        assert side_idx.index("#dts-04-1-a") < side_idx.index("乾隆皇帝")
         pos_orig = ((n1.src, n1.anchor), (n2.src, n2.anchor))
 
         # (a) Insert new notes before existing ones

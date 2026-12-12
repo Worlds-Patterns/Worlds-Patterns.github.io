@@ -406,6 +406,34 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
             jy_raw = re.sub(r"(?m)^### \d+\. [甲-癸][木-水] —— ", "### ", jy_raw)
             targets.append((jy_norm, jy_raw, False, "primer"))
 
+    fc_zh_path = os.path.join(ROOT, "data", "fupan-cards.yml")
+    fc_en_path = os.path.join(ROOT, "data", "fupan-cards.en.yml")
+    fc_en_norm = "data/fupan-cards.en.yml"
+    if norm_only is None or fc_en_norm in norm_only:
+        if not os.path.isfile(fc_en_path):
+            errors.append(f"[cards-en] Missing translation file: {fc_en_norm}")
+        else:
+            with open(fc_zh_path, encoding="utf-8") as f:
+                fc_zh = yaml.safe_load(f) or {}
+            with open(fc_en_path, encoding="utf-8") as f:
+                fc_en = yaml.safe_load(f) or {}
+            missing_cards = [k for k in fc_zh if k not in fc_en]
+            if missing_cards:
+                errors.append(f"[cards-en] {fc_en_norm}: missing {len(missing_cards)} card key(s): {missing_cards[:5]}")
+            for cid, entry in fc_en.items():
+                if not isinstance(entry, dict):
+                    errors.append(f"[cards-en] {fc_en_norm}#{cid}: entry must be a mapping")
+                    continue
+                vals = []
+                for fld in ("who", "book", "point_title", "point"):
+                    val = str(entry.get(fld) or "").strip()
+                    if not val:
+                        errors.append(f"[cards-en] {fc_en_norm}#{cid}: missing non-empty '{fld}'")
+                    else:
+                        vals.append(val)
+                if vals:
+                    targets.append((f"{fc_en_norm}#{cid}", "\n".join(vals), False, "card"))
+
     for label, raw, is_meta, kind in targets:
         clean = _strip_ignored_blocks(raw)
 
@@ -508,6 +536,8 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         ("site/en/ditiansui/tongshen/index.html", ("Tongshen Lun", "The Way of Heaven")),
         ("site/index.html", ("参天栋梁", "读完整张卡", "阳干 · 第")),
         ("site/jiangyi/tiangan/index.html", ("参天栋梁", "阳干 · 第", "物象与人体")),
+        ("site/notes/index.html", ("wp-notes-grid", "wp-note-card", "乾隆皇帝", "同样四冲，为什么他成大器？", "读复盘 →")),
+        ("site/en/notes/index.html", ("wp-notes-grid", "wp-note-card", "The Qianlong Emperor", "Why do the same four clashes produce a great ruler here?", "Read review →")),
     ]
     for rel, needles in checks:
         p = os.path.join(ROOT, rel)
@@ -533,6 +563,14 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             for leaked in ("参天栋梁", "物象与人体", "生克制化", "读完整张卡", "阳干 · 第", "第 1 组"):
                 if leaked in etxt:
                     errors.append(f"[built] {en_rel}: untranslated Chinese primer string {leaked!r} leaked into English HTML")
+
+    en_notes_p = os.path.join(ROOT, "site", "en", "notes", "index.html")
+    if os.path.isfile(en_notes_p):
+        with open(en_notes_p, encoding="utf-8") as f:
+            entxt = f.read()
+        for leaked in ("我的批注", "原批 ·", "读复盘", "读批注", "全部篇目", "共 144"):
+            if leaked in entxt:
+                errors.append(f"[built] site/en/notes/index.html: Chinese UI label {leaked!r} leaked into English notes page")
 
     all_fupan = sorted(glob.glob(os.path.join(ROOT, "docs", "ditiansui", "fupan", "*.en.md")))
     case_stems = [
