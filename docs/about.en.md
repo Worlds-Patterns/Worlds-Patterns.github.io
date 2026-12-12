@@ -1,5 +1,7 @@
 # About
 
+<!-- 作者简介卡 -->
+
 I enjoy studying structure and patterns in the world, and have a longstanding interest in classical Chinese symbol systems. In my spare time I read traditional fate-calculation (*bazi*) texts, read charts myself, and record notes on the source passages and historical cases.
 
 **Worlds & Patterns** starts from discrete mathematics to re-examine Yin and Yang 阴阳 ($\mathbb{Z}_2$), Bagua 八卦 ($\{0,1\}^3$), Wuxing 五行 ($\mathbb{Z}_5$), and Ganzhi 干支 ($\mathbb{Z}_2\times\mathbb{Z}_5$, $\mathbb{Z}_{12}$), alongside my annotations on classical books, historical case reviews, and computational experiments.
@@ -16,6 +18,7 @@ The site is organized into three interconnected areas:
 
 - GitHub: [Worlds-Patterns](https://github.com/Worlds-Patterns)
 - Home: [sundekun.com](https://sundekun.com)
+- AI for Science: [AI4S.fyi](https://ai4s.fyi)
 
 ## Personal & non-commercial
 

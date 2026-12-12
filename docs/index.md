@@ -17,6 +17,8 @@ hide:
 <p class="wp-lead">这个网站从离散数学出发，重新理解阴阳、八卦、五行与干支的结构，同时收录我的古书批注、命例复盘和一些计算实验。</p>
 <p class="wp-sub">纯属个人兴趣，可以给朋友和朋友的朋友看，不接单算命，不提供付费咨询。 · <a href="en/">English →</a></p>
 
+<!-- 作者徽章 -->
+
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 结构</a><a class="wp-cta ghost" href="#annotations">📖 阅读</a><a class="wp-cta ghost" href="#exploration">🧪 探索</a></div>
 
 </div>
@@ -166,9 +168,19 @@ hide:
 
 我平时自己也会算一些八字，所以把读古书与复盘命例时对原批的推敲、认同与不同看法直接记在书边，每条批注都保留固定编号与修订记录。
 
+<div class="wp-subhead">🕒 最近批注 · 持续更新</div>
+
+<!-- 首页最近批注 -->
+
+<div class="wp-subhead">⭐ 精选复盘</div>
+
 <!-- 精选批注 -->
 
-[全部我的批注 →](notes.md) · [滴天髓命例复盘（144 篇） →](ditiansui/fupan/index.md)
+<div class="wp-subhead">⚖️ 毫厘千里 · 对照命例</div>
+
+<!-- 首页对照预览 -->
+
+[进入「我的批注」专栏 →](notes.md) · [滴天髓命例复盘（144 篇） →](ditiansui/fupan/index.md) · [全部对照命例 →](ditiansui/duizhao.md)
 
 </div>
 

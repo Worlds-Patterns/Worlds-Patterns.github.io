@@ -28,6 +28,7 @@ ZHI_WX = dict(zip(ZHI, "水土木木土火火土金金土水"))
 Y = {"吉": 6, "平": 17, "凶": 28}
 V = {"吉": "vg", "平": "vp", "凶": "vx"}
 _cards = []
+_cards_en = {}
 _book, _pairs = {}, []
 
 
@@ -36,6 +37,11 @@ def on_pre_build(config, **kw):
     root = os.path.dirname(os.path.abspath(docs))
     with open(os.path.join(root, "data", "fupan-cards.yml"), encoding="utf-8") as f:
         data = yaml.safe_load(f)
+    en_path = os.path.join(root, "data", "fupan-cards.en.yml")
+    _cards_en.clear()
+    if os.path.isfile(en_path):
+        with open(en_path, encoding="utf-8") as f:
+            _cards_en.update(yaml.safe_load(f) or {})
     pillars = {}
     for f in glob.glob(os.path.join(docs, "ditiansui", "*", "*.md")):
         if f.endswith(".en.md"):
@@ -146,7 +152,28 @@ def _card(c, chap) -> str:
 
 
 REGION = {b: "东南西北"[((i - 2) % 12) // 3] for i, b in enumerate(ZHI)}   # 大运所走的方：寅卯辰东 巳午未南 申酉戌西 亥子丑北
+REG_EN = {"东": "E", "南": "S", "西": "W", "北": "N"}
 REG_WX = {"东": 0, "南": 1, "西": 3, "北": 4}
+POS_EN = ["Year Stem", "Year Branch", "Month Stem", "Month Branch", "Day Stem", "Day Branch", "Hour Stem", "Hour Branch"]
+GAN_PY_MAP = dict(zip(GAN, ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"]))
+ZHI_PY_MAP = dict(zip(ZHI, ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"]))
+SAID_EN = {
+    "大同小异": "Book note: closely similar",
+    "两造合观": "Book note: paired together",
+    "与前造对照": "Book note: contrasted with preceding chart",
+    "只换一时": "Book note: one birth hour apart",
+}
+
+
+def _said_en(said: str) -> str:
+    if said in SAID_EN:
+        return SAID_EN[said]
+    m = re.match(r"只换一(.)字", said or "")
+    if m:
+        ch = m.group(1)
+        py = GAN_PY_MAP.get(ch) or ZHI_PY_MAP.get(ch) or ""
+        return f"Book note: one character changed ({py} {ch})".strip()
+    return f"Book note: {said}" if said else "Paired in the book"
 
 
 def _forward(c) -> bool:
@@ -172,7 +199,7 @@ def _opposite(by) -> list:
     return [dict(a=a, b=b) for _, a, b in sorted(out)]
 
 
-def _side(c, other) -> str:
+def _side(c, other, lang: str = "zh") -> str:
     e = html.escape
     fa, fb = "".join(c["pillars"]), "".join(other["pillars"])
     pl = ""
@@ -180,65 +207,116 @@ def _side(c, other) -> str:
         g, z = p[0], p[1]
         pl += (f'<div class="fc-pl{" day" if i == 2 else ""}"><b class="wx{WX[GAN_WX[g]]}{" df" if fa[2 * i] != fb[2 * i] else ""}">{g}</b>'
                f'<b class="wx{WX[ZHI_WX[z]]}{" df" if fa[2 * i + 1] != fb[2 * i + 1] else ""}">{z}</b></div>')
-    return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{html.escape(" · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))) or "原批未载结局")}</em></span>'
-            f'<b>{e(c["who"])}</b><span class="dz-ht">{e(" · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))))}</span><div class="fc-pillars">{pl}</div>'
-            f'<small>大运{"顺" if _forward(c) else "逆"}行 {" ".join(c["lucks"][:6])}</small>'
-            f'<span class="dz-reg">{"".join(f"<i class=wx{REG_WX[r]}>{r}</i>" for r in _regions(c))}</span></a>')
+    en_d = _cards_en.get(c["id"], {}) if lang == "en" else {}
+    who = en_d.get("who") or c["who"]
+    if lang == "en":
+        tags = en_d.get("book") or "Outcome unrecorded in commentary"
+        luck_lbl = f'Dayun {"forward" if _forward(c) else "backward"} {" ".join(c["lucks"][:6])}'
+        regs = "".join(f"<i class=wx{REG_WX[r]}>{REG_EN[r]}</i>" for r in _regions(c))
+    else:
+        tags = " · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))) or "原批未载结局"
+        luck_lbl = f'大运{"顺" if _forward(c) else "逆"}行 {" ".join(c["lucks"][:6])}'
+        regs = "".join(f"<i class=wx{REG_WX[r]}>{r}</i>" for r in _regions(c))
+    return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{e(tags)}</em></span>'
+            f'<b>{e(who)}</b><span class="dz-ht">{e(tags)}</span><div class="fc-pillars">{pl}</div>'
+            f'<small>{e(luck_lbl)}</small>'
+            f'<span class="dz-reg">{regs}</span></a>')
 
 
-def _pair(p, by) -> str:
+def _pair(p, by, lang: str = "zh") -> str:
     a, b = by[p["a"]], by[p["b"]]
     fa, fb = "".join(a["pillars"]), "".join(b["pillars"])
-    d = [POS[i] for i in range(8) if fa[i] != fb[i]]
+    diff_idx = [i for i in range(8) if fa[i] != fb[i]]
+    d = [POS[i] for i in diff_idx]
     bag = sum((Counter(fa) - Counter(fb)).values())
-    if not d:
-        tag = "四柱全同"
-    elif d == ["时干", "时支"]:
-        tag = "差一个时辰（时支一换，时干随之而定）"
-    elif bag < len(d):
-        tag = f"用字只换了 {bag} 个，位置有调动（逐位比差 {len(d)} 字）"
-    elif len(d) <= 2:
-        tag = f"差 {len(d)} 字 · " + "、".join(d)
+    if lang == "en":
+        if p.get("tag_en"):
+            tag = p["tag_en"]
+        elif not d:
+            tag = "Identical four pillars"
+        elif d == ["时干", "时支"]:
+            tag = "One birth hour apart (hour stem & branch shift together)"
+        elif bag < len(d):
+            tag = f"{bag} character(s) swapped, positions shifted ({len(d)} slots differ)"
+        elif len(d) <= 2:
+            tag = f"Differs by {len(d)} · " + ", ".join(POS_EN[i] for i in diff_idx)
+        else:
+            tag = f"Differs by {len(d)} characters"
+        luck = ("Same Dayun sequence" if a["lucks"][:6] == b["lucks"][:6]
+                else ("Opposite Dayun directions" if _forward(a) != _forward(b) else "Different Dayun"))
+        said = f'<span class="dz-said">{html.escape(_said_en(p["said"]))}</span>' if p.get("said") else '<span class="dz-said">Not explicitly paired in the book</span>'
+        q = (f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} · Original commentary</cite></p>'
+             if p.get("quotes") else "")
     else:
-        tag = f"差 {len(d)} 字"
-    luck = "两人大运相同" if a["lucks"][:6] == b["lucks"][:6] else ("大运一顺一逆" if _forward(a) != _forward(b) else "两人大运不同")
-    said = f'<span class="dz-said">书中的说法：{p["said"]}</span>' if p.get("said") else '<span class="dz-said">书中没有把这两例放在一起</span>'
-    if p.get("tag"):
-        tag = p["tag"]
-    q = ""
-    if p.get("quotes"):
-        q = f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} 原批</cite></p>'
+        if not d:
+            tag = "四柱全同"
+        elif d == ["时干", "时支"]:
+            tag = "差一个时辰（时支一换，时干随之而定）"
+        elif bag < len(d):
+            tag = f"用字只换了 {bag} 个，位置有调动（逐位比差 {len(d)} 字）"
+        elif len(d) <= 2:
+            tag = f"差 {len(d)} 字 · " + "、".join(d)
+        else:
+            tag = f"差 {len(d)} 字"
+        luck = "两人大运相同" if a["lucks"][:6] == b["lucks"][:6] else ("大运一顺一逆" if _forward(a) != _forward(b) else "两人大运不同")
+        said = f'<span class="dz-said">书中的说法：{p["said"]}</span>' if p.get("said") else '<span class="dz-said">书中没有把这两例放在一起</span>'
+        if p.get("tag"):
+            tag = p["tag"]
+        q = ""
+        if p.get("quotes"):
+            q = f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} 原批</cite></p>'
     return (f'<div class="fc dz"><div class="dz-head"><span class="dz-tag">{tag}</span>{said}<span class="dz-luck">{luck}</span></div>'
-            f'<div class="dz-pair">{_side(a, b)}{_side(b, a)}</div>{q}</div>')
+            f'<div class="dz-pair">{_side(a, b, lang)}{_side(b, a, lang)}</div>{q}</div>')
 
 
-def _duizhao(markdown: str) -> str:
+def _duizhao(markdown: str, lang: str = "zh") -> str:
     by = {c["id"]: c for c in _cards}
     def bag(p):
         fa, fb = "".join(by[p["a"]]["pillars"]), "".join(by[p["b"]]["pillars"])
         return sum((Counter(fa) - Counter(fb)).values())
-    groups = [("只换一两个字", "书中明说的对照里，两盘用字相差不超过两个的。", [p for p in _pairs if p.get("said") and bag(p) <= 2]),
-              ("大同小异", "书中明说的对照里，相差三四个字的。", [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
-              ("盘面不同，拿来对照", "两盘差得多，书中是为了说明同一条道理的正反两面而并举。", [p for p in _pairs if p.get("said") and bag(p) >= 5]),
-              ("书中没有明说的", "程序在 144 例里逐对比较，找出相差不超过两个字、而书中没有放在一起讲的。", [p for p in _pairs if not p.get("said")])]
     stated = {frozenset((p["a"], p["b"])): p for p in _pairs if p.get("said")}
     opp = []
     for o in _opposite(by):
         p = dict(stated.get(frozenset((o["a"], o["b"])), o))
         A, B = by[o["a"]], by[o["b"]]
         same = sum(x == y for x, y in zip("".join(A["pillars"]), "".join(B["pillars"])))
-        p["tag"] = f"同为{A['pillars'][2][0]}日、生于{A['pillars'][1][1]}月 · 四柱 {same} 字同位"
+        ds, mb = A["pillars"][2][0], A["pillars"][1][1]
+        p["tag"] = f"同为{ds}日、生于{mb}月 · 四柱 {same} 字同位"
+        p["tag_en"] = f"Same {GAN_PY_MAP[ds]} {ds} day · {ZHI_PY_MAP[mb]} {mb} month · {same} matching slots"
         opp.append(p)
+    if lang == "en":
+        groups = [
+            ("Changing One or Two Characters", "Paired in the book where the eight characters differ by at most two characters.",
+             [p for p in _pairs if p.get("said") and bag(p) <= 2]),
+            ("Closely Similar Charts", "Paired in the book where three or four characters differ.",
+             [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
+            ("Contrasting Architectures", "Charts differing widely, placed side by side to illustrate two sides of the same principle.",
+             [p for p in _pairs if p.get("said") and bag(p) >= 5]),
+            ("Near-Identical Pairs Not Linked in the Book", "Found programmatically across the 144 reviewed charts: pairs differing by at most two characters without being linked in the original text.",
+             [p for p in _pairs if not p.get("said")]),
+            ("Similar Natal Charts, Opposite Dayun Directions",
+             "Same day stem and month branch, at least three matching character slots, while forward vs. backward Dayun traverse nearly disjoint directional regions (E: Yin–Mao–Chen, S: Si–Wu–Wei, W: Shen–You–Xu, N: Hai–Zi–Chou)—the 'good Dayun beat a good chart' contrast exemplified by DTS·21·01 and DTS·21·02.",
+             opp),
+        ]
+        out = []
+        for title, sub, ps in groups:
+            if ps:
+                out.append(f"## {title}\n\n{sub} ({len(ps)} pairs).\n\n" + "\n\n".join(_pair(p, by, "en") for p in ps))
+        return markdown.replace(MARK2, "\n\n".join(out))
+    groups = [("只换一两个字", "书中明说的对照里，两盘用字相差不超过两个的。", [p for p in _pairs if p.get("said") and bag(p) <= 2]),
+              ("大同小异", "书中明说的对照里，相差三四个字的。", [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
+              ("盘面不同，拿来对照", "两盘差得多，书中是为了说明同一条道理的正反两面而并举。", [p for p in _pairs if p.get("said") and bag(p) >= 5]),
+              ("书中没有明说的", "程序在 144 例里逐对比较，找出相差不超过两个字、而书中没有放在一起讲的。", [p for p in _pairs if not p.get("said")])]
     groups.append(("原局相近、大运相反", "同一个日干、同一个月令，四柱至少三个字同位相同；而大运一顺一逆，前六步所走的方几乎不重合"
                    "（方位：寅卯辰东、巳午未南、申酉戌西、亥子丑北）。书里「命好不如运好」一句，说的就是这种情形；书中明说的一组是 21·01 与 21·02：「此造不及前造，只因前造运行西北，此造运走东南」。", opp))
     out = []
     for title, sub, ps in groups:
         if ps:
-            out.append(f"## {title}\n\n{sub}共 {len(ps)} 组。\n\n" + "\n\n".join(_pair(p, by) for p in ps))
+            out.append(f"## {title}\n\n{sub}共 {len(ps)} 组。\n\n" + "\n\n".join(_pair(p, by, "zh") for p in ps))
     return markdown.replace(MARK2, "\n\n".join(out))
 
 
-def _crosslink(markdown, slug) -> str:
+def _crosslink(markdown, slug, lang: str = "zh") -> str:
     """复盘页末尾：这一例若在「对照命例」里出现，列出对照的那几例。只加链接，不动复盘正文。"""
     by = {c["id"]: c for c in _cards}
     cid = "DTS·" + slug.replace("-", "·")
@@ -248,24 +326,37 @@ def _crosslink(markdown, slug) -> str:
     for p in _pairs:
         if cid in (p["a"], p["b"]):
             o = p["b"] if p["a"] == cid else p["a"]
-            items.append((o, f"书中对照（{p['said']}）" if p.get("said") else "盘面只差一两个字，书中未并举"))
+            if lang == "en":
+                why = _said_en(p["said"]) if p.get("said") else "Differs by 1–2 characters (not paired in book)"
+            else:
+                why = f"书中对照（{p['said']}）" if p.get("said") else "盘面只差一两个字，书中未并举"
+            items.append((o, why))
     for p in _opposite(by):
         if cid in (p["a"], p["b"]):
             o = p["b"] if p["a"] == cid else p["a"]
             if o not in [x[0] for x in items]:
-                items.append((o, "原局相近、大运相反"))
+                items.append((o, "Similar natal charts, opposite Dayun directions" if lang == "en" else "原局相近、大运相反"))
     if not items:
         return markdown
+    if lang == "en":
+        lis = "".join(
+            f'<li><a href="../{by[o]["slug"]}/"><code>{o}</code> {html.escape(_cards_en.get(o, {}).get("who") or by[o]["who"])}</a><span>{html.escape(why)}</span></li>'
+            for o, why in items
+        )
+        return markdown.rstrip() + f'\n\n<div class="dz-see"><b>📎 Paired cases</b><ul>{lis}</ul><a class="dz-all" href="../../duizhao/">See all paired &amp; contrastive cases →</a></div>\n'
     lis = "".join(f'<li><a href="../{by[o]["slug"]}/"><code>{o}</code> {html.escape(by[o]["who"])}</a><span>{why}</span></li>' for o, why in items)
     return markdown.rstrip() + f'\n\n<div class="dz-see"><b>📎 对照</b><ul>{lis}</ul><a class="dz-all" href="../../duizhao/">看全部对照命例 →</a></div>\n'
 
 
 def on_page_markdown(markdown, page, config, files, **kw):
     src = page.file.src_uri
-    if src.startswith("ditiansui/fupan/") and re.match(r"\d\d-\d\d\.md$", src.rsplit("/", 1)[-1]):
-        return _crosslink(markdown, src.rsplit("/", 1)[-1][:-3])
+    lang = "en" if src.endswith(".en.md") or str((config.get("theme") or {}).get("language", "")).startswith("en") else "zh"
+    last = src.rsplit("/", 1)[-1]
+    if src.startswith("ditiansui/fupan/") and re.match(r"\d\d-\d\d(\.en)?\.md$", last):
+        slug = last[:-6] if last.endswith(".en.md") else last[:-3]
+        return _crosslink(markdown, slug, lang=lang)
     if MARK2 in markdown:
-        return _duizhao(markdown)
+        return _duizhao(markdown, lang=lang)
     if MARK not in markdown:
         return markdown
     chaps = dict((n, t) for t, n in re.findall(r"^#+ (\S+) \{ #(\d\d) \}", markdown, flags=re.M))
