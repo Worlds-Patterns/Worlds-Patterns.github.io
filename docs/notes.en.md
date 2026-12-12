@@ -1,11 +1,16 @@
 ---
+title: My Notes
 hide:
   - toc
 ---
 
+<div class="wp-notes-head" markdown>
+
 # My Notes
 
 <!-- 作者徽章 -->
+
+</div>
 
 Here I collect my personal annotations and worked case reviews written while reading classical *Bazi* texts and working through charts (unreviewed supplementary drafts are excluded). New passage and chart notes live in the standalone annotation store and update chronologically as I read.
 

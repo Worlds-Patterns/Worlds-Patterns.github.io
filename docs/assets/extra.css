@@ -1619,14 +1619,38 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
 }
 
 /* ---------- Author badge, bio card, recent feed & contrastive pair cards ---------- */
+.wp-hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+}
+.wp-hero-byline {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: .25rem;
+}
+.wp-notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1.2rem;
+  margin: 0 0 .7rem;
+}
+.md-typeset .wp-notes-head h1 {
+  margin: 0;
+}
 .wp-author-badge {
   display: inline-flex;
   align-items: center;
-  gap: .68rem;
-  margin: .9rem 0 .25rem;
+  gap: .52rem;
+  margin: 0;
+  opacity: .88;
+  transition: opacity .15s ease;
 }
-.wp-hero .wp-author-badge + .wp-ctas {
-  margin-top: .85rem;
+.wp-author-badge:hover {
+  opacity: 1;
 }
 .wp-ab-photo {
   display: inline-flex;
@@ -1635,32 +1659,31 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
   line-height: 0;
 }
 .wp-ab-photo img {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid var(--wp-line);
-  box-shadow: var(--wp-shadow);
+  border: 1px solid var(--wp-line);
 }
 .wp-ab-info {
   display: flex;
   flex-direction: column;
-  gap: .08rem;
+  gap: .06rem;
   min-width: 0;
 }
 .wp-ab-top {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .38rem;
+  gap: .34rem;
   line-height: 1.2;
 }
 .wp-ab-role {
-  font-size: .6rem;
-  font-weight: 700;
-  letter-spacing: .12em;
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--md-default-fg-color--light);
+  color: var(--md-default-fg-color--lighter);
 }
 .md-typeset a.wp-ab-ico {
   display: inline-flex;
@@ -1677,25 +1700,26 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
 }
 .md-typeset a.wp-ab-ai4s {
   font-family: var(--md-code-font-family);
-  font-size: .58rem;
-  font-weight: 600;
-  padding: .05rem .45rem;
+  font-size: .54rem;
+  font-weight: 500;
+  padding: .04rem .42rem;
   border-radius: 999px;
   border: 1px solid var(--wp-line);
-  background: var(--wp-panel);
-  color: var(--md-accent-fg-color);
+  background: transparent;
+  color: var(--md-default-fg-color--light);
   white-space: nowrap;
   line-height: 1.35;
 }
 .md-typeset a.wp-ab-ai4s:hover,
 .md-typeset a.wp-ab-ai4s:focus-visible {
   border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
   text-decoration: none;
 }
 .md-typeset a.wp-ab-name {
-  font-size: .92rem;
-  font-weight: 650;
-  color: var(--md-default-fg-color);
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--md-default-fg-color--light);
   line-height: 1.25;
   letter-spacing: -.01em;
 }

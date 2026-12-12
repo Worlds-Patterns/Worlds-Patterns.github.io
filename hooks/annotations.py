@@ -882,7 +882,7 @@ def _author_badge(page, lang: str) -> str:
     img_src = f"{_root_base(page, lang)}assets/sun-dekun.jpg"
     return (
         f'<div class="wp-author-badge">'
-        f'<a class="wp-ab-photo" href="{about_href}" aria-label="Dekun Sun"><img src="{img_src}" alt="Dekun Sun" width="40" height="40"></a>'
+        f'<a class="wp-ab-photo" href="{about_href}" aria-label="Dekun Sun"><img src="{img_src}" alt="Dekun Sun" width="32" height="32"></a>'
         f'<div class="wp-ab-info">{_author_top_row(lang)}<a class="wp-ab-name" href="{about_href}">Dekun Sun</a></div>'
         f'</div>'
     )

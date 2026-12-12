@@ -17,12 +17,17 @@ hide:
 <p class="wp-lead">Starting from discrete mathematics, this site re-examines the structure of Yin and Yang 阴阳, Bagua 八卦, Wuxing 五行, and Ganzhi 干支 (stems and branches), alongside my annotations on classical books, historical case reviews, and computational experiments.</p>
 <p class="wp-sub">Purely a personal interest—something to share with friends and friends of friends. I do not take orders for chart readings or offer paid consultations. · <a href="../">中文 →</a></p>
 
-<!-- 作者徽章 -->
-
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 Structure</a><a class="wp-cta ghost" href="#annotations">📖 Reading</a><a class="wp-cta ghost" href="#exploration">🧪 Exploration</a></div>
 
 </div>
+<div class="wp-hero-side" markdown>
 <div class="wp-fig" data-fig="hero-play"></div>
+<div class="wp-hero-byline" markdown>
+
+<!-- 作者徽章 -->
+
+</div>
+</div>
 </div>
 
 

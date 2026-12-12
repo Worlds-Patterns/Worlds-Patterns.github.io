@@ -17,12 +17,17 @@ hide:
 <p class="wp-lead">这个网站从离散数学出发，重新理解阴阳、八卦、五行与干支的结构，同时收录我的古书批注、命例复盘和一些计算实验。</p>
 <p class="wp-sub">纯属个人兴趣，可以给朋友和朋友的朋友看，不接单算命，不提供付费咨询。 · <a href="en/">English →</a></p>
 
-<!-- 作者徽章 -->
-
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 结构</a><a class="wp-cta ghost" href="#annotations">📖 阅读</a><a class="wp-cta ghost" href="#exploration">🧪 探索</a></div>
 
 </div>
+<div class="wp-hero-side" markdown>
 <div class="wp-fig" data-fig="hero-play"></div>
+<div class="wp-hero-byline" markdown>
+
+<!-- 作者徽章 -->
+
+</div>
+</div>
 </div>
 
 
