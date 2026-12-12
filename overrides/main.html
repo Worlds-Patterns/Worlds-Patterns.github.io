@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{#- 首页的浏览器标签只写站名，不加「首页 - 」 -#}
+{% block htmltitle %}
+  {% if page.is_homepage or page.url in ["", "en/"] %}
+    <title>{{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
