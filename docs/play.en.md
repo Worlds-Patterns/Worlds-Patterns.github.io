@@ -5,13 +5,13 @@ hide:
 
 # 🎮 Interactive
 
-Start by converting your own date of birth into its eight characters, then try four short puzzles. Each takes a few minutes. Solve it first; the structure behind it is explained when you finish. Progress is saved in your browser.
+Start by converting your own date of birth into Bazi 八字, then try four short puzzles. Each takes a few minutes. Solve it first; the structure behind it is explained when you finish. Progress is saved in your browser.
 
 <div class="wp-progress" data-play="progress"></div>
 
 <div class="wp-level wp-level-me" id="lv-me" markdown>
 <div class="wp-level-head"><h2>🎂 Start with yourself · a date of birth as Bazi 八字</h2><span class="tag">Calendar arithmetic · deterministic</span></div>
-<p class="goal">The eight characters (Bazi 八字 [bah-dzuh]) are not a verdict. They are the moment of birth written in another notation: the Year, Month, Day and Hour, each as a stem–branch pair. Enter a date of birth, follow the conversion step by step, and then see which charts in the books fall in the same cell as yours.</p>
+<p class="goal">Bazi 八字 [bah-dzuh] is not a verdict. It is the moment of birth written in another notation: the Year, Month, Day, and Hour, each as a stem–branch pair. Enter a date of birth to follow the calendar conversion step by step.</p>
 <div data-bazi></div>
 </div>
 

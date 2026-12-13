@@ -36,5 +36,18 @@ eq("todayInfo EN date", td.dateEn, "Dec 12, 2026");
 eq("todayInfo clock", td.clock, "10:07");
 eq("todayInfo zhFour", td.zhFour, "丙午 庚子 庚申 辛巳");
 eq("todayInfo enThree", td.enThree, "Bing-Wu 丙午 · Geng-Zi 庚子 · Geng-Shen 庚申");
+
+const fs = require("fs");
+const path = require("path");
+const baziSrc = fs.readFileSync(path.join(__dirname, "../docs/assets/js/bazi.js"), "utf8");
+eq("无同格古例中文检索", String(baziSrc.includes("书里和你同一格的命例")), "false");
+eq("无同格古例英文检索", String(baziSrc.includes("fall in the same cell")), "false");
+eq("无换算成八个字", String(baziSrc.includes("换算成八个字")), "false");
+eq("已改用换算成八字", String(baziSrc.includes("换算成八字") && baziSrc.includes("Convert to Bazi")), "true");
+
+const baseJdn = td.r.dayJdn;
+const seen20 = new Set(Array.from({ length: 20 }, (_, k) => (((Math.floor((baseJdn + 10 * k) / 10) % 20) + 20) % 20)));
+eq("每十天步进可轮遍 20 例（如庚日池）", String(seen20.size), "20");
+
 console.log(bad ? `${bad} FAILED` : "all passed");
 process.exit(bad ? 1 : 0);

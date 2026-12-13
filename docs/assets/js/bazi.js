@@ -125,13 +125,16 @@
       el.title = title;
       el.innerHTML = mode === "hero" ? heroHtml : headHtml;
       el.hidden = false;
+      el.onclick = (ev) => {
+        const localBtn = document.querySelector("#lv-me .wp-bz-demo[data-today='1'], [data-bazi] .wp-bz-demo[data-today='1']");
+        if (localBtn && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) {
+          ev.preventDefault();
+          localBtn.click();
+          const target = document.getElementById("lv-me") || localBtn.closest("[data-bazi]");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
     });
-  }
-
-  let chartsP = null;
-  function charts(base) {
-    if (!chartsP) chartsP = fetch(base + "assets/charts.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
-    return chartsP;
   }
 
   function mount(el, base) {
@@ -147,7 +150,7 @@
       `<label>${T("出生日期", "Date of birth")}<input type="date" name="d" min="1700-01-01" max="2100-12-31" required></label>` +
       `<label>${T("出生时间", "Time of birth")}<input type="time" name="t"></label>` +
       `<label>${T("出生地时区", "Time zone at birth")}<select name="z">${tzs.map((t) => `<option value="${t}"${t === off ? " selected" : ""}>${tzLabel(t)}</option>`).join("")}</select></label>` +
-      `<button type="submit" class="wp-cta">${T("换算成八个字", "Convert to eight characters")}</button>` +
+      `<button type="submit" class="wp-cta">${T("换算成八字", "Convert to Bazi")}</button>` +
       `<span class="wp-bz-demos">${T("或者试试：", "Or try: ")}` +
       `<button type="button" class="wp-bz-demo" data-today="1">${T("此刻（今日干支）", "Right now (today's pillars)")}</button>` +
       `<button type="button" class="wp-bz-demo" data-d="1773-06-07" data-t="08:00" data-z="8">${T("任铁樵（他把自己的八字写进了书里）", "Ren Tieqiao, who put his own chart in his book")}</button>` +
@@ -223,26 +226,9 @@
       out.innerHTML =
         `<div class="wp-bz-chart"><div class="ml-grid">${cols}</div><div class="wp-bz-tally">${bars}</div></div>${warn}` +
         `<div class="wp-bz-steps">${steps.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><p>${c}</p></div>`).join("")}</div>` +
-        `<div class="wp-bz-cell"></div>` +
         `<p class="wp-limit"><b>${T("边界", "Scope note")}</b>　${T(
-          "到这里为止全是历法换算，结果是确定的，换谁来算都一样。这八个字「说明」什么，是各家书里的解读，本站只整理这些解读，不做预测。按钟表时间计算，未做真太阳时校正。",
-          "Everything up to this point is calendar arithmetic. The result is deterministic: anyone who does the calculation gets the same eight characters. What those characters are taken to mean is a matter of interpretation in the books; this site documents those readings and makes no predictions. The calculation uses clock time, with no correction to true solar time.")}</p>`;
-      charts(base).then((list) => {
-        const cell = out.querySelector(".wp-bz-cell");
-        if (!cell || !list.length) return;
-        const pre = EN() ? base + "en/" : base;
-        const same = list.filter((c) => c.d === r.day[0] && c.m === r.month[1]).sort((x, y) => (y.r ? 1 : 0) - (x.r ? 1 : 0));   // reviewed charts first
-        const exact = r.hour ? list.filter((c) => c.p === [r.year, r.month, r.day, r.hour].map(name).join(" ")) : [];
-        const item = (c) => `<li><a href="${pre}${c.u}"><code>${c.id}</code></a> <span>${c.p}</span>` + (c.r ? ` <a class="rv" href="${pre}${c.r}">${T("复盘", "review")} →</a>` : "") + `</li>`;
-        const head = T(
-          `书里按「日干 × 月支」把命例分成 120 格。你在 <b>${STEMS[ds]}日 · ${BRANCHES[r.month[1]]}月</b> 这一格，本站收录的命例里有 <b>${same.length}</b> 个同格：`,
-          `Charts can be sorted into 120 cells by day stem × month branch. Yours is the <b>${stemEn(ds)} day · ${branchEn(r.month[1])} month</b> cell; <b>${same.length}</b> of the charts transcribed on this site fall in the same cell:`);
-        cell.innerHTML = `<h3>${T("📚 书里和你同一格的命例", "📚 Charts in the books that fall in the same cell")}</h3><p>${head}</p>` +
-          (exact.length ? `<p class="wp-bz-exact">${T("其中四柱完全相同的：", "With exactly the same four pillars: ")}${exact.map((c) => `<a href="${pre}${c.u}"><code>${c.id}</code></a>`).join(" ")}</p>` : "") +
-          (same.length ? `<ul class="wp-bz-list">${same.slice(0, 12).map(item).join("")}</ul>` : "") +
-          (same.length > 12 ? `<p><a href="${pre}charts/">${T(`还有 ${same.length - 12} 个，见命例索引 →`, `${same.length - 12} more in the chart index →`)}</a></p>` : "") +
-          `<p class="wp-bz-note">${T("同格只表示日干和出生月份相同，书里对这些命例的判断各不相同。", "Falling in the same cell means only that the day stem and birth month are the same. The books reach very different verdicts on these charts.")}</p>`;
-      });
+          "到这里为止全是历法换算，结果是确定的，换谁来算都一样。这个八字「说明」什么，是各家书里的解读，本站只整理这些解读，不做预测。按钟表时间计算，未做真太阳时校正。",
+          "Everything up to this point is calendar arithmetic. The result is deterministic: anyone who does the calculation gets the same Bazi. What a chart is taken to mean is a matter of interpretation in the books; this site documents those readings and makes no predictions. The calculation uses clock time, with no correction to true solar time.")}</p>`;
       out.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
@@ -308,13 +294,19 @@
       const ds = r.day[0];
       const pool = deck.filter((x) => x.day === ds);
       const list = pool.length ? pool : deck;
-      const pick = list[mod(r.dayJdn, list.length)];
+      const pick = list[mod(Math.floor(r.dayJdn / 10), list.length)];
       renderCard(pick, animate);
       if (lbl) {
         const phaseZh = "木火土金水"[Math.floor(ds / 2)];
-        lbl.textContent = en
-          ? `Today's Case · ${pillarEn(r.day)} day (${pool.length} ${stemEn(ds)} cases)`
-          : `今日同日主复盘 · ${name(r.day)}日（${STEMS[ds]}${phaseZh}日主 · 共 ${pool.length} 例）`;
+        if (pool.length) {
+          lbl.textContent = en
+            ? `Today's Case · ${pillarEn(r.day)} day (${pool.length} ${stemEn(ds)} cases)`
+            : `今日同日主复盘 · ${name(r.day)}日（${STEMS[ds]}${phaseZh}日主 · 共 ${pool.length} 例）`;
+        } else {
+          lbl.textContent = en
+            ? `Today's Case · ${pillarEn(r.day)} day`
+            : `今日选读复盘 · ${name(r.day)}日`;
+        }
       }
       if (resetBtn) resetBtn.hidden = true;
     }

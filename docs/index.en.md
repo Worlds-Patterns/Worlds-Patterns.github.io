@@ -152,6 +152,14 @@ After the structure, the imagery tradition attached to it: an interactive card f
 
 </div>
 
+<div class="wp-section" id="bazi-calc" markdown>
+<div class="wp-level wp-level-me" id="lv-me" markdown>
+<div class="wp-level-head"><h2>🎂 Start with yourself · a date of birth as Bazi 八字</h2><span class="tag">Calendar arithmetic · deterministic</span></div>
+<p class="goal">Bazi 八字 [bah-dzuh] is not a verdict. It is the moment of birth written in another notation: the Year, Month, Day, and Hour, each as a stem–branch pair. Enter a date of birth to follow the calendar conversion step by step.</p>
+<div data-bazi></div>
+</div>
+</div>
+
 <div class="wp-section" id="history" markdown>
 
 <div class="wp-jr-head" markdown>

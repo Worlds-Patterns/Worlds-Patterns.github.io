@@ -26,7 +26,7 @@
 - 结构性断言与批注不变量必须在 `formal/` 中有对应检查，提交前运行：
   `python formal/ganzhi.py && python formal/bagua.py && python formal/charts.py && python formal/annotations_check.py && python formal/terminology_check.py && mkdocs build --strict`
   （其中 `formal/` 脚本检验的是有限组合结构、术语规则与底本不变量，不代替历史考证或文化解释。）
-- 互动页的「生日 → 四柱」换算在 `docs/assets/js/bazi.js`（纯历法，页面上写明了约定与误差）；改动后运行 `node formal/bazi_calendar.test.js`。它只换算并指到同格命例，不加任何解读。
+- 首页与互动页的「生日 → 八字」换算在 `docs/assets/js/bazi.js`（纯历法，页面上写明了约定与误差）；改动后运行 `node formal/bazi_calendar.test.js`。它只做历法换算与干支/十神标注，不给用户八字匹配或展示书里同格古例（单凭日干月支无法类比，且避免读者对号入座），也不加任何吉凶解读。
 - 视觉：清新白蓝色调（强调色 #315efb、Inter 字体、灰色导航、等宽大写小标签、浅灰分段控件）；可以用 emoji；不用祥云、星空、太极图、金色或神秘主义插画。暂不链接 ai4s.fyi。
 - 叙述与立场：全站用第一人称（「我 / I」）；纯属个人兴趣，可以给朋友和朋友的朋友看，不接单算命，不提供付费咨询；不写说教式或引用占星实验之类的防御性免责声明，也不写口号式理念标语，只平实区分哪些由代数结构推出、哪些属于传统分类约定（见 `docs/method.md` 与 `docs/about.md`）。
 

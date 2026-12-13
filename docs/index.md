@@ -152,6 +152,14 @@ hide:
 
 </div>
 
+<div class="wp-section" id="bazi-calc" markdown>
+<div class="wp-level wp-level-me" id="lv-me" markdown>
+<div class="wp-level-head"><h2>🎂 先从你自己开始 · 生日变成八字</h2><span class="tag">历法换算 · 确定性</span></div>
+<p class="goal">八字不是算出来的「结果」，而是把出生时刻换一种写法：年、月、日、时各写成一对干支。填一个生日，看看节气与干支一步步怎么换算。</p>
+<div data-bazi></div>
+</div>
+</div>
+
 <div class="wp-section" id="history" markdown>
 
 <div class="wp-jr-head" markdown>
