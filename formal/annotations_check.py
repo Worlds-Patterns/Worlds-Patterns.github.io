@@ -180,6 +180,18 @@ def check() -> list[str]:
     assert pairs_zh.count('class="wp-pair-card"') == 4 and 'df"' in pairs_zh
     assert pairs_en.count('class="wp-pair-card"') == 4 and 'df"' in pairs_en
 
+    deck_zh = A._fupan_deck_data("zh")
+    deck_en = A._fupan_deck_data("en")
+    assert len(deck_zh) == 144 and len(deck_en) == 144
+    assert {x["day"] for x in deck_zh} == set(range(10))
+    assert all(x["who"] and x["pt"] and x["body"] and x["foot"] and x["href"] for x in deck_zh)
+    assert all(x["who"] and x["pt"] and x["body"] and x["foot"] and x["href"] for x in deck_en)
+    spot_zh = A._daily_spotlight(_make_page("index.md", "首页"), "zh")
+    spot_en = A._daily_spotlight(_make_page("index.en.md", "Home"), "en")
+    assert "data-daily-strip" in spot_zh and "data-daily-shuffle" in spot_zh and "换一例" in spot_zh
+    assert "data-daily-strip" in spot_en and "data-daily-shuffle" in spot_en and "Shuffle" in spot_en
+    assert "2026-12-10" not in spot_zh and "2026-12-10" not in spot_en and "补编" not in spot_zh and "补编" not in spot_en
+
     badge_zh = A._author_badge(_make_page("index.md", "首页"), "zh")
     badge_en = A._author_badge(_make_page("index.en.md", "Home"), "en")
     bio_zh = A._author_bio_card(_make_page("about.md", "关于"), "zh")

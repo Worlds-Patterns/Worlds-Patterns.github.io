@@ -9,13 +9,13 @@ hide:
 <div class="wp-hero-grid" markdown>
 <div class="wp-hero" markdown>
 
-<div class="wp-kicker">结构 · 阅读 · 探索</div>
+<div class="wp-kicker wp-hero-kicker"><span>结构 · 阅读 · 探索</span><a class="wp-hero-lang" href="en/">English →</a></div>
 
 # Worlds & Patterns
 
-<p class="wp-lead">我喜欢研究世界中的结构与规律，也对中国古代的符号体系感兴趣。平时会读一些命理古籍，自己看盘，记录对原文和命例的理解。</p>
+<p class="wp-lead">我喜欢研究世界中的结构与规律，也对中国古代符号体系感兴趣。平时读命理古籍、自己看盘，记录对原文和命例的理解。</p>
 <p class="wp-lead">这个网站从离散数学出发，重新理解阴阳、八卦、五行与干支的结构，同时收录我的古书批注、命例复盘和一些计算实验。</p>
-<p class="wp-sub">纯属个人兴趣，可以给朋友和朋友的朋友看，不接单算命，不提供付费咨询。 · <a href="en/">English →</a></p>
+<p class="wp-sub">纯属个人兴趣，可以给朋友和朋友的朋友看，不接单算命，不提供付费咨询。</p>
 
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 结构</a><a class="wp-cta ghost" href="#annotations">📖 阅读</a><a class="wp-cta ghost" href="#exploration">🧪 探索</a></div>
 
@@ -31,6 +31,12 @@ hide:
 </div>
 </div>
 
+
+</div>
+
+<div class="wp-section wp-daily-sec" id="daily" markdown>
+
+<!-- 首页每日选读 -->
 
 </div>
 
@@ -173,10 +179,6 @@ hide:
 ## 我的古书批注
 
 我平时自己也会算一些八字，所以把读古书与复盘命例时对原批的推敲、认同与不同看法直接记在书边，每条批注都保留固定编号与修订记录。
-
-<div class="wp-subhead">📝 最近批注</div>
-
-<!-- 首页最近批注 -->
 
 <div class="wp-subhead">⭐ 精选复盘</div>
 

@@ -9,13 +9,13 @@ hide:
 <div class="wp-hero-grid" markdown>
 <div class="wp-hero" markdown>
 
-<div class="wp-kicker">STRUCTURE · READING · EXPLORATION</div>
+<div class="wp-kicker wp-hero-kicker"><span>STRUCTURE · READING · EXPLORATION</span><a class="wp-hero-lang" href="../">中文 →</a></div>
 
 # Worlds & Patterns
 
 <p class="wp-lead">I enjoy studying structure and patterns in the world, and have a longstanding interest in classical Chinese symbol systems. In my spare time I read traditional fate-calculation (<em>Bazi 八字</em>) texts, read charts myself, and record notes on the source passages and historical cases.</p>
 <p class="wp-lead">Starting from discrete mathematics, this site re-examines the structure of Yin and Yang 阴阳, Bagua 八卦, Wuxing 五行, and Ganzhi 干支 (stems and branches), alongside my annotations on classical books, historical case reviews, and computational experiments.</p>
-<p class="wp-sub">Purely a personal interest—something to share with friends and friends of friends. I do not take orders for chart readings or offer paid consultations. · <a href="../">中文 →</a></p>
+<p class="wp-sub">Purely a personal interest—something to share with friends and friends of friends. I do not take orders for chart readings or offer paid consultations.</p>
 
 <div class="wp-ctas"><a class="wp-cta" href="#yinyang">📐 Structure</a><a class="wp-cta ghost" href="#annotations">📖 Reading</a><a class="wp-cta ghost" href="#exploration">🧪 Exploration</a></div>
 
@@ -31,6 +31,12 @@ hide:
 </div>
 </div>
 
+
+</div>
+
+<div class="wp-section wp-daily-sec" id="daily" markdown>
+
+<!-- 首页每日选读 -->
 
 </div>
 
@@ -173,10 +179,6 @@ After the structure, the imagery tradition attached to it: an interactive card f
 ## My notes on the classical cases
 
 I also calculate and read bazi charts myself, so alongside the classical commentaries I record my own readings—where I agree with a book and where I see a chart differently—with permanent IDs and revision history.
-
-<div class="wp-subhead">📝 Recent annotations</div>
-
-<!-- 首页最近批注 -->
 
 <div class="wp-subhead">⭐ Featured case reviews</div>
 

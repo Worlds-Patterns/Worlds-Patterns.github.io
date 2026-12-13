@@ -48,7 +48,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
+import json
 import logging
 import os
 import posixpath
@@ -1253,6 +1255,138 @@ def _featured_pairs(page, lang: str, limit: int = 4) -> str:
     return '<div class="wp-pairs-list">' + "".join(out) + "</div>"
 
 
+def _fupan_deck_data(lang: str) -> list[dict]:
+    revs = sorted(
+        [n for n in _all_mine(lang) if n.meta.get("kind") == "复盘" and n.meta.get("status") not in ("示例", "example")],
+        key=lambda n: n.id,
+    )
+    deck: list[dict] = []
+    for note in revs:
+        cid = note.meta.get("chart", "")
+        ch = (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)) if cid else None
+        if not ch or len(ch.pillars) != 4 or ch.day is None:
+            continue
+        fc = FUPAN_CARDS.get(cid, {})
+        fc_en = FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})
+        src_lbl = _book_chap_label(ch.src, ch.title, lang)
+        if lang == "en":
+            who = fc_en.get("who") or ch.meta.get("who") or _gz_line(ch)
+            quote = fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else "")
+            pt = fc_en.get("point_title") or fc_en.get("title", "")
+            body = fc_en.get("point", "") or _excerpt(note.body, 200)
+            base_foot = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}"
+        else:
+            qs_zh = list(dict.fromkeys(b["quote"] for b in (fc.get("book") or []) if b.get("quote")))
+            who = fc.get("who") or ch.meta.get("who") or _gz_line(ch)
+            quote = t2s("……".join(qs_zh[:2])) if qs_zh else (_excerpt(t2s(ch.body), 48) if ch.body else "")
+            pt = fc.get("point_title", "")
+            body = fc.get("point", "") or _excerpt(note.body, 110)
+            base_foot = f"{GAN[ch.day]}日 · {ZHI[ch.month]}月"
+        foot = " · ".join(x for x in (src_lbl, base_foot) if x)
+        href = f"{_site_dir(note.src)[1:]}/"
+        deck.append({
+            "id": note.id,
+            "day": ch.day,
+            "href": href,
+            "pillars": [[s, b] for s, b in ch.pillars],
+            "who": who,
+            "quote": quote,
+            "pt": pt,
+            "body": body,
+            "foot": foot,
+        })
+    return deck
+
+
+def _fupan_deck_json(lang: str) -> tuple[str, str]:
+    raw = json.dumps(_fupan_deck_data(lang), ensure_ascii=False, separators=(",", ":"))
+    return raw, hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
+
+
+def _daily_spotlight(page, lang: str) -> str:
+    e = html.escape
+    here = _src_of(page)
+    _, ver = _fupan_deck_json(lang)
+    deck_url = f"{_root_base(page, lang)}assets/data/fupan-deck.{lang}.json?v={ver}"
+
+    default_rev = NOTES[lang].get("DTS·04·01·r") or NOTES["zh"].get("DTS·04·01·r")
+    fallback_card = _note_card(default_rev, page, lang, show_chapter=True)[0] if default_rev else ""
+
+    tag_lbl = "Today's Case Review" if lang == "en" else "今日同日主复盘"
+    reset_lbl = "Today's" if lang == "en" else "回今日"
+    shuf_lbl = "Shuffle" if lang == "en" else "换一例"
+
+    left_head = (
+        f'<div class="wp-ds-head">'
+        f'<span class="wp-ds-tag" data-daily-lbl>{tag_lbl}</span>'
+        f'<div class="wp-ds-acts">'
+        f'<button type="button" class="wp-ds-reset" data-daily-reset hidden>{reset_lbl}</button>'
+        f'<button type="button" class="wp-shuffle-btn" data-daily-shuffle>'
+        f'<span class="wp-shuf-ico" aria-hidden="true">↻</span><span>{shuf_lbl}</span></button>'
+        f'</div></div>'
+    )
+
+    mine_count = len([n for n in _all_mine(lang) if n.meta.get("status") not in ("示例", "example")])
+    notes_href = _href(here, "notes.md")
+    fupan_href = _href(here, "ditiansui/fupan/index.md")
+    duizhao_href = _href(here, "ditiansui/duizhao.md")
+    feed_href = f"{notes_href}feed.xml"
+
+    right_tag = "✍️ Recent Notes &amp; Reviews" if lang == "en" else "✍️ 最近收录 · 亲笔批注"
+    right_top_more = f"My Notes ({mine_count}) →" if lang == "en" else f"我的批注（{mine_count}）→"
+    all_fupan_lbl = f"📖 All {mine_count} reviews →" if lang == "en" else f"📖 全部 {mine_count} 篇复盘 →"
+    duizhao_lbl = "⚖️ Paired cases →" if lang == "en" else "⚖️ 毫厘千里对照 →"
+
+    rows_html = []
+    for n in _select_recent_mine(lang, 3):
+        is_rev = n.meta.get("kind") == "复盘"
+        cid = n.meta.get("chart", "")
+        ch = (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)) if cid else None
+        fc = FUPAN_CARDS.get(cid, {}) if cid else {}
+        fc_en = (FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})) if cid else {}
+        src_ref = ch.src if ch else n.src
+        title_ref = ch.title if ch else n.title
+        src_lbl = _book_chap_label(src_ref, title_ref, lang)
+        if is_rev:
+            who = (fc_en.get("who") if lang == "en" else fc.get("who")) or (ch.meta.get("who") if ch else "") or n.id
+            pt = (fc_en.get("point_title") or fc_en.get("title", "")) if lang == "en" else fc.get("point_title", "")
+            summary = pt or _excerpt(n.body, 72 if lang == "zh" else 110)
+            href = _href(here, n.src)
+        else:
+            who = (fc_en.get("who") if lang == "en" else fc.get("who")) or (ch.meta.get("who") if ch else "") or src_lbl
+            summary = n.meta.get("rtitle") or (t2s(n.snippet) if n.snippet else _excerpt(n.body, 72 if lang == "zh" else 110))
+            href = f"{_href(here, n.src)}#{n.anchor}"
+        pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
+        rows_html.append(
+            f'<a class="wp-ds-row" href="{href}">'
+            f'<div class="wp-dsr-main"><div class="wp-dsr-top"><span class="wp-dsr-src">{e(src_lbl)}</span><b>{e(who)}</b></div>'
+            f'<div class="wp-dsr-sum">{e(summary)}</div></div>'
+            f'<div class="wp-dsr-right">{pl}<span class="wp-ri-arr">→</span></div>'
+            f'</a>'
+        )
+
+    right_head = (
+        f'<div class="wp-ds-head">'
+        f'<span class="wp-ds-tag">{right_tag}</span>'
+        f'<a class="wp-ds-more" href="{notes_href}">{right_top_more}</a>'
+        f'</div>'
+    )
+    panel_foot = (
+        f'<div class="wp-ds-foot">'
+        f'<a href="{fupan_href}">{all_fupan_lbl}</a>'
+        f'<a href="{duizhao_href}">{duizhao_lbl}</a>'
+        f'<a class="wp-rss-link" href="{feed_href}">RSS</a>'
+        f'</div>'
+    )
+
+    return (
+        f'<div class="wp-daily-strip" data-daily-strip data-deck="{e(deck_url)}">'
+        f'<div class="wp-daily-col">{left_head}<div class="wp-ds-slot" data-daily-card>{fallback_card}</div></div>'
+        f'<div class="wp-daily-col">{right_head}<div class="wp-ds-panel"><div class="wp-ds-rows">{"".join(rows_html)}</div>{panel_foot}</div></div>'
+        f'</div>'
+    )
+
+
 def on_page_markdown(markdown, page, config, files, **kw):
     lang = _lang(config)
     page_src = _src_of(page)
@@ -1288,6 +1422,8 @@ def on_page_markdown(markdown, page, config, files, **kw):
         markdown = markdown.replace("<!-- 最近批注 -->", '<div data-recent-notes="6"></div>')
     if "<!-- 首页最近批注 -->" in markdown:
         markdown = markdown.replace("<!-- 首页最近批注 -->", '<div data-recent-notes="3"></div>')
+    if "<!-- 首页每日选读 -->" in markdown:
+        markdown = markdown.replace("<!-- 首页每日选读 -->", '<div data-daily-spotlight="1"></div>')
     if "<!-- 精选复盘 -->" in markdown:
         markdown = markdown.replace("<!-- 精选复盘 -->", '<div data-featured-reviews="6"></div>')
     if "<!-- 注释索引 -->" in markdown:
@@ -1373,6 +1509,8 @@ def on_page_content(html_text, page, config, files, **kw):
         html_text = html_text.replace('<div data-recent-notes="6"></div>', _recent_notes(page, lang, limit=6, compact=False))
     if '<div data-recent-notes="3"></div>' in html_text:
         html_text = html_text.replace('<div data-recent-notes="3"></div>', _recent_notes(page, lang, limit=3, compact=True))
+    if '<div data-daily-spotlight="1"></div>' in html_text:
+        html_text = html_text.replace('<div data-daily-spotlight="1"></div>', _daily_spotlight(page, lang))
     if '<div data-featured-reviews="6"></div>' in html_text:
         html_text = html_text.replace('<div data-featured-reviews="6"></div>', _featured_notes(page, lang, limit=6, reviews_only=True))
     if '<div data-featured-notes="1"></div>' in html_text:
@@ -1727,6 +1865,10 @@ def on_post_build(config, **kw):
         })
     with open(os.path.join(data_out, "annotations.json"), "w", encoding="utf-8") as f:
         json.dump(anno_rows, f, ensure_ascii=False, separators=(",", ":"))
+    for dl in ("zh", "en"):
+        raw_deck, _ = _fupan_deck_json(dl)
+        with open(os.path.join(data_out, f"fupan-deck.{dl}.json"), "w", encoding="utf-8") as f:
+            f.write(raw_deck)
 
     def _write_feed(feed_dir: str, feed_lang: str, site_base: str):
         os.makedirs(feed_dir, exist_ok=True)

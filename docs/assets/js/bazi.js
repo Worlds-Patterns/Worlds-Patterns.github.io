@@ -247,6 +247,110 @@
     }
   }
 
+  const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const deckPills = (ps) => '<div class="wp-nc-pl">' + ps.map(([s, b], i) =>
+    `<span class="pl${i === 2 ? " day" : ""}"><b class="wx${Math.floor(s / 2)}">${STEMS[s]}</b><b class="wx${ZH_WX[b]}">${BRANCHES[b]}</b></span>`
+  ).join("") + '</div>';
+  const deckCache = new Map();
+  function loadDeck(url) {
+    if (!deckCache.has(url)) {
+      deckCache.set(url, fetch(url).then((r) => (r.ok ? r.json() : [])).catch(() => []));
+    }
+    return deckCache.get(url);
+  }
+
+  function mountDailyStrip(strip, base) {
+    if (strip.dataset.ready) return;
+    strip.dataset.ready = "1";
+    const deckUrl = strip.getAttribute("data-deck");
+    const slot = strip.querySelector("[data-daily-card]");
+    const lbl = strip.querySelector("[data-daily-lbl]");
+    const shufBtn = strip.querySelector("[data-daily-shuffle]");
+    const resetBtn = strip.querySelector("[data-daily-reset]");
+    if (!deckUrl || !slot || !shufBtn) return;
+
+    const en = EN();
+    const pre = en ? base + "en/" : base;
+    let currentId = "";
+    let order = [];
+    let seen = 0;
+
+    function refill(deck, excludeId) {
+      order = deck.map((_, i) => i);
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      if (excludeId && order.length > 1 && deck[order[0]].id === excludeId) {
+        [order[0], order[1]] = [order[1], order[0]];
+      }
+    }
+
+    function renderCard(item, animate) {
+      currentId = item.id;
+      const quote = item.quote
+        ? `<div class="wp-nc-q"><span>${en ? "Book · " : "原批 · "}</span>${en ? esc(item.quote) : `「${esc(item.quote)}」`}</div>`
+        : "";
+      const pt = item.pt ? `<div class="wp-nc-pt">${esc(item.pt)}</div>` : "";
+      slot.innerHTML =
+        `<a class="wp-note-card${animate ? " wp-card-flash" : ""}" href="${esc(pre + item.href)}">` +
+        `<div class="wp-nc-top"><span class="anno-badge">${en ? "✍️ My note" : "✍️ 我的批注"}</span><code>${esc(item.id)}</code>${deckPills(item.pillars)}</div>` +
+        `<div class="wp-nc-who">${esc(item.who)}</div>${quote}${pt}` +
+        `<div class="wp-nc-body">${esc(item.body)}</div>` +
+        `<div class="wp-nc-foot"><span>${esc(item.foot)}</span><b>${en ? "Read review →" : "读复盘 →"}</b></div>` +
+        `</a>`;
+    }
+
+    function showDaily(deck, animate) {
+      if (!deck.length) return;
+      const now = new Date();
+      const r = pillars(now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), -now.getTimezoneOffset() / 60);
+      const ds = r.day[0];
+      const pool = deck.filter((x) => x.day === ds);
+      const list = pool.length ? pool : deck;
+      const pick = list[mod(r.dayJdn, list.length)];
+      renderCard(pick, animate);
+      if (lbl) {
+        const phaseZh = "木火土金水"[Math.floor(ds / 2)];
+        lbl.textContent = en
+          ? `Today's Case · ${pillarEn(r.day)} day (${pool.length} ${stemEn(ds)} cases)`
+          : `今日同日主复盘 · ${name(r.day)}日（${STEMS[ds]}${phaseZh}日主 · 共 ${pool.length} 例）`;
+      }
+      if (resetBtn) resetBtn.hidden = true;
+    }
+
+    loadDeck(deckUrl).then((deck) => {
+      if (!deck || !deck.length) return;
+      showDaily(deck, false);
+
+      shufBtn.onclick = () => {
+        const ico = shufBtn.querySelector(".wp-shuf-ico");
+        if (ico) {
+          ico.classList.remove("is-spin");
+          void ico.offsetWidth;
+          ico.classList.add("is-spin");
+        }
+        if (!order.length) refill(deck, currentId);
+        const item = deck[order.shift()];
+        seen = (seen % deck.length) + 1;
+        renderCard(item, true);
+        if (lbl) {
+          lbl.textContent = en
+            ? `Random Review · ${seen} / ${deck.length}`
+            : `随机选读 · 第 ${seen} / ${deck.length} 篇复盘`;
+        }
+        if (resetBtn) resetBtn.hidden = false;
+      };
+
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          seen = 0;
+          showDaily(deck, true);
+        };
+      }
+    });
+  }
+
   const SRC = (document.currentScript && document.currentScript.src) || "";
   const BASE = SRC.replace(/assets\/js\/bazi\.js.*$/, "");
   let ticker = null;
@@ -255,6 +359,7 @@
     if (!ticker && typeof setInterval === "function") {
       ticker = setInterval(() => renderTodayWidgets(BASE), 30000);
     }
+    body.querySelectorAll("[data-daily-strip]").forEach((el) => mountDailyStrip(el, BASE));
     body.querySelectorAll("[data-bazi]").forEach((el) => mount(el, BASE));
   }
   if (root.document$) root.document$.subscribe(({ body }) => init(body));

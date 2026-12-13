@@ -638,18 +638,28 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
                 if idxs != sorted(idxs):
                     errors.append(f"[built] {notes_rel}: expected section order recent < featured < contrasts < archive, got {idxs}")
 
+    for dl in ("zh", "en"):
+        dp = os.path.join(ROOT, "site", "assets", "data", f"fupan-deck.{dl}.json")
+        if not os.path.isfile(dp):
+            errors.append(f"[built] Missing exported fupan deck: {dp}")
+        else:
+            with open(dp, encoding="utf-8") as f:
+                deck = json.load(f)
+            if len(deck) != 144:
+                errors.append(f"[built] fupan-deck.{dl}.json count {len(deck)} != 144")
+
     for home_rel in ("site/index.html", "site/en/index.html"):
         hp = os.path.join(ROOT, home_rel)
         if os.path.isfile(hp):
             with open(hp, encoding="utf-8") as f:
                 htxt = f.read()
-            markers = ('id="yinyang"', 'id="exploration"', 'id="directions"')
+            markers = ('id="daily"', 'id="yinyang"', 'id="exploration"', 'id="directions"')
             if not all(m in htxt for m in markers):
                 errors.append(f"[built] {home_rel}: missing section anchors {markers}")
             else:
-                i_y, i_e, i_d = (htxt.index(m) for m in markers)
-                if not (i_y < i_e < i_d):
-                    errors.append(f"[built] {home_rel}: expected section order yinyang < exploration < directions, got {(i_y, i_e, i_d)}")
+                i_day, i_y, i_e, i_d = (htxt.index(m) for m in markers)
+                if not (i_day < i_y < i_e < i_d):
+                    errors.append(f"[built] {home_rel}: expected section order daily < yinyang < exploration < directions, got {(i_day, i_y, i_e, i_d)}")
 
     all_fupan = sorted(glob.glob(os.path.join(ROOT, "docs", "ditiansui", "fupan", "*.en.md")))
     case_stems = [
