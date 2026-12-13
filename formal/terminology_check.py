@@ -535,7 +535,7 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         ("site/en/concepts/yinyang/index.html", ("Yin and Yang", "Joachim Bouvet", "two-line figures")),
         ("site/en/concepts/wuxing/index.html", ("wp-term-cards", "wp-term")),
         ("site/en/concepts/ganzhi/index.html", ("wp-term-cards", "the ten roles", "Shishen 食神")),
-        ("site/en/ditiansui/fupan/index.html", ("Guansha 官杀", "the day stem")),
+        ("site/en/ditiansui/fupan/index.html", ("Guansha", "the day stem")),
         ("site/en/ditiansui/fupan/04-01/index.html", ("wp-term", "Dayun", "Yongshen")),
         ("site/en/ditiansui/fupan/06-01/index.html", ("wp-term", "Dayun", "Yongshen")),
         ("site/en/ditiansui/fupan/11-01/index.html", ("wp-term", "Dayun", "Yongshen")),
@@ -659,6 +659,13 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
                 deck = json.load(f)
             if len(deck) != 144:
                 errors.append(f"[built] fupan-deck.{dl}.json count {len(deck)} != 144")
+            elif dl == "en":
+                cjk_re = re.compile(r"[\u4e00-\u9fff]")
+                for item in deck:
+                    for fld in ("who", "quote", "pt", "body", "foot"):
+                        val = str(item.get(fld) or "")
+                        if cjk_re.search(val):
+                            errors.append(f"[built] fupan-deck.en.json ({item.get('id')}) contains CJK in '{fld}': {val[:60]!r}")
 
     for home_rel in ("site/index.html", "site/en/index.html"):
         hp = os.path.join(ROOT, home_rel)
@@ -673,12 +680,53 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
                 if not (i_day < i_y < i_e < i_d):
                     errors.append(f"[built] {home_rel}: expected section order daily < yinyang < exploration < directions, got {(i_day, i_y, i_e, i_d)}")
 
+    from html.parser import HTMLParser
+
+    class _ReviewVisibleText(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.in_article = False
+            self.article_depth = 0
+            self.skip_depth = 0
+            self.out: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            cls = set((dict(attrs).get("class") or "").split())
+            if tag == "article":
+                if not self.in_article:
+                    self.in_article = True
+                    self.article_depth = 1
+                else:
+                    self.article_depth += 1
+                return
+            if self.in_article:
+                if self.skip_depth > 0:
+                    self.skip_depth += 1
+                elif tag in ("script", "style", "svg") or "ml-grid" in cls or "ml-orig" in cls or "wp-quote" in cls:
+                    self.skip_depth = 1
+
+        def handle_endtag(self, tag):
+            if not self.in_article:
+                return
+            if self.skip_depth > 0:
+                self.skip_depth -= 1
+                return
+            if tag == "article":
+                self.article_depth -= 1
+                if self.article_depth <= 0:
+                    self.in_article = False
+
+        def handle_data(self, data):
+            if self.in_article and self.skip_depth == 0:
+                self.out.append(data)
+
     all_fupan = sorted(glob.glob(os.path.join(ROOT, "docs", "ditiansui", "fupan", "*.en.md")))
     case_stems = [
         os.path.basename(p)[:-6]
         for p in all_fupan
         if os.path.basename(p) != "index.en.md"
     ]
+    cjk_any_re = re.compile(r"[\u4e00-\u9fff]+")
     for fid in case_stems:
         built_p = os.path.join(ROOT, "site", "en", "ditiansui", "fupan", fid, "index.html")
         if not os.path.isfile(built_p):
@@ -688,6 +736,19 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
                 btxt = f.read()
             if "Luck periods as verified" in btxt:
                 errors.append(f"[built] Stale header in {built_p}")
+            for req in ('class="wp-rv-brief"', '<details class="wp-rv-full"', '<details class="ml-orig"'):
+                if req not in btxt:
+                    errors.append(f"[built] site/en/ditiansui/fupan/{fid}/index.html: missing {req}")
+            parser = _ReviewVisibleText()
+            parser.feed(btxt)
+            parser.close()
+            vis = "".join(parser.out)
+            if "(原批判断逻辑)" in vis or "滴天髓阐微" in vis:
+                errors.append(f"[built] site/en/ditiansui/fupan/{fid}/index.html: untranslated section/page header leaked")
+            vis_clean = vis.replace('"適行"', "").replace('"右命"', "").replace("“適行”", "").replace("“右命”", "")
+            hits = cjk_any_re.findall(vis_clean)
+            if hits:
+                errors.append(f"[built] site/en/ditiansui/fupan/{fid}/index.html: stray visible CJK {hits[:5]!r}")
 
     stats = {
         "total_fupan_reviews": len(case_stems),

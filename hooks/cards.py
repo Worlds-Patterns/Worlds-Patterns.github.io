@@ -172,7 +172,7 @@ def _said_en(said: str) -> str:
     if m:
         ch = m.group(1)
         py = GAN_PY_MAP.get(ch) or ZHI_PY_MAP.get(ch) or ""
-        return f"Book note: one character changed ({py} {ch})".strip()
+        return f"Book note: one character changed ({py})".strip()
     return f"Book note: {said}" if said else "Paired in the book"
 
 
@@ -223,8 +223,8 @@ def _side(c, other, lang: str = "zh") -> str:
         pt_title = en_d.get("point_title") or ""
         pt_body = en_d.get("point") or ""
         dir_lbl = "Dayun · Forward" if _forward(c) else "Dayun · Backward"
-        seq = " · ".join(f"{GAN_PY_MAP.get(x[0], x[0])}-{ZHI_PY_MAP.get(x[1], x[1])} {x}" for x in c["lucks"][:5])
-        foot_lbl = f"Di Tian Sui · {GAN_PY_MAP.get(ds, ds)} {ds} · {ZHI_PY_MAP.get(mb, mb)} {mb}"
+        seq = " · ".join(f"{GAN_PY_MAP.get(x[0], x[0])}-{ZHI_PY_MAP.get(x[1], x[1])}" for x in c["lucks"][:5])
+        foot_lbl = f"Di Tian Sui · {GAN_PY_MAP.get(ds, ds)} day · {ZHI_PY_MAP.get(mb, mb)} month"
         more_lbl = "Read review →"
     else:
         badge = "✍️ 我的批注"
@@ -281,8 +281,7 @@ def _pair(p, by, lang: str = "zh", cat: str = "hair") -> str:
                 else ("Opposite Dayun directions" if _forward(a) != _forward(b) else "Different Dayun"))
         said = _said_en(p["said"]) if p.get("said") else "Paired by structure"
         cat_lbl = _DZ_CAT.get(cat, _DZ_CAT["similar"])[1]
-        note_html = (f'<div class="wp-pc-note"><b>Original comparison</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
-                     if p.get("quotes") else "")
+        note_html = ""
     else:
         if p.get("tag"):
             tag = p["tag"]
@@ -326,7 +325,7 @@ def _duizhao(markdown: str, lang: str = "zh") -> str:
         same = sum(x == y for x, y in zip("".join(A["pillars"]), "".join(B["pillars"])))
         ds, mb = A["pillars"][2][0], A["pillars"][1][1]
         p["tag"] = f"同为{ds}日、生于{mb}月 · 四柱 {same} 字同位"
-        p["tag_en"] = f"Same {GAN_PY_MAP[ds]} {ds} day · {ZHI_PY_MAP[mb]} {mb} month · {same} matching slots"
+        p["tag_en"] = f"Same {GAN_PY_MAP[ds]} day · {ZHI_PY_MAP[mb]} month · {same} matching slots"
         opp.append(p)
     if lang == "en":
         groups = [

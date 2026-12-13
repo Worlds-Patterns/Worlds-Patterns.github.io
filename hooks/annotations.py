@@ -62,6 +62,7 @@ from html.parser import HTMLParser
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from t2s import t2s
+from terminology import clean_en_text  # noqa: E402
 import xipan  # noqa: E402
 
 logger = logging.getLogger("mkdocs")
@@ -118,8 +119,14 @@ KIND_EN = {"结构": "Structure", "考证": "Textual note", "释义": "Explanati
 
 # 复盘：我对一个命例的六段式分析
 REVIEW_SECTIONS = ["原批判断逻辑", "八字原局核心做功方式", "功用神判断", "各步大运喜忌判断", "总体八字评价", "特别标出"]
-REVIEW_EN = ["The reasoning of the book's commentary", "How the natal chart works", "Gongshen and Yongshen assessment",
-             "Ten-year cycles (Dayun): assessment", "Overall assessment", "Points to note"]
+REVIEW_EN = [
+    "The book's reasoning",
+    "How the natal chart works",
+    "Key pivots (Gongshen & Yongshen)",
+    "Ten-year cycles (Dayun)",
+    "Overall assessment",
+    "Key takeaway",
+]
 REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?(?:\*\*)?([1-6])[.、．)）]?[ \t]*(" + "|".join(REVIEW_SECTIONS)
                           + r")[ \t]*[:：]?[ \t]*(?:\*\*)?[ \t]*[:：]?[ \t]*", re.M)
 
@@ -135,7 +142,7 @@ def _review_body(body: str, lang: str) -> str:
         # nested bullets and continuation lines indented by one space; Markdown needs four
         text = re.sub(r"(?m)^ (?=\S)", "    ", text)
         k = REVIEW_SECTIONS.index(name)
-        head = name if lang == "zh" else f"{REVIEW_EN[k]} ({name})"
+        head = name if lang == "zh" else REVIEW_EN[k]
         cls = "rv-sec rv-flag" if name == "特别标出" else "rv-sec"
         out.append(f'<div class="{cls}" markdown>\n<div class="rv-h"><span>{k + 1}</span>{head}</div>\n\n{text}\n</div>')
     return "\n\n".join(out)
@@ -839,13 +846,37 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
         cls = "anno anno-review"
         body = _review_body(note.body, lang)
         ch = CHARTS["zh"].get(note.meta.get("chart", ""))
-        if note.meta.get("rtitle"):
+        if lang == "en":
+            cid = note.meta.get("chart", "")
+            fc_en = (FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})) if cid else {}
+            if fc_en:
+                b_who = html.escape(clean_en_text(fc_en.get("who", ""), True))
+                b_book = html.escape(clean_en_text(fc_en.get("book", ""), True))
+                b_pt = html.escape(clean_en_text(fc_en.get("point_title") or fc_en.get("title", ""), True))
+                b_body = html.escape(re.sub(r"\s*`?\[[a-z]+(?:-[a-z]+)*\]`?", "", fc_en.get("point", "")))
+                verdict_html = f'<span class="wp-rv-verdict">Book\'s verdict: “{b_book}”</span>' if b_book else ""
+                who_html = f'<span class="wp-rv-brief-who">{b_who}</span>' if b_who else ""
+                title = (
+                    f'<div class="wp-rv-brief">'
+                    f'<div class="wp-rv-brief-meta"><span class="wp-rv-kicker">⚡ In Brief</span>{who_html}{verdict_html}</div>'
+                    + (f'<div class="wp-rv-brief-title">{b_pt}</div>' if b_pt else "")
+                    + f'<p class="wp-rv-brief-body">{b_body}</p>'
+                    f'</div>'
+                )
+            elif note.meta.get("rtitle"):
+                title = f'<div class="rv-title">{html.escape(note.meta["rtitle"])}</div>'
+            body = (
+                f'<details class="wp-rv-full" markdown>\n'
+                f'<summary class="wp-rv-toggle"><span>Read full 6-part structural analysis</span>'
+                f'<small>Natal mechanics · Key pivots · Step-by-step Dayun</small></summary>\n'
+                f'<div class="wp-rv-detail" markdown>\n\n{body}\n\n</div>\n</details>'
+            )
+        elif note.meta.get("rtitle"):
             title = f'<div class="rv-title">{html.escape(note.meta["rtitle"])}</div>'
         elif ch:
             book = re.sub(r"[《》]", "", ch.meta.get("book", ""))
             who = ch.meta.get("who") or _gz_line(ch)
-            title = (f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>' if lang == "zh"
-                     else f'<div class="rv-title">Case review · {html.escape(book)}: {html.escape(who)}</div>')
+            title = f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>'
     elif _is_mine(note):
         cls = "anno anno-mine"
     ident = "" if (embed and page_src != note.src) else f' id="{note.anchor}"'
@@ -993,7 +1024,7 @@ def _chart_luck_html(ch: Chart | None, lang: str) -> str:
     is_fwd = valid[0][0] == (ch.pillars[1][0] + 1) % 10
     if lang == "en":
         dir_lbl = "Dayun · Forward" if is_fwd else "Dayun · Backward"
-        seq = " · ".join(f"{GAN_PY[s]}-{ZHI_PY[b]} {GAN[s]}{ZHI[b]}" for s, b in valid[:5])
+        seq = " · ".join(f"{GAN_PY[s]}-{ZHI_PY[b]}" for s, b in valid[:5])
     else:
         dir_lbl = "大运顺行" if is_fwd else "大运逆行"
         seq = " → ".join(f"{GAN[s]}{ZHI[b]}" for s, b in valid[:6])
@@ -1026,13 +1057,13 @@ def _note_card(
     quote_html = ""
     if is_rev:
         if lang == "en":
-            who = fc_en.get("who") or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else note.title)
-            quote_plain = fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else "")
+            who = clean_en_text(fc_en.get("who") or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else note.title), True)
+            quote_plain = clean_en_text(fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else ""), True)
             if quote_plain:
                 quote_html = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>{e(quote_plain)}</div>'
-            pt_title = fc_en.get("point_title") or fc_en.get("title", "")
-            pt_body = fc_en.get("point", "") or _excerpt(note.body, 200)
-            base_foot = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}" if ch and ch.day is not None else ""
+            pt_title = clean_en_text(fc_en.get("point_title") or fc_en.get("title", ""), True)
+            pt_body = clean_en_text(fc_en.get("point", "") or _excerpt(note.body, 200), True)
+            base_foot = f"{GAN_PY[ch.day]} day · {ZHI_PY[ch.month]} month" if ch and ch.day is not None else ""
             foot_label = " · ".join(x for x in (src_lbl, base_foot) if x)
         else:
             who = fc.get("who") or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else t2s(note.title))
@@ -1056,7 +1087,7 @@ def _note_card(
             quote_html = f'<div class="wp-nc-q"><span>{L["passage_src"]} · </span>「{e(quote_plain)}」</div>'
         elif ch:
             if lang == "en":
-                quote_plain = fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else _excerpt(t2s(ch.body), 48))
+                quote_plain = clean_en_text(fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else _excerpt(t2s(ch.body), 48)), True)
                 if quote_plain:
                     quote_html = f'<div class="wp-nc-q"><span>{L["featured_book"]} · </span>{e(quote_plain)}</div>'
             else:
@@ -1074,8 +1105,12 @@ def _note_card(
             elif note.structure_tags:
                 pt_title = " · ".join(note.structure_tags)
         pt_body = _excerpt(note.body, 140 if lang == "zh" else 220)
+        if lang == "en":
+            who = clean_en_text(who, True)
+            pt_title = clean_en_text(pt_title, True)
+            pt_body = clean_en_text(pt_body, True)
         if ch and ch.day is not None:
-            base_foot = (f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}" if lang == "en"
+            base_foot = (f"{GAN_PY[ch.day]} day · {ZHI_PY[ch.month]} month" if lang == "en"
                          else f"{GAN[ch.day]}日 · {ZHI[ch.month]}月")
             foot_label = " · ".join(x for x in (src_lbl, base_foot) if x)
         else:
@@ -1115,10 +1150,11 @@ def _chart_fallback_card(
     who = fc.get("who") or ch.meta.get("who") or _gz_line(ch)
     if lang == "en":
         badge = "📖 Chart"
-        q_txt = fc.get("book") or (_excerpt(CHART_EN[ch.id], 110) if ch.id in CHART_EN else "")
+        who = clean_en_text(who, True)
+        q_txt = clean_en_text(fc.get("book") or (_excerpt(CHART_EN[ch.id], 110) if ch.id in CHART_EN else ""), True)
         q_html = f'<div class="wp-nc-q"><span>Book · </span>{e(q_txt)}</div>' if q_txt else ""
-        body_txt = fc.get("point") or (_excerpt(CHART_EN[ch.id], 180) if ch.id in CHART_EN else "")
-        base_foot = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}" if ch.day is not None else ""
+        body_txt = clean_en_text(fc.get("point") or (_excerpt(CHART_EN[ch.id], 180) if ch.id in CHART_EN else ""), True)
+        base_foot = f"{GAN_PY[ch.day]} day · {ZHI_PY[ch.month]} month" if ch.day is not None else ""
         more_lbl = "View chart →"
     else:
         badge = "📖 原盘"
@@ -1389,11 +1425,11 @@ def _fupan_deck_data(lang: str) -> list[dict]:
         fc_en = FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})
         src_lbl = _book_chap_label(ch.src, ch.title, lang)
         if lang == "en":
-            who = fc_en.get("who") or ch.meta.get("who") or _gz_line(ch)
-            quote = fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else "")
-            pt = fc_en.get("point_title") or fc_en.get("title", "")
-            body = fc_en.get("point", "") or _excerpt(note.body, 200)
-            base_foot = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}"
+            who = clean_en_text(fc_en.get("who") or ch.meta.get("who") or _gz_line(ch), True)
+            quote = clean_en_text(fc_en.get("book", "") or (_excerpt(CHART_EN[cid], 96) if cid in CHART_EN else ""), True)
+            pt = clean_en_text(fc_en.get("point_title") or fc_en.get("title", ""), True)
+            body = clean_en_text(fc_en.get("point", "") or _excerpt(note.body, 200), True)
+            base_foot = f"{GAN_PY[ch.day]} day · {ZHI_PY[ch.month]} month"
         else:
             qs_zh = list(dict.fromkeys(b["quote"] for b in (fc.get("book") or []) if b.get("quote")))
             who = fc.get("who") or ch.meta.get("who") or _gz_line(ch)
@@ -1666,7 +1702,7 @@ GAN_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"]
 ZHI_PY = ["Zi", "Chou", "Yin", "Mao", "Chen", "Si", "Wu", "Wei", "Shen", "You", "Xu", "Hai"]
 WX = "木火土金水"
 TEN = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]]
-TEN_EN = [["Bijian", "Jiecai"], ["Shishen 食神", "Shangguan"], ["Piancai", "Zhengcai"], ["Qisha", "Zhengguan"], ["Pianyin", "Zhengyin"]]
+TEN_EN = [["Bijian", "Jiecai"], ["Shishen", "Shangguan"], ["Piancai", "Zhengcai"], ["Qisha", "Zhengguan"], ["Pianyin", "Zhengyin"]]
 MONTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1]          # 月令 order: 寅 … 丑
 
 CL = {
@@ -1854,15 +1890,19 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
     here = _src_of(page)
     home = f"{_href(here, ch.src)}#{ch.anchor}" if embed else f"#{ch.anchor}"
     head = [f'<a class="anno-id" href="{home}">{ch.id}</a>']
-    if ch.meta.get("who"):
+    if lang == "en":
+        who_en = (FUPAN_CARDS_EN.get(ch.id) or FEATURED_EN.get(ch.id, {})).get("who", "")
+        if who_en:
+            head.append(f'<span class="ml-who">{html.escape(clean_en_text(who_en, True))}</span>')
+    elif ch.meta.get("who"):
         head.append(f'<span class="ml-who">{html.escape(ch.meta["who"])}</span>')
     if ch.meta.get("sex") in ("乾", "坤"):
         head.append(f'<span class="ml-tag">{L["male"] if ch.meta["sex"] == "乾" else L["female"]}</span>')
     if ch.day is not None:
-        cell_txt = (f'{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}'
+        cell_txt = (f'{GAN_PY[ch.day]} day · {ZHI_PY[ch.month]} month'
                     if lang == "en" else f'{GAN[ch.day]} · {ZHI[ch.month]}{L["month"]}')
         head.append(f'<span class="ml-tag ml-cell">{cell_txt}</span>')
-    if ch.meta.get("page"):
+    if lang == "zh" and ch.meta.get("page"):
         head.append(f'<span class="ml-page">{html.escape(ch.meta.get("book", ""))} {html.escape(ch.meta["page"])}</span>')
     grid = ""
     if len(ch.pillars) == 4:
@@ -1875,8 +1915,9 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
             else:
                 df, dp = (s // 2 - d // 2) % 5, int(s % 2 != d % 2)
                 god = ten_tbl[df][dp]
+            py_sub = f'<span class="ml-py">{GAN_PY[s]}-{ZHI_PY[b]}</span>' if lang == "en" else ""
             cols.append(f'<div class="ml-col{" ml-day" if i == 2 else ""}"><small>{L["pos"][i]}</small>'
-                        f'<b class="wx{s // 2}">{GAN[s]}</b><b class="wx{ZHI_WX[b]}">{ZHI[b]}</b><em>{god}</em></div>')
+                        f'<b class="wx{s // 2}">{GAN[s]}</b><b class="wx{ZHI_WX[b]}">{ZHI[b]}</b>{py_sub}<em>{god}</em></div>')
         grid = f'<div class="ml-grid">{"".join(cols)}</div>'
     luck = ""
     if ch.luck:
@@ -1884,9 +1925,13 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
             a0 = int(re.sub(r"\D", "", ch.meta.get("start", "")) or 0)
         except ValueError:
             a0 = 0
-        cells = "".join(f'<span><small>{a0 + 10 * k if a0 else ""}</small>{_show(x)}</span>' for k, x in enumerate(ch.luck))
+        def _luck_show(x):
+            if lang == "en" and isinstance(x, tuple) and len(x) == 2:
+                return f"{GAN_PY[x[0]]}-{ZHI_PY[x[1]]}"
+            return _show(x)
+        cells = "".join(f'<span><small>{a0 + 10 * k if a0 else ""}</small>{_luck_show(x)}</span>' for k, x in enumerate(ch.luck))
         luck = f'<div class="ml-luck"><b>{L["luck"]}</b>{cells}</div>'
-    warn = "".join(f'<div class="ml-warn">⚠ {html.escape(w)}（{L["warn"]}）</div>' for w in ch.warnings)
+    warn = "".join(f'<div class="ml-warn">⚠ {html.escape(w)}（{L["warn"]}）</div>' for w in ch.warnings) if lang == "zh" else ""
     xp = xipan.detail([GAN[s] + ZHI[b] for s, b in ch.pillars], [_show(x) for x in ch.luck], lang) if len(ch.pillars) == 4 else ""
     foot = []
     for k in ("geju", "yong"):
@@ -1913,10 +1958,16 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
     ident = "" if embed else f' id="{ch.anchor}"'
     body = f'<div class="ml-body" markdown>\n{t2s(ch.body) if embed else ch.body}\n</div>'
     tr = CHART_EN.get(ch.id) if lang == "en" else None
-    if tr:      # English site: the translation, then the book's own words
+    if tr:      # English site: the translation, then collapsed original Chinese text
         tr = f'<div class="ml-tr" markdown>\n{tr}\n</div>'
-        body = (f'<div class="ml-lab">{L["tr"]}</div>\n{tr}\n\n<div class="ml-lab">{L["orig"]}</div>\n{body}' if embed
-                else f'{body}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
+        orig_block = (
+            f'<details class="ml-orig" markdown>\n'
+            f'<summary>{L["orig"]}</summary>\n'
+            f'{body}\n'
+            f'</details>'
+        )
+        body = (f'<div class="ml-lab">{L["tr"]}</div>\n{tr}\n\n{orig_block}' if embed
+                else f'{orig_block}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
     card = (f'<div class="mingli"{ident} markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{xp}{warn}\n\n'
             f'{body}\n\n{footer}\n</div>')
@@ -2009,10 +2060,17 @@ def on_post_build(config, **kw):
                 who = (fc_en.get("who") if is_en_feed else fc.get("who")) or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else src_lbl)
                 pt = (fc_en.get("point_title") or fc_en.get("title", "")) if is_en_feed else fc.get("point_title", "")
                 summary = (fc_en.get("point", "") if is_en_feed else fc.get("point", "")) or _excerpt(n.body, 180)
+                if is_en_feed:
+                    who = clean_en_text(who, True)
+                    pt = clean_en_text(pt, True)
+                    summary = clean_en_text(summary, True)
                 entry_title = f"{who} — {pt or src_lbl}"
             else:
                 pt = n.meta.get("rtitle", "")
                 summary = _excerpt(n.body, 180)
+                if is_en_feed:
+                    pt = clean_en_text(pt, True)
+                    summary = clean_en_text(summary, True)
                 entry_title = f"{src_lbl} — {pt}" if pt else src_lbl
             sdir = _site_dir(n.src)
             path_part = "/" if sdir == "/" else f"{sdir}/"

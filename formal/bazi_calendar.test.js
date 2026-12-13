@@ -44,6 +44,7 @@ eq("无同格古例中文检索", String(baziSrc.includes("书里和你同一格
 eq("无同格古例英文检索", String(baziSrc.includes("fall in the same cell")), "false");
 eq("无换算成八个字", String(baziSrc.includes("换算成八个字")), "false");
 eq("已改用换算成八字", String(baziSrc.includes("换算成八字") && baziSrc.includes("Convert to Bazi")), "true");
+eq("英文顶栏日期不含汉字 colPair", String(baziSrc.includes("colPairEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${colPair(p)}`")), "false");
 
 const baseJdn = td.r.dayJdn;
 const seen20 = new Set(Array.from({ length: 20 }, (_, k) => (((Math.floor((baseJdn + 10 * k) / 10) % 20) + 20) % 20)));

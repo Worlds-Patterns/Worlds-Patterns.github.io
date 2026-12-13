@@ -46,4 +46,5 @@
 - **注音标注约定**：方括号 `[...]` 为**近似美式英语拼读注音（approximate pronunciation）**，不用「校准注音」类工程师口吻。
 - **开放定义原则**：`Yongshen 用神`、`Gongshen 功神`、`Xishen 喜神`、`Jishen 忌神`、`Tiaohou 调候`（*Seasonal adjustment*）、`Lu 禄`（依传统十二长生对应）、`Yangren 羊刃`（依文献查表）、`Dayun 大运`（*Ten-year cycle / Dayun*）、`Liunian 流年`（*Annual cycle / Liunian*）与 `Geju 格局` 不收窄成单一排他词典释义；复盘中如「枢纽 / control node」属具体命例的结构解读。
 - **自然词保护**：禁用旧式神鬼/官职套译（*Eating God, Hurting Officer, Rob Wealth, Seven Killings, Direct/Indirect Officer, Direct/Indirect Seal, Yang Blade, Ten Gods, Useful God*），但不禁止在历史引言、比喻或普通语境中正常使用 `wood / fire / metal / water / officer / god` 等小写英文普通词汇。
+- **英文页面去繁就简与精华先行**：`.en.md` 源文件继续保留 `Wu 戊` / `Wu 午`、`Yin 寅` / `yin 阴` 等消歧汉字供词条链接和 `terminology_check.py` 校验，但构建渲染面向英语读者的页面（`/en/` 顶栏日期、卡片、正文与标题）时由 `hooks/terminology.py` / `bazi.js` 剥离随文汉字，仅在四柱盘格（配拼音标注重音）、基础图鉴卡、`Glossary` 术语表、`Original Chinese text` 折叠块及悬浮释义框中保留汉字；英文命例解析页顶部先呈现 30 秒可读的 `⚡ In Brief` 结构看点摘要卡，文言原文与完整六段逐运技术推演默认折叠收起、可一键展开。
 

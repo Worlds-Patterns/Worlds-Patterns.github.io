@@ -27,7 +27,49 @@ ALIAS_MATCHERS: list[tuple[re.Pattern, str]] = []
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6", "a", "code", "pre", "script", "style", "svg", "button", "label", "textarea", "select", "option"}
-SKIP_CLASSES = {"arithmatex", "katex", "wp-term", "wp-pron", "wp-term-cards", "wp-term-card", "wp-glossary", "wp-wx-legend", "ml-grid", "ml-luck", "rv-h", "xp", "sc-trad", "yuanwen", "anno-head", "anno-foot"}
+SKIP_CLASSES = {
+    "arithmatex", "katex", "wp-term", "wp-pron", "wp-term-cards", "wp-term-card",
+    "wp-glossary", "wp-wx-legend", "ml-grid", "ml-luck", "ml-orig", "wp-nc-pl",
+    "fc-pillars", "jy-face", "jy-roster", "jy-table", "rv-h", "xp", "sc-trad",
+    "yuanwen", "wp-quote", "wp-hero-lang", "anno-head", "anno-foot",
+}
+
+_RE_PHON_BRACKET = re.compile(r"\s*`?\[[a-z]+(?:-[a-z]+)*\]`?")
+_RE_PAREN_PURE_CJK = re.compile(
+    r"\s*[\(（]\s*[`“”‘’\"'「」《》]*[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’\"'「」《》—–/\s`]*[\)）]"
+)
+_RE_PAREN_LEAD_CJK = re.compile(
+    r"([\(（])\s*`?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：·“”‘’「」《》/\s]*`?\s*(?:[,;:/]|—|–)\s*"
+)
+_RE_PAREN_TRAIL_CJK = re.compile(
+    r"(?:[,;:]\s*|\s*/\s*|(?<=[”\"'’])\s+)`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s?]*`?(?=[”\"'’」》]*[\)）])"
+)
+_RE_SLASH_CJK_GLOSS = re.compile(
+    r"\s*/\s*`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s?]*`?(?=[”\"'’」》\s]*(?:[\)）,;:.!?]|$))"
+)
+_RE_COMMA_MID_CJK = re.compile(
+    r",\s*`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s]{0,24}`?(?=\s*[,;\)）])"
+)
+_RE_AFTER_LATIN_CJK = re.compile(
+    r"([A-Za-z][A-Za-z0-9–—'’*-]*|[A-Za-z][A-Za-z0-9–—'’*.,;:!?-]*[”\"'’])\s*(?:·\s*)?[\u4e00-\u9fff]{1,12}(?![A-Za-z\u4e00-\u9fff])"
+)
+
+
+def clean_en_text(text: str, strip_phonetics: bool = False) -> str:
+    """Strip inline Hanzi glosses (and optionally bracketed phonetics) from English prose."""
+    if not text:
+        return text
+    s = text
+    if strip_phonetics:
+        s = _RE_PHON_BRACKET.sub("", s)
+    s = _RE_PAREN_PURE_CJK.sub("", s)
+    s = _RE_PAREN_LEAD_CJK.sub(r"\1", s)
+    s = _RE_PAREN_TRAIL_CJK.sub("", s)
+    s = _RE_SLASH_CJK_GLOSS.sub("", s)
+    s = _RE_COMMA_MID_CJK.sub("", s)
+    s = _RE_AFTER_LATIN_CJK.sub(r"\1", s)
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    return s
 
 
 def _lang(config) -> str:
@@ -337,8 +379,9 @@ def _render_glossary(lang: str) -> str:
 class _TermAutoLinker(HTMLParser):
     """Wrap unambiguous terminology mentions in English HTML text nodes."""
 
-    def __init__(self):
+    def __init__(self, strip_hanzi: bool = False):
         super().__init__(convert_charrefs=False)
+        self.strip_hanzi = strip_hanzi
         self.out: list[str] = []
         self.stack: list[tuple[str, bool]] = []
 
@@ -370,10 +413,11 @@ class _TermAutoLinker(HTMLParser):
 
         def repl(m: re.Match) -> str:
             matched = m.group(0)
+            disp = re.sub(r"\s*[\u4e00-\u9fff]+", "", matched).strip() or matched if self.strip_hanzi else matched
             for gname, tid in ALIAS_MATCHERS:
                 if m.group(gname) is not None:
-                    return f'<span class="wp-term" tabindex="0" data-term="{tid}">{matched}</span>'
-            return matched
+                    return f'<span class="wp-term" tabindex="0" data-term="{tid}">{disp}</span>'
+            return disp
 
         self.out.append(TERM_RE.sub(repl, data))
 
@@ -387,10 +431,93 @@ class _TermAutoLinker(HTMLParser):
         self.out.append(f"<!--{data}-->")
 
 
-def _autolink_terms(html_text: str) -> str:
+def _autolink_terms(html_text: str, strip_hanzi: bool = False) -> str:
     if not TERM_RE:
         return html_text
-    p = _TermAutoLinker()
+    p = _TermAutoLinker(strip_hanzi=strip_hanzi)
+    p.feed(html_text)
+    p.close()
+    return "".join(p.out)
+
+
+_PRESERVE_TAGS = {"script", "style", "svg", "pre", "textarea", "select", "option"}
+_PRESERVE_CLASSES = {
+    "arithmatex", "katex", "wp-term-cards", "wp-term-card", "wp-glossary",
+    "wp-wx-legend", "ml-grid", "ml-orig", "wp-nc-pl", "fc-pillars",
+    "jy-face", "jy-roster", "jy-table", "xp", "sc-trad", "yuanwen",
+    "wp-quote", "wp-hero-lang",
+}
+_INLINE_TAGS = {"em", "i", "b", "strong", "span", "code", "a", "u", "small", "sub", "sup"}
+_RE_LEAD_CJK_FOLLOW = re.compile(r'^([”"\'’]*)\s*(?:·\s*)?[\u4e00-\u9fff]{1,12}(?![A-Za-z\u4e00-\u9fff])')
+_RE_CODE_PHON_HTML = re.compile(r"\s*<code>\[[a-z]+(?:-[a-z]+)*\]</code>")
+_RE_XTAG_CODE_PAREN = re.compile(r"\s*[\(（]\s*<code>[\u4e00-\u9fff、，。；：·/\s]+</code>\s*[\)）]")
+_RE_XTAG_CODE_LEAD = re.compile(r"([\(（])\s*<code>[\u4e00-\u9fff、，。；：·/\s]+</code>\s*(?:[,;:/]|—|–)\s*")
+
+
+class _EnglishProseCleaner(HTMLParser):
+    """Strip inline Chinese glosses from compiled English HTML while keeping charts & reference blocks intact."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.out: list[str] = []
+        self.stack: list[tuple[str, bool]] = []
+        self.prev_ended_latin = False
+
+    def _skipping(self) -> bool:
+        return bool(self.stack) and self.stack[-1][1]
+
+    def handle_starttag(self, tag, attrs):
+        raw = self.get_starttag_text()
+        cls = set((dict(attrs).get("class") or "").split())
+        if tag not in VOID:
+            skip = self._skipping() or tag in _PRESERVE_TAGS or bool(cls & _PRESERVE_CLASSES)
+            self.stack.append((tag, skip))
+        if tag not in _INLINE_TAGS:
+            self.prev_ended_latin = False
+        self.out.append(raw)
+
+    def handle_startendtag(self, tag, attrs):
+        if tag not in _INLINE_TAGS:
+            self.prev_ended_latin = False
+        self.out.append(self.get_starttag_text())
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+        if tag not in _INLINE_TAGS:
+            self.prev_ended_latin = False
+        self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if self._skipping():
+            self.out.append(data)
+            return
+        s = data
+        if self.prev_ended_latin:
+            s = _RE_LEAD_CJK_FOLLOW.sub(r"\1", s)
+        s = clean_en_text(s, strip_phonetics=False)
+        if s.strip():
+            self.prev_ended_latin = bool(re.search(r"[A-Za-z0-9\"'’”*]$", s.rstrip()))
+        self.out.append(s)
+
+    def handle_entityref(self, name):
+        self.out.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.out.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.out.append(f"<!--{data}-->")
+
+
+def _clean_en_html(html_text: str, strip_review_phonetics: bool = False) -> str:
+    if strip_review_phonetics:
+        html_text = _RE_CODE_PHON_HTML.sub("", html_text)
+    html_text = _RE_XTAG_CODE_PAREN.sub("", html_text)
+    html_text = _RE_XTAG_CODE_LEAD.sub(r"\1", html_text)
+    p = _EnglishProseCleaner()
     p.feed(html_text)
     p.close()
     return "".join(p.out)
@@ -412,7 +539,16 @@ def on_page_content(html_text, page, config, files, **kw):
         ids_clean = html.unescape(raw_ids)
         html_text = html_text.replace(f'<div data-wp-termcards="{raw_ids}"></div>', _render_termcards(ids_clean, lang))
     if lang == "en":
-        html_text = _autolink_terms(html_text)
+        src_uri = getattr(getattr(page, "file", None), "src_uri", "") or ""
+        is_meta_doc = src_uri in (
+            "concepts/glossary.en.md", "concepts/glossary.md",
+            "guide/index.en.md", "guide/index.md",
+            "method.en.md", "method.md",
+        )
+        is_fupan_review = src_uri.startswith("ditiansui/fupan/") and not src_uri.endswith(("index.md", "index.en.md"))
+        html_text = _autolink_terms(html_text, strip_hanzi=(not is_meta_doc))
+        if not is_meta_doc:
+            html_text = _clean_en_html(html_text, strip_review_phonetics=is_fupan_review)
     return html_text
 
 

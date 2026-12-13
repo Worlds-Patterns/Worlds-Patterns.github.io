@@ -63,6 +63,9 @@
   const stemEn = (i) => `${STEM_PY[i]} ${STEMS[i]}`;
   const branchEn = (i) => `${BRANCH_PY[i]} ${BRANCHES[i]}`;
   const pillarEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${STEMS[p[0]]}${BRANCHES[p[1]]}`;
+  const stemPyOnly = (i) => STEM_PY[i];
+  const branchPyOnly = (i) => BRANCH_PY[i];
+  const pillarPyOnly = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]}`;
 
   function todayInfo(y, m, d, hh, mi, tz) {
     const r = pillars(y, m, d, hh, mi, tz);
@@ -92,13 +95,13 @@
   const EN = () => (document.documentElement.lang || "").startsWith("en");
   const T = (zh, en) => (EN() ? en : zh);
   const GODS_ZH = [["比肩", "劫财"], ["食神", "伤官"], ["偏财", "正财"], ["七杀", "正官"], ["偏印", "正印"]];
-  const GODS_EN = [["Bijian 比肩", "Jiecai 劫财"], ["Shishen 食神", "Shangguan 伤官"], ["Piancai 偏财", "Zhengcai 正财"], ["Qisha 七杀", "Zhengguan 正官"], ["Pianyin 偏印", "Zhengyin 正印"]];
-  const PH = () => (EN() ? ["Mu 木", "Huo 火", "Tu 土", "Jin 金", "Shui 水"] : "木火土金水".split(""));
+  const GODS_EN = [["Bijian", "Jiecai"], ["Shishen", "Shangguan"], ["Piancai", "Zhengcai"], ["Qisha", "Zhengguan"], ["Pianyin", "Zhengyin"]];
+  const PH = () => (EN() ? ["Wood (Mu)", "Fire (Huo)", "Earth (Tu)", "Metal (Jin)", "Water (Shui)"] : "木火土金水".split(""));
   const PH_EMOJI = ["🌿", "🔥", "⛰️", "⚙️", "💧"];
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const god = (ds, s) => (EN() ? GODS_EN : GODS_ZH)[mod(Math.floor(s / 2) - Math.floor(ds / 2), 5)][s % 2 !== ds % 2 ? 1 : 0];
   const colPair = (p) => `<b class="wx${Math.floor(p[0] / 2)}">${STEMS[p[0]]}</b><b class="wx${ZH_WX[p[1]]}">${BRANCHES[p[1]]}</b>`;
-  const colPairEn = (p) => `${STEM_PY[p[0]]}-${BRANCH_PY[p[1]]} ${colPair(p)}`;
+  const colPairEn = (p) => `<b class="wx${Math.floor(p[0] / 2)}">${STEM_PY[p[0]]}</b>-<b class="wx${ZH_WX[p[1]]}">${BRANCH_PY[p[1]]}</b>`;
 
   function renderTodayWidgets(base) {
     const els = document.querySelectorAll("[data-wp-today]");
@@ -108,8 +111,9 @@
     const r = info.r;
     const en = EN();
     const href = (en ? base + "en/" : base) + "play/?today=1#lv-me";
+    const enFourPlain = [r.year, r.month, r.day, r.hour].filter(Boolean).map(pillarPyOnly).join(" · ");
     const title = en
-      ? `Local time ${info.dateEn} ${info.clock} (past ${info.termEn}) · Four pillars: ${info.enFour} · Click to see derivation`
+      ? `Local time ${info.dateEn} ${info.clock} (past ${info.termEn}) · Four pillars: ${enFourPlain} · Click to see derivation`
       : `当前本地时间 ${info.dateIso} ${info.clock}（已过${info.termZh}）· 四柱：${info.zhFour} · 点击查看推导`;
     const heroHtml = en
       ? `<span class="wp-th-top"><i class="wp-pulse-dot" aria-hidden="true"></i><span>TODAY · ${info.dateEn.toUpperCase()}</span> <span class="wp-th-clock">${info.clock}</span></span>` +
@@ -192,8 +196,9 @@
       const cols = [["year", T("年", "Year")], ["month", T("月", "Month")], ["day", T("日", "Day")], ["hour", T("时", "Hour")]].map(([k, lab]) => {
         const p = r[k];
         if (!p) return `<div class="ml-col wp-bz-na"><small>${lab}</small><b>?</b><b>?</b><em>${T("未填", "not given")}</em></div>`;
+        const pySub = EN() ? `<span class="ml-py">${pillarPyOnly(p)}</span>` : "";
         return `<div class="ml-col${k === "day" ? " ml-day" : ""}"><small>${lab}</small><b class="wx${Math.floor(p[0] / 2)}">${STEMS[p[0]]}</b>` +
-          `<b class="wx${ZH_WX[p[1]]}">${BRANCHES[p[1]]}</b><em>${k === "day" ? T("日主", "Day stem") : god(ds, p[0])}</em></div>`;
+          `<b class="wx${ZH_WX[p[1]]}">${BRANCHES[p[1]]}</b>${pySub}<em>${k === "day" ? T("日主", "Day stem") : god(ds, p[0])}</em></div>`;
       }).join("");
       const eight = [r.year, r.month, r.day, r.hour].filter(Boolean);
       const tally = [0, 0, 0, 0, 0];
@@ -202,23 +207,23 @@
       const yStem = STEMS[r.year[0]], term = (EN() ? MONTH_START_EN : MONTH_START)[r.mIdx], termDeg = mod(315 + 30 * r.mIdx, 360);
       const firstMonthIdx = mod((r.year[0] % 5) * 2 + 2, 10);
       const firstMonth = STEMS[firstMonthIdx] + "寅";
-      const firstMonthEn = `${STEM_PY[firstMonthIdx]}-Yin ${firstMonth}`;
+      const firstMonthEn = `${STEM_PY[firstMonthIdx]}-Yin`;
       const steps = [
-        [T("年柱", "Year"), EN() ? pillarEn(r.year) : name(r.year), T(
+        [T("年柱", "Year"), EN() ? pillarPyOnly(r.year) : name(r.year), T(
           `年在立春换，不在元旦。这一天算 ${r.solarYear} 年：(${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${yStem}，mod 12 = ${r.year[1]} → ${BRANCHES[r.year[1]]}。`,
-          `The year turns at Start of Spring (about 4 February), not on 1 January. This date counts as ${r.solarYear}: (${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${stemEn(r.year[0])}; mod 12 = ${r.year[1]} → ${branchEn(r.year[1])}.`)],
-        [T("月柱", "Month"), EN() ? pillarEn(r.month) : name(r.month), T(
+          `The year turns at Start of Spring (about 4 February), not on 1 January. This date counts as ${r.solarYear}: (${r.solarYear} − 4) mod 10 = ${r.year[0]} → ${stemPyOnly(r.year[0])}; mod 12 = ${r.year[1]} → ${branchPyOnly(r.year[1])}.`)],
+        [T("月柱", "Month"), EN() ? pillarPyOnly(r.month) : name(r.month), T(
           `月按节气换。此刻太阳黄经约 ${r.lon.toFixed(2)}°，已过${term}（${termDeg}°），是${BRANCHES[r.month[1]]}月。${yStem}年的正月是${firstMonth}，往后数 ${r.mIdx} 个月 → ${name(r.month)}。`,
-          `Months turn at twelve fixed points of the sun's path. The sun's longitude was about ${r.lon.toFixed(2)}°, past ${term} (${termDeg}°), which makes it the ${branchEn(r.month[1])} month. In a ${stemEn(r.year[0])} year the first month is ${firstMonthEn}; counting forward ${r.mIdx} month(s) gives ${pillarEn(r.month)}.`)],
-        [T("日柱", "Day"), EN() ? pillarEn(r.day) : name(r.day), T(
+          `Months turn at twelve fixed points of the sun's path. The sun's longitude was about ${r.lon.toFixed(2)}°, past ${term} (${termDeg}°), which makes it the ${branchPyOnly(r.month[1])} month. In a ${stemPyOnly(r.year[0])} year the first month is ${firstMonthEn}; counting forward ${r.mIdx} month(s) gives ${pillarPyOnly(r.month)}.`)],
+        [T("日柱", "Day"), EN() ? pillarPyOnly(r.day) : name(r.day), T(
           `日子只是六十一轮往下数，和年月无关。儒略日数 ${r.dayJdn}，(${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${name(r.day)}。${r.late ? "23 点以后按次日算。" : ""}`,
-          `Days are counted straight through the cycle of sixty, independently of year and month. Julian day number ${r.dayJdn}; (${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${pillarEn(r.day)}.${r.late ? " From 23:00 onward the date counts as the next day." : ""}`)],
+          `Days are counted straight through the cycle of sixty, independently of year and month. Julian day number ${r.dayJdn}; (${r.dayJdn} + 49) mod 60 = ${r.dIdx} → ${pillarPyOnly(r.day)}.${r.late ? " From 23:00 onward the date counts as the next day." : ""}`)],
       ];
       if (r.hour) {
         const firstHourIdx = mod((ds % 5) * 2, 10);
-        steps.push([T("时柱", "Hour"), EN() ? pillarEn(r.hour) : name(r.hour), T(
+        steps.push([T("时柱", "Hour"), EN() ? pillarPyOnly(r.hour) : name(r.hour), T(
           `每两小时一个时辰，${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} 属${BRANCHES[r.hour[1]]}时。${STEMS[ds]}日的子时是${STEMS[firstHourIdx]}子，数到${BRANCHES[r.hour[1]]} → ${name(r.hour)}。`,
-          `The day has twelve two-hour periods; ${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} falls in the ${branchEn(r.hour[1])} hour. On a ${stemEn(ds)} day the first (Zi 子) hour is ${STEM_PY[firstHourIdx]}-Zi ${STEMS[firstHourIdx]}子; counting forward to ${branchEn(r.hour[1])} gives ${pillarEn(r.hour)}.`)]);
+          `The day has twelve two-hour periods; ${String(inp.tm[0]).padStart(2, "0")}:${String(inp.tm[1]).padStart(2, "0")} falls in the ${branchPyOnly(r.hour[1])} hour. On a ${stemPyOnly(ds)} day the first (Zi) hour is ${STEM_PY[firstHourIdx]}-Zi; counting forward to ${branchPyOnly(r.hour[1])} gives ${pillarPyOnly(r.hour)}.`)]);
       }
       const warn = r.toTerm < 0.03 ? `<p class="wp-bz-warn">⚠ ${T(
         "这个时刻离交节不到半小时。本页的太阳位置公式误差约 15 分钟，月柱（立春前后还包括年柱）可能差一位，请以专业历表为准。",
@@ -300,11 +305,11 @@
         const phaseZh = "木火土金水"[Math.floor(ds / 2)];
         if (pool.length) {
           lbl.textContent = en
-            ? `Today's Case · ${pillarEn(r.day)} day (${pool.length} ${stemEn(ds)} cases)`
+            ? `Today's Case · ${pillarPyOnly(r.day)} day (${pool.length} ${STEM_PY[ds]} cases)`
             : `今日同日主复盘 · ${name(r.day)}日（${STEMS[ds]}${phaseZh}日主 · 共 ${pool.length} 例）`;
         } else {
           lbl.textContent = en
-            ? `Today's Case · ${pillarEn(r.day)} day`
+            ? `Today's Case · ${pillarPyOnly(r.day)} day`
             : `今日选读复盘 · ${name(r.day)}日`;
         }
       }
