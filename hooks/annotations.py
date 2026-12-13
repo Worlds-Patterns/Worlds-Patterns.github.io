@@ -198,40 +198,80 @@ FEATURED_EN = {
     },
 }
 
-FEATURED_PAIRS = [
-    {
-        "a": "DTS·09·05",
-        "b": "DTS·09·06",
-        "tag_zh": "只差先后一时 · 时柱 癸巳 ↔ 甲午",
-        "tag_en": "One birth hour apart · Hour pillar Gui-Si 癸巳 ↔ Jia-Wu 甲午",
-        "note_zh": "前三柱庚申、壬午、辛酉一字不差：时透癸水覆灭午火真神而败亡，时透甲木纳壬水以荫午火而仕至观察——原书所谓「毫厘千里之差」。",
-        "note_en": "Identical first three pillars: Gui 癸 at the hour douses the seasonal Wu 午 Huo 火 pivot, whereas Jia 甲 absorbs Ren 壬 Shui 水 to shelter Wu 午 Huo 火—Ren Tieqiao's classic 'hair's breadth, a thousand miles apart.'",
-    },
-    {
-        "a": "DTS·21·12",
-        "b": "DTS·21·13",
-        "tag_zh": "七字全同 · 仅年支 丑 ↔ 巳（知府 vs 任铁樵自造）",
-        "tag_en": "7 of 8 identical · Year branch Chou 丑 ↔ Si 巳 (Prefect vs. Ren Tieqiao)",
-        "note_zh": "八字七字全同：年支坐丑湿土晦火蓄水、戊癸合而不化，官至知府；年支换巳火则戊癸合而化火反助忌神，任铁樵自记因此家破而潜心命理。",
-        "note_en": "Seven of eight characters match: damp Chou 丑 Tu 土 cools Huo 火 so Wu 戊 and Gui 癸 combine without transforming (a prefect), whereas Si 巳 Huo 火 forces transformation into excess Huo 火—Ren Tieqiao's own chart.",
-    },
-    {
-        "a": "DTS·09·21",
-        "b": "DTS·09·22",
-        "tag_zh": "七字全同 · 仅年支 午 ↔ 辰",
-        "tag_en": "7 of 8 identical · Year branch Wu 午 ↔ Chen 辰",
-        "note_zh": "八字七字全同：年支坐午制官留杀、子水化杀生身而仕至封疆；午换辰则辰酉合化金党杀，同走甲寅运反遭凶危。",
-        "note_en": "Seven of eight characters match: Wu 午 Huo 火 checks Zhengguan while Zi 子 Shui 水 channels Qisha (a governor), whereas swapping Wu 午 for Chen 辰 combines with You 酉 into hostile Jin 金.",
-    },
-    {
-        "a": "DTS·04·01",
-        "b": "DTS·08·03",
-        "tag_zh": "同遇子午卯酉四冲 · 制衡闭环 vs 拔尽微根",
-        "tag_en": "Same four cardinal clashes · Mutual checks vs. uprooted base",
-        "note_zh": "同是辛卯年、丁酉月且地支集齐子午卯酉四冲：乾隆造每一冲都在拦截忌神、护卫酉金；戊土造却冲拔木火用神之根，仅留虚透文才而一生不遇。",
-        "note_en": "Both share Xin-Mao 辛卯, Ding-You 丁酉, and all four cardinal clashes (Zi 子, Wu 午, Mao 卯, You 酉): in Qianlong's chart every clash intercepts a threat; in the Wu 戊 Tu 土 scholar's chart the clashes uproot Mu 木 and Huo 火 below.",
-    },
-]
+FEATURED_PAIRS: list[dict] = []
+
+_PAIR_CAT_ALIAS = {
+    "hair": "hair",
+    "毫厘千里": "hair",
+    "差一点": "hair",
+    "dayun": "dayun",
+    "大运相反": "dayun",
+    "similar": "similar",
+    "相似": "similar",
+    "结构相似": "similar",
+}
+
+_PAIR_CAT = {
+    "hair": ("毫厘千里", "Hair's Breadth"),
+    "dayun": ("原局相似 · 大运相反", "Opposite Dayun"),
+    "similar": ("结构相似 · 枢纽迥异", "Similar Structure"),
+}
+
+
+def _infer_pair_cat(ca: Chart | None, cb: Chart | None, diff: list[bool]) -> str:
+    if ca and cb and len(ca.pillars) == 4 and len(cb.pillars) == 4:
+        valid_a = [x for x in ca.luck if isinstance(x, tuple) and len(x) == 2]
+        valid_b = [x for x in cb.luck if isinstance(x, tuple) and len(x) == 2]
+        if ca.day == cb.day and ca.month == cb.month and valid_a and valid_b:
+            fwd_a = valid_a[0][0] == (ca.pillars[1][0] + 1) % 10
+            fwd_b = valid_b[0][0] == (cb.pillars[1][0] + 1) % 10
+            if fwd_a != fwd_b:
+                return "dayun"
+    if sum(diff) <= 2:
+        return "hair"
+    return "similar"
+
+
+def _load_featured_pairs(docs: str):
+    FEATURED_PAIRS.clear()
+    import yaml
+    abs_root = os.path.dirname(os.path.abspath(docs))
+    ann_dir = os.path.join(abs_root, "annotations")
+    p = os.path.join(ann_dir, "pairs.yml")
+    if not os.path.isfile(p):
+        if os.path.isdir(ann_dir):
+            return
+        real_root = os.path.dirname(os.path.realpath(docs))
+        alt = os.path.join(real_root, "annotations", "pairs.yml")
+        if not os.path.isfile(alt):
+            return
+        p = alt
+    raw = yaml.safe_load(open(p, encoding="utf-8")) or []
+    for item in raw:
+        if not isinstance(item, dict) or not item.get("a") or not item.get("b"):
+            continue
+        aid = _normalize_chart_id(str(item["a"]))
+        bid = _normalize_chart_id(str(item["b"]))
+        for cid in (aid, bid):
+            if cid not in CHARTS["zh"]:
+                raise SystemExit(f"[annotations: invalid-pair] annotations/pairs.yml references unknown chart '{cid}'")
+        cat_raw = str(item.get("cat") or "").strip().lower()
+        cat = _PAIR_CAT_ALIAS.get(cat_raw, "")
+        ca, cb = CHARTS["zh"][aid], CHARTS["zh"][bid]
+        fa = "".join(GAN[s] + ZHI[b] for s, b in ca.pillars) if len(ca.pillars) == 4 else ""
+        fb = "".join(GAN[s] + ZHI[b] for s, b in cb.pillars) if len(cb.pillars) == 4 else ""
+        diff = [fa[i] != fb[i] for i in range(8)] if len(fa) == 8 and len(fb) == 8 else [False] * 8
+        if not cat:
+            cat = _infer_pair_cat(ca, cb, diff)
+        FEATURED_PAIRS.append({
+            "a": aid,
+            "b": bid,
+            "cat": cat,
+            "tag_zh": str(item.get("tag_zh") or item.get("tag") or "").strip(),
+            "tag_en": str(item.get("tag_en") or "").strip(),
+            "note_zh": str(item.get("note_zh") or item.get("note") or "").strip(),
+            "note_en": str(item.get("note_en") or "").strip(),
+        })
 
 
 def _split_list(val: str) -> list[str]:
@@ -666,6 +706,7 @@ def on_pre_build(config, **kw):
             NOTE_LOC[lang][note.id] = f"docs/{rel}"
 
     _load_sidecar_annotations(docs)
+    _load_featured_pairs(docs)
 
     for nid, en_note in NOTES["en"].items():
         zh_base = NOTES["zh"].get(nid)
@@ -942,7 +983,26 @@ def _pillar_pills(pillars: list, diff_mask: list[bool] | None = None) -> str:
     return '<div class="wp-nc-pl">' + "".join(cells) + "</div>"
 
 
-def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple[str, dict]:
+def _chart_luck_html(ch: Chart | None, lang: str) -> str:
+    if not ch or len(ch.pillars) != 4:
+        return ""
+    valid = [x for x in (ch.luck or [])[:6] if isinstance(x, tuple) and len(x) == 2]
+    if not valid:
+        return ""
+    is_fwd = valid[0][0] == (ch.pillars[1][0] + 1) % 10
+    if lang == "en":
+        dir_lbl = "Dayun · Forward" if is_fwd else "Dayun · Backward"
+        seq = " · ".join(f"{GAN_PY[s]}-{ZHI_PY[b]} {GAN[s]}{ZHI[b]}" for s, b in valid[:5])
+    else:
+        dir_lbl = "大运顺行" if is_fwd else "大运逆行"
+        seq = " → ".join(f"{GAN[s]}{ZHI[b]}" for s, b in valid[:6])
+    return f'<div class="wp-nc-luck"><b>{html.escape(dir_lbl)}</b><span>{html.escape(seq)}</span></div>'
+
+
+def _note_card(
+    note: Note, page, lang: str, show_chapter: bool = False,
+    diff_mask: list[bool] | None = None, show_luck: bool = False,
+) -> tuple[str, dict]:
     L = LABELS[lang]
     here = _src_of(page)
     e = html.escape
@@ -951,7 +1011,7 @@ def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple
     ch = (CHARTS[lang].get(cid) or CHARTS["zh"].get(cid)) if cid else None
     fc = FUPAN_CARDS.get(cid, {}) if cid else {}
     fc_en = (FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})) if cid else {}
-    pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
+    pl = _pillar_pills(ch.pillars, diff_mask) if ch and len(ch.pillars) == 4 else ""
     src_ref = ch.src if ch else note.src
     title_ref = ch.title if ch else note.title
     chap_key, chap_disp, chap_opt = _chap_info(src_ref, title_ref, lang)
@@ -1023,6 +1083,7 @@ def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple
         more_lbl = L["featured_more"]
         card_kind = "note"
 
+    luck_html = _chart_luck_html(ch, lang) if show_luck else ""
     gz = "".join(GAN[s] + ZHI[b] for s, b in ch.pillars) if ch and len(ch.pillars) == 4 else ""
     q_parts = [note.id, cid, who, quote_plain, pt_title, pt_body, chap_zh, chap_en, src_lbl,
                foot_label, gz, " ".join(note.concepts), " ".join(note.structure_tags)]
@@ -1034,11 +1095,50 @@ def _note_card(note: Note, page, lang: str, show_chapter: bool = False) -> tuple
         f'{quote_html}'
         + (f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else "")
         + f'<div class="wp-nc-body">{e(pt_body)}</div>'
+        + f'{luck_html}'
         f'<div class="wp-nc-foot"><span>{e(foot_label)}</span><b>{more_lbl}</b></div>'
         f'</a>'
     )
     meta = {"kind": card_kind, "wx": wx_idx, "ch": chap_key, "ch_opt": chap_opt}
     return card_html, meta
+
+
+def _chart_fallback_card(
+    ch: Chart, page, lang: str, diff_mask: list[bool] | None = None, show_luck: bool = False,
+) -> str:
+    e = html.escape
+    here = _src_of(page)
+    pl = _pillar_pills(ch.pillars, diff_mask) if len(ch.pillars) == 4 else ""
+    src_lbl = _book_chap_label(ch.src, ch.title, lang)
+    fc = (FUPAN_CARDS_EN.get(ch.id) or FEATURED_EN.get(ch.id, {})) if lang == "en" else FUPAN_CARDS.get(ch.id, {})
+    who = fc.get("who") or ch.meta.get("who") or _gz_line(ch)
+    if lang == "en":
+        badge = "📖 Chart"
+        q_txt = fc.get("book") or (_excerpt(CHART_EN[ch.id], 110) if ch.id in CHART_EN else "")
+        q_html = f'<div class="wp-nc-q"><span>Book · </span>{e(q_txt)}</div>' if q_txt else ""
+        body_txt = fc.get("point") or (_excerpt(CHART_EN[ch.id], 180) if ch.id in CHART_EN else "")
+        base_foot = f"{GAN_PY[ch.day]} {GAN[ch.day]} · {ZHI_PY[ch.month]} {ZHI[ch.month]}" if ch.day is not None else ""
+        more_lbl = "View chart →"
+    else:
+        badge = "📖 原盘"
+        q_txt = _excerpt(t2s(ch.body), 64) if ch.body else ""
+        q_html = f'<div class="wp-nc-q"><span>原文 · </span>「{e(q_txt)}」</div>' if q_txt else ""
+        body_txt = fc.get("point") or (_excerpt(t2s(ch.body), 120) if ch.body else "")
+        base_foot = f"{GAN[ch.day]}日 · {ZHI[ch.month]}月" if ch.day is not None else ""
+        more_lbl = "看原盘 →"
+    foot_label = " · ".join(x for x in (src_lbl, base_foot) if x)
+    luck_html = _chart_luck_html(ch, lang) if show_luck else ""
+    href = f"{_href(here, ch.src)}#{ch.anchor}"
+    return (
+        f'<a class="wp-note-card" href="{href}">'
+        f'<div class="wp-nc-top"><span class="anno-badge">{badge}</span><code>{e(ch.id)}</code>{pl}</div>'
+        f'<div class="wp-nc-who">{e(who)}</div>'
+        f'{q_html}'
+        + (f'<div class="wp-nc-body">{e(body_txt)}</div>' if body_txt else "")
+        + f'{luck_html}'
+        f'<div class="wp-nc-foot"><span>{e(foot_label)}</span><b>{more_lbl}</b></div>'
+        f'</a>'
+    )
 
 
 def _notes_index(page, lang: str) -> str:
@@ -1212,44 +1312,62 @@ def _featured_notes(page, lang: str, limit: int = 4, reviews_only: bool = False)
     return '<div class="wp-notes-grid">' + "".join(cards) + "</div>"
 
 
-def _featured_pairs(page, lang: str, limit: int = 4) -> str:
+def _featured_pairs(page, lang: str, limit: int = 0) -> str:
     e = html.escape
-    here = _src_of(page)
+    pos_zh = ["年干", "年支", "月干", "月支", "日干", "日支", "时干", "时支"]
+    pos_en = ["Year Stem", "Year Branch", "Month Stem", "Month Branch", "Day Stem", "Day Branch", "Hour Stem", "Hour Branch"]
+    specs = FEATURED_PAIRS[:limit] if limit > 0 else FEATURED_PAIRS
     out = []
-    for spec in FEATURED_PAIRS[:limit]:
+    for spec in specs:
         aid, bid = spec["a"], spec["b"]
         ca, cb = CHARTS["zh"].get(aid), CHARTS["zh"].get(bid)
-        ra, rb = NOTES["zh"].get(f"{aid}·r"), NOTES["zh"].get(f"{bid}·r")
-        if not (ca and cb and ra and rb and len(ca.pillars) == 4 and len(cb.pillars) == 4):
+        if not (ca and cb and len(ca.pillars) == 4 and len(cb.pillars) == 4):
             continue
         fa = "".join(GAN[s] + ZHI[b] for s, b in ca.pillars)
         fb = "".join(GAN[s] + ZHI[b] for s, b in cb.pillars)
+        diff_idx = [i for i in range(8) if fa[i] != fb[i]]
         diff = [fa[i] != fb[i] for i in range(8)]
         src_a = _book_chap_label(ca.src, ca.title, lang)
         src_b = _book_chap_label(cb.src, cb.title, lang)
         chap_lbl = src_a if src_a == src_b else f"{src_a} · {src_b}"
-        tag_txt = spec["tag_en"] if lang == "en" else spec["tag_zh"]
-        note_txt = spec["note_en"] if lang == "en" else spec["note_zh"]
-        more_lbl = "Read review →" if lang == "en" else "读复盘 →"
-
-        sides = []
-        for cid, ch_obj, rev_obj in ((aid, ca, ra), (bid, cb, rb)):
-            fc = (FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})) if lang == "en" else FUPAN_CARDS.get(cid, {})
-            who = fc.get("who") or ch_obj.meta.get("who") or cid
-            pt = fc.get("point_title") or fc.get("title", "")
-            href = _href(here, rev_obj.src)
-            sides.append(
-                f'<a class="wp-pc-side" href="{href}">'
-                f'<div class="wp-pc-shead"><code>{e(cid)}</code><b>{e(who)}</b>{_pillar_pills(ch_obj.pillars, diff)}</div>'
-                f'<div class="wp-pc-spt">{e(pt)}</div>'
-                f'<span class="wp-pc-more">{more_lbl}</span>'
-                f'</a>'
+        cat = spec.get("cat") or _infer_pair_cat(ca, cb, diff)
+        cat_lbl = _PAIR_CAT.get(cat, _PAIR_CAT["similar"])[1 if lang == "en" else 0]
+        if lang == "en":
+            tag_txt = spec.get("tag_en") or spec.get("tag_zh") or (
+                f"Differs by {len(diff_idx)} · " + ", ".join(pos_en[i] for i in diff_idx)
+                if diff_idx else "Identical four pillars"
             )
+            note_txt = spec.get("note_en") or spec.get("note_zh") or ""
+            why_lbl = "Key contrast"
+        else:
+            tag_txt = spec.get("tag_zh") or (
+                f"差 {len(diff_idx)} 字 · " + "、".join(pos_zh[i] for i in diff_idx)
+                if diff_idx else "四柱全同"
+            )
+            note_txt = spec.get("note_zh") or ""
+            why_lbl = "对照要点"
+
+        mine_pool = _all_mine(lang)
+        show_luck = cat == "dayun"
+        sides = []
+        for cid, ch_obj in ((aid, ca), (bid, cb)):
+            note_obj = NOTES[lang].get(f"{cid}·r") or NOTES["zh"].get(f"{cid}·r")
+            if not note_obj:
+                note_obj = next((n for n in mine_pool if n.meta.get("chart") == cid), None)
+            if note_obj:
+                sides.append(_note_card(note_obj, page, lang, show_chapter=True, diff_mask=diff, show_luck=show_luck)[0])
+            else:
+                sides.append(_chart_fallback_card(ch_obj, page, lang, diff_mask=diff, show_luck=show_luck))
+
+        note_html = f'<div class="wp-pc-note"><b>{why_lbl}</b>{e(note_txt)}</div>' if note_txt else ""
         out.append(
-            f'<div class="wp-pair-card">'
-            f'<div class="wp-pc-head"><span class="wp-pc-tag">{e(tag_txt)}</span><span class="wp-pc-chap">{e(chap_lbl)}</span></div>'
+            f'<div class="wp-pair-card" data-cat="{e(cat)}">'
+            f'<div class="wp-pc-head"><div class="wp-pc-title">'
+            f'<span class="wp-pc-cat wp-cat-{e(cat)}">{e(cat_lbl)}</span>'
+            f'<span class="wp-pc-tag">{e(tag_txt)}</span></div>'
+            f'<span class="wp-pc-chap">{e(chap_lbl)}</span></div>'
             f'<div class="wp-pc-sides">{"".join(sides)}</div>'
-            f'<div class="wp-pc-note">{e(note_txt)}</div>'
+            f'{note_html}'
             f'</div>'
         )
     return '<div class="wp-pairs-list">' + "".join(out) + "</div>"
@@ -1431,9 +1549,9 @@ def on_page_markdown(markdown, page, config, files, **kw):
     if "<!-- 精选批注 -->" in markdown:
         markdown = markdown.replace("<!-- 精选批注 -->", '<div data-featured-notes="1"></div>')
     if "<!-- 精选对照 -->" in markdown:
-        markdown = markdown.replace("<!-- 精选对照 -->", '<div data-featured-pairs="4"></div>')
+        markdown = markdown.replace("<!-- 精选对照 -->", '<div data-featured-pairs="all"></div>')
     if "<!-- 首页对照预览 -->" in markdown:
-        markdown = markdown.replace("<!-- 首页对照预览 -->", '<div data-featured-pairs="2"></div>')
+        markdown = markdown.replace("<!-- 首页对照预览 -->", '<div data-featured-pairs="3"></div>')
     for m in set(re.findall(r"<!-- 注释:(\S+?) -->", markdown)):
         markdown = markdown.replace(f"<!-- 注释:{m} -->", f'<div data-concept-notes="{html.escape(m)}"></div>')
     for cid in set(re.findall(r"<!-- 命例卡:(\S+?) -->", markdown)):
@@ -1515,10 +1633,10 @@ def on_page_content(html_text, page, config, files, **kw):
         html_text = html_text.replace('<div data-featured-reviews="6"></div>', _featured_notes(page, lang, limit=6, reviews_only=True))
     if '<div data-featured-notes="1"></div>' in html_text:
         html_text = html_text.replace('<div data-featured-notes="1"></div>', _featured_notes(page, lang, limit=4, reviews_only=False))
-    if '<div data-featured-pairs="4"></div>' in html_text:
-        html_text = html_text.replace('<div data-featured-pairs="4"></div>', _featured_pairs(page, lang, limit=4))
-    if '<div data-featured-pairs="2"></div>' in html_text:
-        html_text = html_text.replace('<div data-featured-pairs="2"></div>', _featured_pairs(page, lang, limit=2))
+    if '<div data-featured-pairs="all"></div>' in html_text:
+        html_text = html_text.replace('<div data-featured-pairs="all"></div>', _featured_pairs(page, lang, limit=0))
+    if '<div data-featured-pairs="3"></div>' in html_text:
+        html_text = html_text.replace('<div data-featured-pairs="3"></div>', _featured_pairs(page, lang, limit=3))
     if '<div data-notes-index="1"></div>' in html_text:
         html_text = html_text.replace('<div data-notes-index="1"></div>', _notes_index(page, lang))
     for full_tag, concept_esc in re.findall(r'(<div data-concept-notes="([^"]+)"></div>)', html_text):

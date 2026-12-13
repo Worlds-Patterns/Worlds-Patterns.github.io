@@ -28,9 +28,9 @@ Six flagship *Di Tian Sui* case reviews highlighting decisive structural contras
 
 <!-- 精选复盘 -->
 
-## Paired Cases: A Hair's Breadth Apart { #contrasts }
+## Paired Cases: Similar Structures, One-Character Shifts & Opposite Dayun { #contrasts }
 
-Charts separated by a single birth hour, a single branch swap, or opposite mechanisms beneath identical four-clash geometry—placed side by side with differing characters highlighted so the structural pivot stands out clearly.
+Charts with similar structures, a single character or birth-hour difference, or similar natal architectures traveling in opposite Dayun directions—placed side by side in full review-card format with differing characters highlighted in blue.
 
 <!-- 精选对照 -->
 

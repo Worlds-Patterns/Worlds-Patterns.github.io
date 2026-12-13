@@ -184,7 +184,7 @@ I also calculate and read bazi charts myself, so alongside the classical comment
 
 <!-- 精选批注 -->
 
-<div class="wp-subhead">⚖️ Paired cases: a hair's breadth apart</div>
+<div class="wp-subhead">⚖️ Paired cases: one character apart &amp; opposite Dayun</div>
 
 <!-- 首页对照预览 -->
 

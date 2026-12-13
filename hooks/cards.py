@@ -202,28 +202,63 @@ def _opposite(by) -> list:
 def _side(c, other, lang: str = "zh") -> str:
     e = html.escape
     fa, fb = "".join(c["pillars"]), "".join(other["pillars"])
-    pl = ""
+    cells = []
     for i, p in enumerate(c["pillars"]):
         g, z = p[0], p[1]
-        pl += (f'<div class="fc-pl{" day" if i == 2 else ""}"><b class="wx{WX[GAN_WX[g]]}{" df" if fa[2 * i] != fb[2 * i] else ""}">{g}</b>'
-               f'<b class="wx{WX[ZHI_WX[z]]}{" df" if fa[2 * i + 1] != fb[2 * i + 1] else ""}">{z}</b></div>')
+        ds_cls = " df" if fa[2 * i] != fb[2 * i] else ""
+        db_cls = " df" if fa[2 * i + 1] != fb[2 * i + 1] else ""
+        cells.append(
+            f'<span class="pl{" day" if i == 2 else ""}">'
+            f'<b class="wx{WX[GAN_WX[g]]}{ds_cls}">{g}</b>'
+            f'<b class="wx{WX[ZHI_WX[z]]}{db_cls}">{z}</b></span>'
+        )
+    pl = '<div class="wp-nc-pl">' + "".join(cells) + "</div>"
     en_d = _cards_en.get(c["id"], {}) if lang == "en" else {}
     who = en_d.get("who") or c["who"]
+    ds, mb = c["pillars"][2][0], c["pillars"][1][1]
     if lang == "en":
-        tags = en_d.get("book") or "Outcome unrecorded in commentary"
-        luck_lbl = f'Dayun {"forward" if _forward(c) else "backward"} {" ".join(c["lucks"][:6])}'
-        regs = "".join(f"<i class=wx{REG_WX[r]}>{REG_EN[r]}</i>" for r in _regions(c))
+        badge = "✍️ My note"
+        q_txt = en_d.get("book") or ""
+        q_html = f'<div class="wp-nc-q"><span>Book · </span>{e(q_txt)}</div>' if q_txt else ""
+        pt_title = en_d.get("point_title") or ""
+        pt_body = en_d.get("point") or ""
+        dir_lbl = "Dayun · Forward" if _forward(c) else "Dayun · Backward"
+        seq = " · ".join(f"{GAN_PY_MAP.get(x[0], x[0])}-{ZHI_PY_MAP.get(x[1], x[1])} {x}" for x in c["lucks"][:5])
+        foot_lbl = f"Di Tian Sui · {GAN_PY_MAP.get(ds, ds)} {ds} · {ZHI_PY_MAP.get(mb, mb)} {mb}"
+        more_lbl = "Read review →"
     else:
-        tags = " · ".join(dict.fromkeys(b["tag"] for b in (c.get("book") or []))) or "原批未载结局"
-        luck_lbl = f'大运{"顺" if _forward(c) else "逆"}行 {" ".join(c["lucks"][:6])}'
-        regs = "".join(f"<i class=wx{REG_WX[r]}>{r}</i>" for r in _regions(c))
-    return (f'<a class="dz-side" href="../fupan/{c["slug"]}/"><span class="dz-id"><code>{c["id"]}</code><em>{e(tags)}</em></span>'
-            f'<b>{e(who)}</b><span class="dz-ht">{e(tags)}</span><div class="fc-pillars">{pl}</div>'
-            f'<small>{e(luck_lbl)}</small>'
-            f'<span class="dz-reg">{regs}</span></a>')
+        badge = "✍️ 我的批注"
+        qs = list(dict.fromkeys(b["quote"] for b in (c.get("book") or []) if b.get("quote")))
+        q_html = f'<div class="wp-nc-q"><span>原批 · </span>「{e(t2s("……".join(qs[:2])))}」</div>' if qs else ""
+        pt_title = c.get("point_title") or ""
+        pt_body = c.get("point") or ""
+        dir_lbl = f'大运{"顺" if _forward(c) else "逆"}行'
+        seq = " → ".join(c["lucks"][:6])
+        foot_lbl = f"《滴天髓》· {ds}日 · {mb}月"
+        more_lbl = "读复盘 →"
+    pt_html = f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else ""
+    luck_html = f'<div class="wp-nc-luck"><b>{e(dir_lbl)}</b><span>{e(seq)}</span></div>' if seq else ""
+    return (
+        f'<a class="wp-note-card" href="../fupan/{c["slug"]}/">'
+        f'<div class="wp-nc-top"><span class="anno-badge">{badge}</span><code>{c["id"]}·r</code>{pl}</div>'
+        f'<div class="wp-nc-who">{e(who)}</div>'
+        f'{q_html}{pt_html}'
+        f'<div class="wp-nc-body">{e(pt_body)}</div>'
+        f'{luck_html}'
+        f'<div class="wp-nc-foot"><span>{e(foot_lbl)}</span><b>{more_lbl}</b></div>'
+        f'</a>'
+    )
 
 
-def _pair(p, by, lang: str = "zh") -> str:
+_DZ_CAT = {
+    "hair": ("毫厘千里", "Hair's Breadth"),
+    "dayun": ("原局相似 · 大运相反", "Opposite Dayun"),
+    "similar": ("结构相似", "Similar Structure"),
+}
+
+
+def _pair(p, by, lang: str = "zh", cat: str = "hair") -> str:
+    e = html.escape
     a, b = by[p["a"]], by[p["b"]]
     fa, fb = "".join(a["pillars"]), "".join(b["pillars"])
     diff_idx = [i for i in range(8) if fa[i] != fb[i]]
@@ -244,11 +279,14 @@ def _pair(p, by, lang: str = "zh") -> str:
             tag = f"Differs by {len(d)} characters"
         luck = ("Same Dayun sequence" if a["lucks"][:6] == b["lucks"][:6]
                 else ("Opposite Dayun directions" if _forward(a) != _forward(b) else "Different Dayun"))
-        said = f'<span class="dz-said">{html.escape(_said_en(p["said"]))}</span>' if p.get("said") else '<span class="dz-said">Not explicitly paired in the book</span>'
-        q = (f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} · Original commentary</cite></p>'
-             if p.get("quotes") else "")
+        said = _said_en(p["said"]) if p.get("said") else "Paired by structure"
+        cat_lbl = _DZ_CAT.get(cat, _DZ_CAT["similar"])[1]
+        note_html = (f'<div class="wp-pc-note"><b>{e(p["b"])} · Original text</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
+                     if p.get("quotes") else "")
     else:
-        if not d:
+        if p.get("tag"):
+            tag = p["tag"]
+        elif not d:
             tag = "四柱全同"
         elif d == ["时干", "时支"]:
             tag = "差一个时辰（时支一换，时干随之而定）"
@@ -258,15 +296,21 @@ def _pair(p, by, lang: str = "zh") -> str:
             tag = f"差 {len(d)} 字 · " + "、".join(d)
         else:
             tag = f"差 {len(d)} 字"
-        luck = "两人大运相同" if a["lucks"][:6] == b["lucks"][:6] else ("大运一顺一逆" if _forward(a) != _forward(b) else "两人大运不同")
-        said = f'<span class="dz-said">书中的说法：{p["said"]}</span>' if p.get("said") else '<span class="dz-said">书中没有把这两例放在一起</span>'
-        if p.get("tag"):
-            tag = p["tag"]
-        q = ""
-        if p.get("quotes"):
-            q = f'<p class="dz-q">「{t2s("……".join(p["quotes"]))}」<cite>{p["b"]} 原批</cite></p>'
-    return (f'<div class="fc dz"><div class="dz-head"><span class="dz-tag">{tag}</span>{said}<span class="dz-luck">{luck}</span></div>'
-            f'<div class="dz-pair">{_side(a, b, lang)}{_side(b, a, lang)}</div>{q}</div>')
+        luck = "大运相同" if a["lucks"][:6] == b["lucks"][:6] else ("大运一顺一逆" if _forward(a) != _forward(b) else "大运不同")
+        said = f'书中：{p["said"]}' if p.get("said") else "未同列一章"
+        cat_lbl = _DZ_CAT.get(cat, _DZ_CAT["similar"])[0]
+        note_html = (f'<div class="wp-pc-note"><b>{e(p["b"])} 原批</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
+                     if p.get("quotes") else "")
+    meta = f"{said} · {luck}" if said else luck
+    return (
+        f'<div class="wp-pair-card" data-cat="{e(cat)}">'
+        f'<div class="wp-pc-head"><div class="wp-pc-title">'
+        f'<span class="wp-pc-cat wp-cat-{e(cat)}">{e(cat_lbl)}</span>'
+        f'<span class="wp-pc-tag">{e(tag)}</span></div>'
+        f'<span class="wp-pc-chap">{e(meta)}</span></div>'
+        f'<div class="wp-pc-sides">{_side(a, b, lang)}{_side(b, a, lang)}</div>'
+        f'{note_html}</div>'
+    )
 
 
 def _duizhao(markdown: str, lang: str = "zh") -> str:
@@ -287,32 +331,34 @@ def _duizhao(markdown: str, lang: str = "zh") -> str:
     if lang == "en":
         groups = [
             ("Changing One or Two Characters", "Paired in the book where the eight characters differ by at most two characters.",
-             [p for p in _pairs if p.get("said") and bag(p) <= 2]),
+             [p for p in _pairs if p.get("said") and bag(p) <= 2], "hair"),
             ("Closely Similar Charts", "Paired in the book where three or four characters differ.",
-             [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
+             [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4], "similar"),
             ("Contrasting Architectures", "Charts differing widely, placed side by side to illustrate two sides of the same principle.",
-             [p for p in _pairs if p.get("said") and bag(p) >= 5]),
+             [p for p in _pairs if p.get("said") and bag(p) >= 5], "similar"),
             ("Near-Identical Pairs Not Linked in the Book", "Found programmatically across the 144 reviewed charts: pairs differing by at most two characters without being linked in the original text.",
-             [p for p in _pairs if not p.get("said")]),
+             [p for p in _pairs if not p.get("said")], "hair"),
             ("Similar Natal Charts, Opposite Dayun Directions",
              "Same day stem and month branch, at least three matching character slots, while forward vs. backward Dayun traverse nearly disjoint directional regions (E: Yin–Mao–Chen, S: Si–Wu–Wei, W: Shen–You–Xu, N: Hai–Zi–Chou)—the 'good Dayun beat a good chart' contrast exemplified by DTS·21·01 and DTS·21·02.",
-             opp),
+             opp, "dayun"),
         ]
         out = []
-        for title, sub, ps in groups:
+        for title, sub, ps, cat in groups:
             if ps:
-                out.append(f"## {title}\n\n{sub} ({len(ps)} pairs).\n\n" + "\n\n".join(_pair(p, by, "en") for p in ps))
+                out.append(f"## {title}\n\n{sub} ({len(ps)} pairs).\n\n" + '<div class="wp-pairs-list">' + "".join(_pair(p, by, "en", cat=cat) for p in ps) + "</div>")
         return markdown.replace(MARK2, "\n\n".join(out))
-    groups = [("只换一两个字", "书中明说的对照里，两盘用字相差不超过两个的。", [p for p in _pairs if p.get("said") and bag(p) <= 2]),
-              ("大同小异", "书中明说的对照里，相差三四个字的。", [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4]),
-              ("盘面不同，拿来对照", "两盘差得多，书中是为了说明同一条道理的正反两面而并举。", [p for p in _pairs if p.get("said") and bag(p) >= 5]),
-              ("书中没有明说的", "程序在 144 例里逐对比较，找出相差不超过两个字、而书中没有放在一起讲的。", [p for p in _pairs if not p.get("said")])]
-    groups.append(("原局相近、大运相反", "同一个日干、同一个月令，四柱至少三个字同位相同；而大运一顺一逆，前六步所走的方几乎不重合"
-                   "（方位：寅卯辰东、巳午未南、申酉戌西、亥子丑北）。书里「命好不如运好」一句，说的就是这种情形；书中明说的一组是 21·01 与 21·02：「此造不及前造，只因前造运行西北，此造运走东南」。", opp))
+    groups = [
+        ("只换一两个字", "书中明说的对照里，两盘用字相差不超过两个的。", [p for p in _pairs if p.get("said") and bag(p) <= 2], "hair"),
+        ("大同小异", "书中明说的对照里，相差三四个字的。", [p for p in _pairs if p.get("said") and 3 <= bag(p) <= 4], "similar"),
+        ("盘面不同，拿来对照", "两盘差得多，书中是为了说明同一条道理的正反两面而并举。", [p for p in _pairs if p.get("said") and bag(p) >= 5], "similar"),
+        ("书中没有明说的", "程序在 144 例里逐对比较，找出相差不超过两个字、而书中没有放在一起讲的。", [p for p in _pairs if not p.get("said")], "hair"),
+        ("原局相近、大运相反", "同一个日干、同一个月令，四柱至少三个字同位相同；而大运一顺一逆，前六步所走的方几乎不重合"
+         "（方位：寅卯辰东、巳午未南、申酉戌西、亥子丑北）。书里「命好不如运好」一句，说的就是这种情形；书中明说的一组是 21·01 与 21·02：「此造不及前造，只因前造运行西北，此造运走东南」。", opp, "dayun"),
+    ]
     out = []
-    for title, sub, ps in groups:
+    for title, sub, ps, cat in groups:
         if ps:
-            out.append(f"## {title}\n\n{sub}共 {len(ps)} 组。\n\n" + "\n\n".join(_pair(p, by, "zh") for p in ps))
+            out.append(f"## {title}\n\n{sub}共 {len(ps)} 组。\n\n" + '<div class="wp-pairs-list">' + "".join(_pair(p, by, "zh", cat=cat) for p in ps) + "</div>")
     return markdown.replace(MARK2, "\n\n".join(out))
 
 

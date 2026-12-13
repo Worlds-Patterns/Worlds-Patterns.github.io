@@ -434,6 +434,18 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
                 if vals:
                     targets.append((f"{fc_en_norm}#{cid}", "\n".join(vals), False, "card"))
 
+    pairs_yml = os.path.join(ROOT, "annotations", "pairs.yml")
+    pairs_norm = "annotations/pairs.yml"
+    if os.path.isfile(pairs_yml) and (norm_only is None or pairs_norm in norm_only):
+        raw_pairs = yaml.safe_load(open(pairs_yml, encoding="utf-8")) or []
+        for idx, item in enumerate(raw_pairs):
+            if not isinstance(item, dict):
+                continue
+            vals = [str(item.get(f) or "").strip() for f in ("tag_en", "note_en") if str(item.get(f) or "").strip()]
+            if vals:
+                pid = f"{item.get('a', '')}::{item.get('b', '')}"
+                targets.append((f"{pairs_norm}#{idx + 1}({pid})", "\n".join(vals), False, "card"))
+
     for label, raw, is_meta, kind in targets:
         clean = _strip_ignored_blocks(raw)
 

@@ -108,9 +108,12 @@ def _temp_repo_cfg(tmp: str, lang: str = "zh") -> tuple[dict, str, str]:
     os.symlink(os.path.join(REPO, "data"), os.path.join(tmp, "data"))
     ann = os.path.join(tmp, "annotations")
     os.makedirs(ann)
-    with open(os.path.join(REPO, "annotations", "verified_reviews.yml"), encoding="utf-8") as src_f:
-        with open(os.path.join(ann, "verified_reviews.yml"), "w", encoding="utf-8") as dst_f:
-            dst_f.write(src_f.read())
+    for yml_name in ("verified_reviews.yml", "pairs.yml"):
+        src_p = os.path.join(REPO, "annotations", yml_name)
+        if os.path.isfile(src_p):
+            with open(src_p, encoding="utf-8") as src_f:
+                with open(os.path.join(ann, yml_name), "w", encoding="utf-8") as dst_f:
+                    dst_f.write(src_f.read())
     cfg = {
         "docs_dir": docs,
         "repo_url": "https://github.com/Worlds-Patterns/Worlds-Patterns.github.io",
@@ -175,10 +178,17 @@ def check() -> list[str]:
     feat_en = A._featured_notes(_make_page("notes.en.md", "My Notes"), "en", limit=6, reviews_only=True)
     assert feat_zh.count('class="wp-note-card"') == 6 and feat_en.count('class="wp-note-card"') == 6
 
-    pairs_zh = A._featured_pairs(_make_page("notes.md", "我的批注"), "zh", limit=4)
-    pairs_en = A._featured_pairs(_make_page("notes.en.md", "My Notes"), "en", limit=4)
-    assert pairs_zh.count('class="wp-pair-card"') == 4 and 'df"' in pairs_zh
-    assert pairs_en.count('class="wp-pair-card"') == 4 and 'df"' in pairs_en
+    assert os.path.isfile(os.path.join(REPO, "annotations", "pairs.yml"))
+    assert len(A.FEATURED_PAIRS) >= 4
+    pairs_zh = A._featured_pairs(_make_page("notes.md", "我的批注"), "zh", limit=0)
+    pairs_en = A._featured_pairs(_make_page("notes.en.md", "My Notes"), "en", limit=0)
+    assert pairs_zh.count('class="wp-pair-card"') == 4 and pairs_zh.count('class="wp-note-card"') == 8 and 'df"' in pairs_zh
+    assert pairs_en.count('class="wp-pair-card"') == 4 and pairs_en.count('class="wp-note-card"') == 8 and 'df"' in pairs_en
+    for cat_cls in ("wp-cat-hair", "wp-cat-dayun", "wp-cat-similar"):
+        assert cat_cls in pairs_zh and cat_cls in pairs_en
+    assert "wp-nc-luck" in pairs_zh and "wp-nc-luck" in pairs_en
+    pairs_home = A._featured_pairs(_make_page("index.md", "首页"), "zh", limit=3)
+    assert pairs_home.count('class="wp-pair-card"') == 3 and "wp-nc-luck" in pairs_home
 
     deck_zh = A._fupan_deck_data("zh")
     deck_en = A._fupan_deck_data("en")
@@ -302,7 +312,15 @@ def check() -> list[str]:
         assert "DTS·04·1·a" not in A.SYNC_STATUS["missing_en"]
         assert ((A.NOTES["en"]["DTS·04·1·a"].src, A.NOTES["en"]["DTS·04·1·a"].anchor),
                 (A.NOTES["en"]["QLMG·1·01·a"].src, A.NOTES["en"]["QLMG·1·01·a"].anchor)) == pos_orig
-    ok.append("可选元数据与永久锚点：空行分隔/零元数据/相关命例/结构标签均正常，插条/改文/加译文 URL 锚点 100% 不变")
+
+        with open(os.path.join(ann, "pairs.yml"), "a", encoding="utf-8") as f:
+            f.write("\n- a: QLMG-1-01\n  b: QLMG-1-02\n  note_zh: 增补无复盘原盘对照测试。\n")
+        A.on_pre_build(cfg)
+        custom_pairs = A._featured_pairs(_make_page("notes.md", "我的批注"), "zh", limit=0)
+        assert custom_pairs.count('class="wp-pair-card"') == 5
+        assert custom_pairs.count('class="wp-note-card"') == 10
+        assert "QLMG·1·02" in custom_pairs
+    ok.append("可选元数据与永久锚点：空行分隔/零元数据/相关命例/结构标签/pairs.yml 扩充均正常，插条/改文/加译文 URL 锚点 100% 不变")
 
     # 3e. Reordering chapters does not alter explicit-ID target or anchor
     with tempfile.TemporaryDirectory() as tmp:

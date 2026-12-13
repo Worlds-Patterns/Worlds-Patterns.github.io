@@ -1,0 +1,41 @@
+# 精选对照命例（支持三类对比：毫厘千里 / 原局相似大运相反 / 结构相似枢纽迥异）。
+# 新增一对对照，直接按下面格式追加一项即可；不需要改动任何代码。
+#
+# 字段说明：
+# - a / b: 两个命例的永久编号（例如 DTS·09·05、DTS·21·01，也可写 DTS-09-05）
+# - cat:   hair（毫厘千里：只差一时/一两字）| dayun（原局相似·大运相反）| similar（结构相似·枢纽迥异）
+#          若不填，构建时会自动根据两盘字数差与大运顺逆自动归类
+# - tag_zh / tag_en:     可选，标题标签（不填则由程序根据两盘差异字位置自动生成）
+# - note_zh / note_en:   可选，底部一段对照要点说明
+
+- a: DTS·09·05
+  b: DTS·09·06
+  cat: hair
+  tag_zh: 只差先后一时 · 时柱 癸巳 ↔ 甲午
+  tag_en: One birth hour apart · Hour pillar Gui-Si 癸巳 ↔ Jia-Wu 甲午
+  note_zh: 前三柱庚申、壬午、辛酉一字不差：时透癸水覆灭午火真神而败亡，时透甲木纳壬水以荫午火而仕至观察——原书所谓「毫厘千里之差」。
+  note_en: "Identical first three pillars: Gui 癸 at the hour douses the seasonal Wu 午 Huo 火 pivot, whereas Jia 甲 absorbs Ren 壬 Shui 水 to shelter Wu 午 Huo 火—Ren Tieqiao's classic 'hair's breadth, a thousand miles apart.'"
+
+- a: DTS·21·12
+  b: DTS·21·13
+  cat: hair
+  tag_zh: 七字全同 · 仅年支 丑 ↔ 巳（某知府 vs 任铁樵自造）
+  tag_en: 7 of 8 identical · Year branch Chou 丑 ↔ Si 巳 (Prefect vs. Ren Tieqiao)
+  note_zh: 八字七字全同：年支坐丑湿土晦火蓄水、戊癸合而不化，官至知府；年支换巳火则戊癸合而化火反助忌神，任铁樵自记因此倾家荡产而潜心命理。
+  note_en: "Seven of eight characters match: damp Chou 丑 Tu 土 cools Huo 火 so Wu 戊 and Gui 癸 combine without transforming (a prefect), whereas Si 巳 Huo 火 forces transformation into excess Huo 火—Ren Tieqiao's own chart."
+
+- a: DTS·21·01
+  b: DTS·21·02
+  cat: dayun
+  tag_zh: 同为庚日寅月 · 好原局走西北逆运 vs 次原局走东南顺运
+  tag_en: Same Geng 庚 day, Yin 寅 month · Northwest headwind vs. Southeast tailwind
+  note_zh: 同是庚日寅月、四柱五字相同：前一造原局配合本优，却逆行西北金水而中举后困顿早逝；后一造原局稍逊，却顺行东南木火而仕至藩臬——原书所谓「命好不如运好」。
+  note_en: "Both are Geng 庚 day stems born in Yin 寅 month with five matching characters: the cleaner natal architecture runs backward into hostile northwestern Jin–Shui 金水 Dayun and stalls, while the rougher build runs forward into southeastern Mu–Huo 木火 Dayun and reaches provincial commissioner."
+
+- a: DTS·04·01
+  b: DTS·08·03
+  cat: similar
+  tag_zh: 同遇子午卯酉四冲 · 制衡闭环 vs 冲拔微根
+  tag_en: Same four cardinal clashes · Mutual checks vs. uprooted base
+  note_zh: 同是辛卯年、丁酉月且地支集齐子午卯酉四冲：乾隆造每一冲都在拦截忌神、护卫酉金；戊土造却冲拔木火用神之根，仅留虚透丁火文才而一生不遇。
+  note_en: "Both share Xin-Mao 辛卯, Ding-You 丁酉, and all four cardinal clashes (Zi 子, Wu 午, Mao 卯, You 酉): in Qianlong's chart every clash intercepts a threat; in the Wu 戊 Tu 土 scholar's chart the clashes uproot Mu 木 and Huo 火 below."

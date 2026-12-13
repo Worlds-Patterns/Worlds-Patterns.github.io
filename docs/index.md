@@ -184,7 +184,7 @@ hide:
 
 <!-- 精选批注 -->
 
-<div class="wp-subhead">⚖️ 毫厘千里 · 对照命例</div>
+<div class="wp-subhead">⚖️ 对照命例 · 毫厘千里与大运顺逆</div>
 
 <!-- 首页对照预览 -->
 
