@@ -24,6 +24,10 @@ The site is organized into three interconnected areas:
 
 Purely a personal interest—something to share with friends and friends of friends. **I do not take orders for chart readings or offer paid consultations.**
 
+## Contact & discussion { #contact }
+
+If you have a different perspective on a classical text, symbolic convention, or case chart, feel free to reach out via [X (@gloria_sun)](https://x.com/gloria_sun), [LinkedIn](https://www.linkedin.com/in/gloriasun), or [GitHub Issues](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/issues) to discuss. (For study and open discussion only—no paid chart readings or consultations.)
+
 ## License
 
 - The classical texts are in the public domain.

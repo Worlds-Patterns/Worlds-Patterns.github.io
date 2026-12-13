@@ -148,6 +148,12 @@ After the structure, the imagery tradition attached to it: an interactive card f
 
 [📇 Heavenly Stems (Tiangan) →](jiangyi/tiangan.md) · [🧭 The Ten Roles →](jiangyi/shishen.md) · [🔤 Glossary →](concepts/glossary.md)
 
+<div class="wp-note-box" markdown>
+
+**📝 Note** — What follows reflects my own working understanding from reading charts. Different classical books have their own takes, and as times change, the same chart can play out quite differently in real life—for instance, someone recorded in an old text as passing the *jinshi* imperial exam at 50 would hardly be going back to school at 50 today; it might instead show up at 50 as a turn of good fortune, earning more money, or rising in status in other ways. If you see things differently, feel free to [get in touch and discuss](about.md#contact).
+
+</div>
+
 <!-- 讲义预览:en -->
 
 </div>

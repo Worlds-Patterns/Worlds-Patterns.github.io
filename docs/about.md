@@ -24,6 +24,10 @@
 
 纯属个人兴趣，可以给朋友和朋友的朋友看，**不接单算命，不提供付费咨询。**
 
+## 交流与联系 { #contact }
+
+如果你对古书理解、取象用法或某个命例有不同看法，欢迎通过 [X (@gloria_sun)](https://x.com/gloria_sun)、[LinkedIn](https://www.linkedin.com/in/gloriasun) 或 [GitHub Issues](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/issues) 联系我讨论。（仅作兴趣与学术探讨，不接单算命。）
+
 ## 许可
 
 - 古籍原文属公有领域。

@@ -945,6 +945,24 @@ html[lang="en"] .md-typeset .jy-av .wp-term { border-bottom: none; pointer-event
 .md-typeset .jy-peek .jy-more { position: absolute; left: 0; right: 0; bottom: 0; padding: 3.2rem 1.3rem .9rem; background: linear-gradient(transparent, var(--md-default-bg-color) 62%); font-size: .76rem; font-weight: 600; color: var(--k); }
 .md-typeset .jy-ph2 { font-size: .95rem; font-weight: 700; margin: 1.4rem 0 .6rem; }
 .md-typeset .jy-peek > .jy-ph2:first-child { margin-top: .4rem; }
+.md-typeset .wp-note-box {
+  margin: .75rem 0 .95rem;
+  padding: .65rem .95rem;
+  border: 1px solid var(--wp-line);
+  border-left: 3px solid var(--md-accent-fg-color);
+  border-radius: 0 12px 12px 0;
+  background: var(--wp-panel);
+  font-size: .74rem;
+  line-height: 1.72;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .wp-note-box p {
+  margin: 0;
+}
+.md-typeset .wp-note-box strong,
+.md-typeset .wp-note-box b {
+  color: var(--md-accent-fg-color);
+}
 
 /* 个人随文/命例批注、待审补编链接与首页精选批注卡 */
 .md-typeset .anno.anno-mine {
