@@ -833,7 +833,8 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
         foot.append(f"{L['related']}：{sep.join(rel_bits)}" if lang == "zh" else f"{L['related']}: {sep.join(rel_bits)}")
     foot.append(f'<a href="#" class="anno-cite" data-cite="{html.escape(cite)}" data-done="{L["copied"]}">{L["cite"]}</a>')
     foot.append(f"[{L['history']}]({history})")
-    body, title, cls, badge = note.body, "", "anno", ""
+    body, title, cls = note.body, "", "anno"
+    badge = f'<span class="anno-badge">{L["mine_badge"]}</span>' if _is_mine(note) else ""
     if kind == "复盘":
         cls = "anno anno-review"
         body = _review_body(note.body, lang)
@@ -847,13 +848,13 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
                      else f'<div class="rv-title">Case review · {html.escape(book)}: {html.escape(who)}</div>')
     elif _is_mine(note):
         cls = "anno anno-mine"
-        badge = f'<span class="anno-badge">{L["mine_badge"]}</span>'
     ident = "" if (embed and page_src != note.src) else f' id="{note.anchor}"'
     id_href = f"#{note.anchor}" if page_src == note.src else f"{_href(page_src, note.src)}#{note.anchor}"
     return (
-        f'<div class="{cls}"{ident} markdown>\n'
-        f'<div class="anno-head"><a class="anno-id" href="{id_href}">{note.id}</a>'
-        f'{status}{badge}<span class="anno-kind">{kind_shown}</span></div>\n{title}\n\n'
+        f'<div class="{cls}"{ident} data-id="{html.escape(note.id)}" markdown>\n'
+        f'<div class="anno-head">{status}{badge}'
+        f'<span class="anno-kind">{kind_shown}</span>'
+        f'<a class="anno-permalink" href="{id_href}" aria-label="Permalink">#</a></div>\n{title}\n\n'
         f"{body}\n\n"
         f'<div class="anno-foot" markdown>\n{" · ".join(foot)}\n</div>\n'
         f"</div>"
@@ -1089,8 +1090,8 @@ def _note_card(
                foot_label, gz, " ".join(note.concepts), " ".join(note.structure_tags)]
     q_str = " ".join(" ".join(x for x in q_parts if x).split()).lower()
     card_html = (
-        f'<a class="wp-note-card" href="{href}" data-kind="{card_kind}" data-wx="{wx_idx}" data-ch="{e(chap_key)}" data-q="{e(q_str)}">'
-        f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span><code>{e(note.id)}</code>{pl}</div>'
+        f'<a class="wp-note-card" href="{href}" data-id="{e(note.id)}" data-kind="{card_kind}" data-wx="{wx_idx}" data-ch="{e(chap_key)}" data-q="{e(q_str)}">'
+        f'<div class="wp-nc-top"><span class="anno-badge">{L["mine_badge"]}</span>{pl}</div>'
         f'<div class="wp-nc-who">{e(who)}</div>'
         f'{quote_html}'
         + (f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else "")
@@ -1130,8 +1131,8 @@ def _chart_fallback_card(
     luck_html = _chart_luck_html(ch, lang) if show_luck else ""
     href = f"{_href(here, ch.src)}#{ch.anchor}"
     return (
-        f'<a class="wp-note-card" href="{href}">'
-        f'<div class="wp-nc-top"><span class="anno-badge">{badge}</span><code>{e(ch.id)}</code>{pl}</div>'
+        f'<a class="wp-note-card" href="{href}" data-id="{e(ch.id)}">'
+        f'<div class="wp-nc-top"><span class="anno-badge">{badge}</span>{pl}</div>'
         f'<div class="wp-nc-who">{e(who)}</div>'
         f'{q_html}'
         + (f'<div class="wp-nc-body">{e(body_txt)}</div>' if body_txt else "")
@@ -1274,7 +1275,7 @@ def _recent_notes(page, lang: str, limit: int = 6, compact: bool = False) -> str
         title_ref = ch.title if ch else n.title
         src_lbl = _book_chap_label(src_ref, title_ref, lang)
         if is_rev:
-            who = (fc_en.get("who") if lang == "en" else fc.get("who")) or (ch.meta.get("who") if ch else "") or n.id
+            who = (fc_en.get("who") if lang == "en" else fc.get("who")) or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else src_lbl)
             pt = (fc_en.get("point_title") or fc_en.get("title", "")) if lang == "en" else fc.get("point_title", "")
             summary = pt or _excerpt(n.body, 72 if lang == "zh" else 110)
             kind_lbl = "Case review" if lang == "en" else "亲笔复盘"
@@ -1286,10 +1287,10 @@ def _recent_notes(page, lang: str, limit: int = 6, compact: bool = False) -> str
             href = f"{_href(here, n.src)}#{n.anchor}"
         pl = _pillar_pills(ch.pillars) if ch and len(ch.pillars) == 4 else ""
         rows.append(
-            f'<a class="wp-recent-item" href="{href}">'
+            f'<a class="wp-recent-item" href="{href}" data-id="{e(n.id)}">'
             f'<div class="wp-ri-meta"><span class="wp-ri-src">{e(src_lbl)}</span></div>'
             f'<div class="wp-ri-main"><div class="wp-ri-top"><span class="wp-ri-kind">{e(kind_lbl)}</span>'
-            f'<code>{e(n.id)}</code><b>{e(who)}</b></div><div class="wp-ri-sum">{e(summary)}</div></div>'
+            f'<b>{e(who)}</b></div><div class="wp-ri-sum">{e(summary)}</div></div>'
             f'<div class="wp-ri-right">{pl}<span class="wp-ri-arr">→</span></div>'
             f'</a>'
         )
@@ -2005,14 +2006,14 @@ def on_post_build(config, **kw):
             title_ref = ch.title if ch else n.title
             src_lbl = _book_chap_label(src_ref, title_ref, feed_lang)
             if n.meta.get("kind") == "复盘":
-                who = (fc_en.get("who") if is_en_feed else fc.get("who")) or (ch.meta.get("who") if ch else "") or n.id
+                who = (fc_en.get("who") if is_en_feed else fc.get("who")) or (ch.meta.get("who") if ch else "") or (_gz_line(ch) if ch else src_lbl)
                 pt = (fc_en.get("point_title") or fc_en.get("title", "")) if is_en_feed else fc.get("point_title", "")
                 summary = (fc_en.get("point", "") if is_en_feed else fc.get("point", "")) or _excerpt(n.body, 180)
-                entry_title = f"[{n.id}] {who} — {pt or src_lbl}"
+                entry_title = f"{who} — {pt or src_lbl}"
             else:
                 pt = n.meta.get("rtitle", "")
                 summary = _excerpt(n.body, 180)
-                entry_title = f"[{n.id}] {src_lbl}" + (f" — {pt}" if pt else "")
+                entry_title = f"{src_lbl} — {pt}" if pt else src_lbl
             sdir = _site_dir(n.src)
             path_part = "/" if sdir == "/" else f"{sdir}/"
             if n.meta.get("kind") == "复盘":
@@ -2122,10 +2123,13 @@ def _chart_index(kind: str, page, lang: str) -> str:
             j = _judgement(c, lang)
             if j.get("agree") in ("异", "differ"):
                 n = j["note"]
+                n_lbl = (("Read review →" if lang == "en" else "读复盘 →")
+                         if n.meta.get("kind") == "复盘"
+                         else ("Read note →" if lang == "en" else "读批注 →"))
                 rows.append(f'| [{c.id}]({_chart_link(c, page)}) | {c.meta.get("who", "")} | '
                             f'{c.meta.get("geju", "—")} / {c.meta.get("yong", "—")} | '
                             f'{j.get("geju", "—")} / {j.get("yong", "—")} | '
-                            f'[{n.id}]({_rel(_src_of(page), n.src)}#{n.anchor}) |')
+                            f'[{n_lbl}]({_rel(_src_of(page), n.src)}#{n.anchor}) |')
         if not rows:
             return L["nodiff"]
         hdr = ("| 编号 | 人物 | 书中 格局 / 用神 | 批注 格局 / 用神 | 注释 |" if lang == "zh"

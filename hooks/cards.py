@@ -142,8 +142,8 @@ def _card(c, chap) -> str:
     text = " ".join([c["id"], c["who"], " ".join(tags), t2s(" ".join(qs)), c["life"], c["point_title"], c["point"], chap, c["stem"] + c["phase"],
                      c["season"], "".join(c["pillars"]), "".join(c["lucks"])] + [g["note"] for g in c["luck"]])
     return (
-        f'<a class="fc-card" href="{c["slug"]}/" data-tags="{e("|".join(dict.fromkeys(tags)), quote=True)}" data-ph="{c["phase"]}" data-ch="{c["slug"][:2]}" data-chn="{e(chap)}" data-q="{e(text, quote=True)}">'
-        f'<div class="fc-top"><code>{c["id"]}</code><span>{e(chap)}</span></div>'
+        f'<a class="fc-card" href="{c["slug"]}/" data-id="{e(c["id"])}" data-tags="{e("|".join(dict.fromkeys(tags)), quote=True)}" data-ph="{c["phase"]}" data-ch="{c["slug"][:2]}" data-chn="{e(chap)}" data-q="{e(text, quote=True)}">'
+        f'<div class="fc-top"><span class="anno-badge">✍️ 我的批注</span><span>《滴天髓》· {e(chap)}</span></div>'
         f'<div class="fc-who"><h3>{e(c["who"])}</h3></div>{bk}<p class="fc-life">{e(c["life"])}</p>'
         f'<div class="fc-pt"><small>特别标出</small><b>{e(c["point_title"])}</b><p>{e(c["point"])}</p></div>'
         f'<div class="fc-chart"><small>四柱（年月日时）</small><small>八步大运 · 每步约十年 →</small><div class="fc-pillars">{pl}</div>{_curve(c)}</div>'
@@ -239,8 +239,8 @@ def _side(c, other, lang: str = "zh") -> str:
     pt_html = f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else ""
     luck_html = f'<div class="wp-nc-luck"><b>{e(dir_lbl)}</b><span>{e(seq)}</span></div>' if seq else ""
     return (
-        f'<a class="wp-note-card" href="../fupan/{c["slug"]}/">'
-        f'<div class="wp-nc-top"><span class="anno-badge">{badge}</span><code>{c["id"]}·r</code>{pl}</div>'
+        f'<a class="wp-note-card" href="../fupan/{c["slug"]}/" data-id="{e(c["id"])}·r">'
+        f'<div class="wp-nc-top"><span class="anno-badge">{badge}</span>{pl}</div>'
         f'<div class="wp-nc-who">{e(who)}</div>'
         f'{q_html}{pt_html}'
         f'<div class="wp-nc-body">{e(pt_body)}</div>'
@@ -281,7 +281,7 @@ def _pair(p, by, lang: str = "zh", cat: str = "hair") -> str:
                 else ("Opposite Dayun directions" if _forward(a) != _forward(b) else "Different Dayun"))
         said = _said_en(p["said"]) if p.get("said") else "Paired by structure"
         cat_lbl = _DZ_CAT.get(cat, _DZ_CAT["similar"])[1]
-        note_html = (f'<div class="wp-pc-note"><b>{e(p["b"])} · Original text</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
+        note_html = (f'<div class="wp-pc-note"><b>Original comparison</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
                      if p.get("quotes") else "")
     else:
         if p.get("tag"):
@@ -299,7 +299,7 @@ def _pair(p, by, lang: str = "zh", cat: str = "hair") -> str:
         luck = "大运相同" if a["lucks"][:6] == b["lucks"][:6] else ("大运一顺一逆" if _forward(a) != _forward(b) else "大运不同")
         said = f'书中：{p["said"]}' if p.get("said") else "未同列一章"
         cat_lbl = _DZ_CAT.get(cat, _DZ_CAT["similar"])[0]
-        note_html = (f'<div class="wp-pc-note"><b>{e(p["b"])} 原批</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
+        note_html = (f'<div class="wp-pc-note"><b>原书合参</b>「{e(t2s("……".join(p["quotes"])))}」</div>'
                      if p.get("quotes") else "")
     meta = f"{said} · {luck}" if said else luck
     return (
@@ -386,11 +386,11 @@ def _crosslink(markdown, slug, lang: str = "zh") -> str:
         return markdown
     if lang == "en":
         lis = "".join(
-            f'<li><a href="../{by[o]["slug"]}/"><code>{o}</code> {html.escape(_cards_en.get(o, {}).get("who") or by[o]["who"])}</a><span>{html.escape(why)}</span></li>'
+            f'<li><a href="../{by[o]["slug"]}/">{html.escape(_cards_en.get(o, {}).get("who") or by[o]["who"])}</a><span>{html.escape(why)}</span></li>'
             for o, why in items
         )
         return markdown.rstrip() + f'\n\n<div class="dz-see"><b>📎 Paired cases</b><ul>{lis}</ul><a class="dz-all" href="../../duizhao/">See all paired &amp; contrastive cases →</a></div>\n'
-    lis = "".join(f'<li><a href="../{by[o]["slug"]}/"><code>{o}</code> {html.escape(by[o]["who"])}</a><span>{why}</span></li>' for o, why in items)
+    lis = "".join(f'<li><a href="../{by[o]["slug"]}/">{html.escape(by[o]["who"])}</a><span>{why}</span></li>' for o, why in items)
     return markdown.rstrip() + f'\n\n<div class="dz-see"><b>📎 对照</b><ul>{lis}</ul><a class="dz-all" href="../../duizhao/">看全部对照命例 →</a></div>\n'
 
 

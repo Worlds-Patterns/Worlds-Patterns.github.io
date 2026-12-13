@@ -185,6 +185,8 @@ a.wp-book:hover { border-color: var(--md-accent-fg-color); text-decoration: none
 .anno-head { display: flex; align-items: center; gap: .5rem; font-size: .65rem; margin-top: .5rem; }
 .md-typeset .anno-id { font-family: var(--md-code-font-family); font-weight: 600; }
 .anno-kind { margin-left: auto; border: 1px solid var(--wp-line); border-radius: 999px; padding: 0 .5rem; color: var(--md-default-fg-color--light); }
+.md-typeset a.anno-permalink { font-family: var(--md-code-font-family); font-weight: 600; color: var(--md-default-fg-color--lighter); text-decoration: none; padding: 0 .15rem; }
+.md-typeset a.anno-permalink:hover { color: var(--md-accent-fg-color); text-decoration: none; }
 .anno-status { color: var(--wp-warm); border: 1px dashed var(--wp-warm); border-radius: 999px; padding: 0 .5rem; }
 .md-typeset .anno-foot { font-size: .62rem; color: var(--md-default-fg-color--light); border-top: 1px solid var(--wp-line); margin: .6rem -1rem 0; padding: .35rem 1rem; background: var(--wp-panel); border-radius: 0 0 10px 0; }
 .md-typeset .anno-foot p { margin: 0; }

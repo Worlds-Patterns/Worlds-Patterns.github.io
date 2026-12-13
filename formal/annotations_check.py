@@ -189,6 +189,23 @@ def check() -> list[str]:
     assert "wp-nc-luck" in pairs_zh and "wp-nc-luck" in pairs_en
     pairs_home = A._featured_pairs(_make_page("index.md", "首页"), "zh", limit=3)
     assert pairs_home.count('class="wp-pair-card"') == 3 and "wp-nc-luck" in pairs_home
+    for frag_name, frag in (
+        ("idx_zh", idx_zh), ("idx_en", idx_en),
+        ("rec_zh", rec_zh), ("rec_en", rec_en),
+        ("feat_zh", feat_zh), ("feat_en", feat_en),
+        ("pairs_zh", pairs_zh), ("pairs_en", pairs_en),
+    ):
+        assert "<code>DTS·" not in frag and "·r</code>" not in frag, f"Visible internal ID leaked in {frag_name}"
+    for frag_name, frag in (("idx_zh", idx_zh), ("rec_zh", rec_zh), ("feat_zh", feat_zh), ("pairs_zh", pairs_zh)):
+        assert 'data-id="DTS·' in frag, f"Missing data-id in {frag_name}"
+    rev0928 = A.NOTES["zh"]["DTS·09·28·r"]
+    rendered_rev = A._render(rev0928, _make_page(rev0928.src, rev0928.title), live_cfg, "zh")
+    assert 'id="dts-09-28-r"' in rendered_rev and 'data-id="DTS·09·28·r"' in rendered_rev
+    assert 'class="anno-permalink"' in rendered_rev and "✍️ 我的批注" in rendered_rev
+    assert ">DTS·09·28·r<" not in rendered_rev
+    ch0928 = A.CHARTS["zh"]["DTS·09·28"]
+    rendered_ch = A._render_chart(ch0928, _make_page(ch0928.src, ch0928.title), "zh", config=live_cfg)
+    assert '<a class="anno-id" href="#dts-09-28">DTS·09·28</a>' in rendered_ch
 
     deck_zh = A._fupan_deck_data("zh")
     deck_en = A._fupan_deck_data("en")

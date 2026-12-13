@@ -293,8 +293,8 @@
         : "";
       const pt = item.pt ? `<div class="wp-nc-pt">${esc(item.pt)}</div>` : "";
       slot.innerHTML =
-        `<a class="wp-note-card${animate ? " wp-card-flash" : ""}" href="${esc(pre + item.href)}">` +
-        `<div class="wp-nc-top"><span class="anno-badge">${en ? "✍️ My note" : "✍️ 我的批注"}</span><code>${esc(item.id)}</code>${deckPills(item.pillars)}</div>` +
+        `<a class="wp-note-card${animate ? " wp-card-flash" : ""}" href="${esc(pre + item.href)}" data-id="${esc(item.id)}">` +
+        `<div class="wp-nc-top"><span class="anno-badge">${en ? "✍️ My note" : "✍️ 我的批注"}</span>${deckPills(item.pillars)}</div>` +
         `<div class="wp-nc-who">${esc(item.who)}</div>${quote}${pt}` +
         `<div class="wp-nc-body">${esc(item.body)}</div>` +
         `<div class="wp-nc-foot"><span>${esc(item.foot)}</span><b>${en ? "Read review →" : "读复盘 →"}</b></div>` +
