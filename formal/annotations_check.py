@@ -203,6 +203,9 @@ def check() -> list[str]:
     assert 'id="dts-09-28-r"' in rendered_rev and 'data-id="DTS·09·28·r"' in rendered_rev
     assert 'class="anno-permalink"' in rendered_rev and "✍️ 我的批注" in rendered_rev
     assert ">DTS·09·28·r<" not in rendered_rev
+    assert 'class="wp-rv-brief"' in rendered_rev and "⚡ 核心看点" in rendered_rev
+    assert 'class="wp-rv-jumps"' in rendered_rev and '<details class="wp-rv-full"' not in rendered_rev
+    assert "经典案例复盘录" not in rendered_rev
     ch0928 = A.CHARTS["zh"]["DTS·09·28"]
     rendered_ch = A._render_chart(ch0928, _make_page(ch0928.src, ch0928.title), "zh", config=live_cfg)
     assert '<a class="anno-id" href="#dts-09-28">DTS·09·28</a>' in rendered_ch

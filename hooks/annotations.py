@@ -131,20 +131,53 @@ REVIEW_SPLIT = re.compile(r"^[ \t]*(?:#+[ \t]*)?(?:\*\*)?([1-6])[.、．)）]?[ 
                           + r")[ \t]*[:：]?[ \t]*(?:\*\*)?[ \t]*[:：]?[ \t]*", re.M)
 
 
-def _review_body(body: str, lang: str) -> str:
+def _normalize_review_md(text: str) -> str:
+    """Fix 1-3 space list indents and insert blank lines before un-separated lists."""
+    text = re.sub(r"(?m)^ {1,3}(?=\S)", "    ", text)
+    lines = text.split("\n")
+    out: list[str] = []
+    in_list = False
+    in_fence = False
+    for ln in lines:
+        if ln.strip().startswith("```"):
+            in_fence = not in_fence
+            out.append(ln)
+            continue
+        if in_fence:
+            out.append(ln)
+            continue
+        if not ln.strip():
+            in_list = False
+            out.append(ln)
+            continue
+        is_top_item = bool(re.match(r"^(?:[-*+] |\d+\. )", ln))
+        is_indented = ln.startswith("    ") or ln.startswith("\t")
+        if is_top_item:
+            if out and out[-1].strip() and not in_list:
+                out.append("")
+            in_list = True
+            out.append(ln)
+        elif is_indented and in_list:
+            out.append(ln)
+        else:
+            in_list = False
+            out.append(ln)
+    return "\n".join(out)
+
+
+def _review_body(body: str, lang: str, anchor_prefix: str = "") -> str:
     """Split a 复盘 note into its six numbered sections; 特别标出 is highlighted."""
     parts = REVIEW_SPLIT.split(body)
     if len(parts) < 4:
-        return body
-    out = [parts[0].strip()] if parts[0].strip() else []
+        return _normalize_review_md(body)
+    out = [f'<div class="rv-preamble" markdown>\n\n{_normalize_review_md(parts[0].strip())}\n\n</div>'] if parts[0].strip() else []
     for i in range(1, len(parts), 3):
-        name, text = parts[i + 1], textwrap.dedent(parts[i + 2].strip("\n")).strip()
-        # nested bullets and continuation lines indented by one space; Markdown needs four
-        text = re.sub(r"(?m)^ (?=\S)", "    ", text)
+        name, text = parts[i + 1], _normalize_review_md(textwrap.dedent(parts[i + 2].strip("\n")).strip())
         k = REVIEW_SECTIONS.index(name)
         head = name if lang == "zh" else REVIEW_EN[k]
         cls = "rv-sec rv-flag" if name == "特别标出" else "rv-sec"
-        out.append(f'<div class="{cls}" markdown>\n<div class="rv-h"><span>{k + 1}</span>{head}</div>\n\n{text}\n</div>')
+        sec_id = f' id="{anchor_prefix}-s{k + 1}"' if anchor_prefix else ""
+        out.append(f'<div class="{cls}"{sec_id} markdown>\n<div class="rv-h"><span>{k + 1}</span>{head}</div>\n\n{text}\n</div>')
     return "\n\n".join(out)
 
 
@@ -791,6 +824,54 @@ def _excerpt(body: str, n: int = 60) -> str:
     return t[:n] + ("…" if len(t) > n else "")
 
 
+def _zh_brief_html(fc: dict, anchor_prefix: str, has_six: bool) -> str:
+    """Build Option B Chinese summary lead card + optional section jump bar."""
+    jumps = ""
+    if anchor_prefix and has_six:
+        jumps = (
+            f'<nav class="wp-rv-jumps" aria-label="六段导航">'
+            f'<span class="wp-rv-j-lbl">分段速览</span>'
+            f'<a href="#{anchor_prefix}-s1">1 原批逻辑</a>'
+            f'<a href="#{anchor_prefix}-s2">2 原局做功</a>'
+            f'<a href="#{anchor_prefix}-s3">3 功用神</a>'
+            f'<a href="#{anchor_prefix}-s4">4 各步大运</a>'
+            f'<a href="#{anchor_prefix}-s5">5 总体评价</a>'
+            f'<a class="is-flag" href="#{anchor_prefix}-s6">⭐ 6 特别标出</a>'
+            f'</nav>'
+        )
+    if not fc:
+        return jumps
+    b_who = html.escape(t2s(fc.get("who", "")))
+    b_life = html.escape(t2s(fc.get("life", "")))
+    b_pt = html.escape(t2s(fc.get("point_title", "")))
+    b_body = html.escape(t2s(fc.get("point", "")))
+    who_html = f'<span class="wp-rv-brief-who">{b_who}</span>' if b_who else ""
+    life_html = f'<span class="wp-rv-verdict">原批记载：{b_life}</span>' if b_life else ""
+    title_html = f'<div class="wp-rv-brief-title">{b_pt}</div>' if b_pt else ""
+    lk_pills = []
+    for lk in (fc.get("luck") or []):
+        v = str(lk.get("v", ""))
+        v_cls = {"吉": "is-good", "凶": "is-bad"}.get(v, "is-flat")
+        stage = html.escape(t2s(lk.get("stage", "")))
+        steps = html.escape("·".join(t2s(s) for s in (lk.get("steps") or [])))
+        lnote = html.escape(t2s(lk.get("note", "")))
+        note_html = f"<em>{lnote}</em>" if lnote else ""
+        lk_pills.append(
+            f'<span class="wp-rv-lk {v_cls}"><b>{stage}</b>'
+            f'<span class="wp-rv-lk-st">{steps}</span><i>{html.escape(v)}</i>{note_html}</span>'
+        )
+    luck_strip = f'<div class="wp-rv-luck-strip">{"".join(lk_pills)}</div>' if lk_pills else ""
+    brief = (
+        f'<div class="wp-rv-brief">'
+        f'<div class="wp-rv-brief-meta"><span class="wp-rv-kicker">⚡ 核心看点</span>{who_html}{life_html}</div>'
+        f'{title_html}'
+        f'<p class="wp-rv-brief-body">{b_body}</p>'
+        f'{luck_strip}'
+        f'</div>'
+    )
+    return f"{brief}\n{jumps}" if jumps else brief
+
+
 def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
     L = LABELS[lang]
     repo = config["repo_url"].rstrip("/")
@@ -842,12 +923,14 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
     foot.append(f"[{L['history']}]({history})")
     body, title, cls = note.body, "", "anno"
     badge = f'<span class="anno-badge">{L["mine_badge"]}</span>' if _is_mine(note) else ""
+    with_anchors = not (embed and page_src != note.src)
     if kind == "复盘":
         cls = "anno anno-review"
-        body = _review_body(note.body, lang)
+        has_six = len(REVIEW_SPLIT.split(note.body)) >= 4
+        body = _review_body(note.body, lang, anchor_prefix=(note.anchor if (lang == "zh" and with_anchors) else ""))
         ch = CHARTS["zh"].get(note.meta.get("chart", ""))
+        cid = note.meta.get("chart", "")
         if lang == "en":
-            cid = note.meta.get("chart", "")
             fc_en = (FUPAN_CARDS_EN.get(cid) or FEATURED_EN.get(cid, {})) if cid else {}
             if fc_en:
                 b_who = html.escape(clean_en_text(fc_en.get("who", ""), True))
@@ -871,12 +954,19 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
                 f'<small>Natal mechanics · Key pivots · Step-by-step Dayun</small></summary>\n'
                 f'<div class="wp-rv-detail" markdown>\n\n{body}\n\n</div>\n</details>'
             )
-        elif note.meta.get("rtitle"):
-            title = f'<div class="rv-title">{html.escape(note.meta["rtitle"])}</div>'
-        elif ch:
-            book = re.sub(r"[《》]", "", ch.meta.get("book", ""))
-            who = ch.meta.get("who") or _gz_line(ch)
-            title = f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>'
+        else:
+            fc_zh = FUPAN_CARDS.get(cid, {}) if (cid and _is_mine(note)) else {}
+            ap = note.anchor if with_anchors else ""
+            if fc_zh:
+                title = _zh_brief_html(fc_zh, ap, has_six)
+            elif page_src.startswith("ditiansui/fupan/") and page_src != "ditiansui/fupan/index.md":
+                title = _zh_brief_html({}, ap, has_six)
+            elif note.meta.get("rtitle"):
+                title = f'<div class="rv-title">{html.escape(note.meta["rtitle"])}</div>'
+            elif ch:
+                book = re.sub(r"[《》]", "", ch.meta.get("book", ""))
+                who = ch.meta.get("who") or _gz_line(ch)
+                title = f'<div class="rv-title">{html.escape(book)}经典案例复盘录：{html.escape(who)}造</div>'
     elif _is_mine(note):
         cls = "anno anno-mine"
     ident = "" if (embed and page_src != note.src) else f' id="{note.anchor}"'

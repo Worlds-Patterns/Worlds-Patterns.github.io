@@ -753,6 +753,20 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             hits = cjk_any_re.findall(vis_clean)
             if hits:
                 errors.append(f"[built] site/en/ditiansui/fupan/{fid}/index.html: stray visible CJK {hits[:5]!r}")
+        zh_p = os.path.join(ROOT, "site", "ditiansui", "fupan", fid, "index.html")
+        if not os.path.isfile(zh_p):
+            errors.append(f"[built] Missing built Chinese case HTML: site/ditiansui/fupan/{fid}/index.html")
+        else:
+            with open(zh_p, encoding="utf-8") as f:
+                ztxt = f.read()
+            for req in ('class="wp-rv-brief"', "⚡ 核心看点", 'class="wp-rv-jumps"', 'class="wp-rv-luck-strip"'):
+                if req not in ztxt:
+                    errors.append(f"[built] site/ditiansui/fupan/{fid}/index.html: missing {req}")
+            if '<details class="wp-rv-full"' in ztxt:
+                errors.append(f"[built] site/ditiansui/fupan/{fid}/index.html: unexpected collapsed wp-rv-full")
+            if fid == "18-01":
+                if "最好的平衡是让系统自愈" not in ztxt or "\n- <strong>" in ztxt or "\n1. <strong>" in ztxt:
+                    errors.append("[built] site/ditiansui/fupan/18-01/index.html: missing summary card or unparsed list block")
 
     stats = {
         "total_fupan_reviews": len(case_stems),
