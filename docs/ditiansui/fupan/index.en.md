@@ -33,7 +33,7 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
 
 | ID | Chart | Four pillars |
 |---|---|---|
-| [`DTS·06·01`](06-01.md) | [Geng 庚, late spring chart (refuting the conventional "Three Wonders" and "arching nobility" reading · a deadlocked chart with a false pivot; the family estate lost)](06-01.md) | 甲子 戊辰 庚申 壬午 |
+| [`DTS·06·01`](06-01.md) | [Geng 庚, late spring chart (refuting the conventional "Three Wonders" and "arching nobility" reading · a stalled chart with a false pivot; the family estate lost)](06-01.md) | 甲子 戊辰 庚申 壬午 |
 | [`DTS·06·02`](06-02.md) | [Yi 乙, early winter chart (each phase holds its own ground, Ji-Chou 己丑 stopping Shui 水 and guarding Huo 火 · a steep rise into the Hanlin Academy)](06-02.md) | 丙子 己亥 乙丑 壬午 |
 
 ## Branches { #08 }
@@ -85,7 +85,7 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
 | [`DTS·09·26`](09-26.md) | [Yi 乙, mid-spring chart (Bijian 比肩 seizes Ji 己 Caixing 财星, Mao 卯 breaks Chou 丑 Caixing, Hai 亥 and Ren 壬 put out Wu 午 · sold his wife, became a monk, died of cold and hunger)](09-26.md) | 乙丑 己卯 乙亥 壬午 |
 | [`DTS·09·27`](09-27.md) | [Geng 庚, midsummer chart (Ren 壬 sits on Shen 申, its birth ground, and restrains Qisha 七杀 · Geng 庚 Bijian 比肩 in the hour stem sits on damp Chen 辰 Tu 土, which transforms Huo 火; rose to governor or governor-general)](09-27.md) | 壬申 丙午 庚午 庚辰 |
 | [`DTS·09·28`](09-28.md) | [Geng 庚, midsummer chart (Ren 壬 sits on Wu 午 in extinction with no source · Wu 戊 Xiaoshen 枭神 in the hour stem seizes Shishen 食神; never prospered in his life)](09-28.md) | 壬午 丙午 庚申 戊寅 |
-| [`DTS·09·29`](09-29.md) | [Ding 丁, late spring chart (begins with Ren 壬 Zhengguan 正官, ends with Hai 亥 Zhengguan · Zhengguan, Yinxiao 印枭, day stem, Shishen 食神, and Caixing 财星 in a full closed loop; second rank, lived to eighty)](09-29.md) | 壬寅 甲辰 丁亥 己酉 |
+| [`DTS·09·29`](09-29.md) | [Ding 丁, late spring chart (begins with Ren 壬 Zhengguan 正官, ends with Hai 亥 Zhengguan · Zhengguan, Yinxiao 印枭, day stem, Shishen 食神, and Caixing 财星 generating smoothly through all five phases; second rank, lived to eighty)](09-29.md) | 壬寅 甲辰 丁亥 己酉 |
 | [`DTS·09·30`](09-30.md) | [Gui 癸, early autumn chart (Tu 土, Jin 金, Shui 水, and Mu 木 flow the same way in stems and branches · rose to prefect, thirteen sons, a fortune of a million, lived past ninety)](09-30.md) | 戊戌 庚申 癸亥 乙卯 |
 | [`DTS·09·31`](09-31.md) | [Ji 己, early spring chart (Zi 子 Shui 水 begins it, Xin 辛 Jin 金 closes it · stems and branches flow the same way; rose to the highest rank, lived to ninety)](09-31.md) | 甲子 丙寅 己巳 辛未 |
 
@@ -100,15 +100,15 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
 | [`DTS·10·05`](10-05.md) | [Wu 戊, early winter chart (Shui 水 and Tu 土 in mutual control, evenly matched · Bing-Yin 丙寅 warms the chart, prefect)](10-05.md) | 戊戌 癸亥 戊戌 癸亥 |
 | [`DTS·10·06`](10-06.md) | [Gui 癸, late summer chart (Tu 土 and Shui 水 in mutual control, pure Qisha 七杀 attacking the day stem · Yi-Mao 乙卯 restrains Qisha and he rises to county magistrate)](10-06.md) | 癸亥 己未 癸亥 己未 |
 | [`DTS·10·07`](10-07.md) | [Jia 甲, midwinter chart (Xu 戌 Tu 土 stands like a rock against the flood · in southern Huo 火 Dayun, made his fortune outside the examination route)](10-07.md) | 壬戌 壬子 甲子 戊辰 |
-| [`DTS·10·08`](10-08.md) | [Jia 甲, mid-spring chart (eastern Jiecai 劫财 and Yangren 羊刃 run unchecked · a big player who bought his way to department magistrate)](10-08.md) | 戊寅 乙卯 甲辰 辛未 |
+| [`DTS·10·08`](10-08.md) | [Jia 甲, mid-spring chart (eastern Jiecai 劫财 and Yangren 羊刃 run unchecked · a prominent player who bought his way to department magistrate)](10-08.md) | 戊寅 乙卯 甲辰 辛未 |
 | [`DTS·10·09`](10-09.md) | [Jia 甲, mid-spring chart (Hai–Mao–Wei 亥卯未 aids Jiecai 劫财, no favorable Dayun · ancestral estate worn away, harm to wife and no sons)](10-09.md) | 癸未 乙卯 甲戌 乙亥 |
 | [`DTS·10·10`](10-10.md) | [Jia 甲, mid-spring chart (Quzhi 曲直 single-phase dominance, Bing 丙 and Ding 丁 appearing as transforming pivots · exam degrees in youth, Shishen 食神 seized in the Ren 壬 Dayun)](10-10.md) | 甲寅 丁卯 甲辰 丙寅 |
 | [`DTS·10·11`](10-11.md) | [Wu 戊, late winter chart (Jiase 稼穑 single-phase dominance, Xin 辛 secretly injured · Grand Secretary Fei, who had difficulty getting an heir)](10-11.md) | 己未 丁丑 戊子 己未 |
 | [`DTS·10·12`](10-12.md) | [Bing 丙, midsummer chart (Yanshang 炎上 single-phase dominance, strong Mu 木 controls Tu 土 and injures the refined *qi* · killed in action when Geng-Zi 庚子 clashes)](10-12.md) | 丙寅 甲午 丙戌 乙未 |
 | [`DTS·10·13`](10-13.md) | [Geng 庚, mid-autumn chart (Congge 从革 single-phase dominance, no Shui 水, too sharp · killed in action when the hidden arch of the Yin 寅 Dayun provokes the dominant phase)](10-13.md) | 庚申 乙酉 庚戌 庚辰 |
-| [`DTS·10·14`](10-14.md) | [Gui 癸, early winter chart (Runxia 润下 single-phase dominance, no Mu 木 as a buffer · a department magistrate; in Bing-Chen 丙辰 a crowd of Bijie 比劫 fights over Caixing 财星)](10-14.md) | 壬子 辛亥 癸丑 壬子 |
+| [`DTS·10·14`](10-14.md) | [Gui 癸, early winter chart (Runxia 润下 single-phase dominance, no Mu 木 to channel the flow · a department magistrate; in Bing-Chen 丙辰 a crowd of Bijie 比劫 fights over Caixing 财星)](10-14.md) | 壬子 辛亥 癸丑 壬子 |
 | [`DTS·10·15`](10-15.md) | [Ding 丁, late spring chart (year pillar Wu-Shen 戊申, Shangguan 伤官 transforms Jiecai 劫财 · a self-made enterprise worth over a hundred thousand)](10-15.md) | 戊申 丙辰 丁卯 甲辰 |
-| [`DTS·10·16`](10-16.md) | [Bing 丙, late summer chart (Huo 火 blazing with no damp, nothing achieved before sixty · Yi-Chou 乙丑 brings liquid cooling, he prospers late and lives to ninety)](10-16.md) | 己巳 辛未 丙午 丁酉 |
+| [`DTS·10·16`](10-16.md) | [Bing 丙, late summer chart (Huo 火 blazing with no damp, nothing achieved before sixty · Yi-Chou 乙丑 brings damp Tu 土 to cool and moisten the chart, he prospers late and lives to ninety)](10-16.md) | 己巳 辛未 丙午 丁酉 |
 | [`DTS·10·17`](10-17.md) | [Geng 庚, late autumn chart (autumn Jin 金 hard and sharp, Zhengguan 正官 spent · wounding surplus Bijie 比劫 with Guansha 官杀 works; the family estate rebuilt)](10-17.md) | 丁丑 庚戌 庚子 甲申 |
 | [`DTS·10·18`](10-18.md) | [Geng 庚, late autumn chart (Congge 从革 single-phase dominance, all power in one phase, Wu 戊 controls Ren 壬 · offended the dominant phase in the Bing-Yin 丙寅 Dayun and hanged himself)](10-18.md) | 戊申 壬戌 庚申 乙酉 |
 | [`DTS·10·19`](10-19.md) | [Bing 丙, early summer chart (Si 巳 month, the day stem's Lu 禄 root (Jianlu 建禄), heavy Caixing 财星 and an injured Yinxiao 印枭 · helping with Bijie 比劫 works; the family's standing restored)](10-19.md) | 庚申 辛巳 丙辰 乙未 |
@@ -199,7 +199,7 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
 
 | ID | Chart | Four pillars |
 |---|---|---|
-| [`DTS·19·01`](19-01.md) | [Bing 丙, midwinter chart (the source in Jin 金 flows to Yinxiao 印枭 in Yin 寅 and the Lu 禄 root in Si 巳 · a 99.999% high-availability chart of a Transmission Commissioner)](19-01.md) | 辛酉 庚子 丙寅 癸巳 |
+| [`DTS·19·01`](19-01.md) | [Bing 丙, midwinter chart (the source in Jin 金 flows to Yinxiao 印枭 in Yin 寅 and the Lu 禄 root in Si 巳 · a chart of long, unbroken flow; a Transmission Commissioner)](19-01.md) | 辛酉 庚子 丙寅 癸巳 |
 | [`DTS·19·03`](19-03.md) | [Bing 丙, mid-spring chart (the source in Mu 木, no Tu 土 and the flow cut, the Zi–Wu 子午 clash with draining · family ruined and members dead in Ding-Hai 丁亥)](19-03.md) | 辛卯 辛卯 丙子 甲午 |
 | [`DTS·19·04`](19-04.md) | [Wu 戊, midsummer chart (the source in Huo 火 obstructed by Yin 寅 and Ren 壬 · brief flourishing in Shen 申 and You 酉, Xiaoshen 枭神 seizing Shishen 食神 in Bing-Xu 丙戌, became a monk)](19-04.md) | 庚寅 壬午 戊午 丁巳 |
 
@@ -209,8 +209,8 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
 |---|---|---|
 | [`DTS·20·01`](20-01.md) | [Ding 丁, midwinter chart (the four cardinal branches side by side, four clashes that turn into four supports · early success in the provincial exam, a circuit intendant)](20-01.md) | 癸酉 甲子 丁卯 丙午 |
 | [`DTS·20·02`](20-02.md) | [Ding 丁, early winter chart (Wu 戊 combines with Gui 癸 Qisha 七杀; Yin 寅, Hai 亥, and Wei 未 transform into Mu 木 · Qisha turned into a benefactor, rose in office to prefect)](20-02.md) | 戊寅 癸亥 丁未 辛亥 |
-| [`DTS·20·03`](20-03.md) | [Xin 辛, mid-spring chart (strong Mu 木 ruins Yinxiao 印枭, a deadlock · Geng-Shen 庚申 splits Mu 木 by force, military merit, a vice-prefect)](20-03.md) | 戊辰 乙卯 辛丑 丁酉 |
-| [`DTS·20·04`](20-04.md) | [Xin 辛, mid-spring chart (Yinxiao 印枭 cut off, and Wei 未 joins Mao 卯 and changes sides · a false following configuration in deadlock, died in the Hai 亥 Dayun)](20-04.md) | 己巳 丁卯 辛卯 乙未 |
+| [`DTS·20·03`](20-03.md) | [Xin 辛, mid-spring chart (strong Mu 木 ruins Yinxiao 印枭 and traps the chart · Geng-Shen 庚申 splits Mu 木 decisively, military merit, a vice-prefect)](20-03.md) | 戊辰 乙卯 辛丑 丁酉 |
+| [`DTS·20·04`](20-04.md) | [Xin 辛, mid-spring chart (Yinxiao 印枭 cut off, and Wei 未 joins Mao 卯 in Mu 木 · a trapped false following configuration, died in the Hai 亥 Dayun)](20-04.md) | 己巳 丁卯 辛卯 乙未 |
 
 ## Guansha 官杀 { #21 }
 
@@ -226,11 +226,11 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
 | [`DTS·21·08`](21-08.md) | [Ren 壬, midsummer chart (Qisha 七杀 in all four pillars, three Chen 辰 Shui 水 storage branches · a single defender holding the line, died when the Zi 子 Dayun clashed with Wu 午)](21-08.md) | 戊辰 戊午 壬辰 甲辰 |
 | [`DTS·21·09`](21-09.md) | [Jia 甲, late spring chart (attacked by two Geng 庚, yet helped by its Lu 禄 root in Yin 寅 and Bing 丙 Shishen 食神 · passed the provincial exam in the Wu 午 Dayun, county magistrate in Bing-Xu 丙戌)](21-09.md) | 庚申 庚辰 甲戌 丙寅 |
 | [`DTS·21·10`](21-10.md) | [Bing 丙, midwinter chart (two Ren-Zi 壬子 as an ocean against two Xu 戌 as a flood dam · Yi-Mao 乙卯 bridges, rose to prefect)](21-10.md) | 壬子 壬子 丙戌 戊戌 |
-| [`DTS·21·11`](21-11.md) | [Geng 庚, midsummer chart (Ren-Shen 壬申 in the year pillar as pumped liquid cooling · better still, no Mu 木; rose to prefect)](21-11.md) | 壬申 丙午 庚午 丙戌 |
+| [`DTS·21·11`](21-11.md) | [Geng 庚, midsummer chart (Ren-Shen 壬申 in the year pillar as a deep-rooted water source checking Qisha · better still, no Mu 木; rose to prefect)](21-11.md) | 壬申 丙午 庚午 丙戌 |
 | [`DTS·21·12`](21-12.md) | [Bing 丙, midsummer chart (Chou 丑 in the year stores Shui 水, Wu 戊 and Gui 癸 combine without transforming · controlling Tu 土 to guard Shui 水, rose to department magistrate)](21-12.md) | 癸丑 戊午 丙午 壬辰 |
 | [`DTS·21·13`](21-13.md) | [Bing 丙, midsummer chart (Ren Tieqiao's own chart · Chou 丑 in the year replaced by Si 巳, Wu 戊 and Gui 癸 transform into Huo 火; after losing the family property he took up chart reading)](21-13.md) | 癸巳 戊午 丙午 壬辰 |
-| [`DTS·21·14`](21-14.md) | [Bing 丙, early winter chart (V1.0, the version with a slight flaw in Shen 申 Jin 金: Wu 戊 combines with Gui 癸 and leaves Ren 壬 · provincial exam degree, assistant to a prefect)](21-14.md) | 戊申 癸亥 丙午 壬辰 |
-| [`DTS·21·15`](21-15.md) | [Bing 丙, early winter chart (V2.0, the full-specification version with Jin 金 removed: Chen 辰 and Xu 戌 clash and Yangren 羊刃 in the year helps · exam degrees, a governor entrusted with a strategic frontier province)](21-15.md) | 戊午 癸亥 丙戌 壬辰 |
+| [`DTS·21·14`](21-14.md) | [Bing 丙, early winter chart (first comparison chart, with a slight flaw in Shen 申 Jin 金: Wu 戊 combines with Gui 癸 and leaves Ren 壬 · provincial exam degree, assistant to a prefect)](21-14.md) | 戊申 癸亥 丙午 壬辰 |
+| [`DTS·21·15`](21-15.md) | [Bing 丙, early winter chart (cleaner counterpart, with Jin 金 absent: Chen 辰 and Xu 戌 clash and Yangren 羊刃 in the year helps · exam degrees, a governor entrusted with a strategic frontier province)](21-15.md) | 戊午 癸亥 丙戌 壬辰 |
 | [`DTS·21·16`](21-16.md) | [Ding 丁, late summer chart (Ren 壬 sits on Shen 申 and combines with Ding 丁 without transforming · the source kept to help Qisha 七杀, Jin 金 and Shui 水 of the west and north, rose to prefect)](21-16.md) | 壬申 丁未 丁未 癸卯 |
 | [`DTS·21·17`](21-17.md) | [Wu 戊, early summer chart (the Jia–Ji 甲己 combination removes Qisha 七杀 and keeps Zhengguan 正官 · Yi 乙 Zhengguan sits on Mao 卯, its Lu 禄 root; keeper of the archives and drafter of imperial edicts)](21-17.md) | 甲辰 己巳 戊辰 乙卯 |
 | [`DTS·21·18`](21-18.md) | [Geng 庚, mid-spring chart (the Bing–Xin 丙辛 combination removes Qisha 七杀 and also Jiecai 劫财 · Ding 丁 Zhengguan 正官 alone is kept; southeastern Mu 木 and Huo 火, an early *jinshi*)](21-18.md) | 丙辰 辛卯 庚申 丁丑 |

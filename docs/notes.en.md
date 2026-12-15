@@ -24,13 +24,13 @@ My latest signed passage notes and worked case reviews, each showing its source 
 
 ## Featured Case Reviews { #featured }
 
-Six flagship *Di Tian Sui* case reviews highlighting decisive structural contrasts—self-balancing cardinal clashes, hidden branch transformations beneath exposed stems, deadlocked architectures, and the "illness with a remedy" principle.
+Six flagship *Di Tian Sui* case reviews highlighting decisive structural contrasts—self-balancing cardinal clashes, hidden branch transformations beneath exposed stems, stagnant structures, and the "illness with a remedy" principle.
 
 <!-- 精选复盘 -->
 
 ## Paired Cases: Similar Structures, One-Character Shifts & Opposite Dayun { #contrasts }
 
-Charts with similar structures, a single character or birth-hour difference, or similar natal architectures traveling in opposite Dayun directions—placed side by side in full review-card format with differing characters highlighted in blue.
+Charts with similar structures, a single character or birth-hour difference, or similar natal structures traveling in opposite Dayun directions—placed side by side in full review-card format with differing characters highlighted in blue.
 
 <!-- 精选对照 -->
 

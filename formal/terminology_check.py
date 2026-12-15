@@ -147,6 +147,37 @@ FUPAN_REQUIRED_SECTIONS = (
     "6. 特别标出：",
 )
 
+FUPAN_JARGON_ZH_RE = re.compile(
+    r"Kubernetes|K8s|CPU|GPU|P0|WAF|API|1KB|OOM|DDoS|Lock-free|System Audit|End-to-End|Pipeline|99\.999%|"
+    r"\b(?:Bug|Debug|Diff|Level)\b|"
+    r"机房|服务器|宿主机|开机|重启|死机|宕机|算力|防火墙|中间件|负载均衡|死锁|无锁|高可用|分布式|云原生|"
+    r"无限递归|递归|死循环|内核|内存|外挂|液冷|水冷块|水冷系统|冷却液|冷凝器|散热器|熔断|高并发|并发|垃圾回收|子进程|"
+    r"吞吐量|网关|路由器|路由|带宽|运维|杀毒|病毒|黑客|蜜罐|拔网线|网线|数据库|废代码|恶意代码|异构代码|代码库|代码|"
+    r"恶意编译|编译失败|编译|打补丁|补丁|白皮书|程序员|架构师|跑分|报错|流量洪峰|业务请求|商业请求|恶意请求|数据洪流|"
+    r"财富数据|出厂标签|出厂属性|硬编码|封闭沙盒|沙盒|集群|硬件|软件|原装电池|核心电池|电池|主电源|外接电源|接电源|电源|"
+    r"供电|断电|发电机|降压变压器|力量变压器|变压器|冷水泵|主力水泵|水泵|抽水机|化学反应炉|反应炉|反应堆|"
+    r"相变|热力学|熵增|熵减|量子|空间拓扑|部署拓扑|拓扑|生存协议|顺生协议|熔断协议|自愈协议|邻位协议|协议转换|协议劫持|底层协议|协议",
+    re.IGNORECASE,
+)
+
+FUPAN_JARGON_EN_RE = re.compile(
+    r"\b(?:"
+    r"Kubernetes|K8s|CPU|CPUs|GPU|GPUs|P0|WAF|API|APIs|1KB|OOM|DDoS|Lock-free|lock-free|System\s+Audit|End-to-End|"
+    r"servers?|data\s+centers?|server\s+rooms?|host\s+machines?|computing\s+power|compute\s+nodes?|compute\s+units?|"
+    r"firewalls?|middleware|load[\s-]balanc\w*|deadlock\w*|high[\s-]availability|cloud[\s-]native|"
+    r"recurs\w*|infinite\s+loops?|infinite-error\s+loops?|kernels?|RAM|memory\s+leaks?|"
+    r"liquid[\s-]cool\w*|coolant|condensers?|heat\s+sinks?|circuit[\s-]breakers?|concurren\w*|"
+    r"garbage[\s-]collect\w*|child[\s-]process\w*|subprocess\w*|throughput|gateways?|routers?|routing\s+table|"
+    r"bandwidth|DevOps|antivirus|malware|virus\w*|hackers?|honeypots?|backdoors?|databases?|"
+    r"codebases?|dead\s+code|waste\s+code|malicious\s+code|compile[ds]?|compiling|compilers?|patch(?:es|ed|ing)?|"
+    r"bugs?|debug\w*|white\s+papers?|programmers?|benchmark\s+scores?|error\s+messages?|"
+    r"traffic\s+spikes?|data\s+floods?|factory\s+labels?|factory\s+defaults?|hard[\s-]?coded|sandbox\w*|"
+    r"clusters?|hardware|software|batter(?:y|ies)|power\s+suppl(?:y|ies)|power\s+grids?|generators?|"
+    r"transformers?|water\s+pumps?|reactors?|phase[\s-]transitions?|thermodynamic\w*|entropy|quantum|"
+    r"topolog\w*|protocols?|reboots?|rebooting|bootup|downtime|overclock\w*|sunk[\s-]cost"
+    r")\b"
+)
+
 
 def check_yaml() -> tuple[dict[str, dict], list[str]]:
     errors: list[str] = []
@@ -478,11 +509,16 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
             for m in re.finditer(r"\bOwl\b", clean):
                 errors.append(f"[deprecated-term] {label}: forbidden formal calque 'Owl'")
 
-        # 3b. Editorial & US spelling checks across all migrated files (including meta docs)
+        # 3b. Editorial, jargon & US spelling checks across migrated files
         for m in BANNED_PHRASES_RE.finditer(clean):
             errors.append(f"[editorial] {label}: disallowed phrase {m.group(0)!r}")
         for m in BRITISH_SPELLING_RE.finditer(clean):
             errors.append(f"[spelling] {label}: British spelling {m.group(0)!r}")
+        if kind == "fupan" or label.startswith("data/fupan-cards.en.yml") or label in (
+            "docs/ditiansui/fupan/index.en.md", "docs/notes.en.md"
+        ):
+            for m in FUPAN_JARGON_EN_RE.finditer(clean):
+                errors.append(f"[jargon-en] {label}: forced tech jargon {m.group(0)!r}")
 
         # 4. Bracketed phonetic consistency check
         for m in pron_tag_re.finditer(clean):
@@ -493,6 +529,38 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
                 errors.append(
                     f"[pron] {label}: {m.group(1)} [{actual_pron}] != canonical [{expected}]"
                 )
+
+    # Check Chinese fupan cards, reviews, and notes for forced tech/physics jargon
+    zh_fupan = [
+        p for p in sorted(glob.glob(os.path.join(fupan_dir, "*.md")))
+        if not p.endswith(".en.md")
+    ]
+    zh_notes = os.path.join(ROOT, "docs", "notes.md")
+    if os.path.isfile(zh_notes):
+        zh_fupan.append(zh_notes)
+    for zp in zh_fupan:
+        znorm = os.path.relpath(zp, ROOT).replace(os.sep, "/")
+        if norm_only is not None and znorm not in norm_only:
+            continue
+        with open(zp, encoding="utf-8") as f:
+            zraw = f.read()
+        for m in FUPAN_JARGON_ZH_RE.finditer(_strip_ignored_blocks(zraw)):
+            errors.append(f"[jargon-zh] {znorm}: forced tech jargon {m.group(0)!r}")
+
+    fc_zh_norm = "data/fupan-cards.yml"
+    if os.path.isfile(fc_zh_path) and (norm_only is None or fc_zh_norm in norm_only):
+        with open(fc_zh_path, encoding="utf-8") as f:
+            fc_zh_data = yaml.safe_load(f) or {}
+        for cid, entry in fc_zh_data.items():
+            if not isinstance(entry, dict):
+                continue
+            texts = [str(entry.get("point_title") or ""), str(entry.get("point") or "")]
+            for lk in (entry.get("luck") or []):
+                if isinstance(lk, dict) and lk.get("note"):
+                    texts.append(str(lk.get("note")))
+            for txt in texts:
+                for m in FUPAN_JARGON_ZH_RE.finditer(txt):
+                    errors.append(f"[jargon-zh] {fc_zh_norm}#{cid}: forced tech jargon {m.group(0)!r}")
 
     # Check migrated JS UI strings unless running targeted --files check on markdown files only
     for js_name in ("figures.js", "bazi.js", "play.js", "terminology.js"):
@@ -765,7 +833,7 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             if '<details class="wp-rv-full"' in ztxt:
                 errors.append(f"[built] site/ditiansui/fupan/{fid}/index.html: unexpected collapsed wp-rv-full")
             if fid == "18-01":
-                if "最好的平衡是让系统自愈" not in ztxt or "\n- <strong>" in ztxt or "\n1. <strong>" in ztxt:
+                if "最好的平衡是首尾自成呼应" not in ztxt or "\n- <strong>" in ztxt or "\n1. <strong>" in ztxt:
                     errors.append("[built] site/ditiansui/fupan/18-01/index.html: missing summary card or unparsed list block")
 
     stats = {
