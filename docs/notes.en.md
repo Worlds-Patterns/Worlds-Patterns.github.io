@@ -38,6 +38,6 @@ Charts with similar structures, a single character or birth-hour difference, or 
 
 ## All Notes & Reviews { #archive }
 
-Every personal passage note and all 144 signed *Di Tian Sui* case reviews (excluding supplementary drafts), each card showing its source book and chapter. Filter below by kind, day-stem phase, chapter, or keyword.
+Every personal passage note and all 144 signed *Di Tian Sui* case reviews (excluding supplementary drafts), each card showing its source book and chapter. Filter below by day-stem phase, chapter, or keyword.
 
 <!-- 注释索引 -->

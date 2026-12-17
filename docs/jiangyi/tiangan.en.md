@@ -18,6 +18,6 @@ Jia 甲 through Gui 癸: ten stems spanning five phases, each divided into yang 
 
 ## Video: Twenty-Two Symbols on One Screen
 
-Walks through all ten Heavenly Stems and twelve Earthly Branches, highlighting each symbol as it is introduced.
+Walks through all ten Heavenly Stems and twelve Earthly Branches, highlighting each symbol as it is introduced (narration and on-screen text in Mandarin).
 
 <video class="jy-video" src="../../../assets/video/tiangan-dizhi.mp4" poster="../../../assets/video/tiangan-dizhi.jpg" controls playsinline preload="none"></video>

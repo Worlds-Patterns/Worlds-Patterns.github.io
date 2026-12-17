@@ -8,7 +8,7 @@
 | Item | Detail |
 |---|---|
 | Title | 千里命稿 *Qianli Minggao* ("Qianli's Chart Drafts"), volume 1 |
-| Author | Wei Qianli 韦千里, signing as 松庐主人 |
+| Author | Wei Qianli 韦千里, signing as *Songlu Zhuren* (松庐主人) |
 | Publication | June 1935 (Republic year 24), Wei's office (韦氏命苑), 11 Daqing Li, Nanjing Road, Shanghai; paperback, priced at six *jiao* |
 | Base text | The copy in the National Library of China (NLC416-17jh002565); a scan of another copy is on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NLC416-01jh000372-10197_%E5%8D%83%E9%87%8C%E5%91%BD%E7%A8%BF.pdf) |
 | Type | A casebook: 101 charts, each with Wei's commentary |
@@ -39,6 +39,8 @@ This site follows the 1935 printing only.
 
 ## Collation: the preface
 
+<div class="wp-collation" markdown>
+
 | 1935 printing | Online text | Note |
 |---|---|---|
 | 唐**李淳風**有言 | 唐**吕才**有言 | The saying 「长平坑卒…南阳贵士…」 is from Lü Cai's 《叙禄命》. The 1935 printing names the wrong man. The online text corrects this, and in doing so departs from what was printed |
@@ -48,6 +50,8 @@ This site follows the 1935 printing only.
 | 余不敢謂**知命**，**不過**謂推命 | 余不敢谓**之命**，**只**谓推命**而已** | With 「之」 in place of 「知」, the contrast between knowing fate and calculating it is lost |
 | **創作創述**，則吾豈敢 | **若云创作**，则吾岂敢 | |
 | 如**蒙**巨碩**宏達** | 如**莹**巨硕**宏文** | |
+
+</div>
 
 ## Contents
 

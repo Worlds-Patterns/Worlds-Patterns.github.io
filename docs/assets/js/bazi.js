@@ -239,9 +239,10 @@
   }
 
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const deckPills = (ps) => '<div class="wp-nc-pl">' + ps.map(([s, b], i) =>
-    `<span class="pl${i === 2 ? " day" : ""}"><b class="wx${Math.floor(s / 2)}">${STEMS[s]}</b><b class="wx${ZH_WX[b]}">${BRANCHES[b]}</b></span>`
-  ).join("") + '</div>';
+  const deckPills = (ps, en) => '<div class="wp-nc-pl">' + ps.map(([s, b], i) => {
+    const tip = en ? ` title="${STEM_PY[s]}-${BRANCH_PY[b]}"` : "";
+    return `<span class="pl${i === 2 ? " day" : ""}"${tip}><b class="wx${Math.floor(s / 2)}">${STEMS[s]}</b><b class="wx${ZH_WX[b]}">${BRANCHES[b]}</b></span>`;
+  }).join("") + '</div>';
   const deckCache = new Map();
   function loadDeck(url) {
     if (!deckCache.has(url)) {
@@ -285,7 +286,7 @@
       const pt = item.pt ? `<div class="wp-nc-pt">${esc(item.pt)}</div>` : "";
       slot.innerHTML =
         `<a class="wp-note-card${animate ? " wp-card-flash" : ""}" href="${esc(pre + item.href)}" data-id="${esc(item.id)}">` +
-        `<div class="wp-nc-top"><span class="anno-badge">${en ? "✍️ My note" : "✍️ 我的批注"}</span>${deckPills(item.pillars)}</div>` +
+        `<div class="wp-nc-top"><span class="anno-badge">${en ? "✍️ My note" : "✍️ 我的批注"}</span>${deckPills(item.pillars, en)}</div>` +
         `<div class="wp-nc-who">${esc(item.who)}</div>${quote}${pt}` +
         `<div class="wp-nc-body">${esc(item.body)}</div>` +
         `<div class="wp-nc-foot"><span>${esc(item.foot)}</span><b>${en ? "Read review →" : "读复盘 →"}</b></div>` +

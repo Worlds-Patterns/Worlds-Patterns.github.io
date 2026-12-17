@@ -562,8 +562,23 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
                 for m in FUPAN_JARGON_ZH_RE.finditer(txt):
                     errors.append(f"[jargon-zh] {fc_zh_norm}#{cid}: forced tech jargon {m.group(0)!r}")
 
+    kb_norm = "data/kb/graphs.jsonl"
+    kb_path = os.path.join(ROOT, "data", "kb", "graphs.jsonl")
+    if os.path.isfile(kb_path) and (norm_only is None or kb_norm in norm_only):
+        with open(kb_path, encoding="utf-8") as f:
+            for idx, line in enumerate(f, 1):
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                cid = row.get("id", f"line-{idx}")
+                s = json.dumps(row, ensure_ascii=False)
+                for m in FUPAN_JARGON_ZH_RE.finditer(s):
+                    errors.append(f"[jargon-kb] {kb_norm}#{cid}: forced tech jargon {m.group(0)!r}")
+                for m in FUPAN_JARGON_EN_RE.finditer(s):
+                    errors.append(f"[jargon-kb-en] {kb_norm}#{cid}: forced tech jargon {m.group(0)!r}")
+
     # Check migrated JS UI strings unless running targeted --files check on markdown files only
-    for js_name in ("figures.js", "bazi.js", "play.js", "terminology.js"):
+    for js_name in ("figures.js", "bazi.js", "play.js", "terminology.js", "kb.js"):
         js_norm = f"docs/assets/js/{js_name}"
         if norm_only is not None and js_norm not in norm_only:
             continue
@@ -611,9 +626,10 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         ("site/en/ditiansui/fupan/21-01/index.html", ("wp-term", "Dayun", "Yongshen")),
         ("site/en/index.html", ("Towering Timber", "Rational Conservatives", "Read the full card", "wp-note-box")),
         ("site/en/jiangyi/index.html", ("Heavenly Stems (Tiangan)", "The Ten Roles", 'href="../about/#contact"')),
-        ("site/en/jiangyi/tiangan/index.html", ("Towering Timber", "Living vs. Dead", "Heavenly Stems (Tiangan)", "Core Principle:", "../../../assets/video/tiangan-dizhi.mp4", "wp-note-box")),
-        ("site/en/jiangyi/shishen/index.html", ("Rational Conservatives", "Yongshen", "Gongshen", "../../../assets/video/shishen.mp4", "wp-note-box")),
+        ("site/en/jiangyi/tiangan/index.html", ("Towering Timber", "Living vs. Dead", "Heavenly Stems (Tiangan)", "Core Principle:", "../../../assets/video/tiangan-dizhi.mp4", "wp-note-box", "Mandarin")),
+        ("site/en/jiangyi/shishen/index.html", ("Rational Conservatives", "Yongshen", "Gongshen", "../../../assets/video/shishen.mp4", "wp-note-box", "Mandarin")),
         ("site/en/ditiansui/tongshen/index.html", ("Tongshen Lun", "The Way of Heaven")),
+        ("site/en/ditiansui/tongshen/04-zhiming/index.html", ("wp-en-edition-note", "Principle and Qi", "Knowing Fate")),
         ("site/index.html", ("参天栋梁", "读完整张卡", "阳干 · 第", "wp-note-box")),
         ("site/jiangyi/index.html", ('href="../about/#contact"',)),
         ("site/jiangyi/tiangan/index.html", ("参天栋梁", "阳干 · 第", "物象与人体", "wp-note-box")),
@@ -622,6 +638,13 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         ("site/en/about/index.html", ('id="contact"',)),
         ("site/notes/index.html", ("wp-notes-grid", "wp-note-card", "乾隆皇帝", "同样四冲，为什么他成大器？", "读复盘 →")),
         ("site/en/notes/index.html", ("wp-notes-grid", "wp-note-card", "The Qianlong Emperor", "Why do the same four clashes produce a great ruler here?", "Read review →")),
+        ("site/en/qianli/index.html", ("Songlu Zhuren", "Classical texts in the public domain", "Switch to dark mode", "固可信", " / 命")),
+        ("site/en/kb/index.html", ("Structured Knowledge (Draft)", "Classical texts in the public domain")),
+        ("site/en/mingren/index.html", ("Notable People", "Alan Turing", "Computing &amp; Information", "data-mingren")),
+        ("site/charts/index.html", ("data-charts-all", "data-charts-cells")),
+        ("site/en/charts/index.html", ("data-charts-all", "data-charts-cells", "differs")),
+        ("site/ditiansui/fupan/18-01/index.html", ('class="wp-rv-nav"', "144 篇复盘卡片墙")),
+        ("site/en/ditiansui/fupan/09-05/index.html", ('class="wp-rv-pair-callout"', 'class="wp-rv-nav"', "Paired Case Contrast")),
     ]
     for rel, needles in checks:
         p = os.path.join(ROOT, rel)
@@ -774,7 +797,7 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             if self.in_article:
                 if self.skip_depth > 0:
                     self.skip_depth += 1
-                elif tag in ("script", "style", "svg") or "ml-grid" in cls or "ml-orig" in cls or "wp-quote" in cls:
+                elif tag in ("script", "style", "svg") or "ml-grid" in cls or "wp-nc-pl" in cls or "ml-orig" in cls or "wp-quote" in cls:
                     self.skip_depth = 1
 
         def handle_endtag(self, tag):

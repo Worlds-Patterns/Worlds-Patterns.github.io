@@ -108,6 +108,23 @@ plugins:
           name: English
           build: true
           site_description: "Discrete mathematical structure in yin–yang, trigrams, five phases and stems–branches, alongside classical bazi annotations, case reviews and computational experiments"
+          copyright: "Worlds &amp; Patterns · Classical texts in the public domain · Annotations CC BY-NC-SA 4.0"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: octicons/moon-24
+                  name: Switch to dark mode
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: octicons/sun-24
+                  name: Switch to light mode
           nav_translations:
             首页: Home
             结构: Structure
@@ -251,71 +268,71 @@ nav:
           - 导读: ditiansui/index.md
           - 通神论:
               - ditiansui/tongshen/index.md
-              - ditiansui/tongshen/01-tiandao.md
-              - ditiansui/tongshen/02-didao.md
-              - ditiansui/tongshen/03-rendao.md
-              - ditiansui/tongshen/04-zhiming.md
-              - ditiansui/tongshen/05-liqi.md
-              - ditiansui/tongshen/06-peihe.md
-              - ditiansui/tongshen/07-tiangan.md
-              - ditiansui/tongshen/08-dizhi.md
-              - ditiansui/tongshen/09-ganzhi-zonglun.md
-              - ditiansui/tongshen/10-xingxiang.md
-              - ditiansui/tongshen/11-fangju.md
-              - ditiansui/tongshen/12-bage.md
-              - ditiansui/tongshen/13-tiyong.md
-              - ditiansui/tongshen/14-jingshen.md
-              - ditiansui/tongshen/15-yueling.md
-              - ditiansui/tongshen/16-shengshi.md
-              - ditiansui/tongshen/17-shuaiwang.md
-              - ditiansui/tongshen/18-zhonghe.md
-              - ditiansui/tongshen/19-yuanliu.md
-              - ditiansui/tongshen/20-tongguan.md
-              - ditiansui/tongshen/21-guansha.md
-              - ditiansui/tongshen/22-shangguan.md
-              - ditiansui/tongshen/23-qingqi.md
-              - ditiansui/tongshen/24-zhuoqi.md
-              - ditiansui/tongshen/25-zhenshen.md
-              - ditiansui/tongshen/26-jiashen.md
-              - ditiansui/tongshen/27-gangrou.md
-              - ditiansui/tongshen/28-shunni.md
-              - ditiansui/tongshen/29-hannuan.md
-              - ditiansui/tongshen/30-zaoshi.md
-              - ditiansui/tongshen/31-yinxian.md
-              - ditiansui/tongshen/32-zhonggua.md
-              - ditiansui/tongshen/33-zhendui.md
-              - ditiansui/tongshen/34-kanli.md
+              - 天道: ditiansui/tongshen/01-tiandao.md
+              - 地道: ditiansui/tongshen/02-didao.md
+              - 人道: ditiansui/tongshen/03-rendao.md
+              - 知命: ditiansui/tongshen/04-zhiming.md
+              - 理气: ditiansui/tongshen/05-liqi.md
+              - 配合: ditiansui/tongshen/06-peihe.md
+              - 天干: ditiansui/tongshen/07-tiangan.md
+              - 地支: ditiansui/tongshen/08-dizhi.md
+              - 干支总论: ditiansui/tongshen/09-ganzhi-zonglun.md
+              - 形象: ditiansui/tongshen/10-xingxiang.md
+              - 方局: ditiansui/tongshen/11-fangju.md
+              - 八格: ditiansui/tongshen/12-bage.md
+              - 体用: ditiansui/tongshen/13-tiyong.md
+              - 精神: ditiansui/tongshen/14-jingshen.md
+              - 月令: ditiansui/tongshen/15-yueling.md
+              - 生时: ditiansui/tongshen/16-shengshi.md
+              - 衰旺: ditiansui/tongshen/17-shuaiwang.md
+              - 中和: ditiansui/tongshen/18-zhonghe.md
+              - 源流: ditiansui/tongshen/19-yuanliu.md
+              - 通关: ditiansui/tongshen/20-tongguan.md
+              - 官杀: ditiansui/tongshen/21-guansha.md
+              - 伤官: ditiansui/tongshen/22-shangguan.md
+              - 清气: ditiansui/tongshen/23-qingqi.md
+              - 浊气: ditiansui/tongshen/24-zhuoqi.md
+              - 真神: ditiansui/tongshen/25-zhenshen.md
+              - 假神: ditiansui/tongshen/26-jiashen.md
+              - 刚柔: ditiansui/tongshen/27-gangrou.md
+              - 顺逆: ditiansui/tongshen/28-shunni.md
+              - 寒暖: ditiansui/tongshen/29-hannuan.md
+              - 燥湿: ditiansui/tongshen/30-zaoshi.md
+              - 隐显: ditiansui/tongshen/31-yinxian.md
+              - 众寡: ditiansui/tongshen/32-zhonggua.md
+              - 震兑: ditiansui/tongshen/33-zhendui.md
+              - 坎离: ditiansui/tongshen/34-kanli.md
           - 六亲论:
               - ditiansui/liuqin/index.md
-              - ditiansui/liuqin/35-fuqi.md
-              - ditiansui/liuqin/36-zinv.md
-              - ditiansui/liuqin/37-fumu.md
-              - ditiansui/liuqin/38-xiongdi.md
-              - ditiansui/liuqin/39-hezhi.md
-              - ditiansui/liuqin/40-nvming.md
-              - ditiansui/liuqin/41-xiaoer.md
-              - ditiansui/liuqin/42-caide.md
-              - ditiansui/liuqin/43-fenyu.md
-              - ditiansui/liuqin/44-enyuan.md
-              - ditiansui/liuqin/45-xianshen.md
-              - ditiansui/liuqin/46-congxiang.md
-              - ditiansui/liuqin/47-huaxiang.md
-              - ditiansui/liuqin/48-jiacong.md
-              - ditiansui/liuqin/49-jiahua.md
-              - ditiansui/liuqin/50-shunju.md
-              - ditiansui/liuqin/51-fanju.md
-              - ditiansui/liuqin/52-zhanju.md
-              - ditiansui/liuqin/53-heju.md
-              - ditiansui/liuqin/54-junxiang.md
-              - ditiansui/liuqin/55-chenxiang.md
-              - ditiansui/liuqin/56-muxiang.md
-              - ditiansui/liuqin/57-zixiang.md
-              - ditiansui/liuqin/58-xingqing.md
-              - ditiansui/liuqin/59-jibing.md
-              - ditiansui/liuqin/60-chushen.md
-              - ditiansui/liuqin/61-diwei.md
-              - ditiansui/liuqin/62-suiyun.md
-              - ditiansui/liuqin/63-zhenyuan.md
+              - 夫妻: ditiansui/liuqin/35-fuqi.md
+              - 子女: ditiansui/liuqin/36-zinv.md
+              - 父母: ditiansui/liuqin/37-fumu.md
+              - 兄弟: ditiansui/liuqin/38-xiongdi.md
+              - 何知章: ditiansui/liuqin/39-hezhi.md
+              - 女命章: ditiansui/liuqin/40-nvming.md
+              - 小儿: ditiansui/liuqin/41-xiaoer.md
+              - 才德: ditiansui/liuqin/42-caide.md
+              - 奋郁: ditiansui/liuqin/43-fenyu.md
+              - 恩怨: ditiansui/liuqin/44-enyuan.md
+              - 闲神: ditiansui/liuqin/45-xianshen.md
+              - 从象: ditiansui/liuqin/46-congxiang.md
+              - 化象: ditiansui/liuqin/47-huaxiang.md
+              - 假从: ditiansui/liuqin/48-jiacong.md
+              - 假化: ditiansui/liuqin/49-jiahua.md
+              - 顺局: ditiansui/liuqin/50-shunju.md
+              - 反局: ditiansui/liuqin/51-fanju.md
+              - 战局: ditiansui/liuqin/52-zhanju.md
+              - 合局: ditiansui/liuqin/53-heju.md
+              - 君象: ditiansui/liuqin/54-junxiang.md
+              - 臣象: ditiansui/liuqin/55-chenxiang.md
+              - 母象: ditiansui/liuqin/56-muxiang.md
+              - 子象: ditiansui/liuqin/57-zixiang.md
+              - 性情: ditiansui/liuqin/58-xingqing.md
+              - 疾病: ditiansui/liuqin/59-jibing.md
+              - 出身: ditiansui/liuqin/60-chushen.md
+              - 地位: ditiansui/liuqin/61-diwei.md
+              - 岁运: ditiansui/liuqin/62-suiyun.md
+              - 贞元: ditiansui/liuqin/63-zhenyuan.md
           - 命例复盘: ditiansui/fupan/index.md
           - 对照命例: ditiansui/duizhao.md
       - 千里命稿:

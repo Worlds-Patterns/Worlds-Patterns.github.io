@@ -207,8 +207,9 @@ def _side(c, other, lang: str = "zh") -> str:
         g, z = p[0], p[1]
         ds_cls = " df" if fa[2 * i] != fb[2 * i] else ""
         db_cls = " df" if fa[2 * i + 1] != fb[2 * i + 1] else ""
+        tip = f' title="{GAN_PY_MAP.get(g, g)}-{ZHI_PY_MAP.get(z, z)}"' if lang == "en" else ""
         cells.append(
-            f'<span class="pl{" day" if i == 2 else ""}">'
+            f'<span class="pl{" day" if i == 2 else ""}"{tip}>'
             f'<b class="wx{WX[GAN_WX[g]]}{ds_cls}">{g}</b>'
             f'<b class="wx{WX[ZHI_WX[z]]}{db_cls}">{z}</b></span>'
         )

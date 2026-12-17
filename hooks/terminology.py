@@ -31,7 +31,7 @@ SKIP_CLASSES = {
     "arithmatex", "katex", "wp-term", "wp-pron", "wp-term-cards", "wp-term-card",
     "wp-glossary", "wp-wx-legend", "ml-grid", "ml-luck", "ml-orig", "wp-nc-pl",
     "fc-pillars", "jy-face", "jy-roster", "jy-table", "rv-h", "xp", "sc-trad",
-    "yuanwen", "wp-quote", "wp-hero-lang", "anno-head", "anno-foot",
+    "yuanwen", "wp-quote", "wp-hero-lang", "anno-head", "anno-foot", "wp-collation",
 }
 
 _RE_PHON_BRACKET = re.compile(r"\s*`?\[[a-z]+(?:-[a-z]+)*\]`?")
@@ -45,7 +45,7 @@ _RE_PAREN_TRAIL_CJK = re.compile(
     r"(?:[,;:]\s*|\s*/\s*|(?<=[”\"'’])\s+)`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s?]*`?(?=[”\"'’」》]*[\)）])"
 )
 _RE_SLASH_CJK_GLOSS = re.compile(
-    r"\s*/\s*`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s?]*`?(?=[”\"'’」》\s]*(?:[\)）,;:.!?]|$))"
+    r"(?<=[A-Za-z0-9”\"'’])\s*/\s*`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s?]*`?(?=[”\"'’」》\s]*(?:[\)）,;:.!?]|$))"
 )
 _RE_COMMA_MID_CJK = re.compile(
     r",\s*`?[“\"'「《]?[\u4e00-\u9fff][\u4e00-\u9fff、，。；：！？·“”‘’「」《》—–\s]{0,24}`?(?=\s*[,;\)）])"
@@ -445,7 +445,7 @@ _PRESERVE_CLASSES = {
     "arithmatex", "katex", "wp-term-cards", "wp-term-card", "wp-glossary",
     "wp-wx-legend", "ml-grid", "ml-orig", "wp-nc-pl", "fc-pillars",
     "jy-face", "jy-roster", "jy-table", "xp", "sc-trad", "yuanwen",
-    "wp-quote", "wp-hero-lang",
+    "wp-quote", "wp-hero-lang", "wp-collation",
 }
 _INLINE_TAGS = {"em", "i", "b", "strong", "span", "code", "a", "u", "small", "sub", "sup"}
 _RE_LEAD_CJK_FOLLOW = re.compile(r'^([”"\'’]*)\s*(?:·\s*)?[\u4e00-\u9fff]{1,12}(?![A-Za-z\u4e00-\u9fff])')

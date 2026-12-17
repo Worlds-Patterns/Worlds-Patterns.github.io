@@ -1,0 +1,267 @@
+{
+  "author_notes": {
+    "格局相同，大运一顺一逆": {
+      "label": "Same configuration, opposite Dayun directions",
+      "by": "Author",
+      "note": "Author's personal note; recorded without further commentary"
+    }
+  },
+  "figures": {
+    "Alan Turing": {
+      "what": "Proposed the Turing machine, founding theoretical computer science; led Enigma cryptanalysis during World War II",
+      "rel": "Astro-Databank Rating A (from memory, not a birth certificate)"
+    },
+    "Nikola Tesla": {
+      "what": "Invented the AC induction motor and championed polyphase alternating-current power transmission",
+      "rel": "From biography and family account only, no timed birth record; ADB rating unavailable; approximate"
+    },
+    "Carl Linnaeus": {
+      "what": "Established binomial nomenclature, founding modern biological taxonomy",
+      "rel": "Astro-Databank Rating A (per lookup); autobiography gives a one-hour window rather than exact minutes"
+    },
+    "Isaac Newton": {
+      "what": "Formulated the laws of motion and universal gravitation; co-invented calculus and pioneered optics",
+      "rel": "Astro-Databank Rating C (approximate or rectified, no primary record)"
+    },
+    "Gottfried Wilhelm Leibniz": {
+      "what": "Independently co-invented calculus with notation still used today; expounded binary arithmetic",
+      "rel": "Contemporary family record (reliable for its era); reading ambiguous between 18:15 and 18:45"
+    },
+    "Leonhard Euler": {
+      "what": "Laid foundations across analysis, number theory, graph theory, and mechanics; introduced notation such as e",
+      "rel": ""
+    },
+    "Carl Friedrich Gauss": {
+      "what": "Founded modern number theory; developed least squares, differential geometry of surfaces, and geomagnetism",
+      "rel": "Astro-Databank Rating X (date recorded, no birth time)"
+    },
+    "Charles Darwin": {
+      "what": "Proposed evolution by natural selection; wrote On the Origin of Species",
+      "rel": ""
+    },
+    "Albert Einstein": {
+      "what": "Formulated special and general relativity and explained the photoelectric effect; 1921 Nobel laureate",
+      "rel": "Astro-Databank Rating AA (birth certificate/record); local mean time for Ulm"
+    },
+    "Marie Curie": {
+      "what": "Pioneered radioactivity research, discovered polonium and radium, and won two Nobel Prizes",
+      "rel": "Unverified: reportedly from parish birth register, neither record nor ADB entry verified directly; use with caution"
+    },
+    "John von Neumann": {
+      "what": "Formulated the stored-program computer architecture; laid mathematical foundations for game theory and quantum mechanics",
+      "rel": "Astro-Databank Rating X (date recorded, no birth time)"
+    },
+    "Claude Shannon": {
+      "what": "Founded information theory and applied Boolean logic to switching circuits, laying the basis of digital communication",
+      "rel": "Astro-Databank Rating AX (documented birth date, no birth time)"
+    },
+    "Kurt Gödel": {
+      "what": "Proved the incompleteness theorems, establishing inherent limits of formal axiomatic systems",
+      "rel": ""
+    },
+    "Srinivasa Ramanujan": {
+      "what": "Made extraordinary discoveries in number theory, infinite series, integer partitions, and mock theta functions",
+      "rel": "Astro-Databank Rating B (biography); Erode local mean time recommended"
+    },
+    "Richard Feynman": {
+      "what": "Developed quantum electrodynamics and Feynman diagrams; 1965 Nobel laureate",
+      "rel": ""
+    },
+    "Charles Babbage": {
+      "what": "Designed the Difference Engine and Analytical Engine, pioneering programmable general-purpose computation",
+      "rel": ""
+    },
+    "Ada Lovelace": {
+      "what": "Wrote the first published algorithm intended for Babbage's Analytical Engine",
+      "rel": ""
+    },
+    "George Boole": {
+      "what": "Founded Boolean algebra, later the mathematical basis of digital circuits and computer logic",
+      "rel": ""
+    },
+    "James Clerk Maxwell": {
+      "what": "Unified electromagnetism in Maxwell's equations and advanced kinetic theory of gases",
+      "rel": ""
+    },
+    "Michael Faraday": {
+      "what": "Discovered electromagnetic induction and the laws of electrolysis, paving the way for electric generators and motors",
+      "rel": "Astro-Databank Rating X (date recorded, no birth time)"
+    },
+    "Thomas Edison": {
+      "what": "Invented the phonograph, improved practical incandescent lighting, and built electrical power distribution systems",
+      "rel": "Rodden Rating DD (conflicting/unreliable data, cited via Astrotheme); no usable birth time"
+    },
+    "Louis Pasteur": {
+      "what": "Established germ theory of disease, developed pasteurization, and created the rabies vaccine",
+      "rel": "Civil birth register (equivalent to AA); time reported by informant rounded to the hour; local mean time"
+    },
+    "Gregor Mendel": {
+      "what": "Discovered the laws of inheritance through pea hybridization experiments, founding genetics",
+      "rel": ""
+    },
+    "Johannes Kepler": {
+      "what": "Formulated the three laws of planetary motion, underpinning Newton's theory of gravitation",
+      "rel": "Self-recorded (roughly A/B grade); apparent solar time (+~7 min for local mean time)"
+    },
+    "Galileo Galilei": {
+      "what": "Observed celestial bodies by telescope, studied falling motion, and championed heliocentrism",
+      "rel": "Weak to moderate: Astrodienst rates A, though dates and times vary across entries; not a primary birth record"
+    },
+    "Nicolaus Copernicus": {
+      "what": "Proposed the heliocentric model in De revolutionibus orbium coelestium",
+      "rel": "Astrological tradition rather than a birth record; 16:48 is likely too precise and may reflect rectification"
+    },
+    "Blaise Pascal": {
+      "what": "Co-founded probability theory with Fermat, studied hydrostatics, and built mechanical calculators",
+      "rel": "Astro-Databank Rating X (date recorded, no birth time)"
+    },
+    "René Descartes": {
+      "what": "Created analytic geometry and formulated 'Cogito, ergo sum', inaugurating modern philosophy",
+      "rel": ""
+    },
+    "Alexander von Humboldt": {
+      "what": "Explored the Americas, founded biogeography, and authored Kosmos",
+      "rel": "Astro-Databank Rating X (date recorded, no birth time)"
+    },
+    "Alfred Russel Wallace": {
+      "what": "Independently formulated natural selection alongside Darwin and delineated the Wallace Line",
+      "rel": ""
+    },
+    "Emmy Noether": {
+      "what": "Laid foundations for ring and ideal theory in abstract algebra and proved Noether's theorem linking symmetry and conservation",
+      "rel": "Astro-Databank Rating AA (birth record); local mean time"
+    },
+    "Norbert Wiener": {
+      "what": "Founded cybernetics, introduced the Wiener process, and contributed to harmonic analysis",
+      "rel": ""
+    },
+    "Bernhard Riemann": {
+      "what": "Created Riemannian geometry, formulated the Riemann zeta function and hypothesis, and advanced complex analysis",
+      "rel": ""
+    },
+    "Henri Poincaré": {
+      "what": "Founded algebraic topology, studied the three-body problem, and paved the way for chaos theory and relativity",
+      "rel": "Astro-Databank Rating AA (from birth record); local mean time"
+    },
+    "Niels Bohr": {
+      "what": "Proposed the Bohr atomic model and complementarity principle; 1922 Nobel laureate",
+      "rel": "Astro-Databank Rating DD (conflicting/unverified); listed time omitted here"
+    },
+    "Erwin Schrödinger": {
+      "what": "Formulated wave mechanics and the Schrödinger equation; 1933 Nobel laureate",
+      "rel": "No birth time retrieved in Astro-Databank (header listing only, full entry unavailable)"
+    },
+    "Werner Heisenberg": {
+      "what": "Founded matrix mechanics and formulated the uncertainty principle; 1932 Nobel laureate",
+      "rel": "Astro-Databank Rating AA (birth certificate); Central European Time rather than local mean time"
+    },
+    "Paul Dirac": {
+      "what": "Formulated the Dirac equation, predicted antimatter, and helped found quantum electrodynamics",
+      "rel": "Astro-Databank Rating C (rectified/approximate); listed time omitted here"
+    },
+    "Max Planck": {
+      "what": "Proposed energy quantization and Planck's constant, initiating quantum theory; 1918 Nobel laureate",
+      "rel": ""
+    },
+    "Dmitri Mendeleev": {
+      "what": "Discovered the periodic law, arranged the periodic table, and predicted undiscovered elements",
+      "rel": "Astro-Databank Rating C (rectified, no primary record)"
+    },
+    "Georg Cantor": {
+      "what": "Founded set theory, introduced transfinite numbers, and proved the uncountability of the reals",
+      "rel": ""
+    },
+    "David Hilbert": {
+      "what": "Axiomatized geometry, posed 23 famous problems, and developed Hilbert spaces and mathematical formalism",
+      "rel": "Astro-Databank Rating AA (birth record cited in biography); local mean time"
+    },
+    "Grace Hopper": {
+      "what": "Developed the early A-0 compiler and championed the design of COBOL",
+      "rel": ""
+    },
+    "Edsger Dijkstra": {
+      "what": "Devised shortest-path algorithms and semaphores; advocated structured programming",
+      "rel": ""
+    },
+    "John McCarthy": {
+      "what": "Coined the term 'artificial intelligence' and invented Lisp; 1971 Turing Award",
+      "rel": ""
+    },
+    "Marvin Minsky": {
+      "what": "Co-founded the MIT AI Lab and authored The Society of Mind",
+      "rel": ""
+    },
+    "Herbert Simon": {
+      "what": "Formulated bounded rationality and pioneered AI research; won both the Nobel Prize in Economics and Turing Award",
+      "rel": ""
+    },
+    "Steve Jobs": {
+      "what": "Co-founded Apple and led the Mac, iPod, iPhone, and Pixar",
+      "rel": "Cited as birth-certificate time (AA via Astrotheme, not directly verified); Pacific Standard Time"
+    },
+    "Li Shizhen": {
+      "what": "Compiled Bencao Gangmu (Compendium of Materia Medica), systematizing pre-Ming pharmacology",
+      "rel": ""
+    },
+    "Xu Guangqi": {
+      "what": "Co-translated Euclid's Elements with Matteo Ricci, led calendar reform, and authored Nongzheng Quanshu",
+      "rel": ""
+    },
+    "Xu Xiake": {
+      "what": "Traveled extensively across China surveying karst topography and geography; wrote Xu Xiake's Travels",
+      "rel": ""
+    },
+    "Wang Yangming": {
+      "what": "Founded the School of Mind, teaching unity of knowledge and action and innate moral knowing",
+      "rel": "Chronological biography notes only 'night'; the Hai 亥 hour found in popular sources is inferred rather than recorded"
+    },
+    "Zhu Xi": {
+      "what": "Synthesized Neo-Confucianism; his Commentaries on the Four Books became the imperial examination canon",
+      "rel": "Contemporary letter by his father—highly reliable traditional record; two-hour resolution (12:00 midpoint)"
+    },
+    "Su Shi": {
+      "what": "Renowned poet, essayist, calligrapher, and painter; pioneered the heroic ci style among the Eight Masters",
+      "rel": "Southern Song chronological biography (compiled decades after death); two-hour resolution (06:00 midpoint)"
+    },
+    "Zeng Guofan": {
+      "what": "Organized the Xiang Army against the Taiping Rebellion and promoted Self-Strengthening modernization",
+      "rel": "Chronological biography compiled by disciples from family papers; two-hour resolution (22:00 midpoint)"
+    },
+    "Hua Luogeng": {
+      "what": "Advanced analytic number theory and several complex variables, shaping modern Chinese mathematics",
+      "rel": ""
+    },
+    "Qian Xuesen": {
+      "what": "Co-founded the Jet Propulsion Laboratory, led China's missile and space programs, and authored Engineering Cybernetics",
+      "rel": ""
+    },
+    "Shiing-Shen Chern": {
+      "what": "Introduced Chern classes and Chern–Weil theory, foundational to modern global differential geometry",
+      "rel": ""
+    },
+    "Chien-Shiung Wu": {
+      "what": "Confirmed parity non-conservation in beta decay via the Wu experiment and worked on the Manhattan Project",
+      "rel": ""
+    },
+    "Chen Jingrun": {
+      "what": "Proved Chen's theorem ('1+2'), advancing work toward the Goldbach conjecture",
+      "rel": ""
+    },
+    "Lu Xun": {
+      "what": "Authored 'Diary of a Madman' and 'The True Story of Ah Q', pioneering modern vernacular Chinese fiction",
+      "rel": ""
+    },
+    "Hu Shih": {
+      "what": "Championed vernacular literature and helped lead the New Culture Movement",
+      "rel": "Weak: unverified claim from Chinese Wikipedia with no primary citation; 14:00 is merely a two-hour midpoint"
+    },
+    "Ren Tieqiao": {
+      "what": "Qing-era scholar who wrote the Chanwei commentary on Di Tian Sui",
+      "rel": "Four pillars recorded by the author himself in Di Tian Sui; attached calendar dates agree; 08:00 midpoint"
+    },
+    "Wei Qianli": {
+      "what": "Twentieth-century Bazi author of Qianli Minggao and Bazi Tiyao, who practiced in Shanghai and Hong Kong",
+      "rel": "Weak to moderate: based on online quotes of his own published notes without checking the print edition; internally consistent; 08:00 midpoint"
+    }
+  }
+}

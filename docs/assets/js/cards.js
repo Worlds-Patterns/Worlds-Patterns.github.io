@@ -1,5 +1,4 @@
-/* 命例复盘卡片墙：搜索、按原批所载的事实标签 / 日主筛选、按章节分组、紧凑显示。
-   卡片本身由 hooks/cards.py 在构建时写进页面；没有脚本时就是按章节排的全部卡片。 */
+/* 命例复盘卡片墙 + 我的批注筛选 + 名人命盘筛选 + 613 造总索引折叠搜索。 */
 (function () {
   function setup(el) {
     if (el.dataset.ready) return; el.dataset.ready = "1";
@@ -41,6 +40,7 @@
     search.addEventListener("input", () => { st.q = search.value; render(); });
     render();
   }
+
   function setupNotes(el) {
     if (el.dataset.ready) return; el.dataset.ready = "1";
     const bar = el.querySelector(".wp-notes-bar"), grid = el.querySelector(".wp-notes-grid"), empty = el.querySelector(".wp-notes-empty");
@@ -78,9 +78,123 @@
     if (search) search.addEventListener("input", () => { st.q = search.value; render(); });
     render();
   }
-  function init() {
-    document.querySelectorAll("[data-cards]").forEach(setup);
-    document.querySelectorAll("[data-notes-wall]").forEach(setupNotes);
+
+  function setupMingren(el) {
+    if (el.dataset.ready) return; el.dataset.ready = "1";
+    const bar = el.querySelector(".mr-bar"), empty = el.querySelector(".mr-empty");
+    const secs = [...el.querySelectorAll("[data-mr-sec]")];
+    const cards = [...el.querySelectorAll(".mr-card")];
+    if (!bar || !cards.length) return;
+    const search = bar.querySelector("input"), count = bar.querySelector(".mr-count");
+    const st = { mode: "", q: "" };
+    cards.forEach((c) => { c._q = (c.dataset.q || "").toLowerCase(); });
+    bar.hidden = false;
+    function render() {
+      const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      secs.forEach((sec) => {
+        let secHit = 0;
+        sec.querySelectorAll(".mr-card").forEach((c) => {
+          const ok = (!st.mode
+            || (st.mode === "four" && c.dataset.four === "1")
+            || (st.mode === "three" && c.dataset.four === "0")
+            || (st.mode === "noted" && c.dataset.noted === "1"))
+            && words.every((w) => c._q.includes(w));
+          c.hidden = !ok;
+          if (ok) { secHit += 1; shown += 1; }
+        });
+        sec.hidden = secHit === 0;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (count) {
+        const allTpl = count.dataset.tplAll || "{n}", hitTpl = count.dataset.tplHit || "{k} / {n}";
+        count.textContent = (shown === cards.length ? allTpl : hitTpl).replace("{k}", String(shown)).replace("{n}", String(cards.length));
+      }
+    }
+    bar.querySelectorAll(".fc-chip[data-mk]").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.v || "";
+      st.mode = st.mode === v ? "" : v;
+      bar.querySelectorAll(".fc-chip[data-mk]").forEach((x) => {
+        const on = (x.dataset.v || "") === st.mode;
+        x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on));
+      });
+      render();
+    }));
+    if (search) search.addEventListener("input", () => { st.q = search.value; render(); });
+    render();
   }
-  if (window.document$) window.document$.subscribe(init); else document.addEventListener("DOMContentLoaded", init);
+
+  function setupChartsHub(root) {
+    const cellsFold = root.querySelector("[data-charts-cells]");
+    if (cellsFold && !cellsFold.dataset.ready) {
+      cellsFold.dataset.ready = "1";
+      const openHash = (id) => {
+        const target = id && document.getElementById(id);
+        if (!target || !cellsFold.contains(target)) return;
+        cellsFold.open = true;
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" }));
+      };
+      root.querySelectorAll('.ml-index td.on a[href^="#g-"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const id = a.getAttribute("href").slice(1);
+          history.replaceState(null, "", "#" + id);
+          openHash(id);
+        });
+      });
+      if (location.hash && location.hash.startsWith("#g-")) openHash(location.hash.slice(1));
+    }
+
+    root.querySelectorAll("[data-charts-all-box]").forEach((box) => {
+      if (box.dataset.ready) return; box.dataset.ready = "1";
+      const bar = box.querySelector(".wp-charts-bar"), fold = box.querySelector("[data-charts-all]");
+      const rows = [...box.querySelectorAll("tbody tr")], empty = box.querySelector(".wp-charts-empty");
+      if (!bar || !fold || !rows.length) return;
+      const search = bar.querySelector("input"), count = bar.querySelector(".wp-charts-count");
+      const st = { filter: "", q: "" };
+      rows.forEach((tr) => { tr._q = (tr.dataset.q || "").toLowerCase(); });
+      bar.hidden = false;
+      function render(expandOnActive) {
+        const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+        const active = !!st.filter || words.length > 0;
+        if (expandOnActive && active) fold.open = true;
+        let shown = 0;
+        rows.forEach((tr) => {
+          const ok = (!st.filter
+            || (st.filter === "rev" && tr.dataset.rev === "1")
+            || (st.filter === "dts" && tr.dataset.book === "dts")
+            || (st.filter === "qlmg" && tr.dataset.book === "qlmg"))
+            && words.every((w) => tr._q.includes(w));
+          tr.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        if (empty) empty.hidden = shown > 0;
+        if (count) {
+          const allTpl = count.dataset.tplAll || "{n}", hitTpl = count.dataset.tplHit || "{k} / {n}";
+          count.textContent = (shown === rows.length ? allTpl : hitTpl).replace("{k}", String(shown)).replace("{n}", String(rows.length));
+        }
+      }
+      bar.querySelectorAll(".fc-chip[data-ck]").forEach((b) => b.addEventListener("click", () => {
+        const v = b.dataset.v || "";
+        st.filter = st.filter === v ? "" : v;
+        bar.querySelectorAll(".fc-chip[data-ck]").forEach((x) => {
+          const on = (x.dataset.v || "") === st.filter;
+          x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on));
+        });
+        render(true);
+      }));
+      if (search) search.addEventListener("input", () => { st.q = search.value; render(true); });
+      render(false);
+    });
+  }
+
+  function init(root) {
+    const scope = (root && root.querySelectorAll) ? root : document;
+    scope.querySelectorAll("[data-cards]").forEach(setup);
+    scope.querySelectorAll("[data-notes-wall]").forEach(setupNotes);
+    scope.querySelectorAll("[data-mingren]").forEach(setupMingren);
+    setupChartsHub(scope);
+  }
+  if (window.document$) window.document$.subscribe(({ body }) => init(body || document));
+  else document.addEventListener("DOMContentLoaded", () => init(document));
 })();
