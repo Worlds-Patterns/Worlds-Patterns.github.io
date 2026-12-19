@@ -577,8 +577,60 @@ def check_migrated_files(by_id: dict[str, dict], only_files: list[str] | None = 
                 for m in FUPAN_JARGON_EN_RE.finditer(s):
                     errors.append(f"[jargon-kb-en] {kb_norm}#{cid}: forced tech jargon {m.group(0)!r}")
 
+    dz_norm = "data/duizhao.yml"
+    dz_path = os.path.join(ROOT, "data", "duizhao.yml")
+    if os.path.isfile(dz_path) and (norm_only is None or dz_norm in norm_only):
+        with open(dz_path, encoding="utf-8") as f:
+            dz_data = yaml.safe_load(f) or {}
+        cjk_re = re.compile(r"[\u4e00-\u9fff]")
+
+        def _check_dz_en(ctx: str, val: str, is_html: bool = False) -> None:
+            if not val:
+                return
+            check_s = re.sub(r"<[^>]+>", " ", val) if is_html else val
+            if cjk_re.search(check_s):
+                errors.append(f"[cjk-dz] {dz_norm}#{ctx}: CJK character in English field {val[:60]!r}")
+            for m in FUPAN_JARGON_EN_RE.finditer(check_s):
+                errors.append(f"[jargon-dz-en] {dz_norm}#{ctx}: forced tech jargon {m.group(0)!r}")
+            for m in DEPRECATED_FORMAL_RE.finditer(check_s):
+                errors.append(f"[deprecated-dz] {dz_norm}#{ctx}: {m.group(0)!r}")
+            for m in BANNED_PHRASES_RE.finditer(check_s):
+                errors.append(f"[editorial-dz] {dz_norm}#{ctx}: {m.group(0)!r}")
+            for m in BRITISH_SPELLING_RE.finditer(check_s):
+                errors.append(f"[spelling-dz] {dz_norm}#{ctx}: {m.group(0)!r}")
+
+        def _check_dz_zh(ctx: str, val: str) -> None:
+            if not val:
+                return
+            for m in FUPAN_JARGON_ZH_RE.finditer(val):
+                errors.append(f"[jargon-dz-zh] {dz_norm}#{ctx}: forced tech jargon {m.group(0)!r}")
+
+        for sec in dz_data.get("sections") or []:
+            sid = sec.get("id", "sec")
+            _check_dz_en(f"sec.{sid}.title_en", str(sec.get("title_en") or ""))
+            _check_dz_en(f"sec.{sid}.intro_en", str(sec.get("intro_en") or ""), is_html=True)
+            _check_dz_zh(f"sec.{sid}.intro_zh", str(sec.get("intro_zh") or ""))
+        for vid, vc in (dz_data.get("virtual_charts") or {}).items():
+            if isinstance(vc, dict):
+                _check_dz_en(f"vc.{vid}.who_en", str(vc.get("who_en") or ""))
+                _check_dz_en(f"vc.{vid}.summary_en", str(vc.get("summary_en") or ""))
+                _check_dz_zh(f"vc.{vid}.summary_zh", str(vc.get("summary_zh") or ""))
+        for cid, bs in (dz_data.get("book_summaries") or {}).items():
+            if isinstance(bs, dict):
+                _check_dz_en(f"bs.{cid}.who_en", str(bs.get("who_en") or ""))
+                _check_dz_en(f"bs.{cid}.summary_en", str(bs.get("summary_en") or ""))
+                _check_dz_zh(f"bs.{cid}.summary_zh", str(bs.get("summary_zh") or ""))
+        for g in dz_data.get("groups") or []:
+            gid = g.get("id", "grp")
+            _check_dz_en(f"{gid}.said_en", str(g.get("said_en") or ""))
+            _check_dz_en(f"{gid}.tag_en", str(g.get("tag_en") or ""))
+            _check_dz_en(f"{gid}.note_en", str(g.get("note_en") or ""))
+            _check_dz_zh(f"{gid}.said", str(g.get("said") or ""))
+            _check_dz_zh(f"{gid}.tag_zh", str(g.get("tag_zh") or ""))
+            _check_dz_zh(f"{gid}.note_zh", str(g.get("note_zh") or ""))
+
     # Check migrated JS UI strings unless running targeted --files check on markdown files only
-    for js_name in ("figures.js", "bazi.js", "play.js", "terminology.js", "kb.js"):
+    for js_name in ("figures.js", "bazi.js", "play.js", "terminology.js", "kb.js", "cards.js"):
         js_norm = f"docs/assets/js/{js_name}"
         if norm_only is not None and js_norm not in norm_only:
             continue
@@ -644,7 +696,7 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         ("site/charts/index.html", ("data-charts-all", "data-charts-cells")),
         ("site/en/charts/index.html", ("data-charts-all", "data-charts-cells", "differs")),
         ("site/ditiansui/fupan/18-01/index.html", ('class="wp-rv-nav"', "144 篇复盘卡片墙")),
-        ("site/en/ditiansui/fupan/09-05/index.html", ('class="wp-rv-pair-callout"', 'class="wp-rv-nav"', "Paired Case Contrast")),
+        ("site/en/ditiansui/fupan/09-05/index.html", ('class="wp-rv-pair-callout"', 'class="wp-rv-nav"', "Paired & Related Charts")),
     ]
     for rel, needles in checks:
         p = os.path.join(ROOT, rel)
@@ -679,17 +731,62 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             if leaked in entxt:
                 errors.append(f"[built] site/en/notes/index.html: Chinese UI label {leaked!r} leaked into English notes page")
 
-    en_duizhao_p = os.path.join(ROOT, "site", "en", "ditiansui", "duizhao", "index.html")
-    if not os.path.isfile(en_duizhao_p):
-        errors.append("[built] Missing built HTML: site/en/ditiansui/duizhao/index.html")
+    rel_json_p = os.path.join(ROOT, "site", "assets", "data", "relations.json")
+    if not os.path.isfile(rel_json_p):
+        errors.append(f"[built] Missing exported relations JSON: {rel_json_p}")
     else:
+        with open(rel_json_p, encoding="utf-8") as f:
+            rel_data = json.load(f)
+        if rel_data.get("version") != 2 or int(rel_data.get("total_groups") or 0) < 78:
+            errors.append(f"[built] relations.json unexpected schema/count: version={rel_data.get('version')}, total_groups={rel_data.get('total_groups')}")
+
+    req_dz_markers = (
+        'class="dz-hub-bar"',
+        'id="self"',
+        'id="twins"',
+        'id="reused"',
+        'id="hair"',
+        'id="dayun"',
+        'id="implicit"',
+        "wp-pc-sides-3",
+        "anno-badge-book",
+    )
+    for dz_rel in ("site/ditiansui/duizhao/index.html", "site/en/ditiansui/duizhao/index.html"):
+        dzp = os.path.join(ROOT, dz_rel)
+        if not os.path.isfile(dzp):
+            errors.append(f"[built] Missing built HTML: {dz_rel}")
+        else:
+            with open(dzp, encoding="utf-8") as f:
+                dz_html = f.read()
+            for mk in req_dz_markers:
+                if mk not in dz_html:
+                    errors.append(f"[built] {dz_rel}: missing {mk}")
+
+    en_duizhao_p = os.path.join(ROOT, "site", "en", "ditiansui", "duizhao", "index.html")
+    if os.path.isfile(en_duizhao_p):
         with open(en_duizhao_p, encoding="utf-8") as f:
             dztxt = f.read()
-        for leaked in ("原批未载结局", "书中的说法", "大运顺行", "大运逆行", "看全部对照命例", "两人大运相同", "差一个时辰"):
+        for leaked in ("原批未载结局", "书中的说法", "大运顺行", "大运逆行", "看全部对照命例", "两人大运相同", "差一个时辰", "原批原话", "对照考据", "我的批注", "原书命例"):
             if leaked in dztxt:
                 errors.append(f"[built] site/en/ditiansui/duizhao/index.html: Chinese UI label {leaked!r} leaked")
-        if "Paired &amp; Contrastive Cases" not in dztxt and "Paired & Contrastive Cases" not in dztxt:
+        if "Paired &amp; Related Charts" not in dztxt and "Paired & Related Charts" not in dztxt:
             errors.append("[built] site/en/ditiansui/duizhao/index.html: missing English heading")
+
+    for xref_rel, xref_needles in (
+        ("site/ditiansui/fupan/21-13/index.html", ("38-xiongdi/#dts-38-02", 'class="wp-rv-pair-callout"')),
+        ("site/en/ditiansui/fupan/21-13/index.html", ("38-xiongdi/#dts-38-02", 'class="wp-rv-pair-callout"')),
+        ("site/ditiansui/liuqin/38-xiongdi/index.html", ('class="ml-rel"', "../../fupan/21-13/")),
+        ("site/kb/index.html", ("relations.json", "../ditiansui/duizhao/#self")),
+        ("site/en/kb/index.html", ("relations.json", "../ditiansui/duizhao/#self")),
+    ):
+        xp = os.path.join(ROOT, xref_rel)
+        if not os.path.isfile(xp):
+            errors.append(f"[built] Missing built HTML: {xref_rel}")
+        else:
+            xtxt = open(xp, encoding="utf-8").read()
+            for nd in xref_needles:
+                if nd not in xtxt:
+                    errors.append(f"[built] {xref_rel}: missing cross-link marker {nd!r}")
 
     portrait_p = os.path.join(ROOT, "site", "assets", "sun-dekun.jpg")
     if not os.path.isfile(portrait_p) or os.path.getsize(portrait_p) < 1000:
@@ -868,6 +965,14 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             if fid == "18-01":
                 if "最好的平衡是首尾自成呼应" not in ztxt or "\n- <strong>" in ztxt or "\n1. <strong>" in ztxt:
                     errors.append("[built] site/ditiansui/fupan/18-01/index.html: missing summary card or unparsed list block")
+
+    if os.path.isfile(en_duizhao_p):
+        dz_parser = _ReviewVisibleText()
+        dz_parser.feed(open(en_duizhao_p, encoding="utf-8").read())
+        dz_parser.close()
+        dz_hits = cjk_any_re.findall("".join(dz_parser.out))
+        if dz_hits:
+            errors.append(f"[built] site/en/ditiansui/duizhao/index.html: stray visible CJK {dz_hits[:8]!r}")
 
     stats = {
         "total_fupan_reviews": len(case_stems),

@@ -202,7 +202,9 @@ hide:
 
 <!-- 首页对照预览 -->
 
-[进入「我的批注」专栏 →](notes.md) · [滴天髓命例复盘（144 篇） →](ditiansui/fupan/index.md) · [全部对照命例 →](ditiansui/duizhao.md)
+<div class="wp-dz-entry-strip"><b>全书 63 篇关联专题：</b><a href="ditiansui/duizhao/#self">一 · 任氏自造三联盘</a><a href="ditiansui/duizhao/#twins">二 · 现实同胞双生</a><a href="ditiansui/duizhao/#reused">三 · 一命重见与同盘异断</a><a href="ditiansui/duizhao/#hair">四 · 只换一字与同字换位</a><a href="ditiansui/duizhao/#dayun">五 · 命好不如运好</a><a href="ditiansui/duizhao/#implicit">六 · 跨篇暗合盘</a></div>
+
+[进入「我的批注」专栏 →](notes.md) · [滴天髓命例复盘（144 篇） →](ditiansui/fupan/index.md) · [全书 63 篇关联与对照专题 →](ditiansui/duizhao.md)
 
 </div>
 

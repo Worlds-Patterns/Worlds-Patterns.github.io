@@ -202,7 +202,9 @@ I also calculate and read bazi charts myself, so alongside the classical comment
 
 <!-- 首页对照预览 -->
 
-[Visit My Notes hub →](notes.md) · [Case reviews in *Di Tian Sui* (144) →](ditiansui/fupan/index.md) · [All paired cases →](ditiansui/duizhao.md)
+<div class="wp-dz-entry-strip"><b>63-chapter paired hub:</b><a href="ditiansui/duizhao/#self">1 · Ren's Trio</a><a href="ditiansui/duizhao/#twins">2 · Real-Life Twins</a><a href="ditiansui/duizhao/#reused">3 · Reused &amp; Divergent</a><a href="ditiansui/duizhao/#hair">4 · 1-Char Flips &amp; Anagrams</a><a href="ditiansui/duizhao/#dayun">5 · Dayun Over Form</a><a href="ditiansui/duizhao/#implicit">6 · Cross-Chapter Matches</a></div>
+
+[Visit My Notes hub →](notes.md) · [Case reviews in *Di Tian Sui* (144) →](ditiansui/fupan/index.md) · [All 63-chapter paired &amp; related charts →](ditiansui/duizhao.md)
 
 </div>
 

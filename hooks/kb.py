@@ -18,6 +18,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from t2s import t2s  # noqa: E402
 from terminology import clean_en_text  # noqa: E402
+import cards as _cards_mod  # noqa: E402
 
 GAN, ZHI, WX = "甲乙丙丁戊己庚辛壬癸", "子丑寅卯辰巳午未申酉戌亥", "木火土金水"
 GAN_PY = ["Jia", "Yi", "Bing", "Ding", "Wu", "Ji", "Geng", "Xin", "Ren", "Gui"]
@@ -161,9 +162,72 @@ def on_post_build(config, **kw):
             Q=g.get("open_questions", []),
         ))
     d = os.path.join(config["site_dir"], "assets", "data")
+    if os.path.basename(os.path.normpath(config["site_dir"])) == "en":
+        root_d = os.path.join(os.path.dirname(os.path.normpath(config["site_dir"])), "assets", "data")
+    else:
+        root_d = d
     os.makedirs(d, exist_ok=True)
+    os.makedirs(root_d, exist_ok=True)
     with open(os.path.join(d, "kb-graphs.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
+
+    C = _ensure_cards(config)
+    rel_groups = []
+    for g in C.all_relation_groups():
+        cids = g["charts"]
+        c_objs = []
+        for cid in cids:
+            ci = C._all_charts.get(cid, {})
+            c_objs.append({
+                "id": cid,
+                "pillars": ci.get("pillars", []),
+                "luck": ci.get("lucks", []),
+                "chapter_zh": ci.get("chap_zh", ""),
+                "chapter_en": ci.get("chap_en", ""),
+                "reviewed": bool(ci.get("reviewed")),
+                "virtual": bool(ci.get("virtual")),
+            })
+        rel_groups.append({
+            "id": g["id"],
+            "anchor": C._anchor_id(g["id"]),
+            "section": g["section"],
+            "relation_type": g.get("relation_type", ""),
+            "provenance": g.get("provenance", "author_explicit"),
+            "featured": bool(g.get("featured")),
+            "charts": c_objs,
+            "metrics": C._group_metrics(cids),
+            "said_zh": g.get("said", ""),
+            "said_en": g.get("said_en", ""),
+            "tag_zh": g.get("tag_zh", ""),
+            "tag_en": g.get("tag_en", ""),
+            "note_zh": g.get("note_zh", ""),
+            "note_en": g.get("note_en", ""),
+            "quotes": [{"chart": q["chart"], "text": t2s(q["text"])} for q in (g.get("quotes") or [])],
+        })
+    rel_payload = {
+        "version": 2,
+        "book": "滴天髓阐微",
+        "total_chapters": 63,
+        "total_groups": len(rel_groups),
+        "sections": [
+            {"id": s["id"], "title_zh": s["title_zh"], "title_en": s["title_en"]}
+            for s in C._dz_sections
+        ],
+        "groups": rel_groups,
+    }
+    with open(os.path.join(root_d, "relations.json"), "w", encoding="utf-8") as f:
+        json.dump(rel_payload, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def _ensure_cards(config):
+    target = os.path.abspath(_cards_mod.__file__)
+    for mod in list(sys.modules.values()):
+        f_attr = getattr(mod, "__file__", None)
+        if f_attr and os.path.abspath(f_attr) == target and getattr(mod, "_all_charts", None):
+            return mod
+    if not _cards_mod._all_charts:
+        _cards_mod.on_pre_build(config)
+    return _cards_mod
 
 
 def _stats(lang: str = "zh") -> str:
@@ -309,9 +373,71 @@ def _browser(lang: str = "zh") -> str:
             '<div class="kb-out"><p class="kb-wait">需要 JavaScript 才能逐例浏览。</p></div></div>')
 
 
+def _relations_summary(config, lang: str = "zh") -> str:
+    C = _ensure_cards(config)
+    groups = C.all_relation_groups()
+    total = len(groups)
+    explicit_n = sum(1 for g in groups if g.get("provenance") == "author_explicit")
+    prog_n = total - explicit_n
+    distinct_charts = len({cid for g in groups for cid in g["charts"]})
+    sig_zh = {
+        "self": "自传锚点与比邻对读（27·06 ↔ 27·05 ↔ 41·08）",
+        "twins": "八字全同（Hamming = 0）或同年月日、时辰顺延",
+        "reused": "八字全同（Hamming = 0）：同人跨篇复见 vs 同盘异事",
+        "hair": "1–2 字微差或八字多重集全同、柱位对调",
+        "dayun": "原局对照 + 大运顺逆或岁运冲合分途",
+        "implicit": "跨篇同年月日换时或 7/8 字高度重合",
+    }
+    sig_en = {
+        "self": "Autobiographical anchor and adjacent contrast (27-06, 27-05, 41-08)",
+        "twins": "Identical 8 characters (Hamming = 0) or shared Y-M-D with adjacent hours",
+        "reused": "Identical 8 characters (Hamming = 0): same person vs. divergent biographies",
+        "hair": "1-2 character difference or identical 8-character multiset in swapped pillars",
+        "dayun": "Paired charts diverging under opposite Dayun directions or annual triggers",
+        "implicit": "Cross-chapter shared Y-M-D or 7-of-8 character overlap",
+    }
+    rows = []
+    for sec in C._dz_sections:
+        sid = sec["id"]
+        sg = [g for g in groups if g["section"] == sid]
+        s_exp = sum(1 for g in sg if g.get("provenance") == "author_explicit")
+        s_prg = len(sg) - s_exp
+        s_rev = sum(1 for g in sg if any(C._all_charts.get(cid, {}).get("reviewed") for cid in g["charts"]))
+        title = sec["title_en"] if lang == "en" else sec["title_zh"]
+        sig = sig_en.get(sid, "") if lang == "en" else sig_zh.get(sid, "")
+        if lang == "en":
+            prov_cell = f"{s_exp} explicit · {s_prg} detected"
+            rev_cell = f"{s_rev} / {len(sg)}"
+        else:
+            prov_cell = f"原书明言 {s_exp} · 程序检出 {s_prg}"
+            rev_cell = f"{s_rev} / {len(sg)}"
+        rows.append(
+            f'<tr><td><a href="../ditiansui/duizhao/#{sid}">{html.escape(title)}</a></td>'
+            f'<td><b>{len(sg)}</b></td><td>{prov_cell}</td><td>{rev_cell}</td><td>{html.escape(sig)}</td></tr>'
+        )
+    if lang == "en":
+        json_href = "../../assets/data/relations.json"
+        sum_p = (
+            f'<p class="kb-sum">{total} relational groups linking {distinct_charts} charts across all 63 chapters '
+            f'({explicit_n} stated in Ren Tieqiao\'s commentary · {prog_n} detected combinatorially) — '
+            f'exported as <a href="{json_href}"><code>relations.json</code></a>.</p>'
+        )
+        th = "<tr><th>Section</th><th>Groups</th><th>Provenance</th><th>With review</th><th>Structural signature</th></tr>"
+    else:
+        json_href = "../assets/data/relations.json"
+        sum_p = (
+            f'<p class="kb-sum">全书 63 篇共检出 <b>{total}</b> 组跨命例关联，涉及 <b>{distinct_charts}</b> 造'
+            f'（原书明言 {explicit_n} 组 · 程序检出 {prog_n} 组），完整图谱已导出为 '
+            f'<a href="{json_href}"><code>relations.json</code></a>。</p>'
+        )
+        th = "<tr><th>专题板块</th><th>组数</th><th>来源构成</th><th>含我的复盘</th><th>结构特征</th></tr>"
+    return f'{sum_p}<table class="kb-table"><thead>{th}</thead><tbody>{"".join(rows)}</tbody></table>'
+
+
 def on_page_markdown(markdown, page, config, files, **kw):
     if "<!-- kb:" not in markdown:
         return markdown
     lang = _lang(config)
     markdown = markdown.replace("<!-- kb:大运 -->", _luck(config["docs_dir"], lang)) if "<!-- kb:大运 -->" in markdown else markdown
+    markdown = markdown.replace("<!-- kb:关系 -->", _relations_summary(config, lang)) if "<!-- kb:关系 -->" in markdown else markdown
     return markdown.replace("<!-- kb:统计 -->", _stats(lang)).replace("<!-- kb:核对 -->", _checks(lang)).replace("<!-- kb:浏览 -->", _browser(lang))

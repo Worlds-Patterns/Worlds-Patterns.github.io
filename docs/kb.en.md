@@ -38,6 +38,12 @@ Each case card summarizes my review's verdict across its *Dayun* periods. Counti
 
 This table describes the **internal convention of these 144 selected cases**: for example, a *Mu* 木 day stem traveling through a western *Jin* 金 *Dayun* is predominantly marked unfavorable, whereas a southern *Huo* 火 *Dayun* leans favorable. Two caveats apply: life outcomes were known beforehand, and the 144 charts were selected by the author to illustrate principles rather than drawn as a random sample. The table shows what the text argues on these examples, not a statistical test of predictive accuracy.
 
+## Inter-chart relationship graph (all 63 chapters)
+
+Reading a single chart traces one chain of reasoning; placing paired charts side by side turns the book into a set of controlled comparisons. Across all 63 chapters (513 classical cases), code scans Ren Tieqiao's cross-references and compares every pair of four-pillar charts by Hamming distance, eight-character multiset, shared year-month-day stems and branches, and *Dayun* direction—presented in full on [Relational & Contrastive Cases](ditiansui/duizhao.md):
+
+<!-- kb:关系 -->
+
 ## Case-by-case graph explorer
 
 Select any of the 144 charts to inspect its decomposed reasoning graph, rule references, and automated verification badges.

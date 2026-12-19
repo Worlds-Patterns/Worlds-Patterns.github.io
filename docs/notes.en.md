@@ -34,7 +34,9 @@ Charts with similar structures, a single character or birth-hour difference, or 
 
 <!-- 精选对照 -->
 
-[See all paired & contrastive cases →](ditiansui/duizhao.md) · [*Di Tian Sui* 144 case reviews index →](ditiansui/fupan/index.md)
+<div class="wp-dz-entry-strip"><b>63-chapter paired hub:</b><a href="../ditiansui/duizhao/#self">1 · Ren's Trio</a><a href="../ditiansui/duizhao/#twins">2 · Real-Life Twins</a><a href="../ditiansui/duizhao/#reused">3 · Reused &amp; Divergent</a><a href="../ditiansui/duizhao/#hair">4 · 1-Char Flips &amp; Anagrams</a><a href="../ditiansui/duizhao/#dayun">5 · Dayun Over Form</a><a href="../ditiansui/duizhao/#implicit">6 · Cross-Chapter Matches</a></div>
+
+[Explore all 63-chapter paired &amp; related charts →](ditiansui/duizhao.md) · [*Di Tian Sui* 144 case reviews index →](ditiansui/fupan/index.md)
 
 ## All Notes & Reviews { #archive }
 

@@ -51,10 +51,68 @@ def charts() -> list:
     return found
 
 
+def check_relations(cs: list) -> str:
+    import re
+    import yaml
+
+    dz_path = ROOT / "data" / "duizhao.yml"
+    data = yaml.safe_load(dz_path.read_text(encoding="utf-8")) or {}
+    sections = data.get("sections") or []
+    sec_ids = [s["id"] for s in sections]
+    assert sec_ids == ["self", "twins", "reused", "hair", "dayun", "implicit"], f"unexpected sections: {sec_ids}"
+
+    by_id = {c.id: c for c in cs}
+    pillars_by_id: dict[str, list[str]] = {}
+    body_by_id: dict[str, str] = {}
+    for c in cs:
+        pillars_by_id[c.id] = [f"{A.GAN[s]}{A.ZHI[b]}" for s, b in c.pillars]
+        body_by_id[c.id] = re.sub(r"\s*<!--.*?-->\s*", "", c.body)
+
+    for vid, vc in (data.get("virtual_charts") or {}).items():
+        assert vc["inline_of"] in pillars_by_id, f"virtual chart parent missing: {vc['inline_of']}"
+        ps = vc["pillars"] if isinstance(vc["pillars"], list) else str(vc["pillars"]).split()
+        assert len(ps) == 4, f"virtual chart {vid} needs 4 pillars"
+        pillars_by_id[vid] = ps
+
+    groups = data.get("groups") or []
+    assert len(groups) >= 78, f"expected >= 78 groups in data/duizhao.yml, got {len(groups)}"
+    seen_gids: set[str] = set()
+    quote_cnt = 0
+    for g in groups:
+        gid = g["id"]
+        assert gid not in seen_gids, f"duplicate group id: {gid}"
+        seen_gids.add(gid)
+        assert g.get("section") in sec_ids, f"{gid}: invalid section {g.get('section')}"
+        cids = g.get("charts") or []
+        assert len(cids) >= 2, f"{gid}: expected >= 2 charts"
+        for cid in cids:
+            assert cid in pillars_by_id, f"{gid}: unknown chart {cid}"
+        for q in g.get("quotes") or []:
+            qc, qt = q["chart"], q["text"]
+            assert qc in body_by_id, f"{gid}: quote chart {qc} missing"
+            assert qt in body_by_id[qc], f"{gid}: quote {qt!r} not verbatim in {qc}"
+            quote_cnt += 1
+
+        rtype = g.get("relation_type", "")
+        ps_list = [pillars_by_id[c] for c in cids]
+        if rtype in ("same_person_reused", "same_chart_divergent_story", "twins_same_pillar"):
+            assert len({tuple(p) for p in ps_list}) == 1, f"{gid} ({rtype}): expected identical 4 pillars, got {ps_list}"
+        elif rtype == "eight_char_anagram":
+            s0, s1 = "".join(ps_list[0]), "".join(ps_list[1])
+            assert sorted(s0) == sorted(s1) and s0 != s1, f"{gid}: expected exact 8-char anagram, got {ps_list}"
+        elif rtype == "twins_adjacent_hour":
+            assert ps_list[0][:3] == ps_list[1][:3] and ps_list[0][3] != ps_list[1][3], (
+                f"{gid}: expected identical Y-M-D and distinct hour, got {ps_list}"
+            )
+
+    return f"data/duizhao.yml verified: {len(groups)} relational groups across 6 sections, {quote_cnt} verbatim classical quotes & combinatorial invariants"
+
+
 if __name__ == "__main__":
     for line in check():
         print("✓", line)
     cs = charts()
+    print("✓", check_relations(cs))
     flagged = [c for c in cs if c.warnings]
     print(f"· {len(cs)} recorded charts, {len(flagged)} with rule mismatches (kept as printed)")
     for c in flagged:

@@ -240,6 +240,9 @@ FEATURED_EN = {
 
 FEATURED_PAIRS: list[dict] = []
 DUIZHAO_PAIRS: list[dict] = []
+DUIZHAO_GROUPS: list[dict] = []
+DUIZHAO_SUMMARIES: dict[str, dict] = {}
+DUIZHAO_VIRTUAL: dict[str, dict] = {}
 
 _PAIR_CAT_ALIAS = {
     "hair": "hair",
@@ -256,6 +259,21 @@ _PAIR_CAT = {
     "hair": ("毫厘千里", "Hair's Breadth"),
     "dayun": ("原局相似 · 大运相反", "Opposite Dayun"),
     "similar": ("结构相似 · 枢纽迥异", "Similar Structure"),
+}
+
+_REL_TYPE_CAT = {
+    "self_trio": "hair",
+    "twins_same_pillar": "similar",
+    "twins_adjacent_hour": "hair",
+    "same_person_reused": "similar",
+    "same_chart_divergent_story": "hair",
+    "one_or_two_char_flip": "hair",
+    "eight_char_anagram": "hair",
+    "opposite_dayun": "dayun",
+    "same_suiyun_contrast": "dayun",
+    "multi_chart_group": "dayun",
+    "doctrinal_contrast": "similar",
+    "cross_chapter_near_match": "hair",
 }
 
 _SAID_EN = {
@@ -294,6 +312,9 @@ def _infer_pair_cat(ca: Chart | None, cb: Chart | None, diff: list[bool]) -> str
 def _load_featured_pairs(docs: str):
     FEATURED_PAIRS.clear()
     DUIZHAO_PAIRS.clear()
+    DUIZHAO_GROUPS.clear()
+    DUIZHAO_SUMMARIES.clear()
+    DUIZHAO_VIRTUAL.clear()
     import yaml
     abs_root = os.path.dirname(os.path.abspath(docs))
     dz = os.path.join(abs_root, "data", "duizhao.yml")
@@ -303,13 +324,34 @@ def _load_featured_pairs(docs: str):
         if os.path.isfile(alt_dz):
             dz = alt_dz
     if os.path.isfile(dz):
-        for item in (yaml.safe_load(open(dz, encoding="utf-8")) or []):
-            if isinstance(item, dict) and item.get("a") and item.get("b"):
-                DUIZHAO_PAIRS.append({
-                    "a": _normalize_chart_id(str(item["a"])),
-                    "b": _normalize_chart_id(str(item["b"])),
-                    "said": str(item.get("said") or "").strip(),
-                })
+        dz_data = yaml.safe_load(open(dz, encoding="utf-8")) or []
+        if isinstance(dz_data, dict) and "groups" in dz_data:
+            DUIZHAO_SUMMARIES.update(dz_data.get("book_summaries") or {})
+            DUIZHAO_VIRTUAL.update(dz_data.get("virtual_charts") or {})
+            for g in dz_data.get("groups") or []:
+                if isinstance(g, dict) and g.get("charts"):
+                    norm_charts = [
+                        c if c in DUIZHAO_VIRTUAL else _normalize_chart_id(str(c))
+                        for c in g["charts"]
+                    ]
+                    g_copy = dict(g, charts=norm_charts)
+                    DUIZHAO_GROUPS.append(g_copy)
+        elif isinstance(dz_data, list):
+            for item in dz_data:
+                if isinstance(item, dict) and item.get("a") and item.get("b"):
+                    aid = _normalize_chart_id(str(item["a"]))
+                    bid = _normalize_chart_id(str(item["b"]))
+                    DUIZHAO_PAIRS.append({
+                        "a": aid,
+                        "b": bid,
+                        "said": str(item.get("said") or "").strip(),
+                    })
+                    DUIZHAO_GROUPS.append({
+                        "id": f"REL·LEGACY·{aid}·{bid}",
+                        "charts": [aid, bid],
+                        "said": str(item.get("said") or "").strip(),
+                        "said_en": _said_en_label(str(item.get("said") or "").strip()),
+                    })
     ann_dir = os.path.join(abs_root, "annotations")
     p = os.path.join(ann_dir, "pairs.yml")
     if not os.path.isfile(p):
@@ -936,14 +978,28 @@ def _pair_callout_html(note: Note, page_src: str, lang: str) -> str:
         if n.meta.get("kind") == "复盘" and n.meta.get("chart")
     }
     fa = "".join(GAN[s] + ZHI[b] for s, b in ch.pillars)
-    partners: list[tuple[str, str, str, str]] = []
+    partners: list[dict] = []
     seen_pid: set[str] = set()
+
+    def _partner_pillars_and_target(pid: str):
+        if pid in CHARTS["zh"]:
+            pch = CHARTS["zh"][pid]
+            if len(pch.pillars) == 4:
+                return pch.pillars, pch.src, pch.anchor, pch
+            return None, "", "", None
+        v = DUIZHAO_VIRTUAL.get(pid)
+        if v and len(v.get("pillars") or []) == 4:
+            vp = _pillars(" ".join(v["pillars"]))
+            if len(vp) == 4:
+                return vp, v.get("rel_src", "ditiansui/liuqin/60-chushen.md"), v.get("anchor", _anchor(pid)), None
+        return None, "", "", None
+
     for spec in FEATURED_PAIRS:
         pid = spec["b"] if spec["a"] == cid else (spec["a"] if spec["b"] == cid else "")
-        if not pid or pid in seen_pid or pid not in revs_by_cid:
+        if not pid or pid in seen_pid:
             continue
-        pch = CHARTS["zh"].get(pid)
-        if not pch or len(pch.pillars) != 4:
+        p_pillars, p_src, p_anc, _ = _partner_pillars_and_target(pid)
+        if not p_pillars:
             continue
         seen_pid.add(pid)
         tag = (
@@ -954,53 +1010,77 @@ def _pair_callout_html(note: Note, page_src: str, lang: str) -> str:
             clean_en_text(spec.get("note_en") or "", True)
             if lang == "en" else t2s(spec.get("note_zh") or "")
         )
-        partners.append((pid, spec["cat"], tag, note_txt))
-    for spec in DUIZHAO_PAIRS:
-        pid = spec["b"] if spec["a"] == cid else (spec["a"] if spec["b"] == cid else "")
-        if not pid or pid in seen_pid or pid not in revs_by_cid:
+        partners.append({
+            "pid": pid, "pillars": p_pillars, "src": p_src, "anchor": p_anc,
+            "cat": spec["cat"], "tag": tag, "note": note_txt, "rel_id": "",
+        })
+
+    for g in DUIZHAO_GROUPS:
+        cids = g.get("charts") or []
+        if cid not in cids:
             continue
-        pch = CHARTS["zh"].get(pid)
-        if not pch or len(pch.pillars) != 4:
-            continue
-        seen_pid.add(pid)
-        fb = "".join(GAN[s] + ZHI[b] for s, b in pch.pillars)
-        diff_idx = [i for i in range(8) if fa[i] != fb[i]]
-        diff_mask = [fa[i] != fb[i] for i in range(8)]
-        cat = _infer_pair_cat(ch, pch, diff_mask)
-        said = spec.get("said", "")
-        if lang == "en":
-            d_txt = (", ".join(pos_en[i] for i in diff_idx)) if diff_idx else "identical pillars"
-            base_s = _said_en_label(said) if said else _PAIR_CAT.get(cat, _PAIR_CAT["similar"])[1]
-            tag = clean_en_text(f"{base_s} · differs at {d_txt}", True)
-        else:
-            d_txt = ("、".join(pos_zh[i] for i in diff_idx)) if diff_idx else "四柱全同"
-            base_s = said or _PAIR_CAT.get(cat, _PAIR_CAT["similar"])[0]
-            tag = f"{base_s} · 差在{d_txt}" if diff_idx else f"{base_s} · {d_txt}"
-        partners.append((pid, cat, tag, ""))
+        for pid in cids:
+            if pid == cid or pid in seen_pid:
+                continue
+            p_pillars, p_src, p_anc, pch_obj = _partner_pillars_and_target(pid)
+            if not p_pillars:
+                continue
+            seen_pid.add(pid)
+            fb = "".join(GAN[s] + ZHI[b] for s, b in p_pillars)
+            diff_idx = [i for i in range(8) if fa[i] != fb[i]]
+            diff_mask = [fa[i] != fb[i] for i in range(8)]
+            rtype = g.get("relation_type", "")
+            cat = _REL_TYPE_CAT.get(rtype) or _infer_pair_cat(ch, pch_obj, diff_mask)
+            if lang == "en":
+                d_txt = (", ".join(pos_en[i] for i in diff_idx)) if diff_idx else "identical four pillars"
+                base_s = g.get("said_en") or _said_en_label(g.get("said", ""))
+                tag = clean_en_text(f"{base_s} · {d_txt}" if not diff_idx else f"{base_s} · differs at {d_txt}", True)
+            else:
+                d_txt = ("、".join(pos_zh[i] for i in diff_idx)) if diff_idx else "四柱全同"
+                base_s = g.get("said") or _PAIR_CAT.get(cat, _PAIR_CAT["similar"])[0]
+                tag = f"{base_s} · 差在{d_txt}" if diff_idx else f"{base_s} · {d_txt}"
+            partners.append({
+                "pid": pid, "pillars": p_pillars, "src": p_src, "anchor": p_anc,
+                "cat": cat, "tag": tag, "note": "", "rel_id": g.get("id", ""),
+            })
 
     if not partners:
         return ""
 
     dz_href = _href(page_src, "ditiansui/duizhao.md")
-    all_lbl = "All paired cases →" if lang == "en" else "全部对照命例 →"
-    head_lbl = "⚖️ Paired Case Contrast" if lang == "en" else "⚖️ 对照命例 · 并列阅读"
-    cta_lbl = "Read paired review →" if lang == "en" else "读对照复盘 →"
+    all_lbl = "All 63-chapter paired cases →" if lang == "en" else "全书 63 篇对照专题 →"
+    head_lbl = "⚖️ Paired & Related Charts" if lang == "en" else "⚖️ 关联与对照命例 · 并列阅读"
     rows = []
-    for pid, cat, tag, note_txt in partners:
-        pn = revs_by_cid[pid]
-        pch = CHARTS["zh"][pid]
-        fb = "".join(GAN[s] + ZHI[b] for s, b in pch.pillars)
+    for item in partners:
+        pid = item["pid"]
+        p_pillars = item["pillars"]
+        fb = "".join(GAN[s] + ZHI[b] for s, b in p_pillars)
         diff_mask = [fa[i] != fb[i] for i in range(8)]
-        pills = _pillar_pills(pch.pillars, diff_mask=diff_mask, lang=lang)
-        p_who, p_pt = _review_display(pn, lang)
+        pills = _pillar_pills(p_pillars, diff_mask=diff_mask, lang=lang)
+        cat = item["cat"]
         cat_lbl = _PAIR_CAT.get(cat, _PAIR_CAT["similar"])[1 if lang == "en" else 0]
-        href = _href(page_src, pn.src)
+        if pid in revs_by_cid:
+            pn = revs_by_cid[pid]
+            p_who, p_pt = _review_display(pn, lang)
+            href = _href(page_src, pn.src)
+            cta_lbl = "Read paired review →" if lang == "en" else "读对照复盘 →"
+        else:
+            bs = DUIZHAO_SUMMARIES.get(pid) or DUIZHAO_VIRTUAL.get(pid) or {}
+            if lang == "en":
+                p_who = clean_en_text(bs.get("who_en") or pid, True)
+                p_pt = clean_en_text(bs.get("summary_en") or "", True)
+                cta_lbl = "View in chapter →"
+            else:
+                p_who = t2s(bs.get("who_zh") or pid)
+                p_pt = t2s(bs.get("summary_zh") or "")
+                cta_lbl = "看原书命例 →"
+            href = f'{_href(page_src, item["src"])}#{item["anchor"]}'
         pt_html = f'<div class="wp-rv-pc-pt">{e(p_pt)}</div>' if p_pt else ""
-        note_html = f'<p class="wp-rv-pc-note">{e(note_txt)}</p>' if note_txt else ""
+        note_html = f'<p class="wp-rv-pc-note">{e(item["note"])}</p>' if item["note"] else ""
         rows.append(
-            f'<a class="wp-rv-pc-item" href="{href}">'
+            f'<a class="wp-rv-pc-item" href="{e(href)}">'
             f'<div class="wp-rv-pc-meta"><span class="wp-pc-cat wp-cat-{e(cat)}">{e(cat_lbl)}</span>'
-            f'<span class="wp-rv-pc-tag">{e(tag)}</span></div>'
+            f'<span class="wp-rv-pc-tag">{e(item["tag"])}</span></div>'
             f'<div class="wp-rv-pc-row"><div class="wp-rv-pc-main"><b>{e(p_who)}</b>{pt_html}</div>'
             f'<div class="wp-rv-pc-right">{pills}<span class="wp-rv-pc-go">{cta_lbl}</span></div></div>'
             f'{note_html}</a>'
@@ -2271,6 +2351,7 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
     if embed:
         foot.append(f'<a href="{home}">{L["inbook"]} →</a>')
     footer = f'<div class="anno-foot">{" · ".join(foot)}</div>' if foot else ""
+    rel_bar = _chart_rel_html(ch, here, lang) if (not embed and here.startswith("ditiansui/")) else ""
     ident = "" if embed else f' id="{ch.anchor}"'
     body = f'<div class="ml-body" markdown>\n{t2s(ch.body) if embed else ch.body}\n</div>'
     tr = CHART_EN.get(ch.id) if lang == "en" else None
@@ -2286,7 +2367,7 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
                 else f'{orig_block}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
     card = (f'<div class="mingli"{ident} markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{xp}{warn}\n\n'
-            f'{body}\n\n{footer}\n</div>')
+            f'{body}\n\n{rel_bar}{footer}\n</div>')
     cnotes = sorted(
         [n for n in _all_mine(lang) if n.sidecar and not n.snippet and n.meta.get("chart") == ch.id],
         key=lambda n: (n.meta.get("date", ""), n.id),
@@ -2294,6 +2375,63 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
     if cnotes and config is not None:
         card += "".join("\n\n" + _render(n, page, config, lang, embed=embed) for n in cnotes)
     return card
+
+
+def _chart_rel_html(ch: Chart, here: str, lang: str) -> str:
+    """原书章节命例卡底部的双向关联命例条（不改底本文件，构建时动态注入）。"""
+    if not DUIZHAO_GROUPS:
+        return ""
+    e = html.escape
+    revs_by_cid = {
+        n.meta.get("chart"): n
+        for n in _all_mine(lang)
+        if n.meta.get("kind") == "复盘" and n.meta.get("chart")
+    }
+    dz_base = _href(here, "ditiansui/duizhao.md")
+    items = []
+    for g in DUIZHAO_GROUPS:
+        cids = g.get("charts") or []
+        if ch.id not in cids:
+            continue
+        gid_anc = _anchor(g.get("id", ""))
+        dz_link = f"{dz_base}#{gid_anc}" if gid_anc else dz_base
+        partners_html = []
+        for pid in cids:
+            if pid == ch.id:
+                continue
+            if pid in CHARTS["zh"]:
+                pch = CHARTS["zh"][pid]
+                ch_zh = t2s(pch.title)
+                ch_disp = NAV_EN.get(ch_zh, ch_zh) if lang == "en" else f"《{ch_zh}》"
+                p_href = f"{_href(here, pch.src)}#{pch.anchor}" if pch.src != here else f"#{pch.anchor}"
+                lbl = f"{ch_disp} {pid}" if lang == "en" else f"{ch_disp}{pid}"
+                p_part = f'<a href="{e(p_href)}">{e(lbl)}</a>'
+                if pid in revs_by_cid:
+                    rn = revs_by_cid[pid]
+                    rv_lbl = "review" if lang == "en" else "复盘"
+                    p_part += f' <a href="{e(_href(here, rn.src))}">[{rv_lbl}]</a>'
+                partners_html.append(p_part)
+            elif pid in DUIZHAO_VIRTUAL:
+                v = DUIZHAO_VIRTUAL[pid]
+                vlbl = clean_en_text(v.get("who_en") or pid, True) if lang == "en" else (v.get("who_zh") or pid)
+                partners_html.append(f'<a href="{e(dz_link)}">{e(vlbl)}</a>')
+        if not partners_html:
+            continue
+        said_lbl = (
+            clean_en_text(g.get("said_en") or _said_en_label(g.get("said", "")), True)
+            if lang == "en" else (g.get("said") or "关联对照")
+        )
+        hub_lbl = "Paired hub ↗" if lang == "en" else "对照专题 ↗"
+        sep = ", " if lang == "en" else "、"
+        items.append(
+            f'<span class="ml-rel-item">{sep.join(partners_html)}'
+            f'<small>（{e(said_lbl)} · <a href="{e(dz_link)}">{hub_lbl}</a>）</small></span>'
+        )
+    if not items:
+        return ""
+    head = "🔗 Related charts:" if lang == "en" else "🔗 关联命例："
+    joiner = " · "
+    return f'<div class="ml-rel"><b>{head}</b>{joiner.join(items)}</div>\n'
 
 
 def on_post_build(config, **kw):

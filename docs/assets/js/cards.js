@@ -188,11 +188,80 @@
     });
   }
 
+  function setupDuizhaoHub(el) {
+    if (el.dataset.ready) return; el.dataset.ready = "1";
+    const controls = el.querySelector(".dz-controls"), empty = el.querySelector(".dz-empty");
+    const secs = [...el.querySelectorAll("[data-dz-sec]")];
+    const cards = [...el.querySelectorAll("[data-dz-card]")];
+    const folds = [...el.querySelectorAll("[data-dz-more]")];
+    if (!controls || !cards.length) return;
+    const search = controls.querySelector("input"), count = controls.querySelector(".dz-count");
+    const st = { f: "", q: "" };
+    cards.forEach((c) => { c._q = (c.dataset.q || "").toLowerCase(); });
+    controls.hidden = false;
+
+    const openHashIfFolded = () => {
+      const id = (location.hash || "").slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const fold = target.closest("[data-dz-more]");
+      if (fold && !fold.open) {
+        fold.open = true;
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "center" }));
+      }
+    };
+    window.addEventListener("hashchange", openHashIfFolded);
+    openHashIfFolded();
+
+    function render(expandFolds) {
+      const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const active = !!st.f || words.length > 0;
+      if (expandFolds && active) folds.forEach((f) => { f.open = true; });
+      let shown = 0;
+      secs.forEach((sec) => {
+        let secHit = 0;
+        sec.querySelectorAll("[data-dz-card]").forEach((c) => {
+          const ok = (!st.f
+            || (st.f === "explicit" && c.dataset.prov === "author_explicit")
+            || (st.f === "discovery" && c.dataset.prov === "structural_discovery")
+            || (st.f === "reviewed" && c.dataset.hasrev === "1"))
+            && words.every((w) => c._q.includes(w));
+          c.hidden = !ok;
+          if (ok) { secHit += 1; shown += 1; }
+        });
+        sec.querySelectorAll("[data-dz-more]").forEach((fd) => {
+          const anyInFold = [...fd.querySelectorAll("[data-dz-card]")].some((c) => !c.hidden);
+          fd.hidden = !anyInFold;
+        });
+        sec.hidden = secHit === 0;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (count) {
+        const allTpl = count.dataset.tplAll || "{n}", hitTpl = count.dataset.tplHit || "{k} / {n}";
+        count.textContent = (shown === cards.length ? allTpl : hitTpl).replace("{k}", String(shown)).replace("{n}", String(cards.length));
+      }
+    }
+
+    controls.querySelectorAll(".fc-chip[data-dz-f]").forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.dzF || "";
+      st.f = st.f === v ? "" : v;
+      controls.querySelectorAll(".fc-chip[data-dz-f]").forEach((x) => {
+        const on = (x.dataset.dzF || "") === st.f;
+        x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on));
+      });
+      render(true);
+    }));
+    if (search) search.addEventListener("input", () => { st.q = search.value; render(true); });
+    render(false);
+  }
+
   function init(root) {
     const scope = (root && root.querySelectorAll) ? root : document;
     scope.querySelectorAll("[data-cards]").forEach(setup);
     scope.querySelectorAll("[data-notes-wall]").forEach(setupNotes);
     scope.querySelectorAll("[data-mingren]").forEach(setupMingren);
+    scope.querySelectorAll("[data-duizhao-hub]").forEach(setupDuizhaoHub);
     setupChartsHub(scope);
   }
   if (window.document$) window.document$.subscribe(({ body }) => init(body || document));
