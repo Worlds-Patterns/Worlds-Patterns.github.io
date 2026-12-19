@@ -57,6 +57,6 @@ This site follows the 1935 printing only.
 
 | Part | Charts | Status |
 |---|---|---|
-| [Volume 1](01-diyiji.md) | QLMG·1·01 to QLMG·1·101 | Chart data for all 101; text quoted for 4 |
+| [Volume 1](01-diyiji.md) | Cases 1 to 101 | Chart data for all 101; text quoted for 4 |
 
 For the charts of all books together, see the [Chart Index](../charts.md).

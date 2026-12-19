@@ -77,7 +77,7 @@
     const chDisp = (en && c.ch_en) ? c.ch_en : c.ch;
     const whoDisp = (en && c.who_en) ? c.who_en : c.who;
     const htDisp = (en && c.ht_en) ? c.ht_en : c.ht;
-    t.append(h("small", null, c.id + " · " + chDisp), h("b", null, whoDisp + (htDisp ? (en ? " · " : "　") + htDisp : "")), a);
+    t.append(h("small", null, (en ? "Di Tian Sui · " : "《滴天髓》· ") + chDisp), h("b", null, whoDisp + (htDisp ? (en ? " · " : "　") + htDisp : "")), a);
     top.append(t, pillars(c.pl, en)); out.append(top);
     if (en) {
       out.append(h("p", "kb-en-note", "Note: Extracted propositions, rules, and verbatim quotes below are stored in Chinese to preserve textual alignment; open the linked English case review above for the full translated analysis."));

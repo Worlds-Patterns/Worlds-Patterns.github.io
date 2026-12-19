@@ -48,8 +48,7 @@ sections:
   title_zh: 毫厘千里 · 只换一时、只换一两字与八字同字换位
   title_en: A Hair's Breadth · One-Character Flips & Eight-Character Anagrams
   fold_rest: false
-  intro_zh: 任铁樵最擅长的说理方式，是把两张仅差一时、一字或两支的命盘紧挨着并列，剖析为何俗论以为差不多、甚至以为后造更美，实际却「毫厘千里、天渊之隔」。此外，全书还有 **4 组八个字用字 100% 相同、仅柱位互换**的奇盘（其中《性情》篇
-    `58·27/28` 为原书当场点破，《配合》与《干支总论》、《刚柔》与《出身》等跨篇同字换位盘由程序全库比对检出）：八字原料丝毫不改，只把年支与日支、或年月两柱对调，便一入翰林、一为贫僧，直观展现了干支系统的**位置依赖（非交换性）**。
+  intro_zh: 任铁樵最擅长的说理方式，是把两张仅差一时、一字或两支的命盘紧挨着并列，剖析为何俗论以为差不多、甚至以为后造更美，实际却「毫厘千里、天渊之隔」。此外，全书还有 **4 组八个字用字 100% 相同、仅柱位互换**的奇盘（其中《性情》篇翰林与贫僧两造为原书当场点破，《配合》与《干支总论》、《刚柔》与《出身》等跨篇同字换位盘由程序全库比对检出）：八字原料丝毫不改，只把年支与日支、或年月两柱对调，便一入翰林、一为贫僧，直观展现了干支系统的**位置依赖（非交换性）**。
   intro_en: 'Ren Tieqiao''s signature pedagogical device sets two nearly identical charts side by side—differing
     by one birth hour, one branch, or two swapped slots—to show how a local structural shift flips the reading.
     Alongside the book''s eleven explicit ''one-character flip'' pairs, full-corpus matching uncovers **four exact
@@ -62,14 +61,14 @@ sections:
   title_zh: 命好不如运好 · 运途顺逆、同岁运生死与原书法理合观
   title_en: Dayun Over Natal Form · Opposite Trajectories, Shared Annual Clashes & Doctrinal Pairs
   fold_rest: true
-  intro_zh: 「富贵虽定于格局，穷通全在运限，所以命好不如运好」——任铁樵不仅在《官杀》篇男命（`21·01/02`）提出这一核心论断，还在《女命章》以三盘连环（`40·27/28/29`）补证「男女皆然」，在《伤官》篇以五造用劫合论（`22·09..13`）对比运助与运背，更在《岁运》篇并置两例同生辛卯年甲午月、同行四步大运且同逢「庚运丙寅年」岁克运的命造（`62·05/06`），演示同一年岁如何令喜金者死、忌金者入泮。本节先展开
+  intro_zh: 「富贵虽定于格局，穷通全在运限，所以命好不如运好」——任铁樵不仅在《官杀》篇男命提出这一核心论断，还在《女命章》以三盘连环补证「男女皆然」，在《伤官》篇以五造用劫合论对比运助与运背，更在《岁运》篇并置两例同生辛卯年甲午月、同行四步大运且同逢「庚运丙寅年」岁克运的命造，演示同一年岁如何令喜金者死、忌金者入泮。本节先展开
     6 组最具代表性的运途与成组典型，其余 34 组原书明言「大同小异 / 两造合观」的法理正反例可一键展开或搜索查阅。
   intro_en: '''Rank is framed by the natal configuration, yet rise and stall turn on the *Dayun*—hence good *Dayun*
-    beat a good chart.'' Ren Tieqiao demonstrates this thesis across male charts (`21·01/02`), a three-chart female
-    sequence (`40·27..29`), a five-chart *Shangguan* cohort (`22·09..13`), and a controlled annual-pillar experiment
-    in Chapter 62 (`62·05/06`) where two people born in the same year and month walk the same *Dayun* into the exact
-    same `Geng` *Dayun* / `Bing-Yin` year—killing one and sending the other into the county academy. Six flagship
-    groups appear open below; the remaining 34 book-paired doctrinal contrasts open with one click or via live search.'
+    beat a good chart.'' Ren Tieqiao demonstrates this thesis across male charts in Chapter 21, a three-chart female
+    sequence in Chapter 40, a five-chart *Shangguan* cohort in Chapter 22, and a controlled annual-pillar experiment
+    in Chapter 62 where two people born in the same year and month walk the same *Dayun* into the exact same `Geng`
+    *Dayun* / `Bing-Yin` year—killing one and sending the other into the county academy. Six flagship groups appear
+    open below; the remaining 34 book-paired doctrinal contrasts open with one click or via live search.'
 - id: implicit
   num: 六
   title_zh: 程序跨篇检出的暗合盘 · 同年月日异时、七字全同与同格逆运
@@ -215,7 +214,8 @@ book_summaries:
     who_en: A county magistrate likewise dismissed in You Dayun for lack of Huo
     summary_zh: 寅月癸水支聚两酉一丑印星太旺，以寅木伤官为用；乙亥、甲戌运中举出任知县，交酉运三酉克木亦因公误落职，与前造同病于无火制金。
     summary_en: Gui Shui in Yin month backed by heavy You-Chou Jin rises to county magistrate in Mu-favorable Dayun,
-      then loses office in You Dayun—paired with DTS·22·14 as sharing the exact same lack of Huo.
+      then loses office in You Dayun—paired with the preceding governor's chart as sharing the exact same lack of
+      Huo.
   DTS·22·26:
     who_zh: 火土当权用辛金、丑运连捷科甲而仕途不显之人
     who_en: A jinshi degree-holder whose later water-wood stems stalled his career
@@ -224,10 +224,10 @@ book_summaries:
       the Jin frame for consecutive exam degrees, though mismatched late stems kept his rank modest.
   DTS·22·27:
     who_zh: 换辛为乙似不及前、反因辛丑运入翰林的词臣
-    who_en: A Hanlin academician whose superior Xin-Chou Dayun outshone DTS·22·26
+    who_en: A Hanlin academician whose superior Xin-Chou Dayun outshone the preceding juren chart
     summary_zh: 与前造仅年月天干换一辛字（辛金藏酉不透），原局虽逊前造，却妙在中年行辛丑湿土生金大运，逢丁丑年会成金局发甲入翰林。
-    summary_en: Lacking the exposed Xin stem of DTS·22·26, his natal chart looked weaker, yet hitting Xin-Chou Dayun
-      in a Ding-Chou year completed a moist Jin frame and propelled him into the Hanlin Academy.
+    summary_en: Lacking the exposed Xin stem of the preceding chart, his natal layout looked weaker, yet hitting
+      Xin-Chou Dayun in a Ding-Chou year completed a moist Jin frame and propelled him into the Hanlin Academy.
   DTS·23·01:
     who_zh: 官坐财地一清到底、入翰林而终老词林的侍从文臣
     who_en: A Hanlin academician of pure stem-branch flow who remained in literary office
@@ -243,9 +243,10 @@ book_summaries:
   DTS·23·03:
     who_zh: 官坐未土伤地、中运发财而己未运破家之人
     who_en: A licentiate who prospered in Jin Dayun before Ji-Wei Dayun ruined his estate
-    summary_zh: 与 `23·01` 仅换年支与时柱：癸水官星改坐未土伤地且子未相穿、丁劫入酉财乡；秋闱不第，辛酉庚申运大发家财，一交己未运克妻丧子遭火灾大破。
-    summary_en: 'Contrasted directly with DTS·23·01: Gui Shui sits on Wei (hurting it) with Zi-Wei harm; western
-      Jin Dayun brought brisk commercial wealth before Ji-Wei Dayun triggered fire, bereavement, and ruin.'
+    summary_zh: 与本篇首例翰林造仅换年支与时柱：癸水官星改坐未土伤地且子未相穿、丁劫入酉财乡；秋闱不第，辛酉庚申运大发家财，一交己未运克妻丧子遭火灾大破。
+    summary_en: 'Contrasted directly with the chapter''s opening Hanlin chart: Gui Shui sits on Wei (hurting it)
+      with Zi-Wei harm; western Jin Dayun brought brisk commercial wealth before Ji-Wei Dayun triggered fire, bereavement,
+      and ruin.'
   DTS·25·01:
     who_zh: 山东刘中堂（刘墉，官至体仁阁大学士）
     who_en: Grand Secretary Liu Yong of Shandong
@@ -274,8 +275,8 @@ book_summaries:
     who_zh: 寒金无寅木火根、反喜金水而卒于南方火运的廪生
     who_en: A stipendiary scholar whose rootless Bing Huo made northern Shui favorable
     summary_zh: 同为仲冬丙子月庚辰日，因无寅木作火根，丙火临绝，「寒甚而暖无气，反以无暖为美」；金水运食廪增财，一入南方未午木火运破耗而亡。
-    summary_en: Sharing Bing-Zi month and Geng-Chen day with DTS·29·01 but lacking Yin, his rootless Bing Huo made
-      pure cold Jin-Shui Dayun prosperous and southern Huo Dayun fatal.
+    summary_en: Sharing Bing-Zi month and Geng-Chen day with the preceding prefect's chart but lacking Yin, his
+      rootless Bing Huo made pure cold Jin-Shui Dayun prosperous and southern Huo Dayun fatal.
   DTS·30·03:
     who_zh: 巳午未炎燥无湿、水运激火破家亡身之人
     who_en: A man with a bone-dry Si-Wu-Wei frame destroyed when Shui Dayun clashed Huo
@@ -358,8 +359,9 @@ book_summaries:
     who_zh: 同为卯月丙火而卯酉冲损、丙午运封四品后早逝之妇
     who_en: A weaker Mao-month Bing female chart honored in Bing-Wu Dayun before dying in Wu-Shen
     summary_zh: 亦卯月丙火女命以印为夫，因卯酉冲、癸丁克而较前造更弱，仅赖辰中余木；丙午运破酉卫木夫中举封四品，四十余岁交戊申运不禄。
-    summary_en: 'Paired with DTS·40·19: Mao-You clash and Gui-Ding conflict weaken her wood pivot, bringing provincial
-      honors in Bing-Wu Dayun before Wu-Shen Dayun drained Huo and ended her life past forty.'
+    summary_en: 'Paired with the preceding titled lady''s chart: Mao-You clash and Gui-Ding conflict weaken her
+      wood pivot, bringing provincial honors in Bing-Wu Dayun before Wu-Shen Dayun drained Huo and ended her life
+      past forty.'
   DTS·40·21:
     who_zh: 农家出身助夫成进士知府、布衣持家的贤妇
     who_en: A farm-born wife whose husband rose to jinshi prefect during Gui-Hai Dayun
@@ -368,7 +370,7 @@ book_summaries:
       in Gui-Hai Dayun her husband became a jinshi prefect and raised four capable sons.
   DTS·40·22:
     who_zh: 换丑午为未戌燥土、夫仕知县而福泽稍逊前造之妇
-    who_en: A county magistrate's wife whose dry Wei-Xu earth yielded lower rank than DTS·40·21
+    who_en: A county magistrate's wife whose dry Wei-Xu earth yielded lower rank than the preceding prefect's wife
     summary_zh: 与前造仅换年支未、日支戌二支，俗看午火换戌土似胜前造，不知丑湿土能生金蓄水、未戌燥土反脆金暵水；夫中举任知县，格局稍逊前造。
     summary_en: Swapping Chou and Wu for dry Wei and Xu looks stronger at first glance, yet parched earth embrittles
       autumn Jin rather than nourishing it—her husband reached county magistrate rather than prefect.
@@ -388,8 +390,9 @@ book_summaries:
     who_zh: 原局逊于前造、却因阴女顺行南方火运帮夫兴家之妇
     who_en: A woman of humbler natal form whose forward southern Huo Dayun built family prosperity
     summary_zh: 同为寅月乙卯日己卯时女命，丁壬合化木原不及前造纯粹，却因丁未阴年生顺行南方火运，帮夫兴家、子息繁盛，证「命好不如运好，男女皆然」。
-    summary_en: Sharing Yin month, Yi-Mao day, and Ji-Mao hour with DTS·40·28 in a rougher natal chart, her Yin-year
-      forward Dayun ran south into Huo—bringing thriving children and proving Dayun decisive for women too.
+    summary_en: Sharing Yin month, Yi-Mao day, and Ji-Mao hour with the preceding chart in a rougher natal form,
+      her Yin-year forward Dayun ran south into Huo—bringing thriving children and proving Dayun decisive for women
+      too.
   DTS·41·01:
     who_zh: 建禄无木而财官太旺、初交壬运疳疾夭折的小儿
     who_en: An infant with unrooted summer Bing overwhelmed by Caixing and Guansha in Ren Dayun
@@ -400,13 +403,13 @@ book_summaries:
     who_zh: 夏火坐寅而丑未冲损金水微根、难守祖业的小儿
     who_en: A boy whose clashed Chou-Wei roots and southeastern Dayun portended lost patrimony
     summary_zh: 与前造相反，未月丙寅火炎土燥，丑未冲散金水微根、辛金临绝，财绝官休，又行东南木火运，断为败散祖业之人。
-    summary_en: 'Paired opposite DTS·41·01: instead of excess Caixing-Guansha, parched Wei-month Bing-Yin shatters
-      its faint Jin-Shui roots via Chou-Wei clash and runs into wood-fire Dayun.'
+    summary_en: 'Paired opposite the chapter''s opening chart: instead of excess Caixing-Guansha, parched Wei-month
+      Bing-Yin shatters its faint Jin-Shui roots via Chou-Wei clash and runs into wood-fire Dayun.'
   DTS·46·06:
-    who_zh: 仲春曲直从旺、科甲出身仕至知府（与 17·02 同盘异事）
-    who_en: A jinshi prefect in a pure spring Mu-dominant chart (same pillars as merchant DTS·17·02)
-    summary_zh: 与卷二《衰旺》`17·02` 四柱大运完全相同：彼处记为经商获利数万，此处记为早采芹香、癸丑运登科发甲、壬子辛亥仕至黄堂（知府），同在庚戌运触旺不禄。
-    summary_en: Identical in all four pillars and Dayun to merchant DTS·17·02 in Chapter 17, yet recorded here as
+    who_zh: 仲春曲直从旺、科甲出身仕至知府（与《衰旺》篇巨富造同盘异事）
+    who_en: A jinshi prefect in a pure spring Mu-dominant chart (same pillars as the Chapter 17 merchant)
+    summary_zh: 与卷二《衰旺》篇经商巨富造四柱大运完全相同：彼处记为经商获利数万，此处记为早采芹香、癸丑运登科发甲、壬子辛亥仕至黄堂（知府），同在庚戌运触旺不禄。
+    summary_en: Identical in all four pillars and Dayun to the merchant chart in Chapter 17, yet recorded here as
       passing the palace exam in Gui-Chou Dayun, serving as prefect, and dying in the same Geng-Xu Dayun.
   DTS·47·01:
     who_zh: 申月甲己真化得火土运助、入翰林官至藩臬的重臣
@@ -430,8 +433,8 @@ book_summaries:
     who_zh: 仅时柱换癸卯争财夺标、中举而终身不能出仕之人
     who_en: A provincial juren born two hours earlier whose Gui-Mao hour blocked official appointment
     summary_zh: 与前造同年同月同日生，仅甲辰时换癸卯时：化木更旺，却嫌时干癸水夺午火、年干己土无根难制癸，虽中乡榜而终身未仕。
-    summary_en: 'Sharing year, month, and day with DTS·47·03 but born in Gui-Mao hour: stronger transformed Mu is
-      spoiled by exposed Gui Shui contesting Wu Huo, leaving him a juren who never held office.'
+    summary_en: 'Sharing year, month, and day with the preceding chart but born in Gui-Mao hour: stronger transformed
+      Mu is spoiled by exposed Gui Shui contesting Wu Huo, leaving him a juren who never held office.'
   DTS·50·01:
     who_zh: 水木从儿得丁壬合化生丙财、入翰林仕至封疆的大臣
     who_en: A Hanlin academician and provincial governor in a textbook Shui-Mu child-following chart
@@ -440,10 +443,10 @@ book_summaries:
       child begetting a child'), while Ding transforms rival Ren into Mu—reaching provincial governor.
   DTS·50·02:
     who_zh: 同为春月癸卯丙辰从儿、因月透癸劫争财稍逊前造的举人
-    who_en: A spring Gui-Mao juren slightly below DTS·50·01 due to an unrestrained Gui rival stem
+    who_en: A spring Gui-Mao juren slightly below the preceding governor due to an unrestrained Gui rival stem
     summary_zh: 亦春月癸卯日丙辰时水木从儿，寅运中乡榜；唯月干透癸水争夺丙财而无丁合制，格局稍逊前造，赖巳火财旺仕路仍亨。
     summary_en: Sharing spring Gui-Mao day and Bing-Chen hour in the same child-following structure, an uncombined
-      month-stem Gui contests Bing Caixing, placing him just below DTS·50·01 after his juren degree.
+      month-stem Gui contests Bing Caixing, placing him below the preceding governor after his juren degree.
   DTS·50·03:
     who_zh: 季冬火土从儿赖丑藏辛金湿润、酉申运宦途顺遂之官
     who_en: An official whose winter Bing-Xu child-following chart relied on hidden Xin inside damp Chou
@@ -454,14 +457,14 @@ book_summaries:
     who_zh: 季夏火土从儿辛金明透反遭九夏熔金、一教终身的举人
     who_en: A lifelong schoolteacher whose exposed Xin Jin melted over scorching Wei-Xu summer earth
     summary_zh: 与前造仅丑月换辛未月，辛金明透看似胜前，实则九夏未戌燥土熔金脆金，又行东南木火运，虽中举人而一教终身。
-    summary_en: Swapping Chou month for Xin-Wei exposes Xin Jin overtly—seemingly superior to DTS·50·03—yet midsummer
-      Wei-Xu scorches Jin and southeastern Mu-Huo Dayun confined him to a teaching post.
+    summary_en: Swapping Chou month for Xin-Wei exposes Xin Jin overtly—seemingly superior to the preceding chart—yet
+      midsummer Wei-Xu scorches Jin and southeastern Mu-Huo Dayun confined him to a teaching post.
   DTS·50·05:
     who_zh: 季冬甲木从儿得湿土逢燥调和、连登进士的侍郎
     who_en: A vice minister whose winter Jia-Wu child-following chart balanced damp Chou with warm Huo
     summary_zh: 承接前造太燥之弊：丑月甲午木火从儿，湿土得两午一寅暖气调和，地润天和、生育不悖，连登进士、仕至侍郎。
-    summary_en: 'Contrasted directly with parched DTS·50·04: late-winter Jia-Wu pairs damp Chou earth with warm
-      Wu-Yin Huo (''moist earth meeting warmth''), ascending smoothly to vice minister.'
+    summary_en: 'Contrasted directly with the preceding parched summer chart: late-winter Jia-Wu pairs damp Chou
+      earth with warm Wu-Yin Huo (''moist earth meeting warmth''), ascending smoothly to vice minister.'
   DTS·50·06:
     who_zh: 季冬土金从儿高攀乡榜、交戊戌燥土运早逝的举人
     who_en: A winter Wu-Shen juren felled when Wu-Xu Dayun blocked Ren Shui
@@ -472,8 +475,8 @@ book_summaries:
     who_zh: 季春戊申土金从儿得中年土金顺运、仕至知府的进士
     who_en: A jinshi prefect whose similar Wu-Shen child-following chart hit timely midlife Tu-Jin Dayun
     summary_zh: 与前造大同小异（戊申日庚辛层叠、申子辰会水财），因中年行癸未、甲申、乙酉土金顺助之运，科甲连登、仕至郡守。
-    summary_en: Closely matching DTS·50·06 in a Wu-Shen Tu-Jin-Shui flow, his midlife Dayun turned west into Shen-You
-      Jin rather than dry Xu earth, carrying him to jinshi and prefect.
+    summary_en: Closely matching the preceding chart in a Wu-Shen Tu-Jin-Shui flow, his midlife Dayun turned west
+      into Shen-You Jin rather than dry Xu earth, carrying him to jinshi and prefect.
   DTS·51·01:
     who_zh: 仲冬甲寅坐禄配辰戊止水、入翰林禄位高显的重臣
     who_en: A Hanlin grandee whose winter Jia-Yin rested on a solid Yin root and Wu-Chen levee
@@ -481,11 +484,13 @@ book_summaries:
     summary_en: Midwinter Jia-Yin anchored against flooding Shui by its Yin seat and hour-pillar Wu-Chen; southern
       Huo-Tu Dayun propelled him early into the Hanlin Academy and high office.
   DTS·51·02:
-    who_zh: 仲冬甲子坐虚而得年支戌燥土固戊、仕至尚书（与 10·07 同盘）
-    who_en: A cabinet minister whose fire-bearing Xu earth compensated for sitting on Zi (same as DTS·10·07)
-    summary_zh: 与 `10·07` 同盘，此处与 `51·01` 对举：虽甲坐子虚不及前造坐寅，但年支戌土带火固戊胜过辰湿土，行运相同，官至尚书。
-    summary_en: 'Same chart as DTS·10·07, paired here with DTS·51·01: sitting on Zi rather than Yin is offset by
-      warm Xu earth anchoring Wu Tu far more firmly than damp Chen, reaching cabinet minister.'
+    who_zh: 仲冬甲子坐虚而得年支戌燥土固戊、仕至尚书（与《形象》篇侍郎造同盘）
+    who_en: A cabinet minister whose fire-bearing Xu earth compensated for sitting on Zi (same chart as in Chapter
+      10)
+    summary_zh: 与《形象》篇侍郎造同盘，此处与前例甲寅日尚书造对举：虽甲坐子虚不及前造坐寅，但年支戌土带火固戊胜过辰湿土，行运相同，官至尚书。
+    summary_en: 'Same chart as the Chapter 10 vice minister, paired here with the preceding Jia-Yin minister: sitting
+      on Zi rather than Yin is offset by warm Xu earth anchoring Wu Tu far more firmly than damp Chen, reaching
+      cabinet minister.'
   DTS·51·10:
     who_zh: 四柱皆土母慈灭子、庚申辛酉顺母运捐官至壬戌落职之人
     who_en: A man buried under four Tu pillars who held office in Jin Dayun before falling in Ren-Xu
@@ -505,17 +510,19 @@ book_summaries:
     summary_en: Late-spring Jia-Yin facing heavy Tu and Xin Jin thrives because year-branch Hai feeds Yin Mu to
       check Tu and guard the seal, ascending rapidly after consecutive exam degrees.
   DTS·51·14:
-    who_zh: 同月时甲子逢子未穿印、虽登进士而仕路不显之官（与 61·13 同盘）
-    who_en: A jinshi whose Zi-Wei harm damaged his seal, capping him in educational posts (same as DTS·61·13)
-    summary_zh: 与 `61·13` 同盘，此处与 `51·13` 对举：虽早行木火运连登进士，但无亥寅制土且日支子水遭时支未土相穿坏印，老于教职。
-    summary_en: 'Same chart as DTS·61·13, contrasted with DTS·51·13: early Mu-Huo Dayun won the jinshi degree, but
-      lacking Yin while Zi-Wei harm damaged his water seal kept him in teaching posts.'
+    who_zh: 同月时甲子逢子未穿印、虽登进士而仕路不显之官（与《地位》篇同盘）
+    who_en: A jinshi whose Zi-Wei harm damaged his seal, capping him in educational posts (revisited in Chapter
+      61)
+    summary_zh: 与《地位》篇教职进士造同盘，此处与前例甲寅日造对举：虽早行木火运连登进士，但无亥寅制土且日支子水遭时支未土相穿坏印，老于教职。
+    summary_en: 'Same chart as in Chapter 61, contrasted here with the preceding Jia-Yin chart: early Mu-Huo Dayun
+      won the jinshi degree, but lacking Yin while Zi-Wei harm damaged his water seal kept him in teaching posts.'
   DTS·53·03:
     who_zh: 寅月丙午逢丁壬寅亥化木助劫、戊戌运会火破家身亡之人
     who_en: A man whose wood transformation overfed Bing-Wu fire, ending in ruin in Wu-Xu Dayun
-    summary_zh: 与 `38·01` 七字全同（仅日支子换午）：丙坐午刃本旺，丁壬、寅亥再化木反助劫刃夺酉财，戊戌运会成火局家破身亡。
-    summary_en: 'Matching seven of eight characters with DTS·38·01 (Wu vs. Zi at the day branch): wood transformation
-      now overfeeds blazing Bing-Wu Yangren, destroying his estate and life in Wu-Xu Dayun.'
+    summary_zh: 与《兄弟》篇书香七昆造七字全同（仅日支子换午）：丙坐午刃本旺，丁壬、寅亥再化木反助劫刃夺酉财，戊戌运会成火局家破身亡。
+    summary_en: 'Matching seven of eight characters with the Chapter 38 seven-brothers chart (Wu vs. Zi at the day
+      branch): wood transformation now overfeeds blazing Bing-Wu Yangren, destroying his estate and life in Wu-Xu
+      Dayun.'
   DTS·53·04:
     who_zh: 谢侍郎（甲己合杀有亥水润土养木，名高禄重）
     who_en: Vice Minister Xie (Jia-Ji combination moistened by Hai Shui)
@@ -536,16 +543,20 @@ book_summaries:
       Wu Tu; forty years of Huo-Tu Dayun carried him to vice minister.
   DTS·55·02:
     who_zh: 仲春甲寅木旺用癸印存辛官、水运名利两优而庚戌败亡之官
-    who_en: An official born on the same day as DTS·17·02/46·06 (Xin-Wei hour) who prospered until Geng-Xu
-    summary_zh: 与 `17·02 / 46·06` 同年同月同日生（换辛未时）：木旺金虚，以年干癸水泄金生木为用，壬子辛亥名利两优，庚戌运触旺犯事落职亡。
-    summary_en: 'Sharing year, month, and day with DTS·17·02 / 46·06 (at Xin-Wei hour): dominant spring Mu uses
-      year-stem Gui Shui to buffer frail Xin Jin, thriving in Shui Dayun before falling in Geng-Xu.'
+    who_en: An official born on the same day as the spring Jia-Yin dominant chart (at Xin-Wei hour) who prospered
+      until Geng-Xu
+    summary_zh: 与《衰旺》《假从》两篇癸卯年甲寅日造同年同月同日生（换辛未时）：木旺金虚，以年干癸水泄金生木为用，壬子辛亥名利两优，庚戌运触旺犯事落职亡。
+    summary_en: 'Sharing year, month, and day with the Chapters 17 and 46 Gui-Mao / Jia-Yin chart (at Xin-Wei hour):
+      dominant spring Mu uses year-stem Gui Shui to buffer frail Xin Jin, thriving in Shui Dayun before falling
+      in Geng-Xu.'
   DTS·57·01:
     who_zh: 仲春木旺水孤母子情协、由知县升知州而庚戌落职之人
-    who_en: A magistrate promoted in northern Shui Dayun before falling in Geng-Xu (7/8 match to 17·02)
-    summary_zh: 与 `17·02 / 46·06` 七字全同（仅年支卯换亥）：满局皆木而年干癸水母孤依子，壬子中举、辛亥由知县迁知州，庚戌运落职亡。
-    summary_en: 'Matching seven of eight characters with DTS·17·02 / 46·06 (`Hai` for `Mao` at the year branch):
-      dominant Mu and lone Gui Shui prosper together through Ren-Zi and Xin-Hai into a magistracy before Geng-Xu.'
+    who_en: A magistrate promoted in northern Shui Dayun before falling in Geng-Xu (one branch apart from the Chapter
+      17 chart)
+    summary_zh: 与《衰旺》《假从》两篇甲寅日造七字全同（仅年支卯换亥）：满局皆木而年干癸水母孤依子，壬子中举、辛亥由知县迁知州，庚戌运落职亡。
+    summary_en: 'Matching seven of eight characters with the Chapters 17 and 46 Jia-Yin chart (`Hai` for `Mao` at
+      the year branch): dominant Mu and lone Gui Shui prosper together through Ren-Zi and Xin-Hai into a magistracy
+      before Geng-Xu.'
   DTS·58·04:
     who_zh: 炎夏丙午得己丑湿土收烈晦光、威而不猛的显贵
     who_en: A dignified official whose damp Ji-Chou hour tempered blazing midsummer Bing-Wu
@@ -555,9 +566,10 @@ book_summaries:
   DTS·58·15:
     who_zh: 寅年午月丙午得己丑湿土化刃、科甲仕至知府的郡守
     who_en: A jinshi prefect whose damp Ji-Chou hour absorbed an intense Yin-Wu fire frame
-    summary_zh: 与 `13·01` 同年月日、与 `58·04` 七字全同（年支寅换戌）：寅午炎上得丑湿土泄火生金，土金运科甲连登、仕至郡守。
-    summary_en: 'Sharing year-month-day with DTS·13·01 and seven characters with DTS·58·04: damp Ji-Chou absorbs
-      the Yin-Wu fire surge so Tu-Jin Dayun bring consecutive exam degrees and a prefecture.'
+    summary_zh: 与《体用》篇炎上破家造同年月日、与本篇前例丙戌年造七字全同（年支寅换戌）：寅午炎上得丑湿土泄火生金，土金运科甲连登、仕至郡守。
+    summary_en: 'Sharing year-month-day with Chapter 13''s opening Bing-Wu chart and seven characters with Chapter
+      58''s earlier Bing-Xu chart: damp Ji-Chou absorbs the Yin-Wu fire surge so Tu-Jin Dayun bring consecutive
+      exam degrees and a prefecture.'
   DTS·58·22:
     who_zh: 寅午戌火局丑藏辛郁加南方运、十赴秋闱不第的孤贫秀才
     who_en: A licentiate who failed the provincial exam ten times as southern Dayun trapped hidden Xin
@@ -568,8 +580,8 @@ book_summaries:
     who_zh: 同为寅午戌火局配丑藏辛、因西北湿润运发财十余万升知州之人
     who_en: A man with the same fire triad and Chou hour who amassed 100,000 taels in northwestern Dayun
     summary_zh: 亦丙日寅午戌火局配己丑时，原局本不及前造，却因一路戊申、己酉、庚戌、辛亥西北运引通丑金，发财十余万、由吏部异路升州牧。
-    summary_en: Built on the same Yin-Wu-Xu fire triad and Chou hour as DTS·58·22, his northwestern Jin-Shui Dayun
-      unlocked Chou's hidden metal—yielding over 100,000 taels and promotion to department magistrate.
+    summary_en: Built on the same Yin-Wu-Xu fire triad and Chou hour as the preceding chart, his northwestern Jin-Shui
+      Dayun unlocked Chou's hidden metal—yielding over 100,000 taels and promotion to department magistrate.
   DTS·58·25:
     who_zh: 三亥一丑极阴得南方阳明火运、科甲仕至道台的观察
     who_en: A circuit intendant whose freezing triple-Hai chart blossomed in southern Huo Dayun
@@ -580,8 +592,8 @@ book_summaries:
     who_zh: 丑亥酉阴浊见巳火反会金局伤木、出家为僧之人
     who_en: A monk whose promising Si Huo hour locked into a Si-You-Chou Jin triad instead of warming
     summary_zh: 支聚丑亥酉阴浊，时支巳火表面似胜前造，实则巳酉丑合全金局反克亥中甲木、化财官为枭劫，纵行火土运亦无救，出家为僧。
-    summary_en: 'Paired with DTS·58·25: hour-branch Si Huo looks warmer, yet locks into a Si-You-Chou Jin triad
-      that crushes hidden Jia Mu and turns fire into rival metal, ending in monastic life.'
+    summary_en: 'Paired with the preceding intendant''s chart: hour-branch Si Huo looks warmer, yet locks into a
+      Si-You-Chou Jin triad that crushes hidden Jia Mu and turns fire into rival metal, ending in monastic life.'
   DTS·58·27:
     who_zh: 丙申日坐申拱壬既济、掌兵刑生杀大权的重臣
     who_en: A high judicial-military official whose day-branch Shen fed hour-stem Ren Shui directly
@@ -592,32 +604,34 @@ book_summaries:
     who_zh: 八字用字全同仅寅申换位、中举后一阻云程的举人
     who_en: A provincial juren with the exact same eight characters (Yin and Shen swapped) whose career stalled
     summary_zh: 与前造八个字完全相同，仅日支申与年支寅对调：申金远隔在年支且被丙比劫夺，不能接引时上壬水之气，仅在申运甲子年中举，此后仕途受阻。
-    summary_en: 'Exact eight-character anagram of DTS·58·27 with only year-branch and day-branch swapped (`Bing-Shen`
-      year, `Bing-Yin` day): Shen sits stranded far from Ren Shui, stalling him permanently after his juren degree.'
+    summary_en: 'Exact eight-character anagram of the preceding Hanlin chart with only year-branch and day-branch
+      swapped (`Bing-Shen` year, `Bing-Yin` day): Shen sits stranded far from Ren Shui, stalling him permanently
+      after his juren degree.'
   DTS·59·01:
     who_zh: 未土制癸护庚申伐木、寿至九旬一世无灾的寿考富贵翁
     who_en: A hale nonagenarian whose Wei earth checked Gui Shui so Geng-Shen controlled Jia cleanly
-    summary_zh: 与 `39·25` 七字全同（仅年支丑换未）：寅月戊戌得庚申制杀，妙在年支未土制住癸水不生枭杀，五行和顺，寿至九旬、一世无病。
-    summary_en: 'Matching seven of eight characters with DTS·39·25 (`Wei` replacing `Chou` at the year branch):
-      dry Wei checks Gui Shui cleanly so Geng-Shen balances Jia Mu, bringing ninety disease-free years.'
+    summary_zh: 与《何知章》一品疽亡造七字全同（仅年支丑换未）：寅月戊戌得庚申制杀，妙在年支未土制住癸水不生枭杀，五行和顺，寿至九旬、一世无病。
+    summary_en: 'Matching seven of eight characters with Chapter 39''s Gui-Chou chart (`Wei` replacing `Chou` at
+      the year branch): dry Wei checks Gui Shui cleanly so Geng-Shen balances Jia Mu, bringing ninety disease-free
+      years.'
   DTS·59·02:
     who_zh: 五木一戊得午月化杀生身、富贵福寿一世无灾之人
     who_en: A wealthy, long-lived patriarch whose Wu-month fire harmonized five wood pillars into Wu Tu
-    summary_zh: 与《臣象》`55·01` 八个字完全相同而柱位互换（日元由甲换戊，月令由寅换午）：五杀得午火当令化印生身，富贵福寿、子广孙多。
-    summary_en: 'Exact eight-character anagram of Vice Minister DTS·55·01 (`Wu-Yin` day in `Geng-Wu` month): seasonal
-      Wu Huo transforms five Mu pillars into nourishing warmth for lifelong wealth and longevity.'
+    summary_zh: 与《臣象》篇侍郎造八个字完全相同而柱位互换（日元由甲换戊，月令由寅换午）：五杀得午火当令化印生身，富贵福寿、子广孙多。
+    summary_en: 'Exact eight-character anagram of Chapter 55''s vice-minister chart (`Wu-Yin` day in `Geng-Wu` month):
+      seasonal Wu Huo transforms five Mu pillars into nourishing warmth for lifelong wealth and longevity.'
   DTS·59·07:
     who_zh: 《疾病》合参例一（丑藏辛金合并子水致肝肾两亏早亡的秀才）
     who_en: Illness Pair 1 (A licentiate felled by liver-kidney depletion from damp Ji-Chou binding Zi)
     summary_zh: 季冬丙子用寅木，病在月柱己丑晦火生金且合住子水不生寅木（忌神入五脏），患肝肾两亏，卯运破丑入泮，乙运合庚虚损不治。
     summary_en: Late-winter Bing-Zi relies on Yin Mu, but damp Ji-Chou feeds Geng-Xin Jin and binds Zi Shui away
-      from Mu—producing chronic liver-kidney depletion diagnosed alongside DTS·59·08.
+      from Mu—producing chronic liver-kidney depletion diagnosed alongside the following chart.
   DTS·59·08:
     who_zh: 《疾病》合参例二（亥未辰暗藏乙木入脏腑致脾虚肾泄的廪生）
     who_en: Illness Pair 2 (A stipendiary scholar afflicted with spleen-kidney weakness from hidden Mu)
     summary_zh: 孟冬辛未伤官当令用土，嫌两亥拱未辰暗藏乙木疏土（忌神入五脏六腑），常年脾虚胃痛遗泄，酉戊运入泮补廪，申丁运病卒。
     summary_en: Early-winter Xin-Wei drained by Ren Shui needs Tu, yet dual Hai arch with Wei-Chen to harbor hidden
-      Yi Mu eroding Tu—paired with DTS·59·07 to illustrate internal visceral pathology.
+      Yi Mu eroding Tu—paired with the preceding chart to illustrate internal visceral imbalance.
   DTS·60·12:
     who_zh: 同胞孪生兄（同生乙巳时，双双考中进士）
     who_en: Elder twin brother (born in Yi-Si hour; both twins passed the jinshi exam)
@@ -632,10 +646,10 @@ book_summaries:
       ('vine clinging to tall timber'), winning his juren degree first in a Geng-Chen year.
   DTS·60·20:
     who_zh: 卯月丙午财劫官伤、贫乏克妻丧子的寒士
-    who_en: An impoverished licentiate born on the same day as DTS·12·03 (at Ding-You hour)
-    summary_zh: 与《八格》`12·03` 同年同月同日生（辛卯时换丁酉时）：丁劫夺尽酉财、癸官坐未伤地，壬运仅得一衿，子、辛、亥运连遭丧妻克子而亡。
-    summary_en: 'Born on the exact same day as noble scholar DTS·12·03 (`Ding-You` hour replacing `Xin-Mao`): Ding
-      Bijie strips You Caixing while Gui sits on Wei, bringing poverty and bereavement.'
+    who_en: An impoverished licentiate born on the same day as Chapter 12's Bing-Wu scholar (at Ding-You hour)
+    summary_zh: 与《八格》篇丙午日辛卯时贵格造同年同月同日生（换丁酉时）：丁劫夺尽酉财、癸官坐未伤地，壬运仅得一衿，子、辛、亥运连遭丧妻克子而亡。
+    summary_en: 'Born on the exact same day as Chapter 12''s noble Bing-Wu scholar (`Ding-You` hour replacing `Xin-Mao`):
+      Ding Bijie strips You Caixing while Gui sits on Wei, bringing poverty and bereavement.'
   DTS·60·21:
     who_zh: 连珠清粹而无火兼走西北背运、读书六十年不博一衿的老塾师
     who_en: A virtuous tutor who studied sixty years without a degree under cold northwestern Dayun
@@ -646,38 +660,40 @@ book_summaries:
     who_zh: 原局远逊前造而得南方火土美运、科甲连登的显宦
     who_en: An official of rougher autumn Ren-Shen form propelled to jinshi rank by southern Huo-Tu Dayun
     summary_zh: 同为秋月壬申日金水大旺，官杀虚浮远不及前造纯粹，却因逆行未、午、己巳、戊辰南方火土暖运，科甲连登、仕路光亨（「非命也，实运美也」）。
-    summary_en: 'Paired directly with tutor DTS·60·21: despite unrooted Guansha and turbid Jin-Shui excess, backward
-      southern Huo-Tu Dayun supplied the missing warmth for consecutive exam triumphs.'
+    summary_en: 'Paired directly with the preceding lifelong tutor: despite unrooted Guansha and turbid Jin-Shui
+      excess, backward southern Huo-Tu Dayun supplied the missing warmth for consecutive exam triumphs.'
   DTS·61·01:
     who_zh: 董中堂（董诰，《地位》篇点题复现：天然清气在庚金）
     who_en: 'Grand Secretary Dong Gao (Chapter 61 distillment: natural clarity in Geng Jin)'
-    summary_zh: 与卷一《知命》`04·02` 同盘重见：《知命》详析春土过泄用午火印星，此处作为台阁宰辅首例抽出，点出全局「天然清气在庚金也」。
-    summary_en: 'Reappearance of DTS·04·02 at the head of Chapter 61 (*Rank*): whereas Chapter 4 analyzed Wu Huo
-      supporting drained spring Tu, here Ren Tieqiao highlights Geng Jin as its defining clarity.'
+    summary_zh: 与卷一《知命》篇董中堂造同盘重见：《知命》详析春土过泄用午火印星，此处作为台阁宰辅首例抽出，点出全局「天然清气在庚金也」。
+    summary_en: 'Reappearance of Chapter 4''s Grand Secretary Dong Gao at the head of Chapter 61 (*Rank*): whereas
+      Chapter 4 analyzed Wu Huo supporting drained spring Tu, here Ren Tieqiao highlights Geng Jin as its defining
+      clarity.'
   DTS·61·02:
     who_zh: 刘中堂（刘墉，《地位》篇点题复现：天然清气在丙火）
     who_en: 'Grand Secretary Liu Yong (Chapter 61 distillment: natural clarity in Bing Huo)'
-    summary_zh: 与卷二《真神》`25·01` 同盘重见：作为台阁宰辅第二例抽出，一句话点出寒湿春土之「天然清气在丙火也」。
-    summary_en: 'Reappearance of DTS·25·01 as Chapter 61''s second grand-secretary exemplar, distilling the chart''s
-      cabinet stature into a single line: ''its natural clarity lies in Bing Huo.'''
+    summary_zh: 与卷二《真神》篇刘中堂造同盘重见：作为台阁宰辅第二例抽出，一句话点出寒湿春土之「天然清气在丙火也」。
+    summary_en: 'Reappearance of Chapter 25''s Grand Secretary Liu Yong as Chapter 61''s second cabinet exemplar,
+      distilling his stature into a single line: ''its natural clarity lies in Bing Huo.'''
   DTS·61·03:
     who_zh: 铁尚书（铁保，《地位》篇点题复现：天然清气在乙木）
     who_en: 'Minister Tiebao (Chapter 61 distillment: natural clarity in Yi Mu)'
-    summary_zh: 与卷二《真神》`25·02`（铁制军造）同盘重见：由总督入为尚书，点出化杀生身之「天然清气在乙木也」。
-    summary_en: 'Reappearance of DTS·25·02 (titled Governor-General Tie there, Minister Tie here), summarizing his
-      vice-regal and ministerial rank: ''its natural clarity lies in Yi Mu.'''
+    summary_zh: 与卷二《真神》篇铁制军造同盘重见：由总督入为尚书，点出化杀生身之「天然清气在乙木也」。
+    summary_en: 'Reappearance of Chapter 25''s Governor-General Tie Bao (styled Minister Tie here), summarizing
+      his vice-regal and ministerial rank: ''its natural clarity lies in Yi Mu.'''
   DTS·61·04:
-    who_zh: 秦侍郎（秦承恩，《地位》篇揭晓 `09·03` 命主姓名：天然清气在丁火）
-    who_en: Vice Minister Qin Cheng'en (revealing the name behind anonymous chart DTS·09·03)
-    summary_zh: 与卷一《干支总论》`09·03` 同盘重见：前篇未署姓名（仅言少年科甲、仕至封疆），此处揭晓即秦侍郎造，「天然清气在丁火也」。
-    summary_en: Reappearance of anonymous provincial-governor chart DTS·09·03, identifying the subject as Vice Minister
-      Qin and pinpointing Ding Huo as the chart's defining clarity.
+    who_zh: 秦侍郎（秦承恩，《地位》篇揭晓《干支总论》封疆造命主姓名：天然清气在丁火）
+    who_en: Vice Minister Qin Cheng'en (revealing the name behind Chapter 9's anonymous governor chart)
+    summary_zh: 与卷一《干支总论》篇庚申日封疆造同盘重见：前篇未署姓名（仅言少年科甲、仕至封疆），此处揭晓即秦侍郎造，「天然清气在丁火也」。
+    summary_en: Reappearance of Chapter 9's anonymous provincial-governor chart, identifying the subject as Vice
+      Minister Qin and pinpointing Ding Huo as the chart's defining clarity.
   DTS·61·13:
-    who_zh: 子辰拱印登进士、因「子未破印」老于教职之官（与 51·14 同盘）
-    who_en: A jinshi capped in academic office by Zi-Wei seal damage (same chart as DTS·51·14)
-    summary_zh: 与卷四《反局》`51·14` 同盘重见：皆记季春甲子东北水木运登进士第，因日时子未相穿破印而仕途受阻、终老教职。
-    summary_en: 'Reappearance of DTS·51·14 in Chapter 61, confirming the same biography from a rank-ceiling angle:
-      northeastern Shui-Mu Dayun won the jinshi, while Zi-Wei harm kept him in teaching office.'
+    who_zh: 子辰拱印登进士、因「子未破印」老于教职之官（与《反局》篇同盘）
+    who_en: A jinshi capped in academic office by Zi-Wei seal damage (same chart as in Chapter 51)
+    summary_zh: 与卷四《反局》篇甲子日进士造同盘重见：皆记季春甲子东北水木运登进士第，因日时子未相穿破印而仕途受阻、终老教职。
+    summary_en: 'Reappearance of Chapter 51''s Jia-Zi jinshi chart in Chapter 61, confirming the same biography
+      from a rank-ceiling angle: northeastern Shui-Mu Dayun won the jinshi, while Zi-Wei harm kept him in teaching
+      office.'
   DTS·62·05:
     who_zh: 辛卯年甲午月生、逢「庚运丙寅年」岁克用神病亡之人
     who_en: A man born in Xin-Mao / Jia-Wu killed when Bing-Yin year struck his Geng Dayun
@@ -706,13 +722,13 @@ groups:
   tag_zh: 中间为任铁樵自造：左盘仅年支巳换丑官至知府，右盘同日早两时辰皆受六弟拖累
   tag_en: 'Center: Ren Tieqiao''s chart — left swaps Si for Chou (a prefect); right is born two hours earlier (same
     sibling ruin)'
-  note_zh: 左盘（21·12）与任铁樵自造（21·13）七字全同，仅年支巳火换丑湿土：丑能晦火养金蓄水，使戊癸合而不化，仕至知府；任氏自造坐巳火则戊癸合而化火助劫，卯运遭骨肉之变倾家荡产，遂潜心命理。右盘（38·02）则与任氏同年同月同日生（寅时
+  note_zh: 左盘知府造与中间任铁樵自造七字全同，仅年支巳火换丑湿土：丑能晦火养金蓄水，使戊癸合而不化，仕至知府；任氏自造坐巳火则戊癸合而化火助劫，卯运遭骨肉之变倾家荡产，遂潜心命理。右盘则与任氏同年同月同日生（寅时
     vs 辰时），两造皆羊刃当权、戊癸化火，原书特记两人同样各有六弟、皆因手足拖累破家。
-  note_en: 'Left (`21·12`) matches seven of eight characters with Ren Tieqiao (`21·13`), swapping only `Si` for
-    damp `Chou` at the year branch so `Wu-Gui` binds without transforming into excess `Huo`—reaching prefect. Right
-    (`38·02`) was born two hours earlier on the exact same day (`Geng-Yin` vs. `Ren-Chen` hour): both charts undergo
-    `Wu-Gui` fire transformation under peak `Wu` *Yangren*, and Ren notes that both men had six brothers who ruined
-    their family estates.'
+  note_en: 'The left chart (a prefect) matches seven of eight characters with Ren Tieqiao''s center chart, swapping
+    only `Si` for damp `Chou` at the year branch so `Wu-Gui` binds without transforming into excess `Huo`. The right
+    chart was born two hours earlier on the exact same day (`Geng-Yin` vs. `Ren-Chen` hour): both undergo `Wu-Gui`
+    fire transformation under peak `Wu` *Yangren*, and Ren notes that both men had six brothers who ruined their
+    family estates.'
   quotes:
   - chart: DTS·21·13
     text: 此鐵樵自造、亦長夏天、與前造只換一丑字、天淵之隔矣
@@ -753,9 +769,9 @@ groups:
   tag_en: Straddling the hour boundary · Elder twin (Wu-Yin) passed juren in Geng-Chen; younger twin (Ji-Mao) later
     in Ji-Hai
   note_zh: 原书紧接上例记录的第二对双胞胎：兄生寅时得寅中甲木「藤萝系甲」暗助，庚辰年先中乡榜；弟落入卯时（时柱随五鼠遁由戊寅变己卯），原批认为纯卯不及寅中藏甲有力，迟至己亥年印星生拱才中乡榜。
-  note_en: 'Recorded immediately after `60·12`: the elder twin born in `Wu-Yin` hour drew on hidden `Jia` inside
-    `Yin` (''vine clinging to tall timber'') to pass the provincial *juren* exam in a `Geng-Chen` year, whereas
-    his twin brother born minutes later in `Ji-Mao` hour succeeded years later in a `Ji-Hai` year.'
+  note_en: 'Recorded immediately after the same-hour twin *jinshi* pair: the elder twin born in `Wu-Yin` hour drew
+    on hidden `Jia` inside `Yin` (''vine clinging to tall timber'') to pass the provincial *juren* exam in a `Geng-Chen`
+    year, whereas his twin brother born minutes later in `Ji-Mao` hour succeeded years later in a `Ji-Hai` year.'
   quotes:
   - chart: DTS·60·13
     text: 同胞雙生、其弟生卯時、雖亦得祿、不及寅中甲木有力而藏之爲美、故遲至己亥年、印星生拱、始中鄉榜也
@@ -829,12 +845,13 @@ groups:
   - DTS·09·03
   - DTS·61·04
   said: 名臣重见 · 揭晓秦侍郎姓名
-  said_en: Grandee revisited · Identifying anonymous DTS·09·03 as Vice Minister Qin
+  said_en: Grandee revisited · Identifying Chapter 9's anonymous governor as Vice Minister Qin
   tag_zh: 《干支总论》匿名封疆大吏造 ↔ 《地位》揭晓即「秦侍郎造，天然清气在丁火」
   tag_en: Anonymous governor chart in Ch. 9 revealed in Ch. 61 as Vice Minister Qin ('natural clarity in Ding Huo')
-  note_zh: 单读卷一 `09·03` 只知是一位「少年科甲、仕至封疆」的显宦（书中拿来与 `09·04` 卯酉冲破根对照）；读到卷四 `61·04` 才知此造正是秦侍郎（秦承恩）。
-  note_en: Read alone in Chapter 9, `09·03` is an unnamed high provincial official paired against `09·04`; Chapter
-    61 reveals his identity as Vice Minister Qin and singles out `Ding` *Huo* as his chart's defining clarity.
+  note_zh: 单读卷一《干支总论》只知是一位「少年科甲、仕至封疆」的显宦（书中拿来与下一例卯酉冲破根对照）；读到卷四《地位》篇才知此造正是秦侍郎（秦承恩）。
+  note_en: Read alone in Chapter 9, the first chart is an unnamed high provincial official contrasted against an
+    uprooted `Mao-You` clash chart; Chapter 61 reveals his identity as Vice Minister Qin and singles out `Ding`
+    *Huo* as his chart's defining clarity.
   quotes:
   - chart: DTS·61·04
     text: 此秦侍郎造、天然清氣在丁火也
@@ -852,7 +869,7 @@ groups:
   tag_zh: 四柱全同 `壬戌 壬子 甲子 戊辰` · 《形象》记仕至侍郎，《反局》记仕至尚书
   tag_en: Identical Ren-Xu Ren-Zi Jia-Zi Wu-Chen pillars · Recorded at vice-minister rank in Ch. 10 and minister
     rank in Ch. 51
-  note_zh: 两处论理一致，皆重年支戌之带火燥土为戊土砥柱之根；《形象》篇记「早入翰苑，仕至侍郎」，《反局》篇与 `51·01` 坐寅造对举时记「仕至尚书」，反映同一命主仕途晋升后的记述。
+  note_zh: 两处论理一致，皆重年支戌之带火燥土为戊土砥柱之根；《形象》篇记「早入翰苑，仕至侍郎」，《反局》篇与前例甲寅日坐禄造对举时记「仕至尚书」，反映同一命主仕途晋升后的记述。
   note_en: Both entries credit fire-bearing `Xu` earth with anchoring `Wu` *Tu* against surging winter `Shui`; Chapter
     10 records the subject as a Hanlin scholar who reached vice minister, while Chapter 51 records his later rank
     of cabinet minister.
@@ -962,9 +979,9 @@ groups:
   tag_en: Exact same eight characters (`Yin` ↔ `Shen` swapped between year and day) · High judicial command vs.
     stalled juren
   note_zh: 原书唯一当场点破的「同字换位」实验：前造 `丙申` 日坐申金紧连时柱 `壬辰`，泄火生金拱水一气贯通；后造申金换到年支 `丙申`，被月日比劫阻隔，接不上时上壬水之气，遂成天渊之隔。
-  note_en: 'The book''s explicit slot-permutation pair: in `58·27` (`Bing-Shen` day), `Shen` *Jin* sits adjacent
-    to `Ren-Chen` hour to channel summer *Huo* into *Shui*; swapping `Shen` to the year pillar (`58·28`) isolates
-    metal behind rival *Huo* pillars so it can no longer feed `Ren` *Shui*.'
+  note_en: 'The book''s explicit slot-permutation pair: in the first chart (`Bing-Shen` day), `Shen` *Jin* sits
+    adjacent to `Ren-Chen` hour to channel summer *Huo* into *Shui*; swapping `Shen` to the year pillar in the second
+    chart isolates metal behind rival *Huo* pillars so it can no longer feed `Ren` *Shui*.'
   quotes:
   - chart: DTS·58·28
     text: 此與前八字皆同、前則坐下申金、生拱壬水有情、此則申在年支、遠隔又被比刦所奪
@@ -1024,9 +1041,9 @@ groups:
   tag_zh: 天干皆四戊、两午夹日 · `戌` 换 `申` 引通土气生水，由孤贫变同年入学登科
   tag_en: Four `Wu` stems over dual `Wu` branches · Introducing `Shen` Jin opens a Tu → Jin → Shui outlet
   note_zh: 前造 `戊子 戊午 戊戌 戊午` 燥土无金泄秀、子水孤立被冲；后造 `戊申 戊午 戊子 戊午` 换入一 `申` 字，旺土之气得以泄入申金再生子水，戊辰年暗会申子辰水局连捷乡榜。
-  note_en: In `09·08` (`Wu-Zi Wu-Wu Wu-Xu Wu-Wu`), dry earth lacks a metal outlet so `Zi` *Shui* stands besieged;
-    replacing `Xu` with `Shen` (`09·09`) lets `Wu` *Tu* drain into `Shen` *Jin* to feed `Zi` *Shui*, winning county
-    and provincial degrees in the same `Wu-Chen` year.
+  note_en: In the first chart (`Wu-Zi Wu-Wu Wu-Xu Wu-Wu`), dry earth lacks a metal outlet so `Zi` *Shui* stands
+    besieged; replacing `Xu` with `Shen` in the second chart lets `Wu` *Tu* drain into `Shen` *Jin* to feed `Zi`
+    *Shui*, winning county and provincial degrees in the same `Wu-Chen` year.
   quotes:
   - chart: DTS·09·09
     text: 此與前造祇換一申字、而天干之氣下降、地支之水有源
@@ -1063,10 +1080,11 @@ groups:
   tag_zh: 八个字 100% 相同、仅年月 `丙子 ↔ 己亥` 互换 · 入翰林青云直上 vs 卖妻为僧冻饿死
   tag_en: Exact same four pillars with only year and month swapped (`Bing-Zi Ji-Hai` vs. `Ji-Hai Bing-Zi`) · Hanlin
     academician vs. destitute monk
-  note_zh: 程序跨篇检出的极佳样本：两盘日时皆为 `乙丑 壬午`，年月同用 `丙子` 与 `己亥`。`06·02` 丙在年、己在月（亥月木火进气、己土隔水卫火、东南运入翰林）；`09·16` 己在年、丙在月（子月壬水近克丙火、西北寒运冻饿而死）。
+  note_zh: 程序跨篇检出的极佳样本：两盘日时皆为 `乙丑 壬午`，年月同用 `丙子` 与 `己亥`。《配合》篇翰林造丙在年、己在月（亥月木火进气、己土隔水卫火、东南运入翰林）；《干支总论》贫亡造己在年、丙在月（子月壬水近克丙火、西北寒运冻饿而死）。
   note_en: 'Discovered across Chapters 6 and 9: identical `Yi-Chou Ren-Wu` day and hour, with `Bing-Zi` and `Ji-Hai`
-    simply swapping year and month. In `06·02`, `Ji` shields `Bing` from `Ren` and southeastern *Dayun* lead to
-    the Hanlin Academy; in `09·16`, exposed `Bing-Zi` in midwinter plus northwestern *Dayun* end in utter destitution.'
+    simply swapping year and month. In Chapter 6''s chart, `Ji` shields `Bing` from `Ren` and southeastern *Dayun*
+    lead to the Hanlin Academy; in Chapter 9''s chart, exposed `Bing-Zi` in midwinter plus northwestern *Dayun*
+    end in utter destitution.'
   quotes: []
 - id: REL·HAIR·08
   section: hair
@@ -1122,9 +1140,9 @@ groups:
   tag_en: Identical `You Si Wu Chen` branches · Exposed `Xin` stalls later, while hidden `Xin` meets timely `Xin-Chou`
     Dayun into the Hanlin Academy
   note_zh: 两造地支一字不差，皆以辛金泄火土为用：后造月干少一辛字（换丁酉、乙巳），原局确不及前造，却胜在中年恰走辛丑湿土生金大运，逢丁丑年会金局发甲入词林。
-  note_en: Sharing all four branches (`You Si Wu Chen`), `22·27` lacks the overt `Xin` stem of `22·26` and has a
-    weaker natal form, yet hits `Xin-Chou` *Dayun* in a `Ding-Chou` year to complete the *Jin* triad into the Hanlin
-    Academy.
+  note_en: Sharing all four branches (`You Si Wu Chen`), the second chart lacks the overt `Xin` stem of the first
+    and has a weaker natal form, yet hits `Xin-Chou` *Dayun* in a `Ding-Chou` year to complete the *Jin* triad into
+    the Hanlin Academy.
   quotes:
   - chart: DTS·22·27
     text: 此與前造只換一辛字、據八字不及前造、而運途却勝于前、亦以辛金爲用
@@ -1142,9 +1160,9 @@ groups:
   tag_en: Walking the exact same 30 years of northern Shui Dayun · Dry `Wei·Wu` provokes fatal fireclash vs. damp
     `Chou·Chen` anchors steady prosperity
   note_zh: 《燥湿》篇的对照实验：两造大运完全一致，前造支全巳午未燥烈，行北方水运激火亡身；后造仅将年日两支换作丑、辰湿土晦火蓄水，同样三十年水运反大获顺遂。
-  note_en: 'Both charts walk the exact same *Dayun*: in `30·03`, scorching `Si-Wu-Wei` clashes fatally with incoming
-    northern *Shui* *Dayun*; swapping only `Wei` and `Wu` for damp `Chou` and `Chen` (`30·04`) absorbs the heat
-    and makes thirty years of northern *Shui* *Dayun* prosperous.'
+  note_en: 'Both charts walk the exact same *Dayun*: in the first chart, scorching `Si-Wu-Wei` clashes fatally with
+    incoming northern *Shui* *Dayun*; swapping only `Wei` and `Wu` for damp `Chou` and `Chen` in the second absorbs
+    the heat and makes thirty years of northern *Shui* *Dayun* prosperous.'
   quotes:
   - chart: DTS·30·04
     text: 此與前造只換辰丑二字、丑乃北方溼土、晦火蓄水、癸水通根而載丑、辰亦溼土、又是木之餘氣、日元足以盤根
@@ -1182,9 +1200,9 @@ groups:
   tag_en: Earth-smothered Xin-Chou charts (`Chen` ↔ `Xu`) · Both gain office only in Jin-Shui Dayun and fall when
     Ren Dayun stirs Mu
   note_zh: 两造皆为辛丑日被重土埋金（母慈灭子）：前造初行火土破败、中行庚申辛酉起家捐官；后造初行亥子丑金水出身富贵加捐，两人同在交入壬运引动水木犯土母之性时犯事落职。
-  note_en: 'Both `Xin-Chou` charts suffer from overwhelming *Tu* (''excess mother smothering the child''): `51·10`
-    recovers in midlife `Geng-Shen` / `Xin-You` *Dayun* while `51·11` starts rich in early northern *Jin-Shui* *Dayun*,
-    and both lose office upon hitting `Ren` *Dayun*.'
+  note_en: 'Both `Xin-Chou` charts suffer from overwhelming *Tu* (''excess mother smothering the child''): the first
+    recovers in midlife `Geng-Shen` / `Xin-You` *Dayun* while the second starts rich in early northern *Jin-Shui*
+    *Dayun*, and both lose office upon hitting `Ren` *Dayun*.'
   quotes:
   - chart: DTS·51·11
     text: 此與前只換一戌字、因初運己亥庚子辛丑金水、丑土養金、出身富貴、辛運加捐、一交壬運、水木齊來、犯母之性
@@ -1201,10 +1219,10 @@ groups:
   tag_zh: 八个字完全相同（戊、庚、壬、甲 + 三申一辰）· 幼未读书发财十余万 vs 读书六十年不博一衿
   tag_en: Exact same eight characters (`Wu, Geng, Ren, Jia` + three `Shen`, one `Chen`) · Unschooled tycoon vs.
     60-year degree-less tutor
-  note_zh: 极具冲击力的跨篇同字换位盘：`27·01` 为庚辰日生申月透壬泄秀，行北方水运顺势吐秀发财十余万；`60·21` 同样八字排成壬申日生申月，变成金水过寒无火暖神，再走西北金水运反而读书六十年不获一衿、训蒙终身。
+  note_zh: 极具冲击力的跨篇同字换位盘：《刚柔》篇巨富造为庚辰日生申月透壬泄秀，行北方水运顺势吐秀发财十余万；《出身》篇训蒙造把同样八字排成壬申日生申月，变成金水过寒无火暖神，再走西北金水运反而读书六十年不获一衿、训蒙终身。
   note_en: 'Both charts contain the exact same eight characters (`Wu, Geng, Ren, Jia` over `Shen, Shen, Shen, Chen`):
-    arranged as `Geng-Chen` day (`27·01`), northern *Shui* *Dayun* vent peak metal into a 100,000-tael fortune;
-    arranged as `Ren-Shen` day (`60·21`), those same northern *Jin-Shui* *Dayun* freeze a fireless chart through
+    arranged as `Geng-Chen` day in Chapter 27, northern *Shui* *Dayun* vent peak metal into a 100,000-tael fortune;
+    arranged as `Ren-Shen` day in Chapter 60, those same northern *Jin-Shui* *Dayun* freeze a fireless chart through
     sixty years of fruitless exam attempts.'
   quotes: []
 - id: REL·HAIR·15
@@ -1222,8 +1240,8 @@ groups:
     disease-free patriarch (Ch. 59)
   note_zh: 两盘由完全相同的四柱（`戊寅`、`庚午` 与两柱 `甲寅`）变换次序组成：一为寅月甲寅日借午时泄木生戊，一为午月戊寅日借当令午火化五木生身，两造皆以午火为枢纽而同享富贵。
   note_en: 'Composed of the exact same four pillars (`Wu-Yin`, `Geng-Wu`, and two `Jia-Yin`) in different positions:
-    whether `Jia-Yin` day in `Yin` month (`55·01`) or `Wu-Yin` day in `Wu` month (`59·02`), `Wu` *Huo* bridges dominant
-    *Mu* into `Wu` *Tu* for high rank and longevity.'
+    whether `Jia-Yin` day in `Yin` month (Chapter 55) or `Wu-Yin` day in `Wu` month (Chapter 59), `Wu` *Huo* bridges
+    dominant *Mu* into `Wu` *Tu* for high rank and longevity.'
   quotes: []
 - id: REL·HAIR·16
   section: hair
@@ -1257,9 +1275,9 @@ groups:
   tag_en: Both `Geng-Shen` day in `Yin` month · Superior chart stalls in backward northwestern Dayun vs. rougher
     chart reaches commissioner in southeastern Dayun
   note_zh: 全书「命好不如运好」纲领例：前造财滋弱杀原局本优，只因己酉阴年生逆行西北金水夺财困杀，中举后困顿早逝；后造比劫叠透原局不及，却因丙申阳年生顺行东南木火助杀，官至藩臬。
-  note_en: 'Ren Tieqiao''s programmatic pair for *Dayun* priority: `21·01` has a cleaner natal structure (`Bing`
-    *Qisha* fed by `Yin` *Mu*), yet Yin-year backward northwestern *Dayun* starve it; `21·02` has heavy rival metal,
-    yet Yang-year forward southeastern *Dayun* carry him to provincial commissioner.'
+  note_en: 'Ren Tieqiao''s flagship pair for *Dayun* priority: the first chart has a cleaner natal structure (`Bing`
+    *Qisha* fed by `Yin` *Mu*), yet Yin-year backward northwestern *Dayun* starve it; the second has heavy rival
+    metal, yet Yang-year forward southeastern *Dayun* carry him to provincial commissioner.'
   quotes:
   - chart: DTS·21·02
     text: 若以八字觀之、此造不及前造、只因前造運行西北、此造運走東南、富貴雖定干格局、窮通全在運限、所以命好不如運好
@@ -1278,12 +1296,11 @@ groups:
   tag_zh: 《女命章》收官三连环 · 前两阳女佳局逆运早逝，后一阴女次局顺行南运帮夫兴家
   tag_en: Closing trio of Ch. 40 · Two pure Yang-year female charts cut short by backward Dayun vs. one rougher
     Yin-year chart thriving in forward Huo Dayun
-  note_zh: 任氏先并论 `40·27`（金水清秀逆行火运十九岁夭）与 `40·28`（寅月乙卯己卯木火通明逆行水运早亡），叹若换男命顺行皆大吉；随即举同为寅月乙卯日己卯时的阴女 `40·29`，原局丁壬化木本逊于
-    `40·28`，却因顺行南方火地帮夫兴家，总结「命好不如运好，男女皆然也」。
-  note_en: Ren pairs `40·27` and `40·28`—two refined Yang-year female charts undone by backward *Dayun*—noting both
-    would have flourished had their *Dayun* run forward, then immediately presents `40·29` (sharing `Yin` month,
-    `Yi-Mao` day, `Ji-Mao` hour with `40·28` in an inferior natal chart), whose Yin-year forward southern *Huo*
-    *Dayun* brought lasting family prosperity.
+  note_zh: 任氏先并论前两例阳女（一为金水清秀逆行火运十九岁夭，一为寅月乙卯己卯木火通明逆行水运早亡），叹若换男命顺行皆大吉；随即举同为寅月乙卯日己卯时的第三例阴女，原局丁壬化木本逊于中盘，却因顺行南方火地帮夫兴家，总结「命好不如运好，男女皆然也」。
+  note_en: Ren pairs two refined Yang-year female charts undone by backward *Dayun*—noting both would have flourished
+    had their *Dayun* run forward—then immediately presents a third Yin-year woman sharing `Yin` month, `Yi-Mao`
+    day, and `Ji-Mao` hour in an inferior natal chart, whose forward southern *Huo* *Dayun* brought lasting family
+    prosperity.
   quotes:
   - chart: DTS·40·28
     text: 設使兩造運皆順行、不特壽長、若男造名利兩全、女造則夫榮子貴也
@@ -1305,8 +1322,8 @@ groups:
   note_zh: 《岁运》篇「何为战」下精妙的对照实验：两造皆生辛卯年甲午月，大运同为 `癸巳 → 壬辰 → 辛卯 → 庚寅`，同在第四步庚运遇丙寅流年（岁克运）。前造丙火刃旺喜庚财，庚被丙克而病亡；后造乙木夏泄忌庚官，忌神被丙克去而入泮。
   note_en: 'Placed side by side under ''What is conflict between annual pillar and *Dayun*?'' in Chapter 62: both
     born in `Xin-Mao` year, `Jia-Wu` month and walking the exact same *Dayun* into `Geng` *Dayun* / `Bing-Yin` year.
-    Because `62·05` needed `Geng` *Caixing*, `Bing` striking `Geng` killed him; because `62·06` feared `Geng` *Guansha*,
-    the exact same annual clash cleared his obstacle and admitted him to the academy.'
+    Because the first chart needed `Geng` *Caixing*, `Bing` striking `Geng` killed him; because the second feared
+    `Geng` *Guansha*, the exact same annual clash cleared his obstacle and admitted him to the academy.'
   quotes:
   - chart: DTS·62·05
     text: 庚運丙寅年剋妻、庚坐寅支截脚、丙寅歲剋運、又庚絕丙生、局中無制化之神、于甲午月木從火勢、凶禍連綿、得疾而亡
@@ -1326,9 +1343,9 @@ groups:
   tag_en: Both autumn `Ren-Shen` day · Pure chain under cold northwestern Dayun fails for 60 years vs. turbid chart
     under warm southern Dayun wins jinshi
   note_zh: 前造杀印身食连珠相生、学问过人，因无火且顺走西北金水寒运，读书六十年不博一衿；后造官杀虚浮远逊前造，因逆走南方火土暖运而科甲光亨。
-  note_en: '`60·21` displays an unbroken `Wu → Geng → Ren → Jia` chain and deep scholarship, yet lacks *Huo* and
-    runs into cold *Jin-Shui* *Dayun* for sixty fruitless years; `60·22` is far cruder natally, yet backward southern
-    *Huo-Tu* *Dayun* supply warmth for consecutive exam degrees.'
+  note_en: The first chart displays an unbroken `Wu → Geng → Ren → Jia` chain and deep scholarship, yet lacks *Huo*
+    and runs into cold *Jin-Shui* *Dayun* for sixty fruitless years; the second is far cruder natally, yet backward
+    southern *Huo-Tu* *Dayun* supply warmth for consecutive exam degrees.
   quotes:
   - chart: DTS·60·22
     text: 此造官殺並透無根、金水大旺、太不及前造之純粹也
@@ -1350,10 +1367,10 @@ groups:
   tag_zh: 《伤官》五造同属「伤官用劫格」· 前三造得印比顺运仕至州牧太守，后两造走西北背运削发败家
   tag_en: Five consecutive 'Shangguan using Bijie' charts in Ch. 22 · First three prosper with supportive Dayun;
     last two fail in hostile northwestern Dayun
-  note_zh: 任氏在《伤官用劫格》连列五盘并在段末总结：五造同样用比劫帮身止泄，前三造（`22·09..11`）得火土或土金印比运相助而名利两全，后两造（`22·12..13`）一路西北金水泄耗背运而削发为僧、不成家室。
+  note_zh: 任氏在《伤官用劫格》连列五盘并在段末总结：五造同样用比劫帮身止泄，前三造得火土或土金印比运相助而名利两全，后两造一路西北金水泄耗背运而削发为僧、不成家室。
   note_en: 'Ren groups five ''Shangguan using *Bijie*'' charts under one subheading and appends a joint verdict:
-    the first three (`22·09..11`) receive *Yinxiao*/*Bijie* support in *Dayun* and reach magistracies or prefectures,
-    while the last two (`22·12..13`) run into draining northwestern *Jin-Shui* *Dayun* and end in ruin.'
+    the first three receive *Yinxiao*/*Bijie* support in *Dayun* and reach magistracies or prefectures, while the
+    last two run into draining northwestern *Jin-Shui* *Dayun* and end in ruin.'
   quotes:
   - chart: DTS·22·13
     text: 此亦傷官用刦、嫌其辰爲溼土、生金拱水、未足幫身、更嫌運走西北金水之地、以致一敗如灰、不成家室
@@ -1366,14 +1383,15 @@ groups:
   - DTS·23·01
   - DTS·23·03
   said: 隔一例回指 · 大同小异
-  said_en: Cross-reference skipping DTS·23·02 · Closely similar
-  tag_zh: 同为 `甲子月 丙寅日`（隔 `23·02` 回指）· 年柱 `癸酉` 官坐财地入翰林 ↔ `癸未` 官坐伤地且子未穿己未破家
-  tag_en: Both `Jia-Zi` month, `Bing-Yin` day (`23·03` refers back past `23·02` to `23·01`) · `Gui-You` enters Hanlin
+  said_en: Cross-reference skipping the middle chart · Closely similar
+  tag_zh: 同为 `甲子月 丙寅日`（隔中间一例回指首例）· 年柱 `癸酉` 官坐财地入翰林 ↔ `癸未` 官坐伤地且子未穿己未破家
+  tag_en: Both `Jia-Zi` month, `Bing-Yin` day (third chart pointing back to the first) · `Gui-You` enters Hanlin
     vs. `Gui-Wei` suffers Zi-Wei harm
-  note_zh: 注意原批「此与前癸酉者大同小异」并非指紧邻的 `23·02`（己亥日），而是隔一例回指开篇 `23·01`（`癸酉 甲子 丙寅 乙未`）：一则癸官坐酉财生扶入词林，一则癸官坐未伤地且子未相穿，金运虽富、交己未运大破。
-  note_en: '`23·03` explicitly points back past `23·02` to `23·01` (''closely similar to the earlier `Gui-You` chart''):
-    in `23·01` `Gui` sits on `You` *Caixing* into the Hanlin Academy, whereas in `23·03` `Gui` sits on `Wei` with
-    `Zi-Wei` harm, thriving in *Jin* *Dayun* before collapsing in `Ji-Wei`.'
+  note_zh: 注意原批「此与前癸酉者大同小异」并非指紧邻的上一例己亥日造，而是隔一例回指本篇首例（`癸酉 甲子 丙寅 乙未`）：一则癸官坐酉财生扶入词林，一则癸官坐未伤地且子未相穿，金运虽富、交己未运大破。
+  note_en: 'The third chart in Chapter 23 explicitly points back past the second chart to the opening `Gui-You`
+    Hanlin chart (''closely similar to the earlier `Gui-You` chart''): in the first chart `Gui` sits on `You` *Caixing*
+    into the Hanlin Academy, whereas here `Gui` sits on `Wei` with `Zi-Wei` harm, thriving in *Jin* *Dayun* before
+    collapsing in `Ji-Wei`.'
   quotes:
   - chart: DTS·23·03
     text: 此與前癸酉者、大同小異、前則官坐財地、此則官坐傷地
@@ -1470,8 +1488,9 @@ groups:
   tag_en: Apparent strength vs. hidden rescue · Strong body-wealth without Mu collapses under Shui clash vs. weak
     wealth-officer rescued in Jin Dayun
   note_zh: 前造身财两旺却无木通关，逢亥子水冲火即亡；后造表面财官休囚，交申酉金运冲去木比反白手创业享寿。
-  note_en: 'Shows why surface strength misleads: `08·12` looks robust in body and wealth yet lacks *Mu* to buffer
-    *Shui* clashes, while `08·13` looks depleted yet thrives once western *Jin* *Dayun* clear excessive *Mu*.'
+  note_en: 'Shows why surface strength misleads: the first chart looks robust in body and wealth yet lacks *Mu*
+    to buffer *Shui* clashes, while the second looks depleted yet thrives once western *Jin* *Dayun* clear excessive
+    *Mu*.'
   quotes:
   - chart: DTS·08·13
     text: 前造身財並旺、反遭破敗無壽、此則財官休囚、刱業有壽、不知彼則無木、逢水沖則拔、此則有水、遇火刦有救
@@ -1490,7 +1509,7 @@ groups:
     clashing `Mao` (poverty)
   note_zh: 演示天干用神须得地支载辅：前造亥卯相生固丁火之根，后造卯酉逢冲克败丁火之根。
   note_en: 'Illustrates branch support for an exposed stem pivot: `Hai` nourishes `Mao` to anchor `Ding` *Zhengguan*
-    (`09·03`), whereas `You` clashes `Mao` and severs `Ding`''s root (`09·04`).'
+    in the first chart, whereas `You` clashes `Mao` and severs `Ding`''s root in the second.'
   quotes:
   - chart: DTS·09·04
     text: 與前造大同小異、只爲卯酉逢沖、剋敗丁火之根
@@ -1508,8 +1527,8 @@ groups:
   tag_en: Both `Bing` day with `Geng-Yin` hour needing Tu-Jin · Northwestern Tu-Jin Dayun build wealth vs. southeastern
     Mu-Huo Dayun ruin patrimony
   note_zh: 后造丑月财星归库原胜前造，只因一路东南木火助劫之地，祖业破尽、死于广东。
-  note_en: '`09·14` actually stores stronger `Chou` metal-wealth than `09·13`, yet runs southeast through *Mu-Huo*
-    *Dayun* that feed rival *Bijie* rather than northwest through *Tu-Jin*.'
+  note_en: The second chart actually stores stronger `Chou` metal-wealth than the first, yet runs southeast through
+    *Mu-Huo* *Dayun* that feed rival *Bijie* rather than northwest through *Tu-Jin*.
   quotes:
   - chart: DTS·09·14
     text: 若運走西北土金、財業必勝前造、惜一路東南木火之地、祖業破盡
@@ -1524,11 +1543,11 @@ groups:
   said: 两造合观
   said_en: Paired together · Upper/lower harmony vs. conflict
   tag_zh: 《干支总论》上下有情与无情对举 · 食神制杀卫印富贵 ↔ 财食俱遭盖头克夺贫僧冻饿
-  tag_en: Stem-branch synergy vs. mutual sabotage · Coordinated defense brings rank (`09·25`) while capped & clashed
-    outlets end in beggary (`09·26`)
+  tag_en: Stem-branch synergy vs. mutual sabotage · Coordinated defense brings rank while capped & clashed outlets
+    end in beggary
   note_zh: 两造合观以证「上下之情协与不协，富贵贫贱遂判天渊」。
-  note_en: Paired explicitly to contrast stems and branches reinforcing one another (`09·25`) against stems capping
-    and branches clashing every productive outlet (`09·26`).
+  note_en: Paired explicitly to contrast stems and branches reinforcing one another (first chart) against stems
+    capping and branches clashing every productive outlet (second chart).
   quotes:
   - chart: DTS·09·26
     text: 合此兩造觀之、則上下之情協與不協、富貴貧賤、遂判天淵
@@ -1547,7 +1566,7 @@ groups:
     (governor) vs. `Ren-Wu` unrooted under `Wu` Owl (lifelong stall)
   note_zh: 同用壬水食神制丙火七杀，因年支一坐申金长生、一坐午火绝地且时透戊土枭神夺食，遂判高下。
   note_en: 'Both rely on year-stem `Ren` *Shishen* against midsummer `Bing` *Qisha*: sitting on `Shen` gives `Ren`
-    a living metal source (`09·27`), while sitting on `Wu` with hour-stem `Wu` *Tu* cuts off water (`09·28`).'
+    a living metal source (governor), while sitting on `Wu` with hour-stem `Wu` *Tu* cuts off water (lifelong stagnation).'
   quotes:
   - chart: DTS·09·28
     text: 此造與前合觀、大同小異
@@ -1605,8 +1624,8 @@ groups:
   tag_en: Both combine wood directional & triad frames with `Ding` Huo · `Gui` stem dousing `Ding` (destitute) vs.
     clear waterless stems (magistrate past eighty)
   note_zh: 合证方局齐来时，「干头反复（癸水伤丁）」与「全顺得序（干头无水）」之天渊之别。
-  note_en: Paired in Chapter 11 to contrast a wood frame spoiled on the stems by `Gui` extinguishing `Ding` (`11·05`)
-    against an unobstructed `Mu → Huo` outlet (`11·06`).
+  note_en: Paired in Chapter 11 to contrast a wood frame spoiled on the stems by `Gui` extinguishing `Ding` (first
+    chart) against an unobstructed `Mu → Huo` outlet (second chart).
   quotes:
   - chart: DTS·11·06
     text: 由此兩造觀之、干頭反覆與全順得序者、天淵也
@@ -1621,11 +1640,11 @@ groups:
   said: 与前造对照
   said_en: Contrasted with preceding chart
   tag_zh: 《八格》官星清浊与有印无印对举 · 杀印相生大贵 ↔ 官清无印反遭克泄困穷
-  tag_en: Officer clarity vs. seal mediation · Killing-to-seal flow brings high rank (`12·01`) while an unmediated
-    officer drains and overwhelms weak Ding (`12·02`)
+  tag_en: Officer clarity vs. seal mediation · Killing-to-seal flow brings high rank while an unmediated officer
+    overwhelms weak Ding
   note_zh: 后造壬水正官看似比前造清纯，只因无印化官且己丑湿土晦火蓄水，反致困穷。
-  note_en: '`12·02` boasts a cleaner single `Ren` *Zhengguan* than `12·01`, yet lacks *Mu* *Yinxiao* to bridge officer
-    into day stem while damp `Ji-Chou` saps `Ding` *Huo*.'
+  note_en: The second chart boasts a cleaner single `Ren` *Zhengguan* than the first, yet lacks *Mu* *Yinxiao* to
+    bridge officer into day stem while damp `Ji-Chou` saps `Ding` *Huo*.
   quotes:
   - chart: DTS·12·02
     text: 此造以大勢觀之、官星清于彼、何彼則富貴、此則困窮、不知此造無印、官緊剋
@@ -1640,11 +1659,11 @@ groups:
   said: 与前造对照
   said_en: Contrasted with preceding chart · Storage clash fallacy
   tag_zh: 同为丑月甲木用官印 · 辰戌丑未全冲官印两伤无成 ↔ 丑未遥隔不动登科教职
-  tag_en: Both `Chou`-month `Jia` Mu relying on officer-seal · Full four-storage clash ruins both (`12·08`) while
-    unclasped `Chou` wins a juren degree (`12·09`)
+  tag_en: Both `Chou`-month `Jia` Mu relying on officer-seal · Full four-storage clash brings ruin while unclasped
+    `Chou` wins a juren degree
   note_zh: 任氏再次以两造并列驳斥「墓库逢冲必发」之谬：库中官印为用者，冲则根拔，不动方安。
   note_en: 'Second controlled refutation of ''storage branches must be clashed to prosper'': clashing `Chou` uproots
-    the needed metal-water seal in `12·08`, whereas keeping `Chou` quiet succeeds in `12·09`.'
+    the needed metal-water seal in the first chart, whereas keeping `Chou` quiet succeeds in the second.'
   quotes:
   - chart: DTS·12·09
     text: 前則逢沖、官印兩傷、名利無成、此則不動、名成利遂、可知墓庫逢沖必發者、謬也
@@ -1659,8 +1678,7 @@ groups:
   said: 特书两造为后证
   said_en: Paired extremes · Peak dominance vs. total submission
   tag_zh: 《体用》丙火两极对举 · 仲夏烈火旺极宜顺不宜抑 ↔ 孟秋三申弱极从财忌比帮
-  tag_en: Two extremes of `Bing` Huo in Ch. 13 · Peak summer dominance (`13·01`) vs. uprooted autumn submission
-    to Jin (`13·02`)
+  tag_en: Two extremes of `Bing` Huo in Ch. 13 · Peak summer dominance vs. uprooted autumn submission to Jin
   note_zh: 任氏特书两造为证：旺极者不可抑（俗取金水必败），弱极者不可扶（俗取木火必凶）。
   note_en: 'Paired explicitly as a warning against mechanical balancing: extreme summer *Huo* cannot be doused with
     *Jin-Shui*, and uprooted autumn *Huo* across three `Shen` branches cannot be propped up with *Mu-Huo*.'
@@ -1681,8 +1699,9 @@ groups:
   tag_en: Both `Jia-Xu Bing-Yin` spring `Wu` Tu · `Bing-Chen` hour warms soil to high office vs. `Geng-Shen` hour
     chills `Bing` and over-checks transformed Jia
   note_zh: 俗论以为七杀重见喜庚金食神制杀，不知孟春嫩木寒土全赖丙火化杀暖局，杀既化则不宜再见申金泄土绝火。
-  note_en: Folk readings prefer `15·02` for adding `Geng-Shen` to control `Jia` *Qisha*, missing that cold early-spring
-    soil needs `Bing` *Huo* warmth—once `Bing` transforms `Jia`, adding `Shen` chills `Bing` and drains `Wu`.
+  note_en: Folk readings prefer the second chart for adding `Geng-Shen` to control `Jia` *Qisha*, missing that cold
+    early-spring soil needs `Bing` *Huo* warmth—once `Bing` transforms `Jia`, adding `Shen` chills `Bing` and drains
+    `Wu`.
   quotes:
   - chart: DTS·15·02
     text: 勝于前造、不知嫩木寒土、皆喜火、況殺既化、不宜再制
@@ -1697,11 +1716,11 @@ groups:
   said: 与前造对照
   said_en: Contrasted with preceding chart · Day-branch seat
   tag_zh: 同为寅月戊土双甲透杀 · `戊午` 日坐印化杀大贵 ↔ `戊子` 日坐财党杀虽进士而运险
-  tag_en: Both `Yin`-month `Wu` Tu under heavy `Jia` Qisha · Sitting on `Wu` Huo seal (`21·03`) vs. sitting on `Zi`
-    Caixing feeding Qisha (`21·04`)
+  tag_en: Both `Yin`-month `Wu` Tu under heavy `Jia` Qisha · Sitting on `Wu` Huo seal vs. sitting on `Zi` Caixing
+    feeding Qisha
   note_zh: 后造月柱丙寅印坐长生看似胜前造（子午冲印），实则前造日坐午印紧贴化杀，后造日坐子财反去生杀。
-  note_en: '`21·04` looks cleaner because `Bing` sits unclasped on `Yin`, yet sitting on `Zi` *Caixing* channels
-    resources straight to `Jia` *Qisha*, whereas `21·03` sits directly on `Wu` *Huo* *Yinxiao*.'
+  note_en: The second chart looks cleaner because `Bing` sits unclasped on `Yin`, yet sitting on `Zi` *Caixing*
+    channels resources straight to `Jia` *Qisha*, whereas the first chart sits directly on `Wu` *Huo* *Yinxiao*.
   quotes:
   - chart: DTS·21·04
     text: 此造觀格局似勝前造、此則印坐長生、前則印逢財沖、不知前則坐下印綬、七殺皆來生拱、而日主堅固、此則財坐日下、反去生殺
@@ -1719,8 +1738,8 @@ groups:
   tag_en: Seven shared characters in `Hai`-month `Bing` (`Wu` combining `Gui` to leave `Ren`) · `Wu-Wu` year without
     Jin outperforms `Wu-Shen` year
   note_zh: '`戊申 癸亥 丙午 壬辰` 与 `戊午 癸亥 丙戌 壬辰` 仅申换戌（午移年支），无申金党杀生水则去官留杀更清纯。'
-  note_en: 'Comparing `Wu-Shen Gui-Hai Bing-Wu Ren-Chen` (`21·14`) with `Wu-Wu Gui-Hai Bing-Xu Ren-Chen` (`21·15`):
-    removing `Shen` *Jin* keeps winter *Shui* from over-strengthening while keeping `Wu` *Yangren* support.'
+  note_en: 'Comparing `Wu-Shen Gui-Hai Bing-Wu Ren-Chen` with `Wu-Wu Gui-Hai Bing-Xu Ren-Chen`: removing `Shen`
+    *Jin* in the second chart keeps winter *Shui* from over-strengthening while preserving `Wu` *Yangren* support.'
   quotes:
   - chart: DTS·21·15
     text: 更妙無金、稍勝前造
@@ -1738,9 +1757,9 @@ groups:
   tag_en: Born on the exact same `Xin-Mao Wu-Xu Bing-Chen` day · `Ji-Hai` hour arches with `Mao` into Hanlin vs.
     `Ren-Chen` hour stalls at minor office
   note_zh: 两造同日生、同为一杀逢四土重制：亥时藏甲与年支卯暗拱木局卫杀而入词林（惜甲午运不禄），辰时无亥卯之会而仅捐官部属、却无化土丧身之祸。
-  note_en: 'Same day, both featuring four *Tu* elements pressing lone *Shui*: `Ji-Hai` hour (`21·25`) hides `Jia`
-    *Mu* to arch with `Mao` and reach the Hanlin Academy, while `Ren-Chen` hour (`21·26`) lacks that wood arch,
-    stalling in exams but surviving `Jia-Wu` *Dayun*.'
+  note_en: 'Same day, both featuring four *Tu* elements pressing lone *Shui*: `Ji-Hai` hour hides `Jia` *Mu* to
+    arch with `Mao` and reach the Hanlin Academy, while `Ren-Chen` hour lacks that wood arch, stalling in exams
+    but surviving `Jia-Wu` *Dayun*.'
   quotes:
   - chart: DTS·21·26
     text: 此亦一殺逢四制、所不及前造者、無亥卯之會也
@@ -1755,8 +1774,8 @@ groups:
   said: 两造同病合参
   said_en: Paired diagnosis · Both fall in `You` Dayun for lack of Huo
   tag_zh: 两造同为水木伤官独用木神、局中少火 · 一至封疆一至知县，同在交入 `酉` 运冲克木用时获罪落职
-  tag_en: Two Shui-Mu Shangguan officials lacking protective Huo · Governor (`22·14`) and magistrate (`22·15`) both
-    dismissed upon entering `You` Dayun
+  tag_en: Two Shui-Mu Shangguan officials lacking protective Huo · Governor and magistrate both dismissed upon entering
+    `You` Dayun
   note_zh: 任氏将两例水木伤官并列，指出无论官至封疆还是知县，局中无火制金护木，一交酉金旺运冲克用神皆不免詿误落职。
   note_en: 'Paired to isolate a shared structural vulnerability: both spring *Shui-Mu* *Shangguan* charts lack *Huo*
     to check *Jin*, so despite reaching governor and county magistrate respectively, both lose office upon entering
@@ -1775,12 +1794,12 @@ groups:
   said: 大同小异
   said_en: Closely similar · Winter Geng with vs. without a Huo root
   tag_zh: 同为仲冬 `丙子月 庚辰日` · 有寅木载火喜东南暖运至知府 ↔ 无寅木火绝反喜北运忌南运
-  tag_en: Both midwinter `Bing-Zi` month, `Geng-Chen` day · Rooted in `Yin` thrives going southeast (`29·01`) vs.
-    rootless `Bing` thrives in cold Shui and dies going south (`29·02`)
+  tag_en: Both midwinter `Bing-Zi` month, `Geng-Chen` day · Rooted in `Yin` thrives going southeast vs. rootless
+    `Bing` thrives in cold Shui and dies going south
   note_zh: 诠释《寒暖》「寒虽甚，要暖有气；暖无气，反以无暖为美」：有无时支一寅字，令两盘大运喜忌南北完全倒转。
-  note_en: 'Demonstrates Chapter 29''s thermal rule: when winter warmth (`Bing`) has a living `Yin` root (`29·01`),
-    southeastern *Mu-Huo* *Dayun* bring a prefecture; when `Bing` has zero root (`29·02`), pure cold *Jin-Shui*
-    *Dayun* prosper while southern *Huo* *Dayun* prove fatal.'
+  note_en: 'Demonstrates Chapter 29''s thermal rule: when winter warmth (`Bing`) has a living `Yin` root (first
+    chart), southeastern *Mu-Huo* *Dayun* bring a prefecture; when `Bing` has zero root (second chart), pure cold
+    *Jin-Shui* *Dayun* prosper while southern *Huo* *Dayun* prove fatal.'
   quotes:
   - chart: DTS·29·02
     text: 此亦寒金冷水、土凍木凋、與前大同小異、前則有寅木、火有根、此則無寅木、火臨絕、所謂寒甚而暖無氣、反以無暖爲美
@@ -1816,8 +1835,8 @@ groups:
   said: 两类纯清假格并戒
   said_en: Paired warning on deceptive 'two-element clarity' charts
   tag_zh: 《何知章》收尾两夭命并戒 · 三壬三寅木无火神枯早夭 & 三丑一酉寒金冻水愚昧早夭
-  tag_en: Closing pair of Ch. 39 · Cold water-wood without Huo (`39·29`) and frozen earth-metal-water (`39·30`),
-    both mistaken by folk manuals for noble formations
+  tag_en: Closing pair of Ch. 39 · Cold water-wood without Huo and frozen earth-metal-water, both mistaken by folk
+    manuals for noble formations
   note_zh: 两造表面皆「两气双清、三朋得配」，俗书定为名利双全贵格，实则皆因孤寒无阳气生发而早夭。
   note_en: Both charts look like textbook 'pure two-element formations' prized by superficial manuals, yet both
     lack warming vitality and end in early death.
@@ -1835,11 +1854,11 @@ groups:
   said: 与前造比较强弱
   said_en: Paired spring Bing female charts taking Yinxiao as husband
   tag_zh: 同为卯月丙火女命以木印为夫 · 印绶无伤夫登进士享寿 ↔ 卯酉冲损仅赖辰中余木四旬早逝
-  tag_en: Both `Mao`-month `Bing` female charts taking Mu Yinxiao as husband · Unbroken `Mao` root (`40·19`) vs.
-    clashed `Mao-You` relying on residual `Chen` (`40·20`)
+  tag_en: Both `Mao`-month `Bing` female charts taking Mu Yinxiao as husband · Unbroken `Mao` root vs. clashed `Mao-You`
+    relying on residual `Chen`
   note_zh: 比较同格女命中夫星（印绶）根气完全与受损之分：两造皆在丙午运护木荣夫受封，后造因木根浅薄交戊申运早逝。
-  note_en: Both women prosper in `Bing-Wu` *Dayun* when *Huo* protects their *Mu* husband-star, but `40·20`'s `Mao-You`
-    clash leaves only residual wood in `Chen`, cutting her life short in `Wu-Shen` *Dayun*.
+  note_en: Both women prosper in `Bing-Wu` *Dayun* when *Huo* protects their *Mu* husband-star, but the second chart's
+    `Mao-You` clash leaves only residual wood in `Chen`, cutting her life short in `Wu-Shen` *Dayun*.
   quotes:
   - chart: DTS·40·20
     text: 較之前造更弱、亦以印星爲夫
@@ -1854,11 +1873,11 @@ groups:
   said: 小儿过旺过衰对举
   said_en: Contrasted childhood charts · Excess officer vs. exhausted officer
   tag_zh: 《小儿》财官太过与不及对举 · 财多官旺身弱壬运夭折 ↔ 火炎冲破丑库财绝官休难守业
-  tag_en: Opening pair of Ch. 41 (*Children*) · Unrooted `Bing` overwhelmed by Jin-Shui (`41·01`) vs. parched `Bing-Yin`
-    shattering faint Jin-Shui roots (`41·02`)
+  tag_en: Opening pair of Ch. 41 (*Children*) · Unrooted `Bing` overwhelmed by Jin-Shui vs. parched `Bing-Yin` shattering
+    faint Jin-Shui roots
   note_zh: 一例死于财官太旺克身，一例败于火土熯乾、丑未冲拔财官微根。
-  note_en: 'Contrasts two opposite imbalances in summer `Bing` charts: `41·01` perishes young under overwhelming
-    *Caixing* and *Guansha*, while `41·02` burns out its last *Jin-Shui* roots and squanders family property.'
+  note_en: 'Contrasts two opposite imbalances in summer `Bing` charts: the first perishes young under overwhelming
+    *Caixing* and *Guansha*, while the second burns out its last *Jin-Shui* roots and squanders family property.'
   quotes:
   - chart: DTS·41·02
     text: 殊不知前則財多身弱、以官作殺、此則財絕官休、恐難厚享
@@ -1874,10 +1893,11 @@ groups:
   said_en: Same Jia-Ji transformation · Favorable vs. headwind Dayun
   tag_zh: 同为 `甲辰日 己巳时` 甲己真化土格 · 走火土金顺运入翰林至藩臬 ↔ 早走水木背运仅仕至知州
   tag_en: Both `Jia-Chen` day, `Ji-Si` hour in true Tu transformation · Southern Huo-Tu Dayun reach commissioner
-    (`47·01`) vs. northeastern Shui-Mu Dayun cap at magistrate (`47·02`)
+    vs. northeastern Shui-Mu Dayun cap at magistrate
   note_zh: 后造生戌月土旺制壬，化神本比前造申月更真，只因早行东北水木克土背运，直至丑运会金泄秀方登进士任州牧。
-  note_en: '`47·02` is born in `Xu` month with an even purer *Tu* transformation than `47·01`, yet early northeastern
-    *Shui-Mu* *Dayun* work against *Tu*, capping him at department magistrate rather than provincial commissioner.'
+  note_en: The second chart is born in `Xu` month with an even purer *Tu* transformation than the first, yet early
+    northeastern *Shui-Mu* *Dayun* work against *Tu*, capping him at department magistrate rather than provincial
+    commissioner.
   quotes:
   - chart: DTS·47·02
     text: 合神更眞、化氣有餘、惜運走東北水木之地、功名仕路、不及前造
@@ -1893,10 +1913,10 @@ groups:
   said_en: Shui-Mu child-following pair · Transformed rival vs. unrestrained rival
   tag_zh: 同为春月 `癸卯日 丙辰时` 水木从儿 · 丁合壬化木生丙至封疆 ↔ 月透癸劫争财无合稍逊
   tag_en: Both spring `Gui-Mao` day, `Bing-Chen` hour in child-following form · `Ding-Ren` wood fusion feeds `Bing`
-    to governor (`50·01`) vs. unchecked `Gui` rival (`50·02`)
+    to governor vs. unchecked `Gui` rival
   note_zh: 两造仅差月干丁壬合化与癸水孤露争财，遂分封疆大吏与寻常科第高下。
-  note_en: Both channel `Gui` *Shui* into spring *Mu* and hour-stem `Bing` *Caixing*; in `50·01` `Ding` transforms
-    rival `Ren` into extra *Mu*, whereas in `50·02` exposed `Gui` contests `Bing` directly.
+  note_en: Both channel `Gui` *Shui* into spring *Mu* and hour-stem `Bing` *Caixing*; in the first chart `Ding`
+    transforms rival `Ren` into extra *Mu*, whereas in the second exposed `Gui` contests `Bing` directly.
   quotes:
   - chart: DTS·50·02
     text: 其不及前造者、月干癸水爭財、無制合之美也
@@ -1913,11 +1933,12 @@ groups:
   said: 从儿燥湿三连环
   said_en: Three-chart child-following sequence on moisture & heat
   tag_zh: 《顺局》从儿燥湿三连环 · 丑月暗藏辛金宦途顺 ↔ 未月明透辛金九夏熔金一教终身 ↔ 丑月木火得暖仕至侍郎
-  tag_en: Three-chart sequence in Ch. 50 · Hidden `Xin` in damp `Chou` (`50·03`) vs. exposed `Xin` scorched in `Wei`
-    (`50·04`) vs. damp `Chou` balanced by warm `Wu-Yin` (`50·05`)
-  note_zh: '`50·03` 与 `50·04` 仅换月柱 `丁丑 ↔ 辛未`（暗藏湿金胜过明透燥金），`50·05` 再承接 `50·04` 过燥之病，展示丑月木火从儿「湿土逢燥、地润天和」连登进士至侍郎。'
-  note_en: '`50·03` and `50·04` swap only `Ding-Chou` for `Xin-Wei` to show hidden metal in winter damp earth outperforming
-    exposed metal in summer heat; `50·05` then pairs damp `Chou` with warm `Wu-Yin` *Huo* up to vice minister.'
+  tag_en: Three-chart sequence in Ch. 50 · Hidden `Xin` in damp `Chou` vs. exposed `Xin` scorched in `Wei` vs. damp
+    `Chou` balanced by warm `Wu-Yin`
+  note_zh: 左盘与中盘仅换月柱 `丁丑 ↔ 辛未`（暗藏湿金胜过明透燥金），右盘再承接中盘过燥之病，展示丑月木火从儿「湿土逢燥、地润天和」连登进士至侍郎。
+  note_en: The left and center charts swap only `Ding-Chou` for `Xin-Wei` to show hidden metal in winter damp earth
+    outperforming exposed metal in summer heat; the right chart then pairs damp `Chou` with warm `Wu-Yin` *Huo*
+    up to vice minister.
   quotes:
   - chart: DTS·50·04
     text: 大象觀之、勝於前造、其功名富貴反不及者、何也、前造金雖不現、而丑內蓄藏三冬溼土、能晦火養金、此辛金顯露、而九夏鎔金
@@ -1934,11 +1955,11 @@ groups:
   said: 大同小异 · 运分顺背
   said_en: Closely similar · Divergent midlife Dayun
   tag_zh: 同为戊申日土金水从儿 · 中运逢戊戌燥土夺水早亡 ↔ 中运走申酉土金助财仕至知府
-  tag_en: Both `Wu-Shen` Tu-Jin-Shui child-following charts · `Wu-Xu` Dayun blocks Shui fatally (`50·06`) vs. western
-    Jin Dayun reach prefect (`50·07`)
+  tag_en: Both `Wu-Shen` Tu-Jin-Shui child-following charts · `Wu-Xu` Dayun blocks Shui fatally vs. western Jin
+    Dayun reach prefect
   note_zh: 两造结构同为土金从儿见水财，一死于戊戌背运，一显于申酉顺运。
-  note_en: 'Both channel `Wu-Shen` through heavy `Geng/Xin` *Jin* into *Shui* *Caixing*: `50·06` hits dry `Wu-Xu`
-    *Dayun* after winning his *juren* and dies, while `50·07` hits western *Jin* *Dayun* into a prefecture.'
+  note_en: 'Both channel `Wu-Shen` through heavy `Geng/Xin` *Jin* into *Shui* *Caixing*: the first hits dry `Wu-Xu`
+    *Dayun* after winning his *juren* and dies, while the second hits western *Jin* *Dayun* into a prefecture.'
   quotes:
   - chart: DTS·50·07
     text: 與前大同小異、此因中年、運走土金、生助財星、所以甲第聯登、仕至郡守、前造之不祿不仕、實運之背也
@@ -1953,12 +1974,12 @@ groups:
   said: 坐实配辰 vs 坐虚配戌
   said_en: Solid `Jia-Yin` with `Chen` vs. unrooted `Jia-Zi` with warm `Xu`
   tag_zh: 同为仲冬 `壬子月 甲日 戊辰时` · 甲寅坐实配辰土 ↔ 甲子坐虚配戌燥土固戊，异曲同工皆至尚书
-  tag_en: Both midwinter `Ren-Zi` month `Jia` day, `Wu-Chen` hour · `Jia-Yin` on solid root with `Chen` (`51·01`)
-    equals `Jia-Zi` fortified by warm `Xu` (`51·02`), both cabinet ministers
+  tag_en: Both midwinter `Ren-Zi` month `Jia` day, `Wu-Chen` hour · `Jia-Yin` on solid root with `Chen` equals `Jia-Zi`
+    fortified by warm `Xu`, both cabinet ministers
   note_zh: 难得的「双贵对举」：两造六字相同，后造日支虽由寅禄换子水而变虚，但年支由辰湿土换戌燥土固住戊土砥柱，两相抵补，行运功名皆同。
   note_en: 'A rare pair where two compensating swaps achieve equal ministerial rank: losing the `Yin` day-seat in
-    `51·02` (`Jia-Zi`) is offset by upgrading year-branch `Chen` to fire-bearing `Xu`, giving `Wu` *Tu* a rock-solid
-    levee.'
+    the second chart (`Jia-Zi`) is offset by upgrading year-branch `Chen` to fire-bearing `Xu`, giving `Wu` *Tu*
+    a rock-solid levee.'
   quotes:
   - chart: DTS·51·02
     text: 前造坐寅而實、此則坐子而虛、所喜年支帶火之戌土、較辰土力量大過矣、蓋戊土之根固、足以補日主之虛、行運亦同、功名亦同、仕至尙書
@@ -1973,11 +1994,11 @@ groups:
   said: 寅木护印 vs 子未穿印
   said_en: Protected seal (`Jia-Yin` + `Hai`) vs. harmed seal (`Jia-Zi` + `Wei`)
   tag_zh: 同为 `戊辰月 甲日 辛未时` 夫健怕妻 · `己亥 甲寅` 制土护印仕路超腾 ↔ `己巳 甲子` 子未穿印老于教职
-  tag_en: Both `Wu-Chen` month `Jia` day, `Xin-Wei` hour · `Ji-Hai / Jia-Yin` checks Tu and guards seal (`51·13`)
-    vs. `Ji-Si / Jia-Zi` suffers `Zi-Wei` seal harm (`51·14`)
+  tag_en: Both `Wu-Chen` month `Jia` day, `Xin-Wei` hour · `Ji-Hai / Jia-Yin` checks Tu and guards seal vs. `Ji-Si
+    / Jia-Zi` suffers `Zi-Wei` seal harm
   note_zh: 两造大运全同、早年皆科甲连登，后半生仕途高下全系于有无寅木制土及日时子未是否穿印。
-  note_en: Walking identical *Dayun* to early *jinshi* degrees, their careers diverge because `51·13`'s `Hai` and
-    `Yin` restrain *Tu* and shelter the seal, whereas `51·14`'s `Zi-Wei` harm damages `Zi` *Yinxiao*.
+  note_en: Walking identical *Dayun* to early *jinshi* degrees, their careers diverge because the first chart's
+    `Hai` and `Yin` restrain *Tu* and shelter the seal, whereas the second chart's `Zi-Wei` harm damages `Zi` *Yinxiao*.
   quotes:
   - chart: DTS·51·14
     text: 前造有亥、又坐祿、支更健於此、此則子未相穿壞印、彼則寅能制土、護印也
@@ -1993,10 +2014,10 @@ groups:
   said_en: Same fire triad with hidden `Xin` in `Chou` · Southern vs. northwestern Dayun
   tag_zh: 同为丙日 `寅午戌` 火局配丑藏辛 · 走南运十试不第孤贫 ↔ 走西北湿润运发财十余万升知州
   tag_en: Both `Bing` day over a `Yin-Wu-Xu` fire triad with `Chou` earth · Southern Huo Dayun bring ten exam failures
-    (`58·22`) vs. northwestern Jin-Shui Dayun bring wealth & office (`58·23`)
+    vs. northwestern Jin-Shui Dayun bring wealth & office
   note_zh: 后造原局劫刃更横，只因大运顺走西北湿土金水引出丑中伏金，反获巨富显官。
-  note_en: '`58·23` is natally cruder than `58·22`, yet forward northwestern *Dayun* draw out hidden `Xin` *Jin*
-    inside `Chou` for 100,000 taels and a magistracy while `58·22` burns out in southern *Huo* *Dayun*.'
+  note_en: The second chart is natally cruder than the first, yet forward northwestern *Dayun* draw out hidden `Xin`
+    *Jin* inside `Chou` for 100,000 taels and a magistracy while the first burns out in southern *Huo* *Dayun*.
   quotes:
   - chart: DTS·58·23
     text: 此緣刦刃當權、壬水無根、置之不用、不及前造多矣、丑中辛金伏鬱、所喜者、運走西北陰濁之地、出身吏部、發財十餘萬、異路出仕、升州牧
@@ -2011,11 +2032,11 @@ groups:
   said: 阴浊得暖 vs 合局化劫
   said_en: Pure winter chill warmed by Dayun vs. `Si` trapped in `Si-You-Chou` metal triad
   tag_zh: 《性情》阴浊局借火对比 · 三亥微丁得南运仕至观察 ↔ 亥酉丑见巳火反合全金局伤木为僧
-  tag_en: Triple-`Hai` chill awakened by southern Huo Dayun (`58·25`, intendant) vs. `Si` hour captured into a `Si-You-Chou`
-    Jin triad (`58·26`, monk)
+  tag_en: Triple-`Hai` chill awakened by southern Huo Dayun (intendant) vs. `Si` hour captured into a `Si-You-Chou`
+    Jin triad (monk)
   note_zh: 警示表面有巳火暖局未必胜过无巳火：巳酉丑一旦会成金局，巳火不仅不暖局，反化忌神伤尽亥中甲木。
-  note_en: 'Shows why an overt `Si` *Huo* branch (`58·26`) can fare worse than faint `Ding` (`58·25`): `Si-You-Chou`
-    fuses `Si` into rival *Jin* that destroys hidden `Jia` *Mu*.'
+  note_en: 'Shows why an overt `Si` *Huo* branch (second chart) can fare worse than faint `Ding` (first chart):
+    `Si-You-Chou` fuses `Si` into rival *Jin* that destroys hidden `Jia` *Mu*.'
   quotes:
   - chart: DTS·58·26
     text: 時支巳火、本可暖局、大象似比前造更美、不知巳酉丑全金局、則亥中甲木受傷、巳火丑土之財官、竟化梟而生刦矣
@@ -2030,8 +2051,8 @@ groups:
   said: 观右两造 · 忌神入脏
   said_en: Joint visceral-pathology pair ('Observing the two charts above')
   tag_zh: 《疾病》「忌神入五脏」合参两造 · 丑藏辛合子致肝肾两亏 & 亥未辰藏乙疏土致脾虚肾泄
-  tag_en: Paired medical cases in Ch. 59 · Hidden `Xin` in `Chou` depleting liver-kidney (`59·07`) & hidden `Yi`
-    in `Wei-Chen` eroding spleen-kidney (`59·08`)
+  tag_en: Paired medical cases in Ch. 59 · Hidden `Xin` in `Chou` depleting liver-kidney & hidden `Yi` in `Wei-Chen`
+    eroding spleen-kidney
   note_zh: 任氏在两造后专加按语「观右两造，其病症与八字五行之理显然应验」，演示地支深藏忌神如何对应脏腑宿疾。
   note_en: Followed by a joint editorial note ('Observing the two charts above...'), pairing two scholars whose
     deeply hidden branch *Jishen* corresponded to chronic internal organ syndromes.
@@ -2049,7 +2070,7 @@ groups:
   tag_zh: 七字同位全同 `甲子 丙寅 己[巳/亥] 辛未` · 两处皆论子水生寅木、寅生丙火连珠相生而大贵
   tag_en: Seven matching slots (`Jia-Zi Bing-Yin Ji-[Si/Hai] Xin-Wei`) · Both praised across distant chapters for
     the same unbroken `Zi → Yin → Bing → Ji → Xin` chain
-  note_zh: 原书未互注，但两篇口径高度一致：《干支总论》`09·31`（己巳日）赞「天地同流、始其所始终其所终」仕至极品，《清气》`23·02`（己亥日）赞「独印逢生、连珠生化」职居清禁津要。
+  note_zh: 原书未互注，但两篇口径高度一致：《干支总论》己巳日造赞「天地同流、始其所始终其所终」仕至极品，《清气》篇己亥日造赞「独印逢生、连珠生化」职居清禁津要。
   note_en: 'Unlinked in the text, yet remarkably consistent across Chapters 9 and 23: despite flipping `Ji-Si` to
     `Ji-Hai` at the day pillar, both readings center on the continuous generative chain from `Zi` *Shui* through
     `Yin` and `Bing` into `Ji` and `Xin`.'
@@ -2066,11 +2087,11 @@ groups:
   said_en: 7 of 8 slots identical across Ch. 38 & Ch. 53 · Day branch `Zi` ↔ `Wu`
   tag_zh: 七字同位全同 `丁亥 壬寅 丙[子/午] 丁酉` · 坐子杀旺喜化木七昆皆书香 ↔ 坐午刃旺忌化木戊戌破家身亡
   tag_en: Seven matching slots (`Ding-Hai Ren-Yin Bing-[Zi/Wu] Ding-You`) · `Ding-Ren` wood fusion rescues weak
-    `Bing-Zi` (`38·01`) but overfeeds blazing `Bing-Wu` (`53·03`)
-  note_zh: 极工整的跨篇暗合对照：两造皆逢 `丁壬、寅亥` 合化木且大运全同，但 `38·01` 日坐 `子` 杀弱身喜化印（同胞七人皆书香），`53·03` 日坐 `午` 刃强身忌化印助劫（戊戌运会火破家亡），前后逻辑严丝合缝。
+    `Bing-Zi` but overfeeds blazing `Bing-Wu`
+  note_zh: 极工整的跨篇暗合对照：两造皆逢 `丁壬、寅亥` 合化木且大运全同，但《兄弟》篇造日坐 `子` 杀弱身喜化印（同胞七人皆书香），《合局》篇造日坐 `午` 刃强身忌化印助劫（戊戌运会火破家亡），前后逻辑严丝合缝。
   note_en: 'An unlinked textbook control across Chapters 38 and 53: both undergo `Ding-Ren` and `Yin-Hai` wood transformation
-    under identical *Dayun*, yet sitting on `Zi` (`38·01`) makes transformed *Mu* a vital shield, whereas sitting
-    on `Wu` *Yangren* (`53·03`) turns that same *Mu* into destructive fuel.'
+    under identical *Dayun*, yet sitting on `Zi` (Chapter 38) makes transformed *Mu* a vital shield, whereas sitting
+    on `Wu` *Yangren* (Chapter 53) turns that same *Mu* into destructive fuel.'
   quotes: []
 - id: REL·IMP·03
   section: implicit
@@ -2085,10 +2106,10 @@ groups:
   tag_zh: 七字同位全同 `癸[丑/未] 甲寅 戊戌 庚申` · 年坐丑蓄水刑火疽发而亡 ↔ 年坐未制癸护金九旬无疾
   tag_en: Seven matching slots (`Gui-[Chou/Wei] Jia-Yin Wu-Xu Geng-Shen`) · Damp `Chou` fosters `Gui` & harms fire
     (carbuncle death) vs. dry `Wei` checks `Gui` (healthy to ninety)
-  note_zh: 同为寅月戊戌日庚申时食神制杀且大运相同：`39·25` 年坐 `癸丑` 水得地而丑戌刑伤丁火，虽子贵封一品而终患落头疽亡；`59·01` 年坐 `癸未` 制住癸水不生枭杀，寿至九旬一世无病。
-  note_en: 'Sharing `Jia-Yin Wu-Xu Geng-Shen` and identical *Dayun* across Chapters 39 and 59: `Gui-Chou` (`39·25`)
-    roots `Gui` *Shui* and damages hidden fire via `Chou-Xu` (dying of a head carbuncle despite high honors), while
-    `Gui-Wei` (`59·01`) checks `Gui` at the root for ninety disease-free years.'
+  note_zh: 同为寅月戊戌日庚申时食神制杀且大运相同：《何知章》造年坐 `癸丑` 水得地而丑戌刑伤丁火，虽子贵封一品而终患落头疽亡；《疾病》篇造年坐 `癸未` 制住癸水不生枭杀，寿至九旬一世无病。
+  note_en: 'Sharing `Jia-Yin Wu-Xu Geng-Shen` and identical *Dayun* across Chapters 39 and 59: `Gui-Chou` (Chapter
+    39) roots `Gui` *Shui* and damages hidden fire via `Chou-Xu` (dying of a head carbuncle despite high honors),
+    while `Gui-Wei` (Chapter 59) checks `Gui` at the root for ninety disease-free years.'
   quotes: []
 - id: REL·IMP·04
   section: implicit
@@ -2101,8 +2122,8 @@ groups:
   said: 同章同日异时 · 未明言并举
   said_en: Adjacent same-day charts in Ch. 11 · `Ding-Hai` hour vs. `Wu-Yin` hour
   tag_zh: 同年同月同日生 `辛未 辛卯 乙未` · `丁亥` 时会木局食神制杀至观察 ↔ `戊寅` 时藤萝系甲弃杀就财发巨富
-  tag_en: Born on the exact same `Xin-Wei Xin-Mao Yi-Wei` day · `Ding-Hai` hour controls Qisha to intendant (`11·09`)
-    vs. `Wu-Yin` hour builds commercial wealth (`11·10`)
+  tag_en: Born on the exact same `Xin-Wei Xin-Mao Yi-Wei` day · `Ding-Hai` hour controls Qisha to intendant vs.
+    `Wu-Yin` hour builds commercial wealth
   note_zh: 紧挨在《方局》篇却未写「前造」二字：同日乙未生人，亥时透丁火制辛杀而仕至观察，次日寅时透戊财坐藤萝系甲而发财巨万。
   note_en: 'Placed back to back in Chapter 11 without an explicit cross-reference: born on the same `Xin-Wei Xin-Mao
     Yi-Wei` day, `Ding-Hai` hour completes the wood triad with `Ding` checking `Xin` for official rank, while `Wu-Yin`
@@ -2122,8 +2143,8 @@ groups:
   tag_en: Seven matching slots (`Bing-Zi Ji-Hai Yi-[Chou/You] Ren-Wu`) · Both prosper as `Bing` and `Ji` stay separated
     from `Ren`
   note_zh: 两造皆因丙火在年、己土在月隔开时干壬水，且中年同走东南木火暖运，故无论日坐丑或酉皆大显。
-  note_en: In both `06·02` (`Yi-Chou`) and `09·15` (`Yi-You`), year-stem `Bing` is buffered by month-stem `Ji` from
-    hour-stem `Ren`, and southeastern *Mu-Huo* *Dayun* bring high rank.
+  note_en: In both Chapter 6 (`Yi-Chou` day) and Chapter 9 (`Yi-You` day), year-stem `Bing` is buffered by month-stem
+    `Ji` from hour-stem `Ren`, and southeastern *Mu-Huo* *Dayun* bring high rank.
   quotes: []
 - id: REL·IMP·06
   section: implicit
@@ -2136,14 +2157,14 @@ groups:
   - DTS·55·02
   ref_chart: DTS·17·02
   said: 跨篇同日生及七字全同
-  said_en: Cross-chapter trio · 7/8 match (`57·01`) & same-day birth (`55·02`)
-  tag_zh: 仲春 `乙卯月 甲寅日` 从旺三盘 · `17·02`（癸卯年乙亥时）↔ `57·01`（换癸亥年）↔ `55·02`（同日换辛未时），皆兴于子亥、亡于庚戌
-  tag_en: Three spring `Yi-Mao / Jia-Yin` wood-dominant charts (`17·02`, `57·01`, `55·02`) · All three flourish
+  said_en: Cross-chapter trio · 7/8 match (Ch. 57) & same-day birth (Ch. 55)
+  tag_zh: 仲春 `乙卯月 甲寅日` 从旺三盘 · 癸卯年乙亥时（《衰旺》）↔ 换癸亥年（《子象》）↔ 同日换辛未时（《臣象》），皆兴于子亥、亡于庚戌
+  tag_en: Three spring `Yi-Mao / Jia-Yin` wood-dominant charts across Chapters 17, 57, and 55 · All three flourish
     in `Ren-Zi / Xin-Hai` Dayun and collapse in `Geng-Xu`
-  note_zh: 散见于《衰旺》《子象》《臣象》三篇：无论年支卯换亥（`57·01`）还是同日乙亥时换辛未时（`55·02`），大运同走 `甲寅 癸丑 壬子 辛亥 庚戌`，三盘一致在壬子辛亥大发、一交庚戌土金触旺败亡。
+  note_zh: 散见于《衰旺》《子象》《臣象》三篇：无论年支卯换亥还是同日乙亥时换辛未时，大运同走 `甲寅 癸丑 壬子 辛亥 庚戌`，三盘一致在壬子辛亥大发、一交庚戌土金触旺败亡。
   note_en: 'Scattered across Chapters 17, 57, and 55 while walking the exact same *Dayun*: whether swapping year-branch
-    `Mao` for `Hai` (`57·01`) or hour `Yi-Hai` for `Xin-Wei` on the same day (`55·02`), all three peak in `Ren-Zi
-    / Xin-Hai` and perish in `Geng-Xu`.'
+    `Mao` for `Hai` (Chapter 57) or hour `Yi-Hai` for `Xin-Wei` on the same day (Chapter 55), all three peak in
+    `Ren-Zi / Xin-Hai` and perish in `Geng-Xu`.'
   quotes: []
 - id: REL·IMP·07
   section: implicit
@@ -2160,8 +2181,8 @@ groups:
     hour (military commander, Ch. 21)
   note_zh: 同日庚午生人，全赖年柱壬申坐长生制午月旺杀：辰时湿土生金蓄水成就文职封疆，戌时三火攻身靠壬申独制成就武职提督。
   note_en: 'Born on the same midsummer `Geng-Wu` day and both saved by year-pillar `Ren-Shen` checking blazing *Huo*:
-    moist `Geng-Chen` hour yields a civil governor (`09·27`), while fiery `Bing-Xu` hour yields a senior military
-    commander (`21·11`).'
+    moist `Geng-Chen` hour yields a civil governor (Chapter 9), while fiery `Bing-Xu` hour yields a senior military
+    commander (Chapter 21).'
   quotes: []
 - id: REL·IMP·08
   section: implicit
@@ -2174,12 +2195,12 @@ groups:
   said: 跨篇同年月日异时
   said_en: Same year-month-day across Ch. 14 & Ch. 23 · `Wu-Xu` vs. `Yi-Wei` hour
   tag_zh: 同年同月同日生 `癸酉 甲子 丙寅` · `戊戌` 时食神吐秀贵至尚书 ↔ `乙未` 时印重逢火土运终老词林
-  tag_en: Born on the exact same `Gui-You Jia-Zi Bing-Yin` day · `Wu-Xu` hour vents into Tu up to minister (`14·01`)
-    vs. `Yi-Wei` hour remains in the Hanlin Academy (`23·01`)
+  tag_en: Born on the exact same `Gui-You Jia-Zi Bing-Yin` day · `Wu-Xu` hour vents into Tu up to minister vs. `Yi-Wei`
+    hour remains in the Hanlin Academy
   note_zh: 同日仲冬丙寅生人：戌时透戊土食神通根拱火，中年火土运大贵至尚书；未时再透乙印，中年火土运过燥而终老翰林。
-  note_en: 'Same midwinter `Bing-Yin` day walking identical *Dayun*: `Wu-Xu` hour (`14·01`) adds a rooted `Wu` *Shishen*
-    outlet that thrives in midlife *Huo-Tu* *Dayun* up to cabinet minister, while `Yi-Wei` hour (`23·01`) stacks
-    extra *Mu* and plateaus in the Hanlin Academy.'
+  note_en: 'Same midwinter `Bing-Yin` day walking identical *Dayun*: `Wu-Xu` hour (Chapter 14) adds a rooted `Wu`
+    *Shishen* outlet that thrives in midlife *Huo-Tu* *Dayun* up to cabinet minister, while `Yi-Wei` hour (Chapter
+    23) stacks extra *Mu* and plateaus in the Hanlin Academy.'
   quotes: []
 - id: REL·IMP·09
   section: implicit
@@ -2192,12 +2213,12 @@ groups:
   said: 跨篇同年月日异时
   said_en: Same year-month-day across Ch. 12 & Ch. 60 · `Xin-Mao` vs. `Ding-You` hour
   tag_zh: 同年同月同日生 `癸未 乙卯 丙午` · `辛卯` 时官清印正人品文望超群 ↔ `丁酉` 时劫夺财尽贫乏丧妻克子
-  tag_en: Born on the exact same `Gui-Wei Yi-Mao Bing-Wu` day · `Xin-Mao` hour preserves pure officer-seal (`12·03`)
-    vs. `Ding-You` hour triggers Bijie plundering Caixing (`60·20`)
+  tag_en: Born on the exact same `Gui-Wei Yi-Mao Bing-Wu` day · `Xin-Mao` hour preserves pure officer-seal vs. `Ding-You`
+    hour triggers Bijie plundering Caixing
   note_zh: 同日仲春丙午生人：卯时辛财远合不伤印官、木火纯粹；酉时透丁劫贴身夺尽酉财，顿成「财劫官伤」困局。
-  note_en: 'Born on the same spring `Bing-Wu` day: `Xin-Mao` hour (`12·03`) keeps `Gui` officer and `Yi-Mao` seal
-    harmonious, whereas `Ding-You` hour (`60·20`) places `You` *Caixing* directly beneath `Ding` *Bijie*, ending
-    in poverty and bereavement.'
+  note_en: 'Born on the same spring `Bing-Wu` day: `Xin-Mao` hour (Chapter 12) keeps `Gui` officer and `Yi-Mao`
+    seal harmonious, whereas `Ding-You` hour (Chapter 60) places `You` *Caixing* directly beneath `Ding` *Bijie*,
+    ending in poverty and bereavement.'
   quotes: []
 - id: REL·IMP·10
   section: implicit
@@ -2210,14 +2231,14 @@ groups:
   - DTS·58·04
   ref_chart: DTS·58·15
   said: 跨篇同日异时与七字全同
-  said_en: Same-day fiery `Bing-Wu` (`13·01` vs. `58·15`) & 7/8 match (`58·04`)
-  tag_zh: 仲夏炎上丙午三盘 · `13·01`（癸巳时从强畏水破家）↔ `58·15`（同日己丑时湿土泄火至知府）↔ `58·04`（丙戌年己丑时名利双辉）
-  tag_en: Blazing midsummer `Jia-Wu / Bing-Wu` trio · `Gui-Si` hour provokes water clash (`13·01`) while damp `Ji-Chou`
-    hour (`58·15`, `58·04`) tempers fire into high office
-  note_zh: '`13·01` 与 `58·15` 同生 `丙寅 甲午 丙午` 日：巳时透虚癸激火，交水运家破身亡；早两时辰生于己丑时，得湿土晦火生金，行土金运反成进士知府（与 `58·04` 丙戌年造异曲同工）。'
-  note_en: '`13·01` and `58·15` share the exact same `Bing-Yin Jia-Wu Bing-Wu` day: unrooted `Gui-Si` hour (`13·01`)
-    provokes a fatal backlash in *Shui* *Dayun*, whereas damp `Ji-Chou` hour (`58·15`, echoed by `58·04`) absorbs
-    the heat and turns *Tu-Jin* *Dayun* into a prefecture.'
+  said_en: Same-day fiery `Bing-Wu` (Ch. 13 vs. Ch. 58) & 7/8 match
+  tag_zh: 仲夏炎上丙午三盘 · 癸巳时从强畏水破家（《体用》）↔ 同日己丑时湿土泄火至知府（《性情》）↔ 丙戌年己丑时名利双辉（《性情》）
+  tag_en: Blazing midsummer `Jia-Wu / Bing-Wu` trio · `Gui-Si` hour provokes water clash (Ch. 13) while damp `Ji-Chou`
+    hour (Ch. 58) tempers fire into high office
+  note_zh: 左盘（《体用》）与中盘（《性情》）同生 `丙寅 甲午 丙午` 日：巳时透虚癸激火，交水运家破身亡；早两时辰生于己丑时，得湿土晦火生金，行土金运反成进士知府（与右盘丙戌年己丑时造异曲同工）。
+  note_en: 'The left (Chapter 13) and center (Chapter 58) charts share the exact same `Bing-Yin Jia-Wu Bing-Wu`
+    day: unrooted `Gui-Si` hour provokes a fatal backlash in *Shui* *Dayun*, whereas damp `Ji-Chou` hour (echoed
+    by the right `Bing-Xu` year chart) absorbs the heat and turns *Tu-Jin* *Dayun* into a prefecture.'
   quotes: []
 - id: REL·IMP·11
   section: implicit
@@ -2230,7 +2251,7 @@ groups:
   said: 跨篇六字同属木旺
   said_en: Reviewed spring/winter wood-dominant pair differing by 2 characters
   tag_zh: 同为四支皆木、七木两水从旺格 · `癸亥 乙卯 甲寅 甲子` 科甲显宦 ↔ `癸卯 乙卯 甲寅 乙亥` 庚戌破财而亡
-  tag_en: Two pure wood-dominant charts among the 144 reviewed cases (`10·09` vs. `17·02`) · Both prosper in Shui-Mu
+  tag_en: Two pure wood-dominant charts among the 144 reviewed cases (Ch. 10 vs. Ch. 17) · Both prosper in Shui-Mu
     and fear Jin-Tu backlash
   note_zh: 144 篇已复盘范围内的跨篇相近从旺盘：用字仅差两字，同以水木顺势为吉、土金逆势为凶。
   note_en: Two reviewed wood-dominant charts differing by only two characters, both prospering along *Shui-Mu* flow

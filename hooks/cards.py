@@ -372,7 +372,7 @@ def _side_any(cid: str, ref_pillars: list[str] | None, lang: str, is_ref: bool =
             q_html = f'<div class="wp-nc-q"><span>Book · </span>{e(q_txt)}</div>' if q_txt else ""
             pt_title = clean_en_text(en_d.get("point_title") or "", True)
             pt_body = clean_en_text(en_d.get("point") or "", True)
-            foot_lbl = f"Ch. {ch_num} {chap_lbl} · {cid}"
+            foot_lbl = f"Ch. {ch_num} · {chap_lbl}"
             more_lbl = "Read review →"
         else:
             badge_cls = "anno-badge"
@@ -382,7 +382,7 @@ def _side_any(cid: str, ref_pillars: list[str] | None, lang: str, is_ref: bool =
             q_html = f'<div class="wp-nc-q"><span>原批 · </span>「{e(t2s("……".join(qs[:2])))}」</div>' if qs else ""
             pt_title = c.get("point_title") or ""
             pt_body = c.get("point") or ""
-            foot_lbl = f"第 {ch_num} 篇《{chap_lbl}》· {cid}"
+            foot_lbl = f"第 {ch_num} 篇《{chap_lbl}》"
             more_lbl = "读复盘 →"
     else:
         href = _rel_chart_href("ditiansui/duizhao", c["rel_src"], c["anchor"])
@@ -390,19 +390,19 @@ def _side_any(cid: str, ref_pillars: list[str] | None, lang: str, is_ref: bool =
         badge_cls = "anno-badge anno-badge-book"
         if lang == "en":
             badge = c.get("badge_en", "📖 Book chart") if c.get("virtual") else "📖 Book chart"
-            who = clean_en_text(bs.get("who_en") or cid, True)
+            who = clean_en_text(bs.get("who_en") or chap_lbl or "Book chart", True)
             q_html = ""
             pt_title = ""
             pt_body = clean_en_text(bs.get("summary_en") or "", True)
-            foot_lbl = f"Ch. {ch_num} {chap_lbl} · {cid}"
+            foot_lbl = f"Ch. {ch_num} · {chap_lbl}"
             more_lbl = "View in chapter →"
         else:
             badge = c.get("badge_zh", "📖 原批附载命盘") if c.get("virtual") else "📖 原书命例"
-            who = bs.get("who_zh") or cid
+            who = bs.get("who_zh") or f"《{chap_lbl}》命例"
             q_html = ""
             pt_title = ""
             pt_body = bs.get("summary_zh") or ""
-            foot_lbl = f"第 {ch_num} 篇《{chap_lbl}》· {cid}"
+            foot_lbl = f"第 {ch_num} 篇《{chap_lbl}》"
             more_lbl = "看原书命例 →"
 
     if c.get("lucks"):
@@ -517,7 +517,7 @@ def _render_group_card(g: dict, lang: str) -> str:
     if quotes:
         if lang == "en":
             q_items = "".join(
-                f'<li><code>{e(q["chart"])}</code>: 「{e(t2s(q["text"]))}」</li>'
+                f'<li><em>{e((_all_charts.get(q["chart"]) or {}).get("chap_en") or "Book")}</em>: 「{e(t2s(q["text"]))}」</li>'
                 for q in quotes
             )
             quote_html = (
@@ -526,7 +526,12 @@ def _render_group_card(g: dict, lang: str) -> str:
                 f'<ul>{q_items}</ul></details>'
             )
         else:
-            q_joined = "；".join(f'「{e(t2s(q["text"]))}」（<code>{e(q["chart"])}</code>）' for q in quotes)
+            q_chaps = [(_all_charts.get(q["chart"]) or {}).get("chap_zh") or "" for q in quotes]
+            multi_chap = len({x for x in q_chaps if x}) > 1
+            q_joined = "；".join(
+                f'「{e(t2s(q["text"]))}」' + (f'（《{e(ch_n)}》）' if (multi_chap and ch_n) else "")
+                for q, ch_n in zip(quotes, q_chaps)
+            )
             quote_html = f'<div class="wp-pc-note dz-quote-line"><b>原批原话</b>{q_joined}</div>'
 
     my_n = _my_group_notes.get(gid)
@@ -626,7 +631,7 @@ def _duizhao(markdown: str, lang: str = "zh") -> str:
             "dayun": "5 · Dayun & Doctrine",
             "implicit": "6 · Cross-Chapter Matches",
         }
-        ph = "Search: Ren Tieqiao, twins, Dong Gao, prefect, monk, Jia-Wu, 58·27…"
+        ph = "Search: Ren Tieqiao, twins, Dong Gao, prefect, monk, Jia-Wu…"
         f_all, f_exp, f_disc, f_rev = f"All {total_n}", f"Explicit in book {explicit_n}", f"Programmatic {disc_n}", f"Includes my review {rev_n}"
         tpl_all, tpl_hit = f"{total_n} groups across 63 chapters", "{k} / {n} groups"
         empty_msg = "No comparison groups match the current filter."
@@ -639,7 +644,7 @@ def _duizhao(markdown: str, lang: str = "zh") -> str:
             "dayun": "五 · 运途与法理",
             "implicit": "六 · 跨篇暗合",
         }
-        ph = "搜：任铁樵、双生、董中堂、知府、为僧、同盘、甲午、58·27…"
+        ph = "搜：任铁樵、双生、董中堂、知府、为僧、同盘、甲午…"
         f_all, f_exp, f_disc, f_rev = f"全部 {total_n}", f"原书明言 {explicit_n}", f"程序检出 {disc_n}", f"含我的复盘 {rev_n}"
         tpl_all, tpl_hit = f"全书 63 篇共 {total_n} 组", "{k} / {n} 组"
         empty_msg = "没有匹配的关联命例组。"
@@ -800,7 +805,6 @@ def on_page_markdown(markdown, page, config, files, **kw):
             by = {c["id"]: c for c in _cards}
             if cid in by:
                 if lang == "en":
-                    from terminology import clean_en_text
                     ec = _cards_en.get(cid) or {}
                     raw = f"{ec.get('who', '')} — {ec.get('point_title', '')}: {ec.get('point', '')}".strip(" —:")
                     desc = clean_en_text(raw)
@@ -814,6 +818,13 @@ def on_page_markdown(markdown, page, config, files, **kw):
                 if desc:
                     page.meta["description"] = desc
         return _crosslink(markdown, slug, lang=lang)
+    if src in ("ditiansui/fupan/index.md", "ditiansui/fupan/index.en.md"):
+        if lang == "en":
+            markdown = markdown.replace("| ID | Chart | Four pillars |", "| # | Chart | Four pillars |")
+            markdown = re.sub(r"\[`DTS·\d\d·(\d\d)`\]", lambda m: f"[Case {int(m.group(1))}]", markdown)
+        else:
+            markdown = markdown.replace("| 编号 | 命例 | 四柱 |", "| 例次 | 命例 | 四柱 |")
+            markdown = re.sub(r"\[`DTS·\d\d·(\d\d)`\]", lambda m: f"[第 {int(m.group(1))} 例]", markdown)
     if MARK2 in markdown:
         return _duizhao(markdown, lang=lang)
     if MARK not in markdown:

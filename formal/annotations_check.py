@@ -208,7 +208,8 @@ def check() -> list[str]:
     assert "经典案例复盘录" not in rendered_rev
     ch0928 = A.CHARTS["zh"]["DTS·09·28"]
     rendered_ch = A._render_chart(ch0928, _make_page(ch0928.src, ch0928.title), "zh", config=live_cfg)
-    assert '<a class="anno-id" href="#dts-09-28">DTS·09·28</a>' in rendered_ch
+    assert 'id="dts-09-28"' in rendered_ch and 'data-id="DTS·09·28"' in rendered_ch
+    assert '<a class="anno-id" href="#dts-09-28">第 28 例</a>' in rendered_ch and ">DTS·09·28<" not in rendered_ch
 
     deck_zh = A._fupan_deck_data("zh")
     deck_en = A._fupan_deck_data("en")
@@ -293,7 +294,7 @@ def check() -> list[str]:
         assert n2.body.startswith("注意：")
         rendered_1 = A._render(n1, _make_page(n1.src, n1.title), cfg, "zh")
         assert '<span class="anno-tag">显隐关系</span>' in rendered_1
-        assert "[DTS·05·01]" in rendered_1
+        assert "[《理气》第 1 例]" in rendered_1 and "[DTS·05·01]" not in rendered_1
         assert "2026-12-11" not in rendered_1
         side_idx = A._notes_index(_make_page("notes.md", "我的批注"), "zh")
         assert "#dts-04-1-a" in side_idx and "#qlmg-1-01-a" in side_idx

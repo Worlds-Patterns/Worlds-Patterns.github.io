@@ -167,6 +167,7 @@ def _normalize_review_md(text: str) -> str:
 
 def _review_body(body: str, lang: str, anchor_prefix: str = "") -> str:
     """Split a 复盘 note into its six numbered sections; 特别标出 is highlighted."""
+    body = re.sub(r"`?(DTS·\d\d·\d\d)`?", lambda m: _human_chart_ref(m.group(1), lang, include_chap=True), body)
     parts = REVIEW_SPLIT.split(body)
     if len(parts) < 4:
         return _normalize_review_md(body)
@@ -1141,6 +1142,34 @@ def _rv_nav_html(note: Note, page_src: str, lang: str) -> str:
     )
 
 
+def _human_chart_ref(cid: str, lang: str, *, include_book: bool = False, include_chap: bool = True) -> str:
+    ch = CHARTS["zh"].get(cid)
+    parts = cid.split("·")
+    num_s = parts[-1].lstrip("0") or "1"
+    if cid.startswith("DTS·") and len(parts) >= 3:
+        ch_num_s = parts[1].lstrip("0") or "1"
+        ch_zh = t2s(ch.title) if ch else ""
+        ch_en = NAV_EN.get(ch_zh, "") if ch_zh else ""
+        if re.search(r"[\u4e00-\u9fff]", ch_en):
+            ch_en = ""
+        if lang == "en":
+            ord_lbl = f"Case {num_s}"
+            chap_part = ch_en or f"Ch. {ch_num_s}"
+            core = f"{chap_part} · {ord_lbl}" if include_chap else ord_lbl
+            return f"Di Tian Sui · {core}" if include_book else core
+        ord_lbl = f"第 {num_s} 例"
+        chap_part = f"《{ch_zh}》" if ch_zh else f"第 {ch_num_s} 篇"
+        core = f"{chap_part}{ord_lbl}" if include_chap else ord_lbl
+        return (f"滴天髓·{ch_zh} {ord_lbl}" if ch_zh else f"《滴天髓》{core}") if include_book else core
+    if cid.startswith("QLMG·"):
+        if lang == "en":
+            core = f"Case {num_s}"
+            return f"Qianli Minggao · {core}" if include_book else core
+        core = f"第 {num_s} 例"
+        return f"《千里命稿》{core}" if include_book else core
+    return cid
+
+
 def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
     L = LABELS[lang]
     repo = config["repo_url"].rstrip("/")
@@ -1163,11 +1192,12 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
     foot = []
     if note.meta.get("chart"):
         target = CHARTS["zh"].get(note.meta["chart"])
+        orig_lbl = "Original chart" if lang == "en" else "原书命例"
         if target:
             clink = f"#{target.anchor}" if target.src == page_src else f"{_rel(page_src, target.src)}#{target.anchor}"
-            bits = [f"[{note.meta['chart']}]({clink})"]
+            bits = [f"[{orig_lbl}]({clink})"]
         else:
-            bits = [note.meta["chart"]]
+            bits = [_human_chart_ref(note.meta["chart"], lang)]
         for k in ("geju", "yong", "agree"):
             if note.meta.get(k):
                 bits.append(f"{CL[lang][k]}：{note.meta[k]}" if lang == "zh" else f"{CL[lang][k]}: {note.meta[k]}")
@@ -1181,11 +1211,12 @@ def _render(note: Note, page, config, lang: str, embed: bool = False) -> str:
         rel_bits = []
         for rcid in note.related_charts:
             rch = CHARTS["zh"].get(rcid)
+            rlbl = _human_chart_ref(rcid, lang, include_chap=True)
             if rch:
                 rlink = f"#{rch.anchor}" if rch.src == page_src else f"{_rel(page_src, rch.src)}#{rch.anchor}"
-                rel_bits.append(f"[{html.escape(rcid)}]({rlink})")
+                rel_bits.append(f"[{html.escape(rlbl)}]({rlink})")
             else:
-                rel_bits.append(f"`{html.escape(rcid)}`")
+                rel_bits.append(html.escape(rlbl))
         sep = "、" if lang == "zh" else ", "
         foot.append(f"{L['related']}：{sep.join(rel_bits)}" if lang == "zh" else f"{L['related']}: {sep.join(rel_bits)}")
     foot.append(f'<a href="#" class="anno-cite" data-cite="{html.escape(cite)}" data-done="{L["copied"]}">{L["cite"]}</a>')
@@ -1916,6 +1947,14 @@ def _daily_spotlight(page, lang: str) -> str:
 def on_page_markdown(markdown, page, config, files, **kw):
     lang = _lang(config)
     page_src = _src_of(page)
+    if page_src.startswith("ditiansui/fupan/") and page_src != "ditiansui/fupan/index.md":
+        markdown = re.sub(r"(?m)^命例 `DTS·\d\d·\d\d` · 出自", "出自", markdown)
+        markdown = re.sub(r"(?m)^Case `DTS·\d\d·\d\d` · from ", "From ", markdown)
+        markdown = re.sub(
+            r"`(DTS·\d\d·\d\d)`",
+            lambda m: _human_chart_ref(m.group(1), lang, include_chap=True),
+            markdown,
+        )
     pnotes = [n for n in _all_mine(lang) if n.sidecar and n.snippet and n.src == page_src]
     if pnotes:
         markdown = _mount_passage_notes(
@@ -2288,7 +2327,11 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
     L = CL[lang]
     here = _src_of(page)
     home = f"{_href(here, ch.src)}#{ch.anchor}" if embed else f"#{ch.anchor}"
-    head = [f'<a class="anno-id" href="{home}">{ch.id}</a>']
+    if embed:
+        id_lbl = "Book chart" if lang == "en" else "原书命盘"
+    else:
+        id_lbl = _human_chart_ref(ch.id, lang, include_chap=False)
+    head = [f'<a class="anno-id" href="{home}">{html.escape(id_lbl)}</a>']
     if lang == "en":
         who_en = (FUPAN_CARDS_EN.get(ch.id) or FEATURED_EN.get(ch.id, {})).get("who", "")
         if who_en:
@@ -2365,7 +2408,7 @@ def _render_chart(ch: Chart, page, lang: str, embed: bool = False, config=None) 
         )
         body = (f'<div class="ml-lab">{L["tr"]}</div>\n{tr}\n\n{orig_block}' if embed
                 else f'{orig_block}\n\n<div class="ml-lab">{L["tr"]}</div>\n{tr}')
-    card = (f'<div class="mingli"{ident} markdown>\n'
+    card = (f'<div class="mingli"{ident} data-id="{html.escape(ch.id)}" markdown>\n'
             f'<div class="anno-head">{"".join(head)}</div>\n{grid}{luck}{xp}{warn}\n\n'
             f'{body}\n\n{rel_bar}{footer}\n</div>')
     cnotes = sorted(
@@ -2404,7 +2447,22 @@ def _chart_rel_html(ch: Chart, here: str, lang: str) -> str:
                 ch_zh = t2s(pch.title)
                 ch_disp = NAV_EN.get(ch_zh, ch_zh) if lang == "en" else f"《{ch_zh}》"
                 p_href = f"{_href(here, pch.src)}#{pch.anchor}" if pch.src != here else f"#{pch.anchor}"
-                lbl = f"{ch_disp} {pid}" if lang == "en" else f"{ch_disp}{pid}"
+                if lang == "en":
+                    p_who = clean_en_text(
+                        (FUPAN_CARDS_EN.get(pid) or {}).get("who")
+                        or (DUIZHAO_SUMMARIES.get(pid) or {}).get("who_en")
+                        or _human_chart_ref(pid, "en", include_chap=False),
+                        True,
+                    )
+                    lbl = f"{ch_disp} · {p_who}" if pch.src != here else p_who
+                else:
+                    p_who = t2s(
+                        (FUPAN_CARDS.get(pid) or {}).get("who")
+                        or (DUIZHAO_SUMMARIES.get(pid) or {}).get("who_zh")
+                        or pch.meta.get("who")
+                        or _human_chart_ref(pid, "zh", include_chap=False)
+                    )
+                    lbl = f"{ch_disp}{p_who}" if pch.src != here else p_who
                 p_part = f'<a href="{e(p_href)}">{e(lbl)}</a>'
                 if pid in revs_by_cid:
                     rn = revs_by_cid[pid]
@@ -2413,7 +2471,7 @@ def _chart_rel_html(ch: Chart, here: str, lang: str) -> str:
                 partners_html.append(p_part)
             elif pid in DUIZHAO_VIRTUAL:
                 v = DUIZHAO_VIRTUAL[pid]
-                vlbl = clean_en_text(v.get("who_en") or pid, True) if lang == "en" else (v.get("who_zh") or pid)
+                vlbl = clean_en_text(v.get("who_en") or "Twin brother", True) if lang == "en" else (v.get("who_zh") or "孪生弟盘")
                 partners_html.append(f'<a href="{e(dz_link)}">{e(vlbl)}</a>')
         if not partners_html:
             continue
@@ -2636,7 +2694,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
             for b in MONTHS:
                 if (s, b) in cell:
                     items = "".join(
-                        f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{c.id}</a> {e(_chart_who_disp(c, lang))}'
+                        f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{e(_human_chart_ref(c.id, lang, include_book=True))}</a> {e(_chart_who_disp(c, lang))}'
                         f' · {(_gz_py_line(c) if lang == "en" else _gz_line(c))} · {_label_html(c, lang)}</li>'
                         for c in cell[(s, b)]
                     )
@@ -2664,7 +2722,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
         out = []
         for label in sorted(groups, key=lambda k: (k == L["none"], k == L["reviewed"], k)):
             items = "".join(
-                f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{c.id}</a> {e(_chart_who_disp(c, lang))}'
+                f'<li><a href="{_href(_src_of(page), c.src)}#{c.anchor}">{e(_human_chart_ref(c.id, lang, include_book=True))}</a> {e(_chart_who_disp(c, lang))}'
                 f' · {(_gz_py_line(c) if lang == "en" else _gz_line(c))} · {_label_html(c, lang)}</li>'
                 for c in groups[label]
             )
@@ -2689,14 +2747,14 @@ def _chart_index(kind: str, page, lang: str) -> str:
                 n_lbl = (("Read review →" if lang == "en" else "读复盘 →")
                          if n.meta.get("kind") == "复盘"
                          else ("Read note →" if lang == "en" else "读批注 →"))
-                rows.append(f'| [{c.id}]({_chart_link(c, page)}) | {_chart_who_disp(c, lang)} | '
+                rows.append(f'| [{_human_chart_ref(c.id, lang, include_book=True)}]({_chart_link(c, page)}) | {_chart_who_disp(c, lang)} | '
                             f'{c.meta.get("geju", "—")} / {c.meta.get("yong", "—")} | '
                             f'{j.get("geju", "—")} / {j.get("yong", "—")} | '
                             f'[{n_lbl}]({_rel(_src_of(page), n.src)}#{n.anchor}) |')
         if not rows:
             return L["nodiff"]
-        hdr = ("| 编号 | 人物 | 书中 格局 / 用神 | 批注 格局 / 用神 | 注释 |" if lang == "zh"
-               else "| ID | Person | Book: Geju / Yongshen | Author: Geju / Yongshen | Note |")
+        hdr = ("| 出处 | 人物 | 书中 格局 / 用神 | 批注 格局 / 用神 | 注释 |" if lang == "zh"
+               else "| Source | Person | Book: Geju / Yongshen | Author: Geju / Yongshen | Note |")
         return "\n".join([hdr, "|---|---|---|---|---|", *rows])
     if kind == "全部":
         n_tot = len(charts)
@@ -2713,14 +2771,15 @@ def _chart_index(kind: str, page, lang: str) -> str:
             cell_disp = f"{GAN_PY[c.day]} · {ZHI_PY[c.month]}" if lang == "en" else f"{GAN[c.day]} · {ZHI[c.month]}"
             where_disp = f'{c.meta.get("book", "")} {c.meta.get("page", "")}'.strip()
             lbl_plain = _effective(c, lang)[0]
+            h_ref = _human_chart_ref(c.id, lang, include_book=True)
             q_str = " ".join(x for x in (
-                c.id, who_disp, who_zh, _gz_line(c), _gz_py_line(c),
+                c.id, h_ref, who_disp, who_zh, _gz_line(c), _gz_py_line(c),
                 cell_disp, lbl_plain, c.meta.get("geju", ""), where_disp,
             ) if x).lower()
             href = f"{_href(_src_of(page), c.src)}#{c.anchor}"
             tr_rows.append(
                 f'<tr data-book="{bk}" data-rev="{is_rev}" data-q="{e(q_str)}">'
-                f'<td><a href="{href}">{e(c.id)}</a></td>'
+                f'<td><a href="{href}">{e(h_ref)}</a></td>'
                 f'<td>{e(who_disp)}</td>'
                 f'<td>{e(pillars_disp)}</td>'
                 f'<td>{e(cell_disp)}</td>'
@@ -2731,7 +2790,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
         if lang == "en":
             bar = (
                 f'<div class="wp-charts-bar" hidden>'
-                f'<input type="search" placeholder="Search ID, person, pillars (e.g. Xin-Mao or 辛卯), or source…" aria-label="Search all charts">'
+                f'<input type="search" placeholder="Search person, chapter, pillars (e.g. Xin-Mao or 辛卯), or source…" aria-label="Search all charts">'
                 f'<button type="button" class="fc-chip on" data-ck="filter" data-v="" aria-pressed="true">All<em>{n_tot}</em></button>'
                 f'<button type="button" class="fc-chip" data-ck="filter" data-v="rev" aria-pressed="false">✍️ Reviewed<em>{n_rev}</em></button>'
                 f'<button type="button" class="fc-chip" data-ck="filter" data-v="dts" aria-pressed="false">Di Tian Sui<em>{n_dts}</em></button>'
@@ -2744,7 +2803,7 @@ def _chart_index(kind: str, page, lang: str) -> str:
         else:
             bar = (
                 f'<div class="wp-charts-bar" hidden>'
-                f'<input type="search" placeholder="搜编号、人物、四柱干支（如 辛卯 丁酉）、格局…" aria-label="检索全部命例">'
+                f'<input type="search" placeholder="搜人物、篇名、四柱干支（如 辛卯 丁酉）、格局…" aria-label="检索全部命例">'
                 f'<button type="button" class="fc-chip on" data-ck="filter" data-v="" aria-pressed="true">全部<em>{n_tot}</em></button>'
                 f'<button type="button" class="fc-chip" data-ck="filter" data-v="rev" aria-pressed="false">✍️ 已复盘<em>{n_rev}</em></button>'
                 f'<button type="button" class="fc-chip" data-ck="filter" data-v="dts" aria-pressed="false">滴天髓<em>{n_dts}</em></button>'
@@ -2754,7 +2813,8 @@ def _chart_index(kind: str, page, lang: str) -> str:
             )
             fold_lbl = f"展开全部 {n_tot} 造完整索引表（上方搜索或筛选会自动展开）"
             empty_msg = '<p class="wp-charts-empty" hidden>没有匹配的命例。</p>'
-        hdr = f"<tr><th>{L['id']}</th><th>{L['who']}</th><th>{L['pillars']}</th><th>{L['cell']}</th><th>{L['geju']}</th><th>{L['where']}</th></tr>"
+        src_col = "Source" if lang == "en" else "出处"
+        hdr = f"<tr><th>{src_col}</th><th>{L['who']}</th><th>{L['pillars']}</th><th>{L['cell']}</th><th>{L['geju']}</th><th>{L['where']}</th></tr>"
         table = (
             f'<div class="wp-charts-tbl-wrap"><table class="wp-charts-all-tbl">'
             f'<thead>{hdr}</thead><tbody>{"".join(tr_rows)}</tbody></table>{empty_msg}</div>'

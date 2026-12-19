@@ -41,7 +41,7 @@ So the symbols had served as a calendar for about two thousand years before anyo
 | [*Di Tian Sui Chanwei* 滴天髓阐微](../ditiansui/index.md) | Qing; Ren Tieqiao, born 1773 | Ren's commentary on the *Di Tian Sui*, with 512 worked cases. Transcribed in full on this site |
 | [*Qianli Minggao* 千里命稿](../qianli/index.md) | 1935 | A casebook by Wei Qianli, a twentieth-century practitioner |
 
-Ren Tieqiao included his own chart in the book ([`DTS·21·13`](../ditiansui/tongshen/21-guansha.md#dts-21-13), born in a Gui-Si 癸巳 year), which is how his birth year is known.
+Ren Tieqiao included his own chart in the book ([*Guansha*, Case 13](../ditiansui/tongshen/21-guansha.md#dts-21-13), born in a Gui-Si 癸巳 year), which is how his birth year is known.
 
 ## Why an AI researcher might care
 

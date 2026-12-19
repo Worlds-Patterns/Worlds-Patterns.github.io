@@ -974,6 +974,48 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
         if dz_hits:
             errors.append(f"[built] site/en/ditiansui/duizhao/index.html: stray visible CJK {dz_hits[:8]!r}")
 
+    class _AllVisibleText(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.skip = 0
+            self.out: list[str] = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in ("script", "style"):
+                self.skip += 1
+
+        def handle_endtag(self, tag):
+            if tag in ("script", "style") and self.skip > 0:
+                self.skip -= 1
+
+        def handle_data(self, data):
+            if self.skip == 0:
+                self.out.append(data)
+
+    raw_id_re = re.compile(r"(?:DTS|QLMG|REL)·[0-9A-Za-z·]+")
+    for clean_rel in (
+        "site/ditiansui/duizhao/index.html",
+        "site/en/ditiansui/duizhao/index.html",
+        "site/ditiansui/fupan/index.html",
+        "site/en/ditiansui/fupan/index.html",
+        "site/ditiansui/fupan/21-13/index.html",
+        "site/en/ditiansui/fupan/21-13/index.html",
+        "site/ditiansui/tongshen/04-zhiming/index.html",
+        "site/ditiansui/liuqin/38-xiongdi/index.html",
+        "site/charts/index.html",
+        "site/en/charts/index.html",
+        "site/kb/index.html",
+        "site/en/kb/index.html",
+    ):
+        cp = os.path.join(ROOT, clean_rel)
+        if os.path.isfile(cp):
+            vp = _AllVisibleText()
+            vp.feed(open(cp, encoding="utf-8").read())
+            vp.close()
+            leaked_ids = raw_id_re.findall(" ".join(vp.out))
+            if leaked_ids:
+                errors.append(f"[built] {clean_rel}: visible internal ID leaked to frontend {leaked_ids[:6]!r}")
+
     stats = {
         "total_fupan_reviews": len(case_stems),
         "total_chart_entries": 144,

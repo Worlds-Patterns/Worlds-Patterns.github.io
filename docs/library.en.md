@@ -12,14 +12,6 @@ Each book has its own section with the same layout: **introduction → original 
 | [Di Tian Sui 滴天髓](ditiansui/index.md) | Ziping birth-chart theory | [Wuxing](concepts/wuxing.md), [Ganzhi](concepts/ganzhi.md), [Yin and Yang](concepts/yinyang.md) | The whole of Ren Tieqiao's *Chanwei* commentary has been transcribed and checked page by page against the scan: 34 chapters of the [Tongshen Lun](ditiansui/tongshen/index.md), 29 of the [Liuqin Lun](ditiansui/liuqin/index.md), and 512 charts. My 144 [case reviews](ditiansui/fupan/index.md) are published in Chinese and English; the chapter texts are in Chinese only for now |
 | [Qianli Minggao 千里命稿](qianli/index.md) | Ziping casebook (1935) | [Ganzhi](concepts/ganzhi.md), [Wuxing](concepts/wuxing.md) | Chart data for all 101 cases of volume 1. The text is quoted only where a note needs it (4 cases); for the rest, see the scan |
 
-## Annotation IDs
+## Citations & Permalinks
 
-- Annotations: `Book·chapter·line·letter`. For example, `DTS·04·1·a` is a passage note on chapter 4 of the *Di Tian Sui*.
-- Charts: `Book·volume·number`. For example, `QLMG·1·01` is chart 1 of volume 1 of the *Qianli Minggao*; a note on it is `QLMG·1·01·a`, and a full six-part case review ends in `·r`.
-
-Book codes:
-
-| Code | Book |
-|------|------|
-| DTS | Di Tian Sui 滴天髓 |
-| QLMG | Qianli Minggao 千里命稿 |
+Every chart and personal annotation carries a permanent URL anchor (retaining stable semantic identifiers in `data-id` and JSON exports while displaying human book, chapter, and case titles on screen). Click the case label at the top-left of any chart card, or `#` / `Cite` on any annotation, to copy a stable link.

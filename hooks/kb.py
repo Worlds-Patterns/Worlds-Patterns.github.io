@@ -277,10 +277,20 @@ def _stats(lang: str = "zh") -> str:
     return f'<div class="kb-tiles">{tiles}</div><div class="kb-bars">{bars}</div>'
 
 
-def _checks(lang: str = "zh") -> str:
+def _checks(docs, lang: str = "zh") -> str:
+    pl = _pillars(docs)
     res, rows = Counter(), []
     r_idx = 1 if lang == "en" else 0
     for g in _g:
+        cid = g["id"]
+        ch_zh = pl.get(cid, ([], ""))[1]
+        ch_en = _nav_en.get(ch_zh, ch_zh)
+        if lang == "en":
+            who_d = clean_en_text((_cards_en.get(cid) or {}).get("who", ""), True)
+            c_lbl = f"{ch_en} · {who_d}".strip(" ·") if ch_en else (who_d or "Case")
+        else:
+            who_d = (_cards.get(cid) or {}).get("who", "")
+            c_lbl = f"《{ch_zh}》· {who_d}".strip(" ·") if ch_zh else (who_d or "命例")
         for a in g.get("author_stated", []):
             m = a.get("machine")
             if not (m and a.get("quote_ok")):
@@ -288,7 +298,7 @@ def _checks(lang: str = "zh") -> str:
             res[m["result"]] += 1
             if m["result"] in ("conflicting", "not_satisfied"):
                 why_txt = _translate_why_en(m["why"]) if lang == "en" else m["why"]
-                rows.append(f'<tr><td><a href="../ditiansui/fupan/{g["id"][4:].replace("·", "-")}/"><code>{g["id"]}</code></a></td><td>「{t2s(a["quote"])}」</td>'
+                rows.append(f'<tr><td><a href="../ditiansui/fupan/{cid[4:].replace("·", "-")}/">{html.escape(c_lbl)}</a></td><td>「{t2s(a["quote"])}」</td>'
                             f'<td><span class="kb-res kb-{m["result"]}">{RES[m["result"]][r_idx]}</span></td><td>{html.escape(why_txt)}</td></tr>')
     tot = sum(res.values())
     head = (" · " if lang == "en" else "　").join(
@@ -358,16 +368,21 @@ def _luck(docs, lang: str = "zh") -> str:
     return f'{sum_p}<table class="kb-table kb-luck fc"><thead>{head}</thead><tbody>{body}</tbody></table>'
 
 
-def _browser(lang: str = "zh") -> str:
+def _browser(docs, lang: str = "zh") -> str:
+    pl = _pillars(docs)
     if lang == "en":
         opts = "".join(
-            f'<option value="{g["id"]}">{g["id"]} — {html.escape(clean_en_text((_cards_en.get(g["id"]) or {}).get("who", ""), True) or _cards.get(g["id"], {}).get("who", ""))}</option>'
+            f'<option value="{g["id"]}">{html.escape(_nav_en.get(pl.get(g["id"], ([], ""))[1], pl.get(g["id"], ([], ""))[1]))} — '
+            f'{html.escape(clean_en_text((_cards_en.get(g["id"]) or {}).get("who", ""), True) or _cards.get(g["id"], {}).get("who", ""))}</option>'
             for g in _g
         )
         return ('<div class="kb" data-kb><div class="kb-pick"><button type="button" data-go="-1" aria-label="Previous chart">←</button>'
                 f'<select aria-label="Select chart">{opts}</select><button type="button" data-go="1" aria-label="Next chart">→</button></div>'
                 '<div class="kb-out"><p class="kb-wait">JavaScript is required to browse graphs case by case.</p></div></div>')
-    opts = "".join(f'<option value="{g["id"]}">{g["id"]}　{_cards.get(g["id"], {}).get("who", "")}</option>' for g in _g)
+    opts = "".join(
+        f'<option value="{g["id"]}">《{html.escape(pl.get(g["id"], ([], ""))[1])}》· {html.escape(_cards.get(g["id"], {}).get("who", ""))}</option>'
+        for g in _g
+    )
     return ('<div class="kb" data-kb><div class="kb-pick"><button type="button" data-go="-1" aria-label="上一例">←</button>'
             f'<select aria-label="选择命例">{opts}</select><button type="button" data-go="1" aria-label="下一例">→</button></div>'
             '<div class="kb-out"><p class="kb-wait">需要 JavaScript 才能逐例浏览。</p></div></div>')
@@ -381,7 +396,7 @@ def _relations_summary(config, lang: str = "zh") -> str:
     prog_n = total - explicit_n
     distinct_charts = len({cid for g in groups for cid in g["charts"]})
     sig_zh = {
-        "self": "自传锚点与比邻对读（27·06 ↔ 27·05 ↔ 41·08）",
+        "self": "自传锚点与比邻对读（任铁樵自造、知府造与同日寅时造）",
         "twins": "八字全同（Hamming = 0）或同年月日、时辰顺延",
         "reused": "八字全同（Hamming = 0）：同人跨篇复见 vs 同盘异事",
         "hair": "1–2 字微差或八字多重集全同、柱位对调",
@@ -389,7 +404,7 @@ def _relations_summary(config, lang: str = "zh") -> str:
         "implicit": "跨篇同年月日换时或 7/8 字高度重合",
     }
     sig_en = {
-        "self": "Autobiographical anchor and adjacent contrast (27-06, 27-05, 41-08)",
+        "self": "Autobiographical anchor and adjacent contrast (Ren Tieqiao, prefect, and same-day Yin-hour chart)",
         "twins": "Identical 8 characters (Hamming = 0) or shared Y-M-D with adjacent hours",
         "reused": "Identical 8 characters (Hamming = 0): same person vs. divergent biographies",
         "hair": "1-2 character difference or identical 8-character multiset in swapped pillars",
@@ -438,6 +453,7 @@ def on_page_markdown(markdown, page, config, files, **kw):
     if "<!-- kb:" not in markdown:
         return markdown
     lang = _lang(config)
-    markdown = markdown.replace("<!-- kb:大运 -->", _luck(config["docs_dir"], lang)) if "<!-- kb:大运 -->" in markdown else markdown
+    docs = config["docs_dir"]
+    markdown = markdown.replace("<!-- kb:大运 -->", _luck(docs, lang)) if "<!-- kb:大运 -->" in markdown else markdown
     markdown = markdown.replace("<!-- kb:关系 -->", _relations_summary(config, lang)) if "<!-- kb:关系 -->" in markdown else markdown
-    return markdown.replace("<!-- kb:统计 -->", _stats(lang)).replace("<!-- kb:核对 -->", _checks(lang)).replace("<!-- kb:浏览 -->", _browser(lang))
+    return markdown.replace("<!-- kb:统计 -->", _stats(lang)).replace("<!-- kb:核对 -->", _checks(docs, lang)).replace("<!-- kb:浏览 -->", _browser(docs, lang))

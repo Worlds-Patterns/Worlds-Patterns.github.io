@@ -48,7 +48,7 @@ Alongside the full printed transcription, I read and annotate the book across th
 
 Errors may remain. Please report them in the [repository](https://github.com/Worlds-Patterns/Worlds-Patterns.github.io/issues) with the base-edition page number.
 
-**Chart numbers.** `DTS·chapter·n`; for example `DTS·08·03` is the third chart of chapter 8 (*Earthly Branches*). My review of a chart adds `·r`, and passage or chart notes add `·a`, `·b`, and so on.
+**Charts and paired cases.** Charts within each chapter are numbered sequentially (*Case 1*, *Case 2*, …) with permanent URL anchors; charts that cross-reference one another or differ by a single character across all 63 chapters are gathered in [Paired Cases](duizhao.md).
 
 !!! note "Status"
-    All 63 chapters (34 of the Tongshen Lun and 29 of the Liuqin Lun) are transcribed and checked against the scan. The chapter texts are in Chinese only for now. My 144 case reviews are available in Chinese and English, and passage/chart annotations will appear directly below the corresponding passages as I add them.
+    All 63 chapters (34 of the Tongshen Lun and 29 of the Liuqin Lun) are transcribed and checked against the scan. The chapter texts are in Chinese only for now. My 144 [case reviews](fupan/index.md) are available in Chinese and English, and passage/chart annotations will appear directly below the corresponding passages as I add them.
