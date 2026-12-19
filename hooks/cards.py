@@ -418,15 +418,15 @@ def _side_any(cid: str, ref_pillars: list[str] | None, lang: str, is_ref: bool =
         luck_html = f'<div class="wp-nc-luck"><span>{e(no_lk)}</span></div>'
 
     ref_pill = (
-        f'<span class="dz-ref-pill">{"Reference chart" if lang == "en" else "基准盘"}</span>'
+        f'<span class="dz-ref-pill">{"Reference" if lang == "en" else "基准盘"}</span> '
         if is_ref
         else ""
     )
     pt_html = f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else ""
     return (
         f'<a class="wp-note-card{" dz-is-book" if not c.get("reviewed") else ""}" href="{e(href)}" data-id="{e(cid)}">'
-        f'<div class="wp-nc-top"><span class="{badge_cls}">{e(badge)}</span>{ref_pill}{pl}</div>'
-        f'<div class="wp-nc-who">{e(who)}</div>'
+        f'<div class="wp-nc-top"><span class="{badge_cls}">{e(badge)}</span>{pl}</div>'
+        f'<div class="wp-nc-who">{ref_pill}{e(who)}</div>'
         f'{q_html}{pt_html}'
         f'<div class="wp-nc-body">{e(pt_body)}</div>'
         f'{luck_html}'
@@ -710,10 +710,15 @@ def _duizhao(markdown: str, lang: str = "zh") -> str:
         else:
             body_html = f'<div class="wp-pairs-list">{"".join(_render_group_card(g, lang) for g in s_groups)}</div>'
 
+        sintro_html = e(sintro)
+        sintro_html = re.sub(r"`([^`]+)`", r"<code>\1</code>", sintro_html)
+        sintro_html = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", sintro_html)
+        sintro_html = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", sintro_html)
+
         sec_blocks.append(
             f'<section class="dz-sec" id="{e(sid)}" data-dz-sec>'
             f'<h2>{e(stitle)}</h2>'
-            f'<p class="dz-sec-intro">{sintro}</p>'
+            f'<p class="dz-sec-intro">{sintro_html}</p>'
             f'{body_html}</section>'
         )
 
