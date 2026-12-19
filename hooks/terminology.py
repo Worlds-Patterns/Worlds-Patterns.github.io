@@ -549,6 +549,8 @@ def on_page_content(html_text, page, config, files, **kw):
         html_text = _autolink_terms(html_text, strip_hanzi=(not is_meta_doc))
         if not is_meta_doc:
             html_text = _clean_en_html(html_text, strip_review_phonetics=is_fupan_review)
+            if getattr(page, "title", None):
+                page.title = clean_en_text(str(page.title))
     return html_text
 
 

@@ -400,6 +400,24 @@ def on_page_markdown(markdown, page, config, files, **kw):
     last = src.rsplit("/", 1)[-1]
     if src.startswith("ditiansui/fupan/") and re.match(r"\d\d-\d\d(\.en)?\.md$", last):
         slug = last[:-6] if last.endswith(".en.md") else last[:-3]
+        if not (page.meta and page.meta.get("description")):
+            cid = "DTS·" + slug.replace("-", "·")
+            by = {c["id"]: c for c in _cards}
+            if cid in by:
+                if lang == "en":
+                    from terminology import clean_en_text
+                    ec = _cards_en.get(cid) or {}
+                    raw = f"{ec.get('who', '')} — {ec.get('point_title', '')}: {ec.get('point', '')}".strip(" —:")
+                    desc = clean_en_text(raw)
+                    if len(desc) > 200:
+                        desc = desc[:197].rsplit(" ", 1)[0] + "…"
+                else:
+                    c = by[cid]
+                    desc = f"{c['who']}（{' '.join(c['pillars'])}）· {c['point_title']}：{c['point']}"
+                    if len(desc) > 140:
+                        desc = desc[:139] + "…"
+                if desc:
+                    page.meta["description"] = desc
         return _crosslink(markdown, slug, lang=lang)
     if MARK2 in markdown:
         return _duizhao(markdown, lang=lang)

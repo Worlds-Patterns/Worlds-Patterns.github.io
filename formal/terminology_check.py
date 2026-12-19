@@ -762,7 +762,14 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
                         if cjk_re.search(val):
                             errors.append(f"[built] fupan-deck.en.json ({item.get('id')}) contains CJK in '{fld}': {val[:60]!r}")
 
-    for home_rel in ("site/index.html", "site/en/index.html"):
+    for req_asset in ("site/favicon.ico", "site/assets/apple-touch-icon.png", "site/assets/og-card.png", "site/assets/og-card-en.png"):
+        if not os.path.isfile(os.path.join(ROOT, req_asset)):
+            errors.append(f"[built] Missing brand/social asset: {req_asset}")
+
+    for home_rel, exp_og in (
+        ("site/index.html", "https://sundekun.com/assets/og-card.png"),
+        ("site/en/index.html", "https://sundekun.com/assets/og-card-en.png"),
+    ):
         hp = os.path.join(ROOT, home_rel)
         if os.path.isfile(hp):
             with open(hp, encoding="utf-8") as f:
@@ -774,6 +781,9 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
                 i_day, i_y, i_e, i_d = (htxt.index(m) for m in markers)
                 if not (i_day < i_y < i_e < i_d):
                     errors.append(f"[built] {home_rel}: expected section order daily < yinyang < exploration < directions, got {(i_day, i_y, i_e, i_d)}")
+            for meta_req in ('property="og:title"', f'content="{exp_og}"', 'name="twitter:card" content="summary_large_image"'):
+                if meta_req not in htxt:
+                    errors.append(f"[built] {home_rel}: missing social meta {meta_req}")
 
     from html.parser import HTMLParser
 
