@@ -2063,6 +2063,145 @@ def _rewrite(html_text: str, conv, strip_ids=False) -> str:
     return "".join(r.out)
 
 
+def _split_fupan_h1(html_text: str, page_src: str, lang: str) -> str:
+    """Split long case-review <h1> titles into a clean main headline + muted structural subtitle without altering <title> or source markdown."""
+    m = re.search(r"<h1([^>]*)>(.*?)</h1>", html_text, flags=re.S)
+    if not m:
+        return html_text
+    attrs, inner = m.group(1), m.group(2)
+    if "wp-rv-h1" in attrs:
+        return html_text
+    hl_m = re.search(r'(<a\s+class="headerlink"[^>]*>.*?</a>)\s*$', inner, flags=re.S)
+    hdr_link = hl_m.group(1) if hl_m else ""
+    content = inner[:hl_m.start()].strip() if hl_m else inner.strip()
+
+    slug = os.path.basename(page_src)[:-3]
+    cid = "DTS·" + slug.replace("-", "·")
+
+    if lang == "en":
+        idx = content.find(" (")
+        if idx <= 0 or not content.endswith(")"):
+            return html_text
+        prefix_html = content[:idx].strip()
+        sub_html = content[idx + 2:-1].strip()
+        who_en = clean_en_text((FUPAN_CARDS_EN.get(cid) or {}).get("who", ""), True)
+        if who_en:
+            m_par = re.search(r"(\s*\([^)]{1,26}\))$", html.escape(who_en))
+            who_html = (
+                html.escape(who_en)[:m_par.start()] + f'<span class="nw">{m_par.group(1)}</span>'
+                if (m_par and m_par.start() > 0)
+                else html.escape(who_en)
+            )
+            main_html = f"{prefix_html} · {who_html}"
+        else:
+            main_html = prefix_html
+    else:
+        idx = content.find("（")
+        if idx <= 0 or not content.endswith("）"):
+            return html_text
+        prefix_html = content[:idx].strip()
+        sub_html = content[idx + 1:-1].strip()
+        who_zh = (FUPAN_CARDS.get(cid) or {}).get("who", "")
+        if who_zh:
+            esc_w = html.escape(who_zh)
+            m_par = re.search(r"(（[^）]{1,14}）)$", esc_w)
+            who_html = (
+                esc_w[:m_par.start()] + f'<span class="nw">{m_par.group(1)}</span>'
+                if (m_par and m_par.start() > 0)
+                else esc_w
+            )
+            main_html = f"{prefix_html} · {who_html}"
+        else:
+            main_html = prefix_html
+
+    cls_attr = re.sub(r'class="([^"]*)"', r'class="\1 wp-rv-h1"', attrs) if 'class="' in attrs else f'{attrs} class="wp-rv-h1"'
+    new_h1 = (
+        f'<h1{cls_attr}>'
+        f'<span class="wp-rv-h1-main">{main_html}{hdr_link}</span>'
+        f'<span class="wp-rv-h1-sub">{sub_html}</span>'
+        f'</h1>'
+    )
+    return html_text[:m.start()] + new_h1 + html_text[m.end():]
+
+
+def _chapter_chart_nav(page_src: str, lang: str) -> str:
+    """Compact chart quick-jump strip at the top of classical chapter pages (outside .sc-simp/.sc-trad)."""
+    ch_list = sorted([c for c in CHARTS["zh"].values() if c.src == page_src], key=lambda c: c.order)
+    if len(ch_list) < 2:
+        return ""
+    e = html.escape
+    revs_set = {
+        n.meta.get("chart")
+        for n in _all_mine(lang)
+        if n.meta.get("kind") == "复盘" and n.meta.get("chart")
+    }
+    sidecar_set = {
+        n.meta.get("chart")
+        for n in _all_mine(lang)
+        if n.sidecar and n.meta.get("chart")
+    }
+    pills = []
+    for ch in ch_list:
+        num_s = ch.id.split("·")[-1].lstrip("0") or "1"
+        has_rev = ch.id in revs_set
+        has_side = (not has_rev) and (ch.id in sidecar_set)
+        if lang == "en":
+            who_en = clean_en_text((FUPAN_CARDS_EN.get(ch.id) or {}).get("who", ""), True)
+            short_en = re.sub(r"^(?:A|An|The)\s+", "", re.sub(r"\s*\(.*?\)", "", who_en).strip(), flags=re.I)
+            if short_en and len(short_en) <= 18:
+                pill_txt = short_en
+            elif len(ch.pillars) == 4:
+                pill_txt = f"{GAN_PY[ch.pillars[2][0]]}-{ZHI_PY[ch.pillars[2][1]]}"
+            else:
+                pill_txt = ""
+            p_str = " ".join(f"{GAN_PY[s]}-{ZHI_PY[b]}" for s, b in ch.pillars)
+            tip = f"Case {num_s}" + (f" · {p_str}" if p_str else "") + (f" · {who_en}" if who_en else "") + (" (Reviewed)" if has_rev else "")
+        else:
+            who_zh = t2s(ch.meta.get("who") or (FUPAN_CARDS.get(ch.id) or {}).get("who") or "")
+            short_zh = re.sub(r"（.*?）", "", who_zh).strip()
+            if short_zh and len(short_zh) <= 6:
+                pill_txt = short_zh
+            elif len(ch.pillars) == 4:
+                pill_txt = GAN[ch.pillars[2][0]] + ZHI[ch.pillars[2][1]]
+            else:
+                pill_txt = ""
+            p_str = " ".join(GAN[s] + ZHI[b] for s, b in ch.pillars)
+            tip = f"第 {num_s} 例" + (f" · {p_str}" if p_str else "") + (f" · {who_zh}" if who_zh else "") + ("（已复盘）" if has_rev else "")
+
+        mark = '<i>✍️</i>' if has_rev else ('<div class="anno anno-mine ml-cn-side">✍️</div>' if has_side else "")
+        txt_span = f"<span>{e(pill_txt)}</span>" if pill_txt else ""
+        pills.append(
+            f'<a class="ml-cn-pill{" has-mine" if has_rev else ""}" href="#{ch.anchor}" title="{e(tip, quote=True)}">'
+            f'<b>{num_s}</b>{txt_span}{mark}</a>'
+        )
+
+    n_rev = sum(1 for c in ch_list if c.id in revs_set)
+    if len(ch_list) > 35:
+        if lang == "en":
+            sum_lbl = f"Jump to any of the {len(ch_list)} recorded charts in this volume" + (f" ({n_rev} reviewed)" if n_rev else "")
+        else:
+            sum_lbl = f"展开本集 {len(ch_list)} 例命盘速览跳转" + (f"（✍️ {n_rev} 篇已复盘）" if n_rev else "")
+        return (
+            f'<details class="ml-chap-nav ml-chap-nav-fold">'
+            f'<summary>{e(sum_lbl)}</summary>'
+            f'<div class="ml-cn-list">{"".join(pills)}</div>'
+            f'</details>\n'
+        )
+
+    if lang == "en":
+        aria_lbl = "Charts in this chapter"
+        head_lbl = f"<b>{len(ch_list)} cases</b>" + (f"<em>✍️ {n_rev} reviewed</em>" if n_rev else "")
+    else:
+        aria_lbl = "本篇命例速览"
+        head_lbl = f"<b>本篇 {len(ch_list)} 例</b>" + (f"<em>✍️ {n_rev} 篇复盘</em>" if n_rev else "")
+    return (
+        f'<nav class="ml-chap-nav" aria-label="{aria_lbl}">'
+        f'<span class="ml-cn-head">{head_lbl}</span>'
+        f'<div class="ml-cn-list">{"".join(pills)}</div>'
+        f'</nav>\n'
+    )
+
+
 def on_page_content(html_text, page, config, files, **kw):
     """Inject featured/notes cards after markdown parsing, and build a simplified reading copy for traditional texts."""
     lang = _lang(config)
@@ -2089,6 +2228,8 @@ def on_page_content(html_text, page, config, files, **kw):
     for full_tag, concept_esc in re.findall(r'(<div data-concept-notes="([^"]+)"></div>)', html_text):
         html_text = html_text.replace(full_tag, _concept_notes_grid(html.unescape(concept_esc), page, lang))
     page_src = _src_of(page)
+    if page_src.startswith("ditiansui/fupan/") and page_src != "ditiansui/fupan/index.md":
+        html_text = _split_fupan_h1(html_text, page_src, lang)
     en_banner = ""
     if lang == "en":
         if re.match(r"^ditiansui/(?:tongshen|liuqin)/\d+-.*\.md$", page_src):
@@ -2109,22 +2250,24 @@ def on_page_content(html_text, page, config, files, **kw):
             )
 
     if str(page.meta.get("底本", "")) not in ("繁体", "繁"):
-        if en_banner:
+        extra_top = "\n".join(x for x in (en_banner, _chapter_chart_nav(page_src, lang).strip() if page_src == "qianli/01-diyiji.md" else "") if x)
+        if extra_top:
             m_h1 = re.search(r"</h1>", html_text)
             if m_h1:
                 pos = m_h1.end()
-                html_text = html_text[:pos] + "\n" + en_banner + html_text[pos:]
+                html_text = html_text[:pos] + "\n" + extra_top + html_text[pos:]
             else:
-                html_text = en_banner + "\n" + html_text
+                html_text = extra_top + "\n" + html_text
         return html_text
     L = CL[_lang(config)]
     simp = _rewrite(html_text, t2s)
     trad = _rewrite(html_text, lambda x: x, strip_ids=True)
     head_banner = (en_banner + "\n") if en_banner else ""
+    chap_nav = _chapter_chart_nav(page_src, lang)
     return (f'{head_banner}<div class="sc-bar" role="group" aria-label="{L["sc"]}">'
             f'<button type="button" class="sc-on" data-sc="simp">{L["simp"]}</button>'
-            f'<button type="button" data-sc="trad">{L["trad"]}</button></div>\n'
-            f'<div class="sc sc-simp">{simp}</div>\n<div class="sc sc-trad" hidden>{trad}</div>')
+            f'<button type="button" class="sc-on-off" data-sc="trad">{L["trad"]}</button></div>\n'.replace(' class="sc-on-off"', "")
+            + f'{chap_nav}<div class="sc sc-simp">{simp}</div>\n<div class="sc sc-trad" hidden>{trad}</div>')
 
 
 

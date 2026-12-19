@@ -2,6 +2,7 @@
 (function () {
   function setup(el) {
     if (el.dataset.ready) return; el.dataset.ready = "1";
+    const isEn = el.dataset.lang === "en" || (document.documentElement.lang || "").toLowerCase().startsWith("en");
     const grid = el.querySelector(".fc-grid"), bar = el.querySelector(".fc-bar"), empty = el.querySelector(".fc-empty");
     const cards = [...grid.querySelectorAll(".fc-card")];
     const search = bar.querySelector("input"), count = bar.querySelector(".fc-count");
@@ -21,12 +22,17 @@
       [...hit].sort((a, b) => order(a) - order(b) || a._i - b._i).forEach((c) => { const k = key(c); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); });
       const frag = document.createDocumentFragment();
       groups.forEach((list, k) => {
-        frag.append(head(list[0].dataset.chn, "第 " + k + " 篇 · " + list.length + " 例"));
+        const subLbl = isEn
+          ? ("Ch. " + Number(k) + " · " + list.length + (list.length === 1 ? " case" : " cases"))
+          : ("第 " + k + " 篇 · " + list.length + " 例");
+        frag.append(head(list[0].dataset.chn, subLbl));
         list.forEach((c) => frag.append(c));
       });
       grid.replaceChildren(frag);
       empty.hidden = hit.length > 0;
-      count.textContent = hit.length === cards.length ? "共 " + cards.length + " 例" : hit.length + " / " + cards.length + " 例";
+      count.textContent = isEn
+        ? (hit.length === cards.length ? cards.length + " cases" : hit.length + " / " + cards.length + " cases")
+        : (hit.length === cards.length ? "共 " + cards.length + " 例" : hit.length + " / " + cards.length + " 例");
     }
     bar.querySelectorAll(".fc-chip").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k; st[k] = st[k] === b.dataset.v ? "" : b.dataset.v;
@@ -262,6 +268,19 @@
     scope.querySelectorAll("[data-notes-wall]").forEach(setupNotes);
     scope.querySelectorAll("[data-mingren]").forEach(setupMingren);
     scope.querySelectorAll("[data-duizhao-hub]").forEach(setupDuizhaoHub);
+    scope.querySelectorAll("[data-fc-dir]").forEach((fd) => {
+      if (fd.dataset.ready) return; fd.dataset.ready = "1";
+      const checkHash = () => {
+        if (!location.hash || location.hash.length < 2) return;
+        const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t && fd.contains(t)) {
+          fd.open = true;
+          requestAnimationFrame(() => t.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+      };
+      window.addEventListener("hashchange", checkHash);
+      checkHash();
+    });
     setupChartsHub(scope);
   }
   if (window.document$) window.document$.subscribe(({ body }) => init(body || document));

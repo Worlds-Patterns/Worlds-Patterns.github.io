@@ -1,8 +1,13 @@
+---
+hide:
+  - toc
+---
+
 # Case reviews
 
 My case-by-case reviews of the charts in Ren Tieqiao's *Di Tian Sui Chanwei*. Each review has six parts: the reasoning of the book's commentary, how the natal chart works, the Gongshen and Yongshen, each Dayun (ten-year cycle), an overall assessment, and points to note. The chart and the book's commentary are taken from this site's transcription of the book. Where my reading differs from the book's, the sixth part says so.
 
-All 144 of my own reviews are available in English. (Additional supplementary drafts awaiting review are marked separately in the Chinese index only.)
+All 144 of my own reviews are available in English below as an interactive card wall—showing each subject's four pillars, eight-step *Dayun* trajectory curve, and key structural takeaway. Charts paired for comparison across all 63 chapters are gathered in [Paired Cases](../duizhao.md).
 
 ??? note "Terms used in the reviews"
     These reviews keep traditional Chinese analytical concepts in Pinyin (with approximate US English pronunciation in brackets) and pair stems, branches, and phases with Pinyin + Hanzi. Key terms (see [Ganzhi 干支](../../concepts/ganzhi.md) and [Glossary](../../concepts/glossary.md)):
@@ -15,6 +20,8 @@ All 144 of my own reviews are available in English. (Additional supplementary dr
     - **Yongshen 用神** `[yoong-shuhn]` and **Gongshen 功神** `[goong-shuhn]`: open analytical concepts whose scope differs across schools; structural phrases like *key pivot* or *working force* describe how a symbol functions in a specific chart rather than a fixed dictionary translation. See also **Tiaohou 调候** `[tyaow-hoh]` (seasonal adjustment), **Tongguan 通关** `[toong-gwahn]` (bridging), following configurations (*Congge* 从格), and dominant configurations (*Zhuanwang* 专旺).
     - **Dayun 大运** `[dah-ywin]` and **Liunian 流年** `[lyoh-nyen]`: successive ten-year cycles and annual cycles read against the natal chart.
     - Official titles follow Qing usage: county magistrate, prefect, circuit intendant, governor. *Jinshi* is the highest examination degree.
+
+<!-- 复盘卡片 -->
 
 ## Knowing Fate { #04 }
 

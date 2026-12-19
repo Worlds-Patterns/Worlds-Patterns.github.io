@@ -3047,3 +3047,159 @@ html[lang="en"] .md-typeset .jy-r10 { grid-template-columns: repeat(5, 1fr); }
   border-color: var(--md-accent-fg-color);
   color: var(--md-accent-fg-color);
 }
+
+/* ---------- Orphan wrapping polish, folded fupan directory, chapter chart jump strip & two-tier review H1 ---------- */
+.wp-nc-who,
+.fc-who h3 {
+  text-wrap: pretty;
+}
+.wp-pc-tag code,
+.wp-pc-note code,
+.wp-nc-body code {
+  font-size: .88em;
+  padding: .06rem .32rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--md-accent-fg-color) 8%, var(--wp-panel));
+  border: 1px solid color-mix(in srgb, var(--md-accent-fg-color) 18%, var(--wp-line));
+}
+.md-typeset details.fc-dir-fold {
+  margin-top: 1.75rem;
+}
+
+/* Chapter chart quick-jump strip on classical chapter pages */
+.md-typeset .ml-chap-nav {
+  margin: .45rem 0 1.05rem;
+  padding: .48rem .68rem;
+  border-radius: 12px;
+  border: 1px solid var(--wp-line);
+  background: color-mix(in srgb, var(--wp-panel) 72%, var(--md-default-bg-color));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .36rem .55rem;
+  font-size: .64rem;
+}
+.md-typeset details.ml-chap-nav-fold {
+  display: block;
+}
+.md-typeset details.ml-chap-nav-fold > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  list-style: none;
+}
+.md-typeset details.ml-chap-nav-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.md-typeset details.ml-chap-nav-fold > summary::before {
+  content: "▸ ";
+  color: var(--md-accent-fg-color);
+}
+.md-typeset details.ml-chap-nav-fold[open] > summary::before {
+  content: "▾ ";
+}
+.md-typeset details.ml-chap-nav-fold .ml-cn-list {
+  margin-top: .48rem;
+}
+.md-typeset .ml-cn-head {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  white-space: nowrap;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .ml-cn-head b {
+  color: var(--md-primary-bg-color);
+  font-weight: 700;
+}
+.md-typeset .ml-cn-head em {
+  font-style: normal;
+  color: var(--md-accent-fg-color);
+  font-weight: 600;
+}
+.md-typeset .ml-cn-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .28rem .34rem;
+  min-width: 0;
+}
+.md-typeset a.ml-cn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  padding: .12rem .46rem;
+  border-radius: 999px;
+  border: 1px solid var(--wp-line);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color--light);
+  text-decoration: none;
+  font-size: .62rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.md-typeset a.ml-cn-pill b {
+  font-weight: 700;
+  color: var(--md-default-fg-color--lighter);
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset a.ml-cn-pill.has-mine {
+  border-color: color-mix(in srgb, var(--md-accent-fg-color) 34%, var(--wp-line));
+  background: color-mix(in srgb, var(--md-accent-fg-color) 7%, var(--md-default-bg-color));
+  color: var(--md-primary-bg-color);
+  font-weight: 600;
+}
+.md-typeset a.ml-cn-pill.has-mine b {
+  color: var(--md-accent-fg-color);
+}
+.md-typeset a.ml-cn-pill i,
+.md-typeset a.ml-cn-pill .ml-cn-side {
+  display: inline;
+  font-style: normal;
+  font-size: .58rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.md-typeset a.ml-cn-pill:hover {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+/* Two-tier case review H1 heading */
+.md-typeset h1.wp-rv-h1 {
+  display: flex;
+  flex-direction: column;
+  gap: .32rem;
+  margin-bottom: .65rem;
+  line-height: 1.28;
+}
+.md-typeset h1.wp-rv-h1 .wp-rv-h1-main {
+  display: block;
+  font-size: clamp(1.32rem, 2.3vw, 1.68rem);
+  font-weight: 800;
+  letter-spacing: -.015em;
+  color: var(--md-primary-bg-color);
+  text-wrap: balance;
+}
+.md-typeset h1.wp-rv-h1 .wp-rv-h1-sub {
+  display: block;
+  font-size: clamp(.82rem, 1.2vw, .94rem);
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--md-default-fg-color--light);
+  text-wrap: pretty;
+}
+@media (max-width: 640px) {
+  .md-typeset .ml-chap-nav {
+    padding: .42rem .55rem;
+  }
+  .md-typeset h1.wp-rv-h1 {
+    gap: .26rem;
+  }
+}
+

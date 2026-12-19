@@ -261,13 +261,65 @@ def _curve(c) -> str:
         )
     n = len(v)
     dots = "".join(f'<u class="{V[x]}" style="left:{(k + .5) / n * 100:.2f}%;top:{Y[x]}px"></u>' for k, x in enumerate(v) if x)
-    cells = "".join(f'<span class="{V[x] if x else "none"}">{a[0]}<br>{a[1]}</span>' for a, x in zip(c["lucks"], v))
+    cells = "".join(
+        f'<span class="{V[x] if x else "none"}" title="{GAN_PY_MAP.get(a[0], a[0])}-{ZHI_PY_MAP.get(a[1], a[1])}">{a[0]}<br>{a[1]}</span>'
+        for a, x in zip(c["lucks"], v)
+    )
     return (
         f'<div class="fc-luck" style="grid-template-columns:repeat({n},minmax(0,1fr))">'
         f'<svg viewBox="0 0 {n} 34" preserveAspectRatio="none" aria-hidden="true">'
         f'<line class="fc-mid" x1="0" x2="{n}" y1="17" y2="17" vector-effect="non-scaling-stroke"/>{paths}</svg>'
         f'{dots}{cells}</div>'
     )
+
+
+WX_PY = {"木": "Mu", "火": "Huo", "土": "Tu", "金": "Jin", "水": "Shui"}
+WX_CHIP_EN = {"木": "Mu 木", "火": "Huo 火", "土": "Tu 土", "金": "Jin 金", "水": "Shui 水"}
+V_EN = {"吉": "Fav", "平": "Mix", "凶": "Unfav"}
+SEASON_EN = {
+    "孟春": "Early spring", "仲春": "Mid-spring", "季春": "Late spring",
+    "孟夏": "Early summer", "仲夏": "Midsummer", "季夏": "Late summer",
+    "孟秋": "Early autumn", "仲秋": "Mid-autumn", "季秋": "Late autumn", "深秋": "Late autumn",
+    "孟冬": "Early winter", "仲冬": "Midwinter", "季冬": "Late winter",
+}
+_EN_TAG_RULES = [
+    ("Jinshi / Hanlin", re.compile(r"\b(?:jinshi|hanlin|palace[- ]exam|metropolitan exam)\b", re.I)),
+    ("Minister / Governor", re.compile(r"\b(?:emperor|grand secretary|cabinet|minister|governor|commissioner|vice-regal)\b", re.I)),
+    ("Prefect / Magistrate", re.compile(r"\b(?:prefect|sub-prefect|magistrate|intendant)\b", re.I)),
+    ("Provincial Juren", re.compile(r"\b(?:juren|provincial[- ]exam|provincial graduate)\b", re.I)),
+    ("Wealth / Merchant", re.compile(r"\b(?:merchant|trade|commerce|hundred thousand|tens of thousands|wealthy|fortune|million)\b", re.I)),
+    ("Military", re.compile(r"\b(?:military|general|commander|army|battle|killed in action)\b", re.I)),
+    ("Monk / Ruin", re.compile(r"\b(?:monk|begg|ruin|destitut|poverty|died young|drowned|lost his entire|shaved his head)\b", re.I)),
+    ("Longevity", re.compile(r"\b(?:eighty|ninety|long life|longevity)\b", re.I)),
+]
+
+
+def _inline_md(s: str) -> str:
+    if not s:
+        return ""
+    out = html.escape(s)
+    out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
+    out = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", out)
+    out = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", out)
+    return out
+
+
+def _protect_who_html(who: str) -> str:
+    if not who:
+        return ""
+    esc = html.escape(who)
+    m_par = re.search(r"(（[^）]{1,14}）|\s*\([^)]{1,26}\))$", esc)
+    if m_par and m_par.start() > 0:
+        return esc[:m_par.start()] + f'<span class="nw">{m_par.group(1)}</span>'
+    if len(who) >= 7 and re.search(r"[\u4e00-\u9fff]{2}$", esc):
+        return esc[:-2] + f'<span class="nw">{esc[-2:]}</span>'
+    return esc
+
+
+def _en_card_tags(c: dict) -> list[str]:
+    en_d = _cards_en.get(c["id"]) or {}
+    blob = f"{en_d.get('who', '')} {en_d.get('book', '')}"
+    return [lbl for lbl, rx in _EN_TAG_RULES if rx.search(blob)]
 
 
 def _card(c, chap) -> str:
@@ -305,11 +357,57 @@ def _card(c, chap) -> str:
         f'<a class="fc-card" href="{c["slug"]}/" data-id="{e(c["id"])}" data-tags="{e("|".join(dict.fromkeys(tags)), quote=True)}" '
         f'data-ph="{c["phase"]}" data-ch="{c["slug"][:2]}" data-chn="{e(chap)}" data-q="{e(text, quote=True)}">'
         f'<div class="fc-top"><span class="anno-badge">✍️ 我的批注</span><span>《滴天髓》· {e(chap)}</span></div>'
-        f'<div class="fc-who"><h3>{e(c["who"])}</h3></div>{bk}<p class="fc-life">{e(c["life"])}</p>'
+        f'<div class="fc-who"><h3>{_protect_who_html(c["who"])}</h3></div>{bk}<p class="fc-life">{e(c["life"])}</p>'
         f'<div class="fc-pt"><small>特别标出</small><b>{e(c["point_title"])}</b><p>{e(c["point"])}</p></div>'
         f'<div class="fc-chart"><small>四柱（年月日时）</small><small>八步大运 · 每步约十年 →</small><div class="fc-pillars">{pl}</div>{_curve(c)}</div>'
         f'<ul class="fc-stages">{stages}</ul>'
         f'<div class="fc-foot"><i class="wx{WX[c["phase"]]}"></i>{c["stem"]}{c["phase"]}日主 · {c["season"]}生{" · 女" if c["female"] else ""}<span>读全文 →</span></div></a>'
+    )
+
+
+def _card_en(c, chap_en: str) -> str:
+    e = html.escape
+    en_d = _cards_en.get(c["id"]) or {}
+    who = clean_en_text(en_d.get("who") or "Classical chart", True)
+    book_v = clean_en_text(en_d.get("book") or "", True)
+    pt_t = clean_en_text(en_d.get("point_title") or "", True)
+    pt_b = clean_en_text(en_d.get("point") or "", True)
+    tags = _en_card_tags(c)
+    pl = "".join(
+        f'<div class="fc-pl{" day" if i == 2 else ""}" title="{GAN_PY_MAP[p[0]]}-{ZHI_PY_MAP[p[1]]}">'
+        f'<b class="wx{WX[GAN_WX[p[0]]]}">{p[0]}</b><b class="wx{WX[ZHI_WX[p[1]]]}">{p[1]}</b></div>'
+        for i, p in enumerate(c["pillars"])
+    )
+    stages = "".join(
+        f'<li><i class="{V[g["v"]]}">{V_EN[g["v"]]}</i>'
+        f'<em>{" · ".join(f"{GAN_PY_MAP.get(s[0], s[0])}-{ZHI_PY_MAP.get(s[1], s[1])}" for s in g["steps"])}</em></li>'
+        for g in c["luck"]
+    )
+    tg_html = "".join(f"<span>{e(t)}</span>" for t in tags)
+    tags_wrap = f'<div class="fc-tags">{tg_html}</div>' if tg_html else ""
+    bk = (
+        f'<div class="fc-book">{tags_wrap}<p>“{e(book_v)}”<cite>Book</cite></p></div>'
+        if book_v
+        else (f'<div class="fc-book">{tags_wrap}<p class="none">Outcome not stated in original text.</p></div>' if tags_wrap else "")
+    )
+    py_pillars = " ".join(f"{GAN_PY_MAP[p[0]]}-{ZHI_PY_MAP[p[1]]}" for p in c["pillars"])
+    py_lucks = " ".join(f"{GAN_PY_MAP.get(x[0], x[0])}-{ZHI_PY_MAP.get(x[1], x[1])}" for x in c["lucks"] if len(x) == 2)
+    season_lbl = SEASON_EN.get(c["season"], "Classical chart")
+    stem_py = GAN_PY_MAP.get(c["stem"], c["stem"])
+    ph_py = WX_PY.get(c["phase"], "")
+    text = " ".join([
+        c["id"], who, " ".join(tags), book_v, pt_t, pt_b, chap_en,
+        stem_py, ph_py, season_lbl, py_pillars, py_lucks, "".join(c["pillars"]), "".join(c["lucks"]),
+    ])
+    return (
+        f'<a class="fc-card" href="{c["slug"]}/" data-id="{e(c["id"])}" data-tags="{e("|".join(tags), quote=True)}" '
+        f'data-ph="{c["phase"]}" data-ch="{c["slug"][:2]}" data-chn="{e(chap_en)}" data-q="{e(text, quote=True)}">'
+        f'<div class="fc-top"><span class="anno-badge">✍️ My review</span><span>Di Tian Sui · {e(chap_en)}</span></div>'
+        f'<div class="fc-who"><h3>{_protect_who_html(who)}</h3></div>{bk}'
+        f'<div class="fc-pt"><small>Key takeaway</small><b>{e(pt_t)}</b><p>{e(pt_b)}</p></div>'
+        f'<div class="fc-chart"><small>Four Pillars (Y·M·D·H)</small><small>8 Dayun cycles · ~10 yrs →</small><div class="fc-pillars">{pl}</div>{_curve(c)}</div>'
+        f'<ul class="fc-stages">{stages}</ul>'
+        f'<div class="fc-foot"><i class="wx{WX[c["phase"]]}"></i>{stem_py} ({ph_py}) day · {season_lbl}{" · Female" if c["female"] else ""}<span>Read review →</span></div></a>'
     )
 
 
@@ -422,13 +520,13 @@ def _side_any(cid: str, ref_pillars: list[str] | None, lang: str, is_ref: bool =
         if is_ref
         else ""
     )
-    pt_html = f'<div class="wp-nc-pt">{e(pt_title)}</div>' if pt_title else ""
+    pt_html = f'<div class="wp-nc-pt">{_inline_md(pt_title)}</div>' if pt_title else ""
     return (
         f'<a class="wp-note-card{" dz-is-book" if not c.get("reviewed") else ""}" href="{e(href)}" data-id="{e(cid)}">'
         f'<div class="wp-nc-top"><span class="{badge_cls}">{e(badge)}</span>{pl}</div>'
-        f'<div class="wp-nc-who">{ref_pill}{e(who)}</div>'
+        f'<div class="wp-nc-who">{ref_pill}{_protect_who_html(who)}</div>'
         f'{q_html}{pt_html}'
-        f'<div class="wp-nc-body">{e(pt_body)}</div>'
+        f'<div class="wp-nc-body">{_inline_md(pt_body)}</div>'
         f'{luck_html}'
         f'<div class="wp-nc-foot"><span>{e(foot_lbl)}</span><b>{e(more_lbl)}</b></div>'
         f'</a>'
@@ -510,7 +608,7 @@ def _render_group_card(g: dict, lang: str) -> str:
         note_txt = g.get("note_zh") or ""
         note_lbl = "对照考据"
 
-    note_html = f'<div class="wp-pc-note"><b>{e(note_lbl)}</b>{e(note_txt)}</div>' if note_txt else ""
+    note_html = f'<div class="wp-pc-note"><b>{e(note_lbl)}</b>{_inline_md(note_txt)}</div>' if note_txt else ""
 
     quotes = g.get("quotes") or []
     quote_html = ""
@@ -541,7 +639,7 @@ def _render_group_card(g: dict, lang: str) -> str:
         if my_txt:
             my_lbl = "✍️ My comparison note" if lang == "en" else "✍️ 我的合评"
             dt = f' <small>({e(str(my_n["date"]))})</small>' if my_n.get("date") else ""
-            my_html = f'<div class="wp-pc-mynote"><b>{my_lbl}{dt}</b>{e(my_txt)}</div>'
+            my_html = f'<div class="wp-pc-mynote"><b>{my_lbl}{dt}</b>{_inline_md(my_txt)}</div>'
 
     q_tokens = [
         gid, rtype, prov, tag_txt, meta_txt, note_txt,
@@ -571,8 +669,8 @@ def _render_group_card(g: dict, lang: str) -> str:
         f'data-q="{e(q_blob, quote=True)}">'
         f'<div class="wp-pc-head"><div class="wp-pc-title">'
         f'<span class="wp-pc-cat wp-cat-{e(cat_style)}">{e(cat_lbl)}</span>'
-        f'<span class="wp-pc-tag">{e(tag_txt)}</span></div>'
-        f'<a class="wp-pc-chap" href="#{e(anc)}">{e(meta_txt)}</a></div>'
+        f'<span class="wp-pc-tag">{_inline_md(tag_txt)}</span></div>'
+        f'<a class="wp-pc-chap" href="#{e(anc)}">{_inline_md(meta_txt)}</a></div>'
         f'<div class="{sides_cls}">{sides_html}</div>'
         f'{note_html}{quote_html}{my_html}</div>'
     )
@@ -822,22 +920,77 @@ def on_page_markdown(markdown, page, config, files, **kw):
         if lang == "en":
             markdown = markdown.replace("| ID | Chart | Four pillars |", "| # | Chart | Four pillars |")
             markdown = re.sub(r"\[`DTS·\d\d·(\d\d)`\]", lambda m: f"[Case {int(m.group(1))}]", markdown)
+            m_dir = re.search(r"\n(## Knowing Fate \{ #04 \}.*)\Z", markdown, flags=re.S)
+            if m_dir:
+                dir_body = m_dir.group(1).strip()
+                markdown = (
+                    markdown[:m_dir.start()]
+                    + '\n\n<details class="wp-charts-fold fc-dir-fold" data-fc-dir markdown>\n'
+                    + "<summary>Expand chapter-by-chapter directory table (all 144 translated case reviews)</summary>\n\n"
+                    + dir_body
+                    + "\n\n</details>\n"
+                )
         else:
             markdown = markdown.replace("| 编号 | 命例 | 四柱 |", "| 例次 | 命例 | 四柱 |")
             markdown = re.sub(r"\[`DTS·\d\d·(\d\d)`\]", lambda m: f"[第 {int(m.group(1))} 例]", markdown)
+            m_dir = re.search(r"\n## 按章目录\n(.*)\Z", markdown, flags=re.S)
+            if m_dir:
+                dir_body = m_dir.group(1).strip()
+                markdown = (
+                    markdown[:m_dir.start()]
+                    + '\n\n<details class="wp-charts-fold fc-dir-fold" data-fc-dir markdown>\n'
+                    + "<summary>展开按章完整目录表（共 296 篇 · 含 144 篇亲笔复盘与 152 篇 🔍 待审补编草稿）</summary>\n\n"
+                    + dir_body
+                    + "\n\n</details>\n"
+                )
     if MARK2 in markdown:
         return _duizhao(markdown, lang=lang)
     if MARK not in markdown:
         return markdown
+    if lang == "en":
+        out, last_ch = [], None
+        for c in _cards:
+            ch = c["slug"][:2]
+            chap_en = (_all_charts.get(c["id"]) or {}).get("chap_en") or f"Ch. {int(ch)}"
+            if ch != last_ch:
+                k = sum(1 for x in _cards if x["slug"][:2] == ch)
+                out.append(f'<div class="fc-gh"><b>{html.escape(chap_en)}</b><span>Ch. {int(ch)} · {k} {"case" if k == 1 else "cases"}</span></div>')
+                last_ch = ch
+            out.append(_card_en(c, chap_en))
+        cnt_en: dict[str, int] = {}
+        for c in _cards:
+            for t in _en_card_tags(c):
+                cnt_en[t] = cnt_en.get(t, 0) + 1
+        top_en = [lbl for lbl, _ in _EN_TAG_RULES if cnt_en.get(lbl, 0) >= 2]
+        tiers = "".join(
+            f'<button type="button" class="fc-chip" data-k="tag" data-v="{html.escape(t)}">{html.escape(t)}<em>{cnt_en[t]}</em></button>'
+            for t in top_en
+        )
+        phs = "".join(
+            f'<button type="button" class="fc-chip" data-k="ph" data-v="{p}"><i class="wx{WX[p]}"></i>{WX_CHIP_EN[p]}<em>{sum(1 for c in _cards if c["phase"] == p)}</em></button>'
+            for p in WX
+        )
+        tagrow = f'<div class="fc-chips"><span>Book outcome</span>{tiers}</div>' if tiers else ""
+        bar = (
+            f'<div class="fc-bar" hidden><input type="search" placeholder="Search: Qianlong, Hanlin, prefect, monk, clash, Jia-Zi…" aria-label="Search case reviews">'
+            f'{tagrow}<div class="fc-chips"><span>Day stem</span>{phs}</div>'
+            f'<div class="fc-seg" data-seg="dense"><button type="button" data-v="" class="on">Full</button><button type="button" data-v="1">Compact</button></div>'
+            f'<span class="fc-legend"><span class="vg"><i></i>Fav</span><span class="vp"><i></i>Mix</span><span class="vx"><i></i>Unfav</span></span>'
+            f'<span class="fc-count"></span></div>'
+        )
+        wall = f'<div class="fc" data-cards data-lang="en">{bar}<div class="fc-grid">{"".join(out)}</div><p class="fc-empty" hidden>No matching case reviews.</p></div>'
+        return markdown.replace(MARK, wall)
+
     chaps = dict((n, t) for t, n in re.findall(r"^#+ (\S+) \{ #(\d\d) \}", markdown, flags=re.M))
     out, last_ch = [], None
     for c in _cards:
         ch = c["slug"][:2]
+        chap_zh = (_all_charts.get(c["id"]) or {}).get("chap_zh") or chaps.get(ch, ch)
         if ch != last_ch:
             k = sum(1 for x in _cards if x["slug"][:2] == ch)
-            out.append(f'<div class="fc-gh"><b>{chaps.get(ch, ch)}</b><span>第 {ch} 篇 · {k} 例</span></div>')
+            out.append(f'<div class="fc-gh"><b>{html.escape(chap_zh)}</b><span>第 {ch} 篇 · {k} 例</span></div>')
             last_ch = ch
-        out.append(_card(c, chaps.get(ch, ch)))
+        out.append(_card(c, chap_zh))
     cnt: dict[str, int] = {}
     for c in _cards:
         for t in dict.fromkeys(b["tag"] for b in (c.get("book") or [])):
@@ -853,5 +1006,5 @@ def on_page_markdown(markdown, page, config, files, **kw):
         f'<span class="fc-legend"><span class="vg"><i></i>吉</span><span class="vp"><i></i>平</span><span class="vx"><i></i>凶</span></span>'
         f'<span class="fc-count"></span></div>'
     )
-    wall = f'<div class="fc" data-cards>{bar}<div class="fc-grid">{"".join(out)}</div><p class="fc-empty" hidden>没有符合条件的命例</p></div>'
+    wall = f'<div class="fc" data-cards data-lang="zh">{bar}<div class="fc-grid">{"".join(out)}</div><p class="fc-empty" hidden>没有符合条件的命例</p></div>'
     return markdown.replace(MARK, wall)

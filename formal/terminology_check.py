@@ -1016,6 +1016,38 @@ def check_built(by_id: dict[str, dict]) -> tuple[list[str], dict[str, int]]:
             if leaked_ids:
                 errors.append(f"[built] {clean_rel}: visible internal ID leaked to frontend {leaked_ids[:6]!r}")
 
+    for dz_rel in ("site/ditiansui/duizhao/index.html", "site/en/ditiansui/duizhao/index.html"):
+        dz_p = os.path.join(ROOT, dz_rel)
+        if os.path.isfile(dz_p):
+            dz_html = open(dz_p, encoding="utf-8").read()
+            if 'class="nw"' not in dz_html:
+                errors.append(f"[built] {dz_rel}: missing orphan-wrap protection span.nw")
+            vp = _AllVisibleText()
+            vp.feed(dz_html)
+            vp.close()
+            dz_vis = "".join(vp.out)
+            if "`" in dz_vis:
+                errors.append(f"[built] {dz_rel}: raw backtick leaked to visible text")
+            raw_md_em = re.findall(r"\*[A-Za-z][A-Za-z0-9 -]{1,30}\*", dz_vis)
+            if raw_md_em:
+                errors.append(f"[built] {dz_rel}: raw markdown asterisks leaked {raw_md_em[:5]!r}")
+
+    for fp_rel, reqs in (
+        ("site/ditiansui/fupan/index.html", ('class="fc-grid"', 'class="fc-card"', "data-fc-dir")),
+        ("site/en/ditiansui/fupan/index.html", ('class="fc-grid"', 'class="fc-card"', "data-fc-dir")),
+        ("site/ditiansui/tongshen/04-zhiming/index.html", ('class="ml-chap-nav"', "ml-cn-pill")),
+        ("site/ditiansui/tongshen/21-guansha/index.html", ('class="ml-chap-nav"', "ml-cn-pill")),
+        ("site/qianli/01-diyiji/index.html", ('class="ml-chap-nav ml-chap-nav-fold"', "ml-cn-pill")),
+        ("site/ditiansui/fupan/21-13/index.html", ("wp-rv-h1-main", "wp-rv-h1-sub")),
+        ("site/en/ditiansui/fupan/21-13/index.html", ("wp-rv-h1-main", "wp-rv-h1-sub")),
+    ):
+        fp_p = os.path.join(ROOT, fp_rel)
+        if os.path.isfile(fp_p):
+            fp_html = open(fp_p, encoding="utf-8").read()
+            for req in reqs:
+                if req not in fp_html:
+                    errors.append(f"[built] {fp_rel}: missing expected UI marker {req!r}")
+
     stats = {
         "total_fupan_reviews": len(case_stems),
         "total_chart_entries": 144,
